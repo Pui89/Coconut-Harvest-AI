@@ -443,3 +443,5 @@ The four project-operational visual labels are **young_green, mature_green, yell
 - [Complete system blueprint](docs/COMPLETE_SYSTEM_BLUEPRINT.md)
 - [Validation matrix](docs/VALIDATION_MATRIX.md)
 - [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
+
+- [Coconut Harvest AI overview visual](docs/images/coconut-harvest-ai-overview.svg)
