@@ -134,3 +134,12 @@ def test_failed_capture_or_interlock_prevents_authorization():
     assert interlock.decision is HarvestDecision.STOP
     assert capture.cutter_enabled is False
     assert interlock.cutter_enabled is False
+
+
+def test_yellow_is_not_selected_by_default():
+    result = assess_coconut_for_harvest(
+        good_observation(maturity_class=MaturityClass.YELLOW), safe_context()
+    )
+    assert result.decision is HarvestDecision.REVIEW_REQUIRED
+    assert "maturity_not_selected" in result.reason_codes
+    assert result.cutter_enabled is False
