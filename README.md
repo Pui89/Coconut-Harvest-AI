@@ -431,3 +431,21 @@ This is an evidence-weighted readiness estimate, not code completion, product ce
 Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–30 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
 
 Prototype BOM and verified cost are **TBD** until the camera/lens/lighting configuration, compute reuse, exact part numbers, origin evidence and dated supplier quotations are documented. See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+
+## Responsible Product Design
+
+Coconut Harvest AI is decision support for growers. The farmer retains the final harvest decision and direct control of any physical harvesting operation.
+
+- **Uncertainty and abstention:** when an image is unclear, maturity is mixed, or required inputs are missing, report uncertainty and request human review rather than forcing a class or harvest recommendation.
+- **Conservative maturity guidance:** keep the four visual classes (young green, mature green, yellow and brown) distinct from an abstain/needs-review state. Do not treat a model label alone as permission to cut.
+- **Physical-action boundary:** do not initiate or resume cutting automatically. Any future cutting mechanism requires separate engineered interlocks, operator confirmation and physical verification.
+- **Evidence honesty:** the 0–30 m range and robotic harvesting functions remain design/research goals unless supported by relevant field tests.
+
+| Evidence area | Current status | Evidence rule |
+|---|---|---|
+| Responsible requirements | DOCUMENTED | This README and linked product requirements |
+| Responsible-feature implementation | NOT YET VERIFIED | Requires traceable software/hardware evidence for each feature |
+| Responsible-feature testing | NOT YET VERIFIED | Requires recorded tests, results and acceptance criteria |
+
+Do not infer IMPLEMENTED or TESTED from a requirement, concept image, simulation or synthetic test alone.
