@@ -431,3 +431,19 @@ This is an evidence-weighted readiness estimate, not code completion, product ce
 Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–30 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
 
 Prototype BOM and verified cost are **TBD** until the camera/lens/lighting configuration, compute reuse, exact part numbers, origin evidence and dated supplier quotations are documented. See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+## PUI89 Product Excellence Standard
+
+**Easy to Engineer. Easy to Use. Loved by Customers.**
+
+The product must be clear to design, build, test, operate and maintain, with a premium experience and measurable value.
+- **Engineerability:** clear requirements, architecture, interfaces, drawings, BOM, assembly/service instructions and revision control.
+- **Ease of use:** simple local-first image review, clear uncertainty, minimal training and human-reviewed decisions.
+- **Premium quality:** durable, field-appropriate design and materials without sacrificing repairability or value.
+- **Performance:** evaluate class-wise precision/recall/F1, counting quality, uncertainty handling, workflow time and CPU/RAM using rights-cleared, human-annotated data. Human approval remains mandatory for harvest decisions.
+- **Safety:** no autonomous cutting; define guarded tooling, emergency stop, safe states and supervised test procedures before physical trials.
+- **Commercial objective:** validate grower needs, willingness to pay, service costs and positive unit economics. Profitability and best-seller status are goals, not established results.
+
+**Experience goal:** make maturity review and harvest planning understandable for growers. The current scope is software-first; physical harvesting, autonomous cutting and the 0–30 m reach ambition are not validated.
+
+**Mass-production gate:** document design/prototype verification, engineering and safety validation, manufacturing/quality readiness, applicable regulatory review and accepted pilot production before any production-approval claim.
