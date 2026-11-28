@@ -26,7 +26,7 @@ class CoconutMaturityModelTests(unittest.TestCase):
 
     def test_training_requires_all_four_classes(self):
         with self.assertRaisesRegex(ValueError, "missing classes"):
-            train([(prototype(0), "young")])
+            train([(prototype(0), "young_green")])
 
     def test_training_rejects_unknown_label(self):
         with self.assertRaisesRegex(ValueError, "unsupported labels"):
@@ -58,7 +58,7 @@ class CoconutMaturityModelTests(unittest.TestCase):
             path = Path(temp) / "model.json"
             save_model(model, path)
             self.assertEqual(load_model(path), model)
-            self.assertEqual(json.loads(path.read_text())["version"], "0.1.0")
+            self.assertEqual(json.loads(path.read_text())["version"], "0.2.0")
 
     def test_invalid_feature_vector_is_rejected(self):
         model = train(self.rows, epochs=80)
