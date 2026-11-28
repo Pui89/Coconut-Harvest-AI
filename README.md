@@ -436,3 +436,10 @@ Prototype BOM and verified cost are **TBD** until the camera/lens/lighting confi
 ## Canonical coconut maturity taxonomy — 28 November 2026
 
 The four project-operational visual labels are **young_green, mature_green, yellow and brown_aging**. Uncertain/needs-review is a separate abstention state, not a fifth maturity class. The CPU-first appearance baseline is version 0.2.0; the previous v0.1 label format is superseded. No approved real-image training dataset or validated accuracy is established. See [Model v0.2](docs/PUI89_COCONUT_MATURITY_MODEL_V0.2.md) and [Four-Class Annotation Policy](docs/FOUR_CLASS_ANNOTATION_POLICY.md).
+
+
+## Core engineering references
+
+- [Complete system blueprint](docs/COMPLETE_SYSTEM_BLUEPRINT.md)
+- [Validation matrix](docs/VALIDATION_MATRIX.md)
+- [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
