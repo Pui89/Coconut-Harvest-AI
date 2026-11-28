@@ -29,7 +29,7 @@ def _inputs(tmp_path: Path, *, approved: bool = True):
     rights = {
         "candidate_id": "T1",
         "filename": "coconut.jpg",
-        "source_page_url": "https://example.org/photo",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Test_fixture.jpg",
         "creator_credit": "Photographer",
         "licence_as_displayed": "CC BY 4.0",
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
