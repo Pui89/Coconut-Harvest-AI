@@ -445,3 +445,19 @@ The four project-operational visual labels are **young_green, mature_green, yell
 - [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
 
 - [Coconut Harvest AI overview visual](docs/images/coconut-harvest-ai-overview.svg)
+
+## PUI89 Product Excellence Standard
+
+**Easy to Engineer. Easy to Use. Loved by Customers.**
+
+The product must be clear to design, build, test, operate and maintain, with a premium experience and measurable value.
+- **Engineerability:** clear requirements, architecture, interfaces, drawings, BOM, assembly/service instructions and revision control.
+- **Ease of use:** simple local-first image review, clear uncertainty, minimal training and human-reviewed decisions.
+- **Premium quality:** durable, field-appropriate design and materials without sacrificing repairability or value.
+- **Performance:** evaluate class-wise precision/recall/F1, counting quality, uncertainty handling, workflow time and CPU/RAM using rights-cleared, human-annotated data. Human approval remains mandatory for harvest decisions.
+- **Safety:** no autonomous cutting; define guarded tooling, emergency stop, safe states and supervised test procedures before physical trials.
+- **Commercial objective:** validate grower needs, willingness to pay, service costs and positive unit economics. Profitability and best-seller status are goals, not established results.
+
+**Experience goal:** make maturity review and harvest planning understandable for growers. The current scope is software-first; physical harvesting, autonomous cutting and the 0–30 m reach ambition are not validated.
+
+**Mass-production gate:** document design/prototype verification, engineering and safety validation, manufacturing/quality readiness, applicable regulatory review and accepted pilot production before any production-approval claim.
