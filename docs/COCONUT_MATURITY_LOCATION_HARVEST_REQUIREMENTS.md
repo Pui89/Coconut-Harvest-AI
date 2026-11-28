@@ -12,8 +12,10 @@ Use separate, explicit labels:
 
 - `young_green` — young green fruit; normally do not select for harvest unless the product objective explicitly requests it.
 - `mature_green` — mature green fruit; a potential harvest candidate only after maturity, reach, safety, and collection checks pass.
-- `brown_aging` — brown/aging fruit; do not infer readiness from colour alone. Product-specific criteria are required.
-- `uncertain` — insufficient visual evidence, occlusion, conflicting sensors, or low confidence. This class must never authorize cutting.
+- `yellow` — fruit with a visibly yellow exterior; yellow colour alone does not prove physiological maturity or harvest suitability.
+- `brown_aging` — brown/aging fruit; do not infer internal dryness, quality or harvest readiness from colour alone.
+
+Uncertainty is a separate classification state, not a fifth maturity class. If visual evidence is insufficient, use uncertain/needs-review status or leave the maturity class unassigned. Uncertainty must never authorize cutting.
 
 The taxonomy and boundaries must be reviewed by a qualified agricultural/domain reviewer. Colour alone is not ground truth for physiological maturity. Record ambiguous cases instead of forcing a label.
 
@@ -25,7 +27,8 @@ For every detected fruit, preserve a machine-readable record with:
 |---|---|
 | `fruit_id` | Stable ID within the current image/scene; do not imply identity across sessions without tracking evidence |
 | `bbox_xyxy` or `mask` | Image-space box or segmentation, with image dimensions recorded |
-| `maturity_class` | One of the four labels above |
+| `maturity_class` | One of the four visual labels above, or null when no defensible class can be assigned |
+| `classification_status` | Classified, uncertain or needs-review state, kept separate from the four maturity labels |
 | `class_confidence` | Model score with documented meaning; not automatically a calibrated probability |
 | `image_id` | Source image/scene ID and provenance record |
 | `position_3d_m` | Optional x/y/z estimate in a declared coordinate frame, only when calibration and suitable depth/geometry exist |

@@ -11,9 +11,9 @@ import math
 from pathlib import Path
 from typing import Iterable, Sequence
 
-CLASSES = ("young", "mature_green", "yellow", "brown_aging")
+CLASSES = ("young_green", "mature_green", "yellow", "brown_aging")
 MODEL_FORMAT = "pui89-coconut-appearance-model"
-MODEL_VERSION = "0.1.0"
+MODEL_VERSION = "0.2.0"
 HIST_BINS = 8
 FEATURE_COUNT = HIST_BINS * 3 + 6
 

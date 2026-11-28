@@ -14,6 +14,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+# Resolve sibling tools from this repository regardless of whether the script is
+# invoked as a CLI or imported by pytest from the repository root.
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from audit_coconut_annotations import audit as audit_geometry
 from coconut_dataset_promotion_gate import evaluate as evaluate_promotion
 from record_coconut_source_hash import record_source_hash

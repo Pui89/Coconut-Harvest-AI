@@ -11,7 +11,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-LABELS = {"young", "developing_green", "mature_green", "brown_aging"}
+LABELS = {"young_green", "mature_green", "yellow", "brown_aging"}
 SPLITS = {"train", "validation", "test"}
 RIGHTS_OK = {"permission_verified", "public_domain_verified", "open_license_verified"}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")

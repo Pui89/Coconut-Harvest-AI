@@ -43,8 +43,8 @@ class CoconutPtiAdapterTests(unittest.TestCase):
     def test_packet_links_observation_world_state_and_review_proposal(self):
         packet = self.build()
         observation_id = packet["observation"]["observation_id"]
-        self.assertEqual(packet["world_state"]["observation_refs"], [observation_id])
-        self.assertEqual(packet["action_proposal"]["evidence_refs"], [observation_id])
+        self.assertEqual(packet["world_state"]["observation_refs"], (observation_id,))
+        self.assertEqual(packet["action_proposal"]["evidence_refs"], (observation_id,))
         self.assertEqual(
             packet["action_proposal"]["proposed_action"],
             "request_human_maturity_review",

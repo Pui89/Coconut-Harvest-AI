@@ -27,9 +27,9 @@ def complete_manifest():
     return {
         "schema_version": "1.0",
         "records": [
-            record("a", "g-a", "train", "young"),
-            record("b", "g-b", "train", "developing_green"),
-            record("c", "g-c", "validation", "mature_green"),
+            record("a", "g-a", "train", "young_green"),
+            record("b", "g-b", "train", "mature_green"),
+            record("c", "g-c", "validation", "yellow"),
             record("d", "g-d", "test", "brown_aging"),
         ],
     }
@@ -76,6 +76,12 @@ class DatasetGateTests(unittest.TestCase):
         data = complete_manifest()
         data["records"][0]["label"] = "unknown_needs_review"
         self.assertEqual(audit_manifest(data)["approved_records"], 0)
+
+    def test_legacy_label_is_rejected(self):
+        data = complete_manifest()
+        data["records"][0]["label"] = "developing_green"
+        self.assertEqual(audit_manifest(data)["approved_records"], 0)
+        self.assertTrue(any("not an approved four-class label" in error for error in audit_manifest(data)["errors"]))
 
     def test_malformed_manifest_fails_closed(self):
         self.assertEqual(audit_manifest([])["status"], "BLOCKED")

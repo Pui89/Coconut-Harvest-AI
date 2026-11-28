@@ -44,3 +44,15 @@ Do not combine simulation success with physical validation. Do not invent thresh
 - Add product-specific scenario tests before enabling any physical response.
 - Review existing workflows and security checks; avoid duplicate paid scans or new services.
 - Preserve human authority, open-source-first technology governance and evidence-led release gates.
+
+
+## Canonical repository mapping
+
+| Product | Repository |
+|---|---|
+| Coconut Harvest AI | https://github.com/Pui89/Coconut-Harvest-AI |
+| PUI89 Sentinel — All-Terrain Inspection Robot Dog | https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot |
+| PUI89 AI HOME | https://github.com/Pui89/AI-Home-Safety-Robot |
+| PUI89 AI NOMAD | https://github.com/Pui89/AI-Mobile-Assistant-Robot |
+| PUI89 AI Global SUV | https://github.com/Pui89/PUI89-AI-Global-SUV |
+| PUI89 AI Step-Through Scooter | https://github.com/Pui89/AI-Step-Through-Scooter |

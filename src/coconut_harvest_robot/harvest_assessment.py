@@ -13,6 +13,7 @@ from typing import Optional, Tuple
 class MaturityClass(str, Enum):
     YOUNG_GREEN = "young_green"
     MATURE_GREEN = "mature_green"
+    YELLOW = "yellow"
     BROWN_AGING = "brown_aging"
     UNCERTAIN = "uncertain"
 

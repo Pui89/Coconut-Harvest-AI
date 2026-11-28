@@ -63,8 +63,8 @@ class CoconutPtiScenarioTests(unittest.TestCase):
             second["world_state"]["state"]["visual_maturity_candidate"],
         )
         # Separate packets remain separate evidence; no winner is selected.
-        self.assertEqual(first["world_state"]["observation_refs"], ["obs-camera-a"])
-        self.assertEqual(second["world_state"]["observation_refs"], ["obs-camera-b"])
+        self.assertEqual(first["world_state"]["observation_refs"], ("obs-camera-a",))
+        self.assertEqual(second["world_state"]["observation_refs"], ("obs-camera-b",))
         self.assert_review_only(first)
         self.assert_review_only(second)
 

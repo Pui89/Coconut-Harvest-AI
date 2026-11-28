@@ -431,3 +431,17 @@ This is an evidence-weighted readiness estimate, not code completion, product ce
 Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–30 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
 
 Prototype BOM and verified cost are **TBD** until the camera/lens/lighting configuration, compute reuse, exact part numbers, origin evidence and dated supplier quotations are documented. See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+
+## Canonical coconut maturity taxonomy — 28 November 2026
+
+The four project-operational visual labels are **young_green, mature_green, yellow and brown_aging**. Uncertain/needs-review is a separate abstention state, not a fifth maturity class. The CPU-first appearance baseline is version 0.2.0; the previous v0.1 label format is superseded. No approved real-image training dataset or validated accuracy is established. See [Model v0.2](docs/PUI89_COCONUT_MATURITY_MODEL_V0.2.md) and [Four-Class Annotation Policy](docs/FOUR_CLASS_ANNOTATION_POLICY.md).
+
+
+## Core engineering references
+
+- [Complete system blueprint](docs/COMPLETE_SYSTEM_BLUEPRINT.md)
+- [Validation matrix](docs/VALIDATION_MATRIX.md)
+- [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
+
+- [Coconut Harvest AI overview visual](docs/images/coconut-harvest-ai-overview.svg)
