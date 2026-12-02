@@ -93,3 +93,8 @@ Report sample counts and per-stratum/per-class Precision, Recall, F1 and suitabl
 - Physical reach or harvesting tests: **not performed / not claimed**.
 
 This document changes the collection specification only. It does not authorise purchases, external contact, image acquisition, model training, hardware construction, or claims of a working 30 m harvesting system.
+
+
+## 8. Candidate register
+
+Use the [0–30 m image candidate register](COCONUT_0_30M_IMAGE_CANDIDATE_REGISTER.csv) as a discovery ledger. Current records are leads only: none has a verified tree-height measurement or is approved for training. Assign H0–H5 only after the height evidence is recorded. The register deliberately preserves `height_unknown` as blank height/stratum fields and keeps Thailand-origin material distinguishable from international supplementary leads.
