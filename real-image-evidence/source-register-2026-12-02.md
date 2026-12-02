@@ -19,3 +19,17 @@ Checked 2026-12-02. Candidate only; no image downloaded or accepted.
 - Decision: HOLD / NOT ACCEPTED. A repository-level CC BY statement does not resolve third-party rights in the underlying scraped images. No download, attribution assignment or hash. Not on-palm four-stage evidence.
 
 Gate: 0 accepted / 0 downloaded / 0 hashed / 0 perception runs. Source/capture country for individual images: UNKNOWN.
+
+## New exact-asset lead — CC0 fruiting palm photograph (2026-12-02)
+- Asset ID: COC-CC0-COMMONS-FRUITING-PALM-CANOPY-20260716
+- Source page: https://commons.wikimedia.org/wiki/File:Fruiting_Coconut_Palm_Canopy.jpg
+- Direct original file: https://upload.wikimedia.org/wikipedia/commons/6/61/Fruiting_Coconut_Palm_Canopy.jpg
+- Creator/uploader: Paul The Writer; source page states own work. Creator country: UNKNOWN. Capture country: UNKNOWN (EXIF contains no GPS).
+- Publisher/source: Wikimedia Commons; source country: UNKNOWN.
+- Page reports original JPEG, 3072×4080, 3,286,860 bytes; Commons page records a SHA-1, not a PUI89 SHA-256.
+- Licence: CC0 1.0, official deed https://creativecommons.org/publicdomain/zero/1.0/ ; source page explicitly permits commercial use.
+- Attribution: not required by CC0; retain creator/source metadata as provenance.
+- Intended use: palm/bunch visual reference only; not maturity ground truth and not an approved model-evaluation image.
+- Rights review: COPYRIGHT LICENCE VERIFIED; country/provenance and full intended-use review remain incomplete under PUI89 no-China-origin gate.
+- Decision: DISCOVERED / SOURCE VERIFIED / LICENCE VERIFIED / RIGHTS REVIEW REQUIRED / NOT DOWNLOADED. No accepted image, local SHA-256 or inference result.
+- Visual relevance: one upward-looking image with green fruit bunch and canopy; cannot represent the four canonical maturity classes or expert label protocol.
