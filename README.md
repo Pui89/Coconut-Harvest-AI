@@ -472,3 +472,11 @@ The product must be clear to design, build, test, operate and maintain, with a p
 - [End-to-end research plans](https://github.com/Pui89/PUI89-Research/tree/main/docs/q1-publication/end-to-end)
 
 **Resource rule:** free access is not commercial permission. Do not download, train or integrate a candidate until the exact dataset/model files, upstream source authority, licence, commercial ML rights, non-China origin/control and dependencies are verified. Use free local compute only; no paid API, subscription or hosted GPU.
+
+
+## Dataset Annotation & Evidence
+
+- [Product-specific Annotation Handbook v1.0](docs/evidence/PUI89_ANNOTATION_HANDBOOK_v1.md)
+- [Thai Annotation Handbook v1.0](docs/evidence/PUI89_ANNOTATION_HANDBOOK_v1.th.md)
+
+Handbook status is SPECIFIED. It defines labels and review rules; it does not mean data has been acquired, annotated, tested or validated.
