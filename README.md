@@ -461,3 +461,14 @@ The product must be clear to design, build, test, operate and maintain, with a p
 **Experience goal:** make maturity review and harvest planning understandable for growers. The current scope is software-first; physical harvesting, autonomous cutting and the 0–30 m reach ambition are not validated.
 
 **Mass-production gate:** document design/prototype verification, engineering and safety validation, manufacturing/quality readiness, applicable regulatory review and accepted pilot production before any production-approval claim.
+
+## Reinforcement Learning & Research Links
+
+**Status: proposed research direction only.** Reinforcement learning (RL) may be investigated in a local simulation for robotic-arm approach, grasp planning, bunch handling and safe harvest-sequence optimisation. RL is not a substitute for four-stage coconut maturity perception, human review or mechanical safety verification. No PUI89 harvesting policy is trained or validated.
+
+- [Hugging Face — PRTS post-training manipulation trajectories](https://huggingface.co/datasets/TeleEmbodied/PRTS-PostTrain-Data) — transfer-learning research lead only; rights, source provenance, origin and commercial-use permission remain **HOLD**.
+- [PUI89-Research — six-project Q1 publication programme](https://github.com/Pui89/PUI89-Research/tree/main/docs/q1-publication)
+- [Six-project study blueprints](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md)
+- [End-to-end research plans](https://github.com/Pui89/PUI89-Research/tree/main/docs/q1-publication/end-to-end)
+
+**Resource rule:** free access is not commercial permission. Do not download, train or integrate a candidate until the exact dataset/model files, upstream source authority, licence, commercial ML rights, non-China origin/control and dependencies are verified. Use free local compute only; no paid API, subscription or hosted GPU.
