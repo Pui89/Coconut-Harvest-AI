@@ -490,8 +490,9 @@ This product will use the common PUI89 architecture: (1) multimodal perception a
 Retain a ground-based, high-reach crane/robotic-arm architecture; tree climbing is out of scope. Develop four-stage maturity assessment (Young Green, Mature Green, Yellow, Brown) using more than colour alone; 3D fruit/bunch localization; height and reachability estimation; arm workspace and collision checking; safe cutting-point and trajectory planning; orchard mapping for 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing; and load/energy monitoring. Treat 0–30 m reach as a research/design target and 0–20 m as an acceptable staged-evaluation envelope, not verified performance.
 
 ### Research topics
-- **Topic 1:** Grounded, Uncertainty-Aware VLM for Four-Stage Coconut Maturity Assessment.
-- **Topic 2:** 3D Fruit Localization and Safe Robotic Harvest Planning.
+
+- **Paper 1 (recovered title; verify against original sent copy):** Grounded and Uncertainty-Aware Vision-Language Models for Four-Stage Coconut Maturity Assessment Across Unseen Orchards.
+- **Paper 2 (recovered title; verify against original sent copy):** Uncertainty-Aware 3D Coconut Localization and Harvest-Readiness Estimation for Robotic Harvesting Across Unseen Orchards.
 
 ### Evaluation gates
 Establish source/licence provenance, expert annotation agreement, class-wise precision/recall, calibration and abstention metrics, localization error, reachability/collision simulation, unseen-orchard evaluation, and controlled physical tests only when a safe prototype exists. Record failures and limitations. No successful harvest, autonomous cutting, payload, cycle-time or field-reliability claim is permitted without measured evidence.
