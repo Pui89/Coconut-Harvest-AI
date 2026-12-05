@@ -481,16 +481,18 @@ The product must be clear to design, build, test, operate and maintain, with a p
 
 Handbook status is SPECIFIED. It defines labels and review rules; it does not mean data has been acquired, annotated, tested or validated.
 
-## 2027–2028 engineering upgrade direction
+## 2027–2028 Unified System Upgrade
 
-The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
+### Shared PUI89 engineering systems
+This product will use the common PUI89 architecture: (1) multimodal perception and sensor fusion; (2) evidence-grounded world modelling; (3) calibrated uncertainty and abstention; (4) predictive intelligence; (5) adaptive planning; (6) independent safety and verification gates; (7) fault detection, diagnosis and recovery; (8) energy intelligence; (9) human–machine interaction; (10) cybersecurity and privacy; (11) diagnostics and maintainability; and (12) evidence, testing and validation. These are shared capabilities, not separate products. Product-specific integration remains PROPOSED/SPECIFIED until implementation evidence exists.
 
-Engineering priorities: (1) fruit/bunch detection and four-stage maturity assessment; (2) 3D localization and height/reachability estimation; (3) arm/crane workspace, collision and safe cutting-point planning; (4) orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; (5) human-supervised harvest sequencing and load handling; and (6) dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists.
+### Coconut-specific engineering priorities
+Retain a ground-based, high-reach crane/robotic-arm architecture; tree climbing is out of scope. Develop four-stage maturity assessment (Young Green, Mature Green, Yellow, Brown) using more than colour alone; 3D fruit/bunch localization; height and reachability estimation; arm workspace and collision checking; safe cutting-point and trajectory planning; orchard mapping for 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing; and load/energy monitoring. Treat 0–30 m reach as a research/design target and 0–20 m as an acceptable staged-evaluation envelope, not verified performance.
 
-No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and independently documented.
+### Research topics
 
-## 2027–2028 engineering upgrade direction
+- **Paper 1 (recovered title; verify against original sent copy):** Grounded and Uncertainty-Aware Vision-Language Models for Four-Stage Coconut Maturity Assessment Across Unseen Orchards.
+- **Paper 2 (recovered title; verify against original sent copy):** Uncertainty-Aware 3D Coconut Localization and Harvest-Readiness Estimation for Robotic Harvesting Across Unseen Orchards.
 
-The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
-
-Engineering priorities: fruit/bunch detection and four-stage maturity assessment; 3D localization and height/reachability estimation; arm/crane workspace, collision and safe cutting-point planning; orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing and load handling; and dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists. No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and documented.
+### Evaluation gates
+Establish source/licence provenance, expert annotation agreement, class-wise precision/recall, calibration and abstention metrics, localization error, reachability/collision simulation, unseen-orchard evaluation, and controlled physical tests only when a safe prototype exists. Record failures and limitations. No successful harvest, autonomous cutting, payload, cycle-time or field-reliability claim is permitted without measured evidence.
