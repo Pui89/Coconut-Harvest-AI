@@ -480,3 +480,11 @@ The product must be clear to design, build, test, operate and maintain, with a p
 - [Thai Annotation Handbook v1.0](docs/evidence/PUI89_ANNOTATION_HANDBOOK_v1.th.md)
 
 Handbook status is SPECIFIED. It defines labels and review rules; it does not mean data has been acquired, annotated, tested or validated.
+
+## 2027–2028 engineering upgrade direction
+
+The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
+
+Engineering priorities: (1) fruit/bunch detection and four-stage maturity assessment; (2) 3D localization and height/reachability estimation; (3) arm/crane workspace, collision and safe cutting-point planning; (4) orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; (5) human-supervised harvest sequencing and load handling; and (6) dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists.
+
+No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and independently documented.
