@@ -21,6 +21,14 @@
 
 **Image source & licence:** prefer [Wikimedia Commons](https://commons.wikimedia.org/) and [Pexels](https://www.pexels.com/). Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
 
+## 3D Product Render — Required View
+
+**Status: PENDING — no approved 3D render asset is committed yet.**
+
+Create a product-specific render showing a ground-based, high-reach harvesting platform with an articulated crane/robotic arm and appropriate harvesting end-effector. The architecture must **not** climb the coconut tree. Show a realistic orchard context with natural grass and practical tree spacing. Do not depict an operational capability as proven.
+
+**Required views:** (1) three-quarter front hero view, (2) side view showing reach and stabilising base, and (3) close-up of the arm/end-effector. Label every image *PUI89 concept / proposed design*. Do not add a Markdown image reference until the asset exists in this repository and its provenance is recorded.
+
 ## What this product is
 
 Coconut Harvest AI is an agricultural computer-vision project that helps orchard operators review visible coconut maturity and prepare traceable harvest-planning decisions. The first product milestone is software-based image assessment; a physical harvesting robot is a later research direction.
