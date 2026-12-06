@@ -494,3 +494,10 @@ No successful harvest, autonomous cutting, payload, cycle-time or field reliabil
 The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
 
 Engineering priorities: fruit/bunch detection and four-stage maturity assessment; 3D localization and height/reachability estimation; arm/crane workspace, collision and safe cutting-point planning; orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing and load handling; and dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists. No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and documented.
+
+
+## 4D Product Visualization — Concept Sequence
+
+![Coconut Harvest AI 4D time-sequenced concept visualization](docs/images/pui89-4d-concept-sequence.svg)
+
+This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE.**
