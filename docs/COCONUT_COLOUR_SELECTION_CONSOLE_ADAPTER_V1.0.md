@@ -1,14 +1,11 @@
-# Colour Selection Console — Vision Adapter Contract v1.0
+# Colour Selection Console — Vision Adapter Contract v1.1
 
-**Status:** SPECIFIED; browser console prototype implemented. Live AI model and hardware integration are NOT IMPLEMENTED / NOT TESTED.
+**Status:** browser selection prototype and software-only mechanical compatibility guard implemented. Live AI model, camera integration and hardware integration are NOT IMPLEMENTED / NOT TESTED.
 
-## Purpose
-The console demonstrates operator-selected GREEN, YELLOW, BROWN and MIX modes. It accepts fruit-level detections from a future local perception adapter and applies deterministic selection rules. It does not train or execute a vision model.
+## Purpose and prototype location
+The console demonstrates operator-selected GREEN, YELLOW, BROWN, MIX and ALL modes. It accepts fruit-level detections from a future local perception adapter and applies deterministic selection rules. It does not train or execute a vision model.
 
-## Prototype location
-`prototypes/colour-selection-console/index.html`
-
-Open the HTML file in a modern browser for a local UI demonstration. Select **Load demo detections** to inspect illustrative data. Demo records are synthetic and must never be treated as model output or harvest evidence.
+Prototype: `prototypes/colour-selection-console/index.html`. Open the HTML file in a modern browser for a local UI demonstration. **Load demo detections** adds synthetic records only; these are not model output or harvest evidence.
 
 ## Adapter interface
 A separately reviewed local integration may call:
@@ -16,55 +13,55 @@ A separately reviewed local integration may call:
 ```js
 window.PUI89Console.setDetections({
   bunchId: "BUNCH-001",
+  bunchComplete: true,
   detections: [
-    { id: "FRUIT-001", className: "yellow", confidence: 0.93, visible: true }
+    { id: "FRUIT-001", bunchId: "BUNCH-001", className: "yellow", confidence: 0.93, visible: true }
   ]
 });
 ```
 
-Allowed `className` values:
-- `young_green`
-- `mature_green`
-- `yellow`
-- `brown`
+Each detection requires a unique stable fruit ID, bunch ID, one of the canonical visual classes (`young_green`, `mature_green`, `yellow`, `brown_aging`) or `unknown`, numeric confidence from 0 to 1, and boolean visibility. The payload requires a bunch ID and an explicit `bunchComplete` boolean. This completeness flag is an upstream assertion, not something the UI can independently verify. Unknown, occluded, low-confidence or unmatched fruit are never treated as confirmed matches.
 
-Each detection requires a stable fruit ID, class name, numeric confidence from 0 to 1, and visibility state. Invalid, unknown, occluded, or low-confidence detections must be rejected or abstained from by the production adapter. The current prototype excludes detections below 0.75 confidence; this is a demonstration threshold, not a validated operational threshold.
+The prototype uses a 0.75 confidence threshold for demonstration only. It is not a validated operational threshold.
 
-Read the current operator selection:
+Read the current operator selection and compatibility assessment:
 
 ```js
 window.PUI89Console.getSelection();
-// { mode, classes, selectedIds }
+// { mode, classes, selectedIds, cuttingMode, bunchId, bunchComplete,
+//   mechanicalCompatible, mechanicalReason }
 ```
 
-The adapter must be local-first and must not upload orchard images. Record the exact model/version, input preprocessing, camera calibration where applicable, class mapping, confidence calibration, runtime, and failure states in the product evidence register before any operational use.
+The adapter must be local-first and must not upload orchard images. Before any operational use, record exact model/version, weight source and licence, weight hash, input preprocessing, camera calibration where applicable, class mapping, confidence calibration, runtime, hardware, dataset/annotation version and failure states in the product evidence register.
 
-## Selection rules
+## Operator selection
 - GREEN = `young_green` + `mature_green`
 - YELLOW = `yellow`
-- BROWN = `brown`
-- MIX = exactly the classes checked by the operator in the MIX selector
-- ALL = all four classes: `young_green`, `mature_green`, `yellow`, and `brown`
+- BROWN = `brown_aging`
+- MIX = exactly the classes checked by the operator
+- ALL = all four classes
 
-The five operator commands are GREEN, YELLOW, BROWN, MIX, and ALL. MIX is configurable; ALL is the fixed all-stage selection.
+MIX is not ALL. An empty MIX selection selects nothing. Changing the command or MIX class set invalidates the previous scan.
 
-Changing the mode or MIX class set invalidates the previous scan; a fresh scan is required.
+## Cutting strategy and compatibility guard
+The operator must explicitly choose one strategy for the dry-run:
+
+1. **Whole bunch:** one cut at the shared bunch attachment releases the entire bunch. The dry-run is blocked unless the payload declares the bunch complete, every detection belongs to the same bunch, and every recorded fruit is visible, known, at or above the demonstration confidence threshold, and matches the selected command. The software cannot independently prove that the detector found every fruit; `bunchComplete` is an upstream assertion requiring future validation.
+2. **Individual fruit:** selected fruit may enter a dry-run plan only as a proposed individually addressable stalk/peduncle cut. This does not prove that an individual-fruit end-effector exists or works. Non-selected fruit must remain attached in the future mechanical design.
+
+A single shared-stem cut cannot selectively detach only some fruits. The guard is a software planning check, not a mechanical or safety interlock.
 
 ## Safety and actuation boundary
-This prototype has **no camera capture integration, robot connection, cutter interface, PLC connection, safety controller, or actuator command**. The "Prepare dry-run cut plan" action only creates a browser-side demonstration record. The operator checkboxes are not safety-rated interlocks.
-
-A production system must keep perception, selection planning, machine safety and actuator control as separate layers. Independent hardware safety controls must own emergency stop, guarding, safe torque/power removal, person/obstacle exclusion, arm workspace limits, bunch retention and fault recovery. Never wire the browser UI directly to a cutter.
-
-## Mechanical compatibility
-Fruit-level colour selection requires a mechanism capable of cutting the selected fruit/stalk individually. A single cut at the shared bunch attachment detaches the entire bunch; it cannot leave non-target-colour fruits attached. Whole-bunch cutting is therefore only compatible with a MIX/whole-bunch policy that accepts every fruit on that bunch.
+This prototype has no live camera, AI inference, robot, cutter, PLC, safety controller or actuator command. Browser checkboxes are not safety-rated. The dry-run action only creates a local demonstration record. Production architecture must separate perception, planning, independent machine safety and actuator control. Independent hardware safety controls must own emergency stop, guarding, safe power removal, person/obstacle exclusion, arm workspace limits, bunch retention and fault recovery. Never wire the browser UI directly to a cutter.
 
 ## Acceptance checks for this software prototype
-- Mode buttons update the selected mode.
-- GREEN selects both green classes; YELLOW and BROWN select only their respective class.
-- MIX selects only the checked class set.
-- Low-confidence and occluded demo detections are excluded.
-- Changing mode clears prior detections and requires a new scan.
-- Dry-run plan is blocked when there are no selected detections.
+- Five operator commands follow their specified class sets.
+- MIX starts empty and only includes explicitly checked classes.
+- Changing command or MIX set clears prior detections.
+- Unknown, low-confidence and occluded fruit are not selected.
+- Adapter rejects malformed IDs, classes, confidence values, visibility flags or missing bunch metadata.
+- Whole-bunch dry-run is blocked unless completeness is asserted and every fruit in the bunch matches.
+- Individual-fruit dry-run identifies the requirement for separately addressable stalk cuts.
 - No actuator command is sent.
 
-**Evidence statement:** UI behaviour is implemented in a static browser prototype. No real AI inference, camera integration, hardware safety, robotic cutting, or field validation is claimed.
+**Evidence boundary:** this change implements a browser-side compatibility guard only. It does not establish complete-bunch detection, real AI accuracy, a physical cutting mechanism, safety validation or field harvesting performance.
