@@ -11,7 +11,7 @@ main{max-width:1180px;margin:auto;padding:26px 18px 48px}.top{display:flex;justi
 h1{font-size:clamp(24px,4vw,34px);margin:0}.sub{color:var(--muted);margin:5px 0 0}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
 .notice{background:#292516;border:1px solid #655523;color:#f4df9b;padding:12px 14px;border-radius:12px;margin:14px 0 20px}
 .grid{display:grid;grid-template-columns: minmax(0,1.2fr) minmax(300px,.8fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
-h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;background:#182634;color:var(--text);padding:12px 10px}
 button:hover{border-color:var(--cyan)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .mode[aria-pressed=true]{border:2px solid var(--cyan);background:#12313a}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.g{background:var(--green)}.y{background:var(--yellow)}.b{background:var(--brown)}.yg{background:#78a95a}
@@ -43,6 +43,7 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <button class="mode" data-mode="YELLOW" aria-pressed="false"><span class="dot y"></span>YELLOW</button>
 <button class="mode" data-mode="BROWN" aria-pressed="false"><span class="dot b"></span>BROWN</button>
 <button class="mode" data-mode="MIX" aria-pressed="true">MIX</button>
+<button class="mode" data-mode="ALL" aria-pressed="false">ALL</button>
 </div>
 <div id="mixOptions" class="mix-options">
 <label><input type="checkbox" value="young_green" checked> Young Green</label>
@@ -54,7 +55,7 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <button id="demoScan" class="primary">Load demo detections</button>
 <button id="clear">Clear scan</button>
 </div>
-<div id="modeStatus" class="status">Mode: MIX · all four demo classes included.</div>
+<div id="modeStatus" class="status">Mode: MIX · choose any combination of the four stages.</div>
 </section>
 <section class="panel">
 <h2>02 · Scan / AI perception interface</h2>
@@ -96,7 +97,7 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
   const state = { mode:"MIX", classes:["young_green","mature_green","yellow","brown"], detections:[], imageFile:null, demo:false };
   const labels = {young_green:"Young Green",mature_green:"Mature Green",yellow:"Yellow",brown:"Brown"};
   const log = message => { $("audit").textContent = new Date().toLocaleString()+" · "+message+"\n"+$("audit").textContent; };
-  const chosen = () => state.mode==="GREEN" ? ["young_green","mature_green"] : state.mode==="YELLOW" ? ["yellow"] : state.mode==="BROWN" ? ["brown"] : state.classes;
+  const chosen = () => state.mode==="GREEN" ? ["young_green","mature_green"] : state.mode==="YELLOW" ? ["yellow"] : state.mode==="BROWN" ? ["brown"] : state.mode==="ALL" ? ["young_green","mature_green","yellow","brown"] : state.classes;
   function render(){
     document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
     $("mixOptions").hidden = state.mode!=="MIX";
