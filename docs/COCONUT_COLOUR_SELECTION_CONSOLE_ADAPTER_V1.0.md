@@ -2,8 +2,10 @@
 
 **Status:** browser selection prototype and software-only mechanical compatibility guard implemented. Live AI model, camera integration and hardware integration are NOT IMPLEMENTED / NOT TESTED.
 
-## Purpose
+## Purpose and prototype location
 The console demonstrates operator-selected GREEN, YELLOW, BROWN, MIX and ALL modes. It accepts fruit-level detections from a future local perception adapter and applies deterministic selection rules. It does not train or execute a vision model.
+
+Prototype: `prototypes/colour-selection-console/index.html`. Open the HTML file in a modern browser for a local UI demonstration. **Load demo detections** adds synthetic records only; these are not model output or harvest evidence.
 
 ## Adapter interface
 A separately reviewed local integration may call:
@@ -21,6 +23,16 @@ window.PUI89Console.setDetections({
 Each detection requires a unique stable fruit ID, bunch ID, one of the canonical visual classes (`young_green`, `mature_green`, `yellow`, `brown_aging`) or `unknown`, numeric confidence from 0 to 1, and boolean visibility. The payload requires a bunch ID and an explicit `bunchComplete` boolean. This completeness flag is an upstream assertion, not something the UI can independently verify. Unknown, occluded, low-confidence or unmatched fruit are never treated as confirmed matches.
 
 The prototype uses a 0.75 confidence threshold for demonstration only. It is not a validated operational threshold.
+
+Read the current operator selection and compatibility assessment:
+
+```js
+window.PUI89Console.getSelection();
+// { mode, classes, selectedIds, cuttingMode, bunchId, bunchComplete,
+//   mechanicalCompatible, mechanicalReason }
+```
+
+The adapter must be local-first and must not upload orchard images. Before any operational use, record exact model/version, weight source and licence, weight hash, input preprocessing, camera calibration where applicable, class mapping, confidence calibration, runtime, hardware, dataset/annotation version and failure states in the product evidence register.
 
 ## Operator selection
 - GREEN = `young_green` + `mature_green`
@@ -40,7 +52,7 @@ The operator must explicitly choose one strategy for the dry-run:
 A single shared-stem cut cannot selectively detach only some fruits. The guard is a software planning check, not a mechanical or safety interlock.
 
 ## Safety and actuation boundary
-This prototype has no live camera, AI inference, robot, cutter, PLC, safety controller or actuator command. Browser checkboxes are not safety-rated. The dry-run action only creates a local demonstration record. Production architecture must separate perception, planning, independent machine safety and actuator control.
+This prototype has no live camera, AI inference, robot, cutter, PLC, safety controller or actuator command. Browser checkboxes are not safety-rated. The dry-run action only creates a local demonstration record. Production architecture must separate perception, planning, independent machine safety and actuator control. Independent hardware safety controls must own emergency stop, guarding, safe power removal, person/obstacle exclusion, arm workspace limits, bunch retention and fault recovery. Never wire the browser UI directly to a cutter.
 
 ## Acceptance checks for this software prototype
 - Five operator commands follow their specified class sets.
