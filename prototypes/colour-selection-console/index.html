@@ -46,16 +46,16 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <button class="mode" data-mode="ALL" aria-pressed="false">ALL</button>
 </div>
 <div id="mixOptions" class="mix-options">
-<label><input type="checkbox" value="young_green" checked> Young Green</label>
-<label><input type="checkbox" value="mature_green" checked> Mature Green</label>
-<label><input type="checkbox" value="yellow" checked> Yellow</label>
-<label><input type="checkbox" value="brown" checked> Brown</label>
+<label><input type="checkbox" value="young_green"> Young Green</label>
+<label><input type="checkbox" value="mature_green"> Mature Green</label>
+<label><input type="checkbox" value="yellow"> Yellow</label>
+<label><input type="checkbox" value="brown"> Brown</label>
 </div>
 <div class="actions">
 <button id="demoScan" class="primary">Load demo detections</button>
 <button id="clear">Clear scan</button>
 </div>
-<div id="modeStatus" class="status">Mode: MIX · choose any combination of the four stages.</div>
+<div id="modeStatus" class="status">Mode: MIX · choose one or more stages; no stage is selected by default.</div>
 </section>
 <section class="panel">
 <h2>02 · Scan / AI perception interface</h2>
@@ -94,7 +94,7 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const state = { mode:"MIX", classes:["young_green","mature_green","yellow","brown"], detections:[], imageFile:null, demo:false };
+  const state = { mode:"MIX", classes:[], detections:[], imageFile:null, demo:false };
   const labels = {young_green:"Young Green",mature_green:"Mature Green",yellow:"Yellow",brown:"Brown"};
   const log = message => { $("audit").textContent = new Date().toLocaleString()+" · "+message+"\n"+$("audit").textContent; };
   const chosen = () => state.mode==="GREEN" ? ["young_green","mature_green"] : state.mode==="YELLOW" ? ["yellow"] : state.mode==="BROWN" ? ["brown"] : state.mode==="ALL" ? ["young_green","mature_green","yellow","brown"] : state.classes;
