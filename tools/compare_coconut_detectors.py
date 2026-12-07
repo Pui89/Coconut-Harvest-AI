@@ -53,6 +53,7 @@ def compare_candidates(
             "false_negatives": metrics["false_negatives"],
             "prediction_count_after_score_threshold": metrics["prediction_count_after_score_threshold"],
             "per_class": metrics["per_class"],
+            "classification_evaluation": metrics["classification_evaluation"],
         })
     # Deterministic ordering; this is a metric ranking, not an overall robot ranking.
     results.sort(

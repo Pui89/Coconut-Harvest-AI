@@ -49,3 +49,17 @@ The ground-truth and prediction CSVs above are example input filenames, not file
 - A valid result depends on trustworthy annotations, consistent coordinates, leakage-resistant splits, and documented thresholds.
 - Detection metrics do not establish maturity classification accuracy, 3D localization, reachability, cutting safety, or robot performance.
 - The repository's initial two-image baseline (precision 0 and recall 0 at IoU >= 0.50) remains unchanged by adding this evaluator. Do not replace it with illustrative or synthetic numbers.
+
+
+## Four-stage maturity classification versus fruit localization
+
+The evaluator now reports two separate views:
+
+- **Class-aware detection metrics:** a prediction counts as a true positive only when both its class and box IoU match a ground-truth instance. A wrong maturity class therefore contributes a false positive and a false negative to the respective classes.
+- **Conditional maturity confusion matrix:** boxes are matched one-to-one by IoU regardless of class, then the ground-truth and predicted maturity labels are compared. This isolates class confusion only among fruit instances that were localized.
+
+The JSON report includes the confusion matrix, number of localized matches, unmatched predictions, missed ground-truth fruit and classification accuracy among localized matches. That accuracy is explicitly conditional: missed fruit are reported separately and are not hidden inside the classification denominator. It is not a complete end-to-end accuracy score.
+
+Use the four canonical labels: `young_green`, `mature_green`, `yellow`, and `brown_aging`. Keep uncertain/needs-review annotations out of the four-class ground-truth CSV until adjudicated. The evaluator does not determine whether a label is botanically correct.
+
+No sample metrics are included here. The enhancement changes the evaluator only; no model was run and no new dataset was admitted.

@@ -127,6 +127,35 @@ def evaluate(
     precision = total_tp / (total_tp + total_fp) if total_tp + total_fp else 0.0
     recall = total_tp / (total_tp + total_fn) if total_tp + total_fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+
+    # Match boxes by geometry irrespective of class to measure maturity
+    # classification separately from class-aware detection performance.
+    confusion_labels = sorted({b.label for b in ground_truth} | {b.label for b in active})
+    confusion = {truth_label: {pred_label: 0 for pred_label in confusion_labels}
+                 for truth_label in confusion_labels}
+    localized_truth: set[tuple[str, int]] = set()
+    localized_predictions = 0
+    for image_id in sorted({b.image_id for b in ground_truth} | {b.image_id for b in active}):
+        truths = [b for b in ground_truth if b.image_id == image_id]
+        preds = sorted((b for b in active if b.image_id == image_id),
+                       key=lambda item: item.score, reverse=True)
+        matched_indices: set[int] = set()
+        for pred in preds:
+            candidates = [(box_iou(pred, truth), idx) for idx, truth in enumerate(truths)
+                          if idx not in matched_indices]
+            best_iou, best_idx = max(candidates, default=(0.0, -1))
+            if best_idx >= 0 and best_iou >= iou_threshold:
+                truth = truths[best_idx]
+                confusion[truth.label][pred.label] += 1
+                matched_indices.add(best_idx)
+                localized_truth.add((image_id, best_idx))
+                localized_predictions += 1
+    localized_truth_count = len(ground_truth)
+    localized_prediction_count = len(active)
+    classification_correct = sum(confusion[label][label] for label in confusion_labels)
+    classification_accuracy = (classification_correct / localized_predictions
+                               if localized_predictions else 0.0)
+
     return {
         "evaluation_type": "single-threshold box detection; not average precision/mAP",
         "iou_threshold": iou_threshold,
@@ -140,6 +169,17 @@ def evaluate(
         "recall": round(recall, 6),
         "f1": round(f1, 6),
         "per_class": by_class,
+        "classification_evaluation": {
+            "matching_rule": "greedy one-to-one box matching by IoU irrespective of class, ordered by descending prediction score",
+            "iou_threshold": iou_threshold,
+            "matched_localized_instances": localized_predictions,
+            "unmatched_predictions": localized_prediction_count - localized_predictions,
+            "missed_ground_truth_instances": localized_truth_count - localized_predictions,
+            "correct_classifications_among_localized_matches": classification_correct,
+            "accuracy_among_localized_matches": round(classification_accuracy, 6),
+            "class_confusion_matrix": confusion,
+            "limitation": "Classification accuracy is conditional on a box being localized; it does not include missed fruit as classification errors."
+        },
         "limitations": [
             "This script evaluates supplied CSV boxes; it does not run a model.",
             "The result depends on annotation quality, dataset split, and score/IoU thresholds.",
