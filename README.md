@@ -19,7 +19,7 @@
 
 **Evidence caption:** distinguish *Real-world reference*, *PUI89 concept*, *simulation* and *verified test evidence*. State what is actually visible and what remains untested. Four visual classes (young green, mature green, yellow, brown), mixed-stage selection, cutting, basket collection and the 0–30 m reach ambition must not be presented as validated performance without test evidence.
 
-**Image source & licence:** prefer [Wikimedia Commons](https://commons.wikimedia.org/) and [Pexels](https://www.pexels.com/). Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
+**Image source & licence:** Image platforms are discovery sources only; neither is blanket-approved. Use an asset only after verifying its exact commercial-use, derivative-work and redistribution rights. Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
 
 ## 3D Product Render — Required View
 
