@@ -19,7 +19,7 @@
 
 **Evidence caption:** distinguish *Real-world reference*, *PUI89 concept*, *simulation* and *verified test evidence*. State what is actually visible and what remains untested. Four visual classes (young green, mature green, yellow, brown), mixed-stage selection, cutting, basket collection and the 0–30 m reach ambition must not be presented as validated performance without test evidence.
 
-**Image source & licence:** prefer [Wikimedia Commons](https://commons.wikimedia.org/) and [Pexels](https://www.pexels.com/). Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
+**Image source & licence:** Image platforms are discovery sources only; neither is blanket-approved. Use an asset only after verifying its exact commercial-use, derivative-work and redistribution rights. Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
 
 ## 3D Product Render — Required View
 
@@ -502,3 +502,16 @@ No successful harvest, autonomous cutting, payload, cycle-time or field reliabil
 The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
 
 Engineering priorities: fruit/bunch detection and four-stage maturity assessment; 3D localization and height/reachability estimation; arm/crane workspace, collision and safe cutting-point planning; orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing and load handling; and dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists. No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and documented.
+
+
+## Recommended next milestone — evidence before expansion
+
+**Priority:** complete one reproducible, rights-cleared coconut maturity assessment baseline before expanding harvesting-robot claims.
+
+1. Build a traceable image register with source URL, creator, exact licence, commercial/derivative permissions, capture date, orchard/context and verified height where available. Do not use unclear or non-commercial assets.
+2. Define expert-reviewable labels for young green, mature green, yellow and brown. Record annotator agreement and keep visible colour, biological maturity and harvest suitability as separate fields.
+3. Establish orchard-level train/validation/test separation to reduce leakage; document class balance, distance/height strata, occlusion and image-quality exclusions.
+4. Compare a simple baseline against one candidate model using fixed splits, per-class precision/recall, confusion matrix, calibration/uncertainty and failure examples. No accuracy claim without a reproducible report.
+5. Keep the ground-based crane/robotic-arm concept non-climbing. Cutting, basket collection, reach and field safety remain proposed until a physical prototype is tested under controlled conditions.
+
+**Next deliverable:** a small auditable dataset manifest, label guide, baseline evaluation report and explicit failure/unknown cases. Mark hardware and field performance NOT YET VERIFIED.
