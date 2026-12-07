@@ -45,11 +45,20 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <button class="mode" data-mode="MIX" aria-pressed="true">MIX</button>
 <button class="mode" data-mode="ALL" aria-pressed="false">ALL</button>
 </div>
+<div style="margin-top:14px">
+<label class="muted" for="cuttingMode">Cutting strategy (required for dry-run)</label>
+<select id="cuttingMode" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:10px;background:#182634;color:var(--text);border:1px solid var(--line)">
+<option value="">Choose a cutting strategy…</option>
+<option value="whole_bunch">Whole bunch — one shared attachment cut</option>
+<option value="individual_fruit">Individual fruit — separate stalk/peduncle cuts</option>
+</select>
+<p class="muted" style="font-size:12px;margin:6px 0 0">This is a proposed strategy selection, not proof that the mechanism exists or is safe.</p>
+</div>
 <div id="mixOptions" class="mix-options">
 <label><input type="checkbox" value="young_green"> Young Green</label>
 <label><input type="checkbox" value="mature_green"> Mature Green</label>
 <label><input type="checkbox" value="yellow"> Yellow</label>
-<label><input type="checkbox" value="brown"> Brown</label>
+<label><input type="checkbox" value="brown_aging"> Brown</label>
 </div>
 <div class="actions">
 <button id="demoScan" class="primary">Load demo detections</button>
@@ -94,56 +103,83 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const state = { mode:"MIX", classes:[], detections:[], imageFile:null, demo:false };
-  const labels = {young_green:"Young Green",mature_green:"Mature Green",yellow:"Yellow",brown:"Brown"};
+  const state = { mode:"MIX", classes:[], detections:[], imageFile:null, demo:false, cuttingMode:"", bunchId:null, bunchComplete:false };
+  const labels = {young_green:"Young Green",mature_green:"Mature Green",yellow:"Yellow",brown_aging:"Brown",unknown:"Needs review"};
   const log = message => { $("audit").textContent = new Date().toLocaleString()+" · "+message+"\n"+$("audit").textContent; };
-  const chosen = () => state.mode==="GREEN" ? ["young_green","mature_green"] : state.mode==="YELLOW" ? ["yellow"] : state.mode==="BROWN" ? ["brown"] : state.mode==="ALL" ? ["young_green","mature_green","yellow","brown"] : state.classes;
+  const chosen = () => state.mode==="GREEN" ? ["young_green","mature_green"] : state.mode==="YELLOW" ? ["yellow"] : state.mode==="BROWN" ? ["brown_aging"] : state.mode==="ALL" ? ["young_green","mature_green","yellow","brown_aging"] : state.classes;
+  function mechanicalAssessment(){
+    const selected=state.detections.filter(d=>d.visible===true && d.className!=="unknown" && chosen().includes(d.className) && Number.isFinite(d.confidence) && d.confidence>=0.75);
+    if(!state.cuttingMode) return {ok:false,reason:"Choose a cutting strategy before preparing a dry-run plan.",selected};
+    if(!selected.length) return {ok:false,reason:"No confirmed fruit matches the operator command.",selected};
+    if(state.cuttingMode==="individual_fruit") return {ok:true,reason:"Individual-fruit dry-run only. Separate stalk/peduncle cutting is a design requirement and is not physically verified.",selected};
+    if(state.cuttingMode!=="whole_bunch") return {ok:false,reason:"Unknown cutting strategy.",selected};
+    if(state.bunchComplete!==true || !state.bunchId) return {ok:false,reason:"BLOCKED: whole-bunch cutting requires an explicitly confirmed complete bunch inventory and bunch ID.",selected};
+    if(!state.detections.every(d=>d.bunchId===state.bunchId)) return {ok:false,reason:"BLOCKED: detections do not belong to one confirmed bunch.",selected};
+    const everyFruitMatches=state.detections.length>0 && state.detections.every(d=>d.visible===true && d.className!=="unknown" && Number.isFinite(d.confidence) && d.confidence>=0.75 && chosen().includes(d.className));
+    if(!everyFruitMatches) return {ok:false,reason:"BLOCKED: at least one fruit is unmatched, uncertain, occluded or below threshold. A shared-stem cut would detach the entire bunch.",selected};
+    return {ok:true,reason:"Whole-bunch dry-run compatible: every recorded fruit in the confirmed complete bunch matches.",selected};
+  }
   function render(){
     document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
     $("mixOptions").hidden = state.mode!=="MIX";
     const targets=chosen();
     $("modeStatus").textContent="Mode: "+state.mode+" · Target: "+targets.map(x=>labels[x]).join(", ");
-    const selected=state.detections.filter(d=>d.visible!==false && targets.includes(d.className) && d.confidence>=0.75);
+    const selected=state.detections.filter(d=>d.visible===true && d.className!=="unknown" && targets.includes(d.className) && Number.isFinite(d.confidence) && d.confidence>=0.75);
     $("selectedCount").textContent=selected.length+" / "+state.detections.length;
     $("fruitList").innerHTML=state.detections.length ? state.detections.map(d=>{
-      const match=d.visible!==false && targets.includes(d.className) && d.confidence>=0.75;
-      return '<article class="fruit '+(match?'selected':'')+'"><span class="name">'+escapeHtml(d.id)+'</span><small>'+escapeHtml(labels[d.className]||"Unknown")+' · '+Math.round(d.confidence*100)+'% confidence</small><small>'+(d.visible===false?"Occluded / abstain":match?"SELECTED":"NOT SELECTED")+'</small></article>';
+      const match=d.visible===true && d.className!=="unknown" && targets.includes(d.className) && Number.isFinite(d.confidence) && d.confidence>=0.75;
+      return '<article class="fruit '+(match?'selected':'')+'"><span class="name">'+escapeHtml(d.id)+'</span><small>'+escapeHtml(labels[d.className]||"Unknown")+' · '+Math.round(d.confidence*100)+'% confidence</small><small>'+(d.visible!==true || d.className==="unknown"?"Needs review / abstain":match?"SELECTED":"NOT SELECTED")+'</small></article>';
     }).join("") : '<div class="status" style="grid-column:1/-1">No scan loaded.</div>';
     $("selectionStatus").textContent=state.detections.length ? selected.length+" fruit match the operator command. Confidence threshold: 75%. Uncertain/occluded fruit are excluded." : "No detections available.";
-    $("prepare").disabled=selected.length===0 || !state.detections.length;
+    $("prepare").disabled=selected.length===0 || !state.detections.length || !state.cuttingMode;
+    const assessment=mechanicalAssessment();
+    $("cutStatus").className=assessment.ok?"status":"status bad";
+    $("cutStatus").textContent=assessment.reason;
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;state.detections=[];state.demo=false;render();log("Mode changed to "+state.mode+"; previous scan invalidated. Rescan required.");}));
   document.querySelectorAll("#mixOptions input").forEach(c=>c.addEventListener("change",()=>{state.classes=[...document.querySelectorAll("#mixOptions input:checked")].map(x=>x.value);state.detections=[];state.demo=false;render();log("MIX class set changed; previous scan invalidated.");}));
   $("demoScan").addEventListener("click",()=>{
     state.detections=[
-      {id:"Fruit 01",className:"young_green",confidence:.96,visible:true},
-      {id:"Fruit 02",className:"mature_green",confidence:.91,visible:true},
-      {id:"Fruit 03",className:"yellow",confidence:.94,visible:true},
-      {id:"Fruit 04",className:"brown",confidence:.89,visible:true},
-      {id:"Fruit 05",className:"yellow",confidence:.62,visible:true},
-      {id:"Fruit 06",className:"brown",confidence:.88,visible:false}
-    ];state.demo=true;render();$("visionStatus").className="status";$("visionStatus").textContent="DEMO DATA LOADED · Not generated by AI. Replace with connected, validated perception output.";log("Illustrative demo detections loaded; no model inference performed.");
+      {id:"Fruit 01",bunchId:"BUNCH-DEMO-01",className:"young_green",confidence:.96,visible:true},
+      {id:"Fruit 02",bunchId:"BUNCH-DEMO-01",className:"mature_green",confidence:.91,visible:true},
+      {id:"Fruit 03",bunchId:"BUNCH-DEMO-01",className:"yellow",confidence:.94,visible:true},
+      {id:"Fruit 04",bunchId:"BUNCH-DEMO-01",className:"brown_aging",confidence:.89,visible:true},
+      {id:"Fruit 05",bunchId:"BUNCH-DEMO-01",className:"yellow",confidence:.62,visible:true},
+      {id:"Fruit 06",bunchId:"BUNCH-DEMO-01",className:"brown_aging",confidence:.88,visible:false}
+    ];state.bunchId="BUNCH-DEMO-01";state.bunchComplete=false;state.demo=true;render();$("visionStatus").className="status";$("visionStatus").textContent="DEMO DATA LOADED · Not generated by AI. Replace with connected, validated perception output.";log("Illustrative demo detections loaded; no model inference performed.");
   });
-  $("clear").addEventListener("click",()=>{state.detections=[];state.demo=false;render();$("visionStatus").className="status bad";$("visionStatus").textContent="Vision adapter: NOT CONNECTED · No live detections.";log("Scan cleared.");});
+  $("clear").addEventListener("click",()=>{state.detections=[];state.bunchId=null;state.bunchComplete=false;state.demo=false;render();$("visionStatus").className="status bad";$("visionStatus").textContent="Vision adapter: NOT CONNECTED · No live detections.";log("Scan cleared.");});
   $("imageInput").addEventListener("change",e=>{state.imageFile=e.target.files[0]||null;if(state.imageFile){$("preview").src=URL.createObjectURL(state.imageFile);$("preview").hidden=false;$("visionStatus").className="status bad";$("visionStatus").textContent="Image loaded for preview only. No AI inference performed.";log("Local image selected for preview; no upload or model inference.");}});
+  $("cuttingMode").addEventListener("change",e=>{state.cuttingMode=e.target.value;render();log("Cutting strategy set to "+(state.cuttingMode||"none")+"; no hardware capability inferred.");});
   $("prepare").addEventListener("click",()=>{
     const checks=[...document.querySelectorAll(".safety")];
-    if(!checks.every(x=>x.checked)){ $("cutStatus").textContent="BLOCKED · All operator review checks must be completed.";return; }
-    const selected=state.detections.filter(d=>d.visible!==false&&chosen().includes(d.className)&&d.confidence>=.75);
+    const assessment=mechanicalAssessment();
+    if(!assessment.ok){$("cutStatus").className="status bad";$("cutStatus").textContent=assessment.reason;log("Dry-run blocked: "+assessment.reason);return;}
+    if(!checks.every(x=>x.checked)){ $("cutStatus").className="status bad";$("cutStatus").textContent="BLOCKED · All operator review checks must be completed. Browser checks are not safety-rated.";return; }
     $("cutStatus").className="status ok";
-    $("cutStatus").textContent="DRY-RUN PLAN PREPARED · "+selected.length+" selected fruit. No actuator command sent; physical cutting remains disabled.";
-    log("Dry-run plan prepared for "+selected.map(x=>x.id).join(", ")+". No actuator command sent.");
+    $("cutStatus").textContent="DRY-RUN ONLY · "+assessment.selected.length+" selected fruit. "+assessment.reason+" No actuator command sent; physical cutting remains disabled.";
+    log("Dry-run plan prepared for "+assessment.selected.map(x=>x.id).join(", ")+". Strategy: "+state.cuttingMode+". No actuator command sent.");
   });
   $("resetSafety").addEventListener("click",()=>{document.querySelectorAll(".safety").forEach(x=>x.checked=false);$("cutStatus").className="status bad";$("cutStatus").textContent="CUT DISABLED · Operator checks reset. No actuator connection.";});
   // Optional adapter hook: a separately reviewed local integration may call this API.
   window.PUI89Console = {
     setDetections(payload){
-      if(!payload||!Array.isArray(payload.detections)) throw new Error("Expected { detections: [] }");
-      state.detections=payload.detections.map(d=>({id:String(d.id),className:d.className,confidence:Number(d.confidence),visible:d.visible!==false}));
+      if(!payload||!Array.isArray(payload.detections)||!payload.bunchId||typeof payload.bunchComplete!=="boolean") throw new Error("Expected { bunchId, bunchComplete, detections: [] }");
+      const allowed=["young_green","mature_green","yellow","brown_aging","unknown"];
+      const ids=new Set();
+      const clean=payload.detections.map(d=>{
+        if(!d||typeof d.id!=="string"||!d.id.trim()||ids.has(d.id)) throw new Error("Every detection needs a unique non-empty string ID.");
+        ids.add(d.id);
+        if(!allowed.includes(d.className)) throw new Error("Unsupported className: "+d.className);
+        if(typeof d.confidence!=="number"||!Number.isFinite(d.confidence)||d.confidence<0||d.confidence>1) throw new Error("Confidence must be a finite number from 0 to 1.");
+        if(typeof d.visible!=="boolean"||typeof d.bunchId!=="string"||!d.bunchId) throw new Error("Each detection needs boolean visibility and a bunchId.");
+        return {id:d.id,bunchId:d.bunchId,className:d.className,confidence:d.confidence,visible:d.visible};
+      });
+      state.detections=clean;state.bunchId=payload.bunchId;state.bunchComplete=payload.bunchComplete;
       state.demo=false;render();$("visionStatus").className="status";$("visionStatus").textContent="EXTERNAL ADAPTER DATA RECEIVED · Verify model identity, provenance and validation before operational use.";log("External detections received from adapter; no actuator command available.");
     },
-    getSelection(){const ids=state.detections.filter(d=>d.visible!==false&&chosen().includes(d.className)&&d.confidence>=.75).map(d=>d.id);return {mode:state.mode,classes:chosen(),selectedIds:ids};}
+    getSelection(){const assessment=mechanicalAssessment();return {mode:state.mode,classes:chosen(),selectedIds:assessment.selected.map(d=>d.id),cuttingMode:state.cuttingMode,bunchId:state.bunchId,bunchComplete:state.bunchComplete,mechanicalCompatible:assessment.ok,mechanicalReason:assessment.reason};}
   };
   render();
 })();
