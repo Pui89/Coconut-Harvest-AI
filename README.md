@@ -44,6 +44,22 @@ Coconut Harvest AI is an agricultural computer-vision project that helps orchard
 - Record uncertain or obscured cases for human review instead of forcing a prediction.
 - Prepare traceable assessment records for harvest planning.
 
+## Operator harvest control — five commands
+
+The local operator panel has exactly five selection commands for the four visual maturity stages:
+
+| Command | Included stages |
+|---|---|
+| **GREEN** | Young Green + Mature Green (Stages 1 + 2) |
+| **YELLOW** | Yellow (Stage 3) |
+| **BROWN** | Brown (Stage 4) |
+| **MIX** | Operator chooses any combination of the four stages |
+| **ALL** | All four stages, without further filtering |
+
+**MIX and ALL are different:** MIX is a configurable subset; ALL always includes all four stages. AI assesses individual visible fruits and presents matches for operator review. Uncertain, occluded or low-quality cases must be withheld for human review. The five commands describe the specified interface, not a connected or validated harvesting machine.
+
+**Cutting compatibility:** fruit-level selection does not mean a shared-stem cut can detach only selected fruits. A single cut at the common bunch attachment releases the whole bunch. Selective individual-fruit harvesting requires an individually addressable fruit/stalk cutting mechanism; whole-bunch cutting is allowed only when the complete bunch satisfies the selected command. Cutting remains a proposed, unvalidated capability.
+
 ## What is not established
 
 - No approved real-orchard training dataset or held-out detector accuracy is established.
@@ -70,7 +86,7 @@ Coconut Harvest AI is an agricultural computer-vision project that helps orchard
 5. **Harvest decision support:** keep target-stage selection, uncertainty handling, safety checks and human approval as advisory software. No actuator command or automatic cut is enabled.
 
 ### Intended product workflow (future integration)
-Orchard camera/image input → image-quality and provenance checks → coconut/bunch detection → per-fruit four-class assessment → operator selects **Selective Harvest** or **Mixed-Stage Harvest** → location/reach/obstacle and safety checks → human approval → future supported cutting/collection mechanism → outcome and audit record.
+Orchard camera/image input → image-quality and provenance checks → bunch and individual-fruit detection → four-stage assessment → operator selects one of the five commands (**GREEN, YELLOW, BROWN, MIX or ALL**) → AI displays matching fruit and uncertainty → operator review and independent machine-safety checks → future mechanically compatible cutting/collection mechanism → outcome and audit record.
 
 A mixed-maturity bunch must be assessed fruit by fruit. The proposed mechanical concept is one controlled cut at the bunch attachment, with the bunch supported before release. Future collection options include a basket or a controlled drop into a verified clear landing area. These are design requirements, not implemented capabilities.
 

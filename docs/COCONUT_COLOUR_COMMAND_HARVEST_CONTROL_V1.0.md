@@ -13,9 +13,10 @@ The operator chooses a harvest mode on the machine's local control panel:
 | GREEN | Select visible coconuts classified as Young Green or Mature Green only when the operator's configured target includes that class. |
 | YELLOW | Select only coconuts classified as Yellow. |
 | BROWN | Select only coconuts classified as Brown. |
-| MIX | Select multiple colour classes in the same identified bunch, according to the configured MIX set. |
+| MIX | Select any operator-configured combination of the four classes. MIX is a configurable subset, not automatically ALL. |
+| ALL | Include all four classes: Young Green, Mature Green, Yellow and Brown. |
 
-The control must show the selected mode clearly before the machine starts. MIX must show which classes are included; it must not silently mean every class unless the operator selects/accepts that set.
+The control must show the selected mode clearly before operation. MIX must display the exact operator-selected subset; ALL always includes all four classes. GREEN always means Young Green + Mature Green. The five commands are GREEN, YELLOW, BROWN, MIX and ALL.
 
 ## 2. Per-fruit perception and selection
 
