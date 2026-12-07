@@ -44,6 +44,9 @@ The adapter must be local-first and must not upload orchard images. Record the e
 - YELLOW = `yellow`
 - BROWN = `brown`
 - MIX = exactly the classes checked by the operator in the MIX selector
+- ALL = all four classes: `young_green`, `mature_green`, `yellow`, and `brown`
+
+The five operator commands are GREEN, YELLOW, BROWN, MIX, and ALL. MIX is configurable; ALL is the fixed all-stage selection.
 
 Changing the mode or MIX class set invalidates the previous scan; a fresh scan is required.
 
