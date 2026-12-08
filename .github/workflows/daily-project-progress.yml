@@ -1,15 +1,9 @@
-name: PUI89 project intelligence reviews
+name: PUI89 read-only project intelligence report
 
 on:
   schedule:
-    # Daily 23:40 Bangkok
+    # One daily trigger; weekly/monthly/yearly cadence is derived in Bangkok time.
     - cron: "40 16 * * *"
-    # Weekly Sunday 23:50 Bangkok
-    - cron: "50 16 * * 0"
-    # Monthly, first day 23:55 Bangkok
-    - cron: "55 16 1 * *"
-    # Yearly, 1 January 00:05 Bangkok
-    - cron: "5 17 31 12 *"
   workflow_dispatch:
     inputs:
       cadence:
@@ -24,36 +18,71 @@ on:
           - manual
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: pui89-project-intelligence
-  cancel-in-progress: false
+  group: pui89-readonly-project-report-${{ github.repository }}
+  cancel-in-progress: true
 
 jobs:
-  project-review:
+  project-report:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     env:
-      PUI89_CADENCE: ${{ github.event_name == 'workflow_dispatch' && inputs.cadence || (github.event.schedule == '40 16 * * *' && 'daily') || (github.event.schedule == '50 16 * * 0' && 'weekly') || (github.event.schedule == '55 16 1 * *' && 'monthly') || (github.event.schedule == '5 17 31 12 *' && 'yearly') || 'manual' }}
+      PUI89_CADENCE: ${{ github.event_name == 'workflow_dispatch' && inputs.cadence || 'auto' }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Validate and generate project intelligence reports
+      - name: Check out repository (read-only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Derive review cadence in Bangkok time
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          MONTH_DAY="$(TZ=Asia/Bangkok date +%m-%d)"
+          DAY="$(TZ=Asia/Bangkok date +%d)"
+          WEEKDAY="$(TZ=Asia/Bangkok date +%u)"
+          if [ "$MONTH_DAY" = "01-01" ]; then CADENCE="yearly"
+          elif [ "$DAY" = "01" ]; then CADENCE="monthly"
+          elif [ "$WEEKDAY" = "7" ]; then CADENCE="weekly"
+          else CADENCE="daily"
+          fi
+          echo "PUI89_CADENCE=$CADENCE" >> "$GITHUB_ENV"
+
+      - name: Generate report in ephemeral runner workspace
         run: |
           python -m py_compile tools/update_project_progress.py
           python tools/update_project_progress.py
-      - name: Open or update protected-branch review
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/project-intelligence-reports
-          delete-branch: true
-          title: "chore: ${{ env.PUI89_CADENCE }} PUI89 project intelligence review"
-          commit-message: "chore: refresh ${{ env.PUI89_CADENCE }} project intelligence report"
-          body: |
-            Automated PUI89 project intelligence report.
-            Includes evidence coverage, a coverage-derived confidence proxy, Shared AI Core evidence links,
-            limited repository risk checks, monthly score history and the next evidence milestone.
-            The workflow does not increase evidence credits or bypass protected branches.
-            Review and merge this PR under the repository's existing branch protection rules.
+
+      - name: Publish concise read-only report to job summary
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("docs/project-health-latest.json").read_text(encoding="utf-8"))
+          security = data.get("security_review", {})
+          lines = [
+              "## PUI89 read-only project intelligence report",
+              f"- Project: {data.get('project')}",
+              f"- Date: {data.get('review_date')} ({data.get('review_timezone')})",
+              f"- Cadence: {data.get('cadence')}",
+              f"- Evidence score: {data.get('evidence_score')}/{data.get('evidence_possible')} ({data.get('progress_percent')}%)",
+              f"- Evidence coverage: {data.get('evidence_coverage_percent')}%",
+              f"- Coverage-derived confidence proxy: {data.get('evidence_confidence_proxy')}",
+              f"- Shared AI Core integration: {data.get('shared_ai_core_integration_percent')}%",
+              f"- Secret-pattern findings: {len(security.get('secret_pattern_findings', []))}",
+              f"- Dependency manifests: {len(security.get('dependency_manifests', []))}",
+              f"- Workflow files: {len(security.get('workflow_files', []))}",
+              f"- Next evidence milestone: {data.get('next_milestone')}",
+              "",
+              "> Read-only with respect to the repository: report files are generated only in the ephemeral runner workspace. No commit, branch, PR, or deployment is created. This is not a full security audit or product validation."
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
