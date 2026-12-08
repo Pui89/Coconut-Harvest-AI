@@ -36,6 +36,21 @@ Coconut Harvest AI is an agricultural computer-vision project that helps orchard
 **ผู้ใช้งาน:** เกษตรกร ผู้ดูแลสวนมะพร้าว และหน่วยงานด้านการเกษตร  
 **ประโยชน์หลัก:** ช่วยตรวจสอบภาพและประเมินลักษณะความแก่ของมะพร้าว พร้อมบันทึกความไม่แน่นอนและผลการตรวจสอบโดยมนุษย์
 
+
+## Proposed harvesting architecture — ground-based multi-tree boom
+
+**Core product differentiator:** a ground-based mobile platform with a high-reach articulated boom, designed to work on multiple nearby coconut trees from one setup position when the orchard layout, boom workspace and safe operating envelope allow. Tree climbing is out of scope.
+
+**Target operating cycle:** **One ground position → reach a suitable bunch → one lift → one controlled bunch cut → lower/secure the bunch → reposition the boom as needed.** The intended harvest unit is one whole bunch per cut, not individual coconuts cut one by one. The bunch must be supported and its release/fall path controlled; cutting remains a proposed, operator-supervised capability until a physical prototype passes safety and field tests.
+
+**Bunch-level AI:** observe the bunch as a group and record its overall visible colour profile. Use the four operational colour labels **Light Green, Dark Green, Yellow and Brown**. The design hypothesis is that most fruits within a bunch will have broadly similar colour, while allowing mixed or outlier fruits; this must be checked against real orchard images. Colour is an observation, not proof of biological maturity or harvest suitability, and it does not require per-fruit cutting.
+
+**Intended value:** reduce repeated boom lifts, individual-fruit targeting, machine repositioning and repeated cutting cycles; improve bunches harvested per working day; and potentially reduce fuel, labour time, wear and maintenance cost. A single setup may reach adjacent trees only where measured reach, geometry, stability and safe clearance permit. Trees or bunches outside that envelope are skipped or handled by the existing harvest method.
+
+**Lifetime economics and proof:** compare the concept with existing tree-climbing and contracted harvesting workflows using total cost of ownership over a defined service life. Measure bunches and kilograms harvested per hour/day, successful bunches per setup position, repositioning frequency, fuel per bunch and per tonne, cycle time, labour, maintenance, downtime, dropped/damaged fruit and safety events. Do not claim faster, cheaper, lower-fuel or superior performance until controlled field trials establish it.
+
+**Evidence status: PROPOSED DESIGN / NOT YET BUILT OR FIELD-VALIDATED.** Multi-tree reach, one-lift/one-cut operation, fuel savings, maintenance savings, daily throughput and 5–10-year cost advantages are targets/hypotheses, not verified results. Reach, load capacity, boom stability, bunch retention, cutter design, orchard access and safety require engineering analysis and supervised testing.
+
 ## Product-specific functions
 
 - Review locally supplied orchard images and check image quality and source provenance.
