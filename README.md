@@ -553,3 +553,7 @@ Engineering priorities: fruit/bunch detection and four-stage maturity assessment
 - [Coconut Harvest AI model/perception and real-media plan](docs/PUI89_MODEL_PERCEPTION_AND_REAL_MEDIA_WAVE35.md) — task-mapped candidate stack, real still/video capture requirements, evidence splits and rights/safety gates. Candidate models remain HOLD/DISCOVERY_ONLY; no media or training is claimed.
 
 - [Project real-media intake template](data/REAL_MEDIA_INTAKE_REGISTER_WAVE35_TEMPLATE.csv) — P01/P02 placeholders; no media acquired; rights and provenance gates required.
+
+## Wave 37 — First-party real-media capture
+
+- [P01/P02 first-party capture plan](docs/PUI89_WAVE37_FIRST_PARTY_CAPTURE_P01_02.md)
