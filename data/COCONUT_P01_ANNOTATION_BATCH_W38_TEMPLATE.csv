@@ -1,0 +1,1 @@
+batch_id,sample_id,fruit_id,view_id,parent_asset_id,orchard_id_pseudonymous,tree_id_pseudonymous,split_group_id,annotator_id_pseudonymous,rubric_version,label,confidence_0_to_1,evidence_observed,evidence_ref,annotation_status,adjudicator_id_pseudonymous,adjudication_status,final_label,split
