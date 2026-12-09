@@ -13,7 +13,12 @@ Software-first coconut maturity assessment and human-reviewed harvest decision s
 
 ## 2. Product envelope and dimensions
 
-Physical platform dimensions, mass, payload, reach, speed, terrain limits and endurance: TBD after the first supervised orchard mission is selected. The 0–30 m range remains a research challenge, not a validated operating range.
+**Preliminary transport envelope (boom stowed):** length 2,400–2,800 mm × overall width 1,350–1,600 mm × overall height 1,650–1,950 mm. **Crawler contact width:** study 250–350 mm per track, with total machine width kept within the transport envelope. **Deployed stabiliser footprint:** preliminary 2,800–3,600 mm wide, subject to orchard-row access and ground-bearing analysis. **Ground clearance:** 350–500 mm is a study range only; higher clearance raises the centre of gravity and must be traded against stability.
+
+**Boom/reach separation:** use 8–12 m as the first practical reach-sizing study, with load chart and stability analysis at every extension. The 0–20 m range is a later engineering target; 20–30 m remains a long-term research challenge and is not part of the initial machine envelope or a validated reach claim. Reach, bunch/tool mass, lift capacity, outrigger reactions, turning envelope, transport height and road transport compliance remain TBD until CAD, structural analysis and a supervised orchard mission are complete.
+
+**Sizing rationale:** fit orchard access and 5–7 m tree spacing where possible, traverse grass and soft/wet soil, and maintain a low centre of gravity with battery/powertrain low in the chassis. The machine must not climb trees. Track geometry, stabiliser spread and boom reach must be co-designed; never trade stability for nominal reach.
+
 
 All released drawings shall use SI units (mm, kg, N, N·m, °C) and identify datums, tolerances, revision, material, finish, drawing scale and inspection method. Dimension values must be derived from approved requirements, CAD, human-factors data, structural analysis and verification—not copied from concept images.
 

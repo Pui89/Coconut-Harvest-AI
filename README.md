@@ -572,3 +572,13 @@ Engineering priorities: fruit/bunch detection and four-stage maturity assessment
 - **Amphibious research:** HOLD. No flotation, water propulsion, waterproof rating or intentional water operation is currently specified or validated.
 
 The engineering calculations, interlocks, test gates and evidence requirements are documented in [Rubber Crawler, Stability & Ditch-Crossing Engineering Specification](docs/COCONUT_RUBBER_CRAWLER_STABILITY_SPEC_V0.1.md). This concept does not change the current software-first status or establish a physical harvesting capability.
+
+
+## Preliminary global product dimensions — design targets only
+
+- **Transport envelope (boom stowed):** 2,400–2,800 L × 1,350–1,600 W × 1,650–1,950 H mm.
+- **Crawler tracks:** study 250–350 mm contact width per track; maintain a low centre of gravity. Preliminary ground-clearance study: 350–500 mm, subject to stability trade-off.
+- **Stabiliser footprint:** 2,800–3,600 mm deployed width, subject to orchard access and soil-bearing analysis.
+- **Boom reach:** first practical sizing study 8–12 m; 0–20 m is a later target and 20–30 m remains a long-term research challenge, not a validated capability.
+
+These are preliminary engineering envelopes, not released dimensions or load ratings. They must be checked against 5–7 m orchard spacing, soft/wet soil, drainage ditches, transport limits, boom loads, centre of gravity and outrigger reactions. Tree climbing remains out of scope. See the product Global Manufacturing Design Brief for the sizing and verification gates.
