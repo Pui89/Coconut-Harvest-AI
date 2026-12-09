@@ -557,3 +557,17 @@ Engineering priorities: fruit/bunch detection and four-stage maturity assessment
 ## Wave 37 — First-party real-media capture
 
 - [P01/P02 first-party capture plan](docs/PUI89_WAVE37_FIRST_PARTY_CAPTURE_P01_02.md)
+
+
+## Proposed mobile-base engineering — rubber crawler, stability and ditch crossing
+
+**Status: PROPOSED DESIGN / NOT YET VERIFIED.** The ground-based harvester is being specified around twin rubber crawler tracks for soft, wet orchard soil, a low-mounted battery and powertrain, a raised front approach profile, and deployable outriggers before high-reach boom operation.
+
+- **Rubber crawler:** target low ground pressure and serviceable agricultural tread. Track width, contact length, tension and compound require loaded-mass and soil-bearing calculations.
+- **Low centre of gravity:** mount heavy power components low and define the complete machine CG for boom stow, extension, slew and payload states.
+- **Ground clearance:** preliminary 350–500 mm target band. This is not a released dimension; greater clearance can raise CG, so belly clearance and tip-over margin must be assessed together.
+- **Outriggers:** deploy and verify support loads before boom extension. Place pads on verified bearing ground, away from weak ditch shoulders.
+- **Approach and ditch crossing:** use a raised/rounded front track profile. Crossing is permitted only for a measured, approved geometry; crawler length alone does not prove a ditch can be bridged.
+- **Amphibious research:** HOLD. No flotation, water propulsion, waterproof rating or intentional water operation is currently specified or validated.
+
+The engineering calculations, interlocks, test gates and evidence requirements are documented in [Rubber Crawler, Stability & Ditch-Crossing Engineering Specification](docs/COCONUT_RUBBER_CRAWLER_STABILITY_SPEC_V0.1.md). This concept does not change the current software-first status or establish a physical harvesting capability.
