@@ -73,7 +73,7 @@ def inspect_archive(archive_path: Path) -> dict:
                 pure = PurePosixPath(name)
                 mode = info.external_attr >> 16
                 issues = []
-                if pure.is_absolute() or ".." in pure.parts or (pure.parts and ":" in pure.parts[0]):
+                if (pure.is_absolute() or ".." in pure.parts or "\\\\" in name\n                        or any(part == ".." for part in name.split("\\\\"))\n                        or (pure.parts and ":" in pure.parts[0])):
                     issues.append("unsafe_archive_path")
                 if stat.S_ISLNK(mode):
                     issues.append("symlink_entry")
