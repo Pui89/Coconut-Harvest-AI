@@ -24,7 +24,7 @@ SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
 def safe_archive_path(value: str) -> bool:
-    if not value or "\\\\" in value:
+    if not value or "\\" in value:
         return False
     posix = PurePosixPath(value)
     windows = PureWindowsPath(value)
