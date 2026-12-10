@@ -12,7 +12,7 @@ import json
 import re
 from collections import defaultdict
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 REQUIRED_FIELDS = (
     "relative_path", "sha256", "label", "group_id", "split",
@@ -36,6 +36,8 @@ def validate_manifest(path: Path) -> dict:
         with path.open("r", encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             headers = reader.fieldnames or []
+            if len(headers) != len(set(headers)):
+                raise ValueError("duplicate CSV column names are not allowed")
             missing = [field for field in REQUIRED_FIELDS if field not in headers]
             if missing:
                 raise ValueError("missing required columns: " + ", ".join(missing))
@@ -63,6 +65,12 @@ def validate_manifest(path: Path) -> dict:
                 fail(f"missing_{field}")
 
         relative_path = row.get("relative_path", "")
+        posix_path = PurePosixPath(relative_path)
+        windows_path = PureWindowsPath(relative_path)
+        if (relative_path and (posix_path.is_absolute() or windows_path.is_absolute()
+                               or windows_path.drive or ".." in posix_path.parts
+                               or ".." in windows_path.parts or "\\" in relative_path)):
+            fail("unsafe_relative_path")
         if relative_path in seen_paths and relative_path:
             fail("duplicate_relative_path")
         seen_paths.add(relative_path)
