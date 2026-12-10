@@ -584,3 +584,9 @@ The engineering calculations, interlocks, test gates and evidence requirements a
 - **Boom reach:** first practical sizing study 8–12 m; 0–20 m is a later target and 20–30 m remains a long-term research challenge, not a validated capability.
 
 These are preliminary engineering envelopes, not released dimensions or load ratings. They must be checked against 5–7 m orchard spacing, soft/wet soil, drainage ditches, transport limits, boom loads, centre of gravity and outrigger reactions. Tree climbing remains out of scope. See the product Global Manufacturing Design Brief for the sizing and verification gates.
+
+## Hardware & Technical Readiness
+
+PUI89's engineering handover baseline for hardware partners, manufacturers and technical reviewers is documented in the [Coconut Harvest AI Hardware & Technical Readiness file](docs/HARDWARE-TECHNICAL-READINESS.md). It covers product scope, Observation / WorldState / ActionProposal / FailureReport interfaces, architecture handover, mass/power/thermal/sensor TBDs, evidence labels, safety boundaries, fault injection, OFF-01–OFF-15, regulatory planning, IP controls and partner checklist.
+
+**Maturity notice:** this is a documentation and test-planning baseline. It does not claim a built or integrated hardware prototype, completed physical tests, validation, certification or production readiness. All untested items remain NOT YET VERIFIED.
