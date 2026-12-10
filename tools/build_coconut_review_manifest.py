@@ -69,7 +69,7 @@ def build_manifest(audit_path: Path, output_path: Path) -> dict:
             "archive_file_size": item.get("file_size", ""),
             "archive_width": item.get("width") if item.get("width") is not None else "",
             "archive_height": item.get("height") if item.get("height") is not None else "",
-            "archive_issues": ";".join(str(issue) for issue in item.get("issues", [])),
+            "archive_issues": ";".join(str(issue) for issue in raw_issues),
         })
         rows.append(row)
 
