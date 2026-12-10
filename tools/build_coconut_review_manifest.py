@@ -24,7 +24,7 @@ SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
 def safe_archive_path(value: str) -> bool:
-    if not value or "\\" in value:
+    if not isinstance(value, str) or not value or "\\" in value:
         return False
     posix = PurePosixPath(value)
     windows = PureWindowsPath(value)
@@ -38,7 +38,7 @@ def safe_archive_path(value: str) -> bool:
 def build_manifest(audit_path: Path, output_path: Path) -> dict:
     with audit_path.open("r", encoding="utf-8") as stream:
         audit = json.load(stream)
-    if audit.get("schema") != SCHEMA:
+    if not isinstance(audit, dict):\n        raise ValueError("audit JSON root must be an object")\n    if audit.get("schema") != SCHEMA:
         raise ValueError("unsupported archive audit schema")
     files = audit.get("files")
     if not isinstance(files, list):
