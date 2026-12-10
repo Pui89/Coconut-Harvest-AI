@@ -73,7 +73,9 @@ def inspect_archive(archive_path: Path) -> dict:
                 pure = PurePosixPath(name)
                 mode = info.external_attr >> 16
                 issues = []
-                if (pure.is_absolute() or ".." in pure.parts or "\\\\" in name\n                        or any(part == ".." for part in name.split("\\\\"))\n                        or (pure.parts and ":" in pure.parts[0])):
+                if (pure.is_absolute() or ".." in pure.parts or "\\" in name
+                        or any(part == ".." for part in name.split("\\"))
+                        or (pure.parts and ":" in pure.parts[0])):
                     issues.append("unsafe_archive_path")
                 if stat.S_ISLNK(mode):
                     issues.append("symlink_entry")
@@ -123,7 +125,8 @@ def inspect_archive(archive_path: Path) -> dict:
     for item in image_records:
         if item.get("sha256") in duplicates:
             item["issues"].append("duplicate_file_bytes_in_archive")
-        if item["issues"]:
+    for item in records:
+        if item.get("issues"):
             errors.append(item["archive_path"] + ": " + ", ".join(item["issues"]))
     return {
         "schema": "pui89-coconut-archive-intake-audit-v1",
