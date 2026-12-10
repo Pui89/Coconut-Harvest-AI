@@ -26,7 +26,7 @@ The product adapter shall use the shared PUI89 contract vocabulary:
 
 Product-specific mapping:
 
-Observation: orchard RGB/depth imagery, camera calibration, optional weather/context and operator-selected harvest class. WorldState: bunch detections, four visible maturity classes (young green, mature green, yellow, brown), 3D position/confidence, occlusion and orchard context. ActionProposal: ranked review/harvest recommendation only; operator authorises any physical harvest. FailureReport: blur, occlusion, low light, calibration drift, uncertain class, missing depth, comms/power fault.
+Observation: orchard RGB/depth imagery, camera calibration, optional weather/context and operator-selected harvest class. WorldState: bunch detections, four visible colour classes (light green, dark green, yellow, brown), 3D position/confidence, occlusion and orchard context. These are visual maturity classes for bunch-level assessment, not cultivar or DNA selection. ActionProposal: ranked review/harvest recommendation only; operator authorises any physical harvest. FailureReport: blur, occlusion, low light, calibration drift, uncertain class, missing depth, comms/power fault.
 
 **Interface requirements:** version every schema; reject malformed, stale or out-of-range values; preserve units and coordinate frames; log schema/model/config versions; fail closed on unknown fields for safety-relevant decisions. The independent hardware safety controller—not the AI model—owns actuator interlocks.
 
