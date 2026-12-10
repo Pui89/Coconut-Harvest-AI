@@ -582,3 +582,11 @@ The engineering calculations, interlocks, test gates and evidence requirements a
 - **Boom reach:** first practical sizing study 8–12 m; 0–20 m is a later target and 20–30 m remains a long-term research challenge, not a validated capability.
 
 These are preliminary engineering envelopes, not released dimensions or load ratings. They must be checked against 5–7 m orchard spacing, soft/wet soil, drainage ditches, transport limits, boom loads, centre of gravity and outrigger reactions. Tree climbing remains out of scope. See the product Global Manufacturing Design Brief for the sizing and verification gates.
+
+## Product Concept Baseline v1.1
+
+See [Coconut Harvest AI — Preliminary Product Concept Baseline v1.1](docs/portfolio/PUI89_PRODUCT_CONCEPT_BASELINE_V1.1.md) for the current preliminary envelope, product direction, AI/control boundary and explicit maturity limitations. This is a concept/software-architecture baseline, not evidence of a built or field-validated physical product.
+
+## Requirements & Verification Matrix v1.0
+
+See [Coconut Harvest AI — Product Requirements & Engineering Verification Matrix](docs/engineering/PUI89_PRODUCT_REQUIREMENTS_AND_VERIFICATION_MATRIX_V1.0.md) for traceable requirements, acceptance criteria, verification methods and required evidence. This is a verification plan, not a report of tests executed.
