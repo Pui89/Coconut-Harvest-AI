@@ -221,3 +221,136 @@ China-origin media may proceed to Gate B only when the batch has:
 Where earlier PUI89 documents say that all China-origin media must be rejected, apply this v1.2 exception instead for **image/video content only**. The no-China restriction continues for PUI89 models, software/code, hardware, sensors, platforms, hosting/control planes, APIs, suppliers, and material upstream dependencies. All no-cost, no-Kaggle, no-bypass, restricted-Quarantine, commercial-use, privacy, safety, no-publication, no-merge, and explicit Founder Gate B/C controls remain unchanged.
 
 **Execution rule:** Maximize lawful global image/video intake, including China-origin media, in independent product/topic batches. Do not wait for all six products or 12 topics to clear together. Report actual binary intake only after files are stored and inventoried/hashed in the approved Quarantine location.
+
+
+---
+
+# PUI89 Fast-Track Intake Amendment v1.3 — Expanded Research, Standards & Q1 Evidence Intake
+
+**Status:** Policy amendment committed to each product's existing Draft PR branch.  
+**Purpose:** Increase lawful real-world media and evidence intake substantially across all six products and 12 research topics, while separating research/publication eligibility from commercial product-training eligibility.  
+**Priority:** Batch-first, cross-product reuse, maximum lawful zero-cost intake.  
+**No merge, deployment, paid acquisition, or training authorization is implied by this amendment.
+
+## 1. Replace the single-lane intake mindset with four independent eligibility lanes
+
+Every candidate source/batch must be screened for the lanes below. A batch may qualify for one lane while being blocked from another. Do not discard a useful lawful research dataset merely because it cannot be used for commercial model training.
+
+| Lane | Permitted use after its gate | Does NOT authorize |
+|---|---|---|
+| **T — Commercial Training** | Commercial AI training, fine-tuning, evaluation and product development after Gate T approval | Use before rights, privacy, provenance and Founder approval |
+| **R — Scholarly Research** | Non-commercial academic analysis, statistical study, method comparison and Q1 manuscript research where the dataset terms permit those activities | Commercial product training, commercial deployment, or rights not granted by the license |
+| **B — Benchmark / Reproducibility** | Reproduce a published benchmark or compare methods within the dataset's stated research/evaluation terms | Training or redistribution unless separately licensed |
+| **M — Metadata / Reference** | Source discovery, bibliographic review, standards mapping and dataset documentation | Downloading, copying, training, or reproducing protected media |
+
+**Important:** The same dataset can be R-PASS and T-HOLD/REJECT. Keep these decisions separate in the register. Research-only eligibility never silently converts into commercial training rights.
+
+## 2. Expand what PUI89 may intake
+
+Subject to the applicable lane's rights and privacy checks, intake is not limited to ordinary RGB photographs. Candidate material includes:
+- Original still images, image sequences, burst/continuous frames, and video clips.
+- RGB, stereo, depth, thermal/infrared, multispectral and event-camera imagery.
+- LiDAR/range captures, point clouds, 3D scans, depth maps, calibrated camera data and spatial ground truth.
+- Sensor-synchronized recordings, ROS/robotics bags, driving/ride recordings, teleoperation logs and time-series synchronized with visual media.
+- Object/instance/semantic segmentation masks, bounding boxes, keypoints, pose, tracking, optical flow, depth/geometry labels, terrain and obstacle labels, and human-reviewed annotations.
+- Field-condition metadata: lighting, weather, surface, water depth, road/orchard/indoor context, camera position, sensor model, calibration and capture conditions.
+- Published tables, protocols, benchmark definitions, evaluation metrics, annotation manuals and supplementary research material, subject to their own terms.
+
+Prioritize original full-resolution media and usable sequences over thumbnails, marketing collages, synthetic-only collections or duplicate reposts. Keep synthetic and simulated material in a separately labeled category; never report it as real-world evidence.
+
+## 3. Broaden acceptable lawful source routes
+
+Search and screen in parallel across:
+1. University and institutional repositories, research data repositories, DOI records and supplementary files.
+2. Government, public-sector, municipal, transport, agriculture, road-safety, disaster-management and environmental open-data portals.
+3. Public-domain and openly licensed archives, libraries, museums and scientific collections.
+4. Dataset authors' official pages, lab pages, project repositories, institutional object storage and publisher-linked data archives.
+5. Original manufacturers, vehicle/robot/sensor makers, agricultural operators, fleet operators, orchard owners, facilities, research groups and media creators who explicitly authorize the intended use.
+6. Official challenge/benchmark releases and competition archives only where their terms allow the relevant lane; no Kaggle.
+7. Rights-holder-authorized mirrors and direct file/release assets where the source terms and provenance can be verified.
+8. Open-access journal supplementary datasets and research artifacts, with article text, figures, dataset files and underlying media assessed as separate rights objects.
+
+Do not treat search-engine visibility, a public URL, an open repository, a free download, a DOI, or a journal article's open-access status as proof that its embedded media can be copied, trained on, or republished.
+
+## 4. License-aware eligibility — do not over-reject, do not over-claim
+
+Assess each asset and intended use, not just the repository label:
+- **CC0 / public domain:** candidate for T/R/B, subject to provenance, privacy, third-party rights and jurisdiction checks.
+- **CC BY:** candidate for T/R/B if commercial ML, adaptation and intended use are permitted and attribution obligations can be met.
+- **CC BY-SA:** candidate only after legal review of ShareAlike scope, adaptations, dataset/database rights, model/output implications and downstream obligations. Do not assume it is automatically compatible or incompatible.
+- **CC BY-NC / other non-commercial terms:** may qualify for R/B only where the exact research activity and publication are permitted; never T.
+- **CC BY-ND / no-derivatives:** do not assume transformations, annotation, preprocessing, training or derivative use are permitted. Normally M-only pending legal review; consider R/B only for clearly allowed unmodified analysis.
+- **Research-only / academic-only / evaluation-only:** R/B only within the precise terms; never T.
+- **Custom, unclear, conflicting, missing or third-party rights:** M-only or HOLD until clarified.
+- **No license / unclear copying permission:** metadata only; do not download binary media unless another clear legal basis or direct authorization exists.
+
+A Q1 paper's scholarly purpose does not itself override dataset terms, copyright, database rights, privacy, or commercial-use restrictions. Separate permissions may be needed to reproduce images, tables, maps, or substantial excerpts in the manuscript.
+
+## 5. Gate A — batch acquisition without unnecessary per-file approval
+
+Standing Founder authorization remains for lawful, zero-cost Gate A acquisition into restricted Quarantine. Extend batch processing as follows:
+- One official release/version or one clearly defined homogeneous collection may be processed as a batch.
+- Screen all six products and 12 topics independently; do not block a valid batch because another product/topic is unresolved.
+- Permit cross-product candidate tagging. A road, terrain, obstacle, weather, depth or scene dataset may be relevant to multiple products; record each proposed use separately.
+- Use automated file inventory, format/size checks, duplicate detection and SHA-256 hashing after lawful acquisition.
+- Acquire partial subsets where permitted if the complete archive is too large; record selection method and excluded items.
+- Preserve original files unchanged. Store derived frames, resized copies, annotations and converted formats separately with lineage to original hashes.
+- A-PASS means only that copying into restricted Quarantine is allowed. It is not T-PASS, R-PASS, or permission to publish.
+- If copying permission is clear but origin, sensor provenance, privacy or downstream license scope is unresolved, use A-HOLD and keep the batch restricted.
+- If copying permission is unclear, use A-METADATA-ONLY; do not download binaries.
+- Reject only where copying/use is unlawful or prohibited, access controls would need bypassing, or risks cannot lawfully be mitigated.
+
+No payment, subscription, paid API, cloud GPU, paid dataset, credential sharing, DRM removal, paywall bypass, scraping/circumvention, access-control evasion, or rate-limit/robots evasion.
+
+## 6. Gate T — commercial product training
+
+Before any commercial training, fine-tuning or product-development use, confirm:
+1. Explicit commercial ML training/evaluation/adaptation rights for the exact files and intended use.
+2. Rights-holder and chain-of-title/provenance evidence, including third-party media embedded in a dataset.
+3. Privacy, consent, publicity, biometric, location and personal-data compliance.
+4. License and database obligations, attribution, ShareAlike, no-derivatives and redistribution restrictions.
+5. Security, quality, duplicate/leakage and annotation checks.
+6. Approved model/tool/code licenses and non-prohibited infrastructure.
+7. Explicit Founder approval of the named dataset version, use, model/experiment and training run.
+
+No dataset may be called commercially trainable based solely on being public, free, open access, or labeled “research dataset”.
+
+## 7. Gate R/B — Q1 research and standards evidence
+
+Before scholarly analysis or benchmark use:
+1. Confirm that the exact license/terms permit the proposed research, analysis and evaluation.
+2. Record dataset citation, DOI/version, authors, institution, access date, license, limitations and required attribution.
+3. Maintain a reproducible protocol: research question, dataset version/hash, inclusion/exclusion criteria, splits, metrics, baselines, code/tool versions and environment.
+4. Record sample counts, class balance, geographic/seasonal/device diversity, missingness, annotation quality, known bias and limitations.
+5. Prevent train/test leakage and distinguish external test sets from training data.
+6. Do not claim field validation, safety certification, standards compliance, or product readiness from dataset-only experiments.
+7. Obtain separate permission for any reproduced photograph, figure, map, table or substantial dataset excerpt in the manuscript.
+8. Report negative, inconclusive and failed results; do not select only favorable outcomes.
+
+For standards work, create a **requirements-to-evidence matrix**: standard/edition/clause, requirement summary, applicability, test method, measurable acceptance criterion, evidence source, test record, result, gap and responsible owner. Use lawful standards catalogues and official public summaries for discovery. Standards texts are often copyrighted or licensed; do not download, copy, reproduce or redistribute full standards without authorized access. Cite exact edition and clause only when legitimately available. Dataset experiments are supporting evidence, not proof of compliance.
+
+## 8. Cross-product intake priorities
+
+Use a shared evidence pool with product/topic tags rather than six isolated silos. Prioritize high-reuse real-world data:
+- **Coconut Harvest AI:** coconut bunch/tree images and videos, maturity stages, orchard scenes, occlusion, lighting, depth/stereo, camera calibration, localization and manipulation/harvest evidence.
+- **Sentinel:** real legged-robot terrain, stairs, slopes, rubble, vegetation, wet/loose surfaces, obstacles, falls/recovery, locomotion video, depth/LiDAR and synchronized robot logs.
+- **AI HOME:** common-area indoor scenes, kitchen hazards, spills, smoke/steam/heat cues, object interaction, clutter, depth/thermal and privacy-safe human activity; exclude face identification and private-room surveillance.
+- **AI NOMAD:** wheeled mobile robot and suitcase-scale navigation, sidewalks, ramps, curbs, lifts, stations, crowds, luggage interaction, obstacle avoidance, localization and battery/telemetry datasets.
+- **PUI89 AI Global SUV:** real road/off-road/weather/flood/wading visibility, terrain, potholes, water-depth context, camera/depth/LiDAR, vehicle dynamics and driver-assistance evidence; advisory-only safety boundary remains.
+- **PUI89 AI Step-Through Scooter:** real two-wheel/step-through road scenes, riders/vehicles/obstacles, wet roads, shallow flooding, potholes, visibility, stability-related perception and synchronized sensor evidence; AI remains read-only/advisory.
+
+Shared AI Core may reuse eligible assets across products only where the license and consent cover each intended use. Record per-product authorization; never assume that permission for one use automatically extends to all six products.
+
+## 9. Required batch register fields and reporting
+
+For every batch record:
+- Batch ID; product(s); research topic(s); lane(s) T/R/B/M; source and canonical URL; authors/rightsholder; institution/country; media capture country where known; camera/sensor/platform provenance; dataset title/version/DOI; exact license and terms URL; copying basis; commercial/research permissions; privacy status; access date; original filenames; file count, total bytes, formats, dimensions/frame rates where relevant; SHA-256 manifest; Quarantine locator; duplicate/quality review; annotations; known limitations; Gate A/T/R/B decisions; reviewer; Founder approval reference; and permitted manuscript citation/reproduction status.
+- Report separate counts for discovered sources, metadata-only, authorized batches, binary files actually quarantined, hashed files, T-approved files, R-approved files, benchmark-approved files, excluded files, and training/evaluation runs.
+- Never count URLs, thumbnails, screenshots of search results, or source records as acquired media.
+- Never call a dataset “ready to train” unless T-Gate is passed. Report R-only and B-only resources separately.
+
+## 10. Preserved restrictions and supersession
+
+This v1.3 amendment expands intake lanes, media modalities, source routes and scholarly research eligibility. It does not waive lawful copying, commercial rights for T, privacy, provenance, security, safety, explicit Founder approval for training, no-cost constraints, no-Kaggle, no-bypass, restricted Quarantine, or no-binary-in-GitHub rules. The v1.2 China-origin image/video content exception remains in force. China-origin media is not automatically rejected; prohibited China-origin/China-controlled technology and infrastructure remain excluded from PUI89's technology stack.
+
+**Execution principle:** Maximize lawful zero-cost evidence intake across six products × 12 topics. Separate what can be stored, what can be studied, what can be benchmarked, what can be commercially trained, and what can be reproduced in a Q1 paper. Do not delay eligible work while unrelated batches are reviewed.
