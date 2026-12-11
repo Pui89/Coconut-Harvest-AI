@@ -166,3 +166,58 @@ Never call a source link an intake. Never claim a file was imported or hashed wi
 - **NO MERGE WITHOUT EXPLICIT FOUNDER APPROVAL.** Keep all related PRs open and in Draft state. Documentation commits to their existing PR branches are allowed; never merge or deploy.
 
 **Effect:** This amendment removes unnecessary per-file/per-batch approval friction for lawful, zero-cost Gate A intake. It does not weaken legal rights, commercial-use requirements, the no-China policy, privacy, safety, Gate B/C, or Founder control over training and merging.
+
+
+---
+
+# PUI89 Fast-Track Intake Amendment v1.2 — China-Origin Image/Video Content Exception
+
+**Status:** Implemented in the existing Draft PR branch; documentation/policy only.  
+**Scope:** Real still images and original video used as candidate AI-training/evaluation media across all six products and 12 research topics.  
+**Authority:** This amendment supersedes earlier blanket wording that rejects image/video media solely because the media was created, captured, published, or depicts content in China. It does not authorize use of prohibited infrastructure, tools, hardware, models, or services.
+
+## 1. Media-origin exception
+
+- **China-origin images and videos are eligible for PUI89 intake.** Their country of creation, capture, publisher location, or depicted subject is not, by itself, a reason to reject the media.
+- Apply the same lawful-access, copying, provenance, privacy, security, and commercial AI-training rights checks to Chinese-origin media as to media from any other country.
+- A Chinese creator, photographer, vehicle/robot manufacturer, orchard, road, building, or other depicted subject does not automatically disqualify the media.
+- The exception applies only to the image/video content and its lawful media files. It does not authorize adopting or connecting China-origin/China-controlled AI models, software, hardware, sensors, cloud/hosting, APIs, platforms, suppliers, or material upstream dependencies as PUI89 technology or infrastructure.
+- A source platform or hosting service remains subject to PUI89's separate platform, security, access, and infrastructure restrictions. Do not use a prohibited platform merely because it hosts otherwise useful media. Where the source platform or hosting control is unclear, record it as UNKNOWN and hold that acquisition route for review; seek a permitted rightsholder-authorized route to the same media.
+
+## 2. Gate A — acquisition and Quarantine
+
+For China-origin media, use the ordinary v1.1 standing Gate A authorization:
+- Download only through a public or otherwise authorized route where copying and restricted storage are lawful.
+- No payment, subscription, paid API, or other charge.
+- No scraping/circumvention, credential sharing, DRM removal, paywall bypass, access-control evasion, or rate-limit/robots restriction evasion.
+- Store only in restricted Quarantine, never bulk media in GitHub or public folders.
+- Record source/rightsholder, canonical URL, media-origin/capture context, exact terms, acquisition timestamp, original filename, size, SHA-256, privacy/security notes, and storage locator.
+- If copying permission itself is unclear, use A-METADATA-ONLY; if copying is lawful but other material facts remain unresolved, use A-HOLD. Do not reject solely because the media is Chinese-origin.
+
+## 3. Gate B — training eligibility
+
+China-origin media may proceed to Gate B only when the batch has:
+1. Documented rights from the relevant rightsholder/licensor for commercial machine-learning training and evaluation, adaptation/derivatives, and the intended PUI89 product use.
+2. Verified provenance and chain of rights; a public URL, free download, or general website terms alone is insufficient.
+3. Privacy, consent, publicity, biometric, location, personal-data, and third-party-content review completed, with lawful minimization/redaction where required.
+4. License obligations, attribution, database rights, no-derivatives, ShareAlike, and model/output implications resolved.
+5. Quality, task relevance, annotation, and leakage-safe split review completed.
+6. Explicit Founder approval for the named homogeneous batch and experiment.
+
+**This exception changes geographic eligibility only. It does not waive commercial-use rights, privacy, provenance, safety, or Gate B/C approvals.** A file being quarantined does not mean it is approved for training.
+
+## 4. Decision matrix correction
+
+| Media situation | Gate A treatment |
+|---|---|
+| Media created/captured in China, lawful copying established | A-PASS or A-HOLD according to ordinary copying/provenance/privacy evidence; never reject only for China media origin |
+| Chinese creator/rightsholder or Chinese subject depicted | Not an automatic rejection; verify rights and privacy |
+| China-controlled platform, hosting, API, sensor, camera, or other prohibited infrastructure is required for acquisition/use | Do not use that prohibited resource; seek a permitted authorized source route |
+| Media origin or provenance unknown | Record UNKNOWN; A-HOLD if copying is lawful; Gate B remains blocked until resolved |
+| Copying is unlawful/prohibited or privacy/security risk cannot be lawfully mitigated | A-REJECT |
+
+## 5. Supersession and preserved controls
+
+Where earlier PUI89 documents say that all China-origin media must be rejected, apply this v1.2 exception instead for **image/video content only**. The no-China restriction continues for PUI89 models, software/code, hardware, sensors, platforms, hosting/control planes, APIs, suppliers, and material upstream dependencies. All no-cost, no-Kaggle, no-bypass, restricted-Quarantine, commercial-use, privacy, safety, no-publication, no-merge, and explicit Founder Gate B/C controls remain unchanged.
+
+**Execution rule:** Maximize lawful global image/video intake, including China-origin media, in independent product/topic batches. Do not wait for all six products or 12 topics to clear together. Report actual binary intake only after files are stored and inventoried/hashed in the approved Quarantine location.
