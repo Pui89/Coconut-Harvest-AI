@@ -395,3 +395,42 @@ The current connected GitHub interface supports text/repository operations, not 
 ### Pull-request safety
 
 All changes remain on the existing feature branch and in an open Draft PR. Do not merge, deploy, enable Actions, or modify the main branch without separate Founder approval.
+
+
+## v1.5 — Verified First-Batch Selection & Acquisition Readiness (2026-12-12)
+
+This is an execution update to v1.4, based on inspection of the official repository records. It narrows the first acquisition targets and records practical download constraints. It does not claim files were downloaded.
+
+### First-batch decisions
+
+**HOME — MDDRobots v3 (Zenodo DOI 10.5281/zenodo.15340287)**
+- Official record confirms CC BY 4.0, mandatory citation to Wozniak et al., *Scientific Data* 12, 817 (2025), DOI 10.1038/s41597-025-05124-3.
+- The record lists 89,550 RGB PNG images in 20 ZIP files, with total size shown as 34.3 GB in the description and 36.3 GB in the file table. Use the larger file-table total for storage planning until reconciled.
+- Camera subsets are explicitly separated: RobotPiCamera and Xtion are robot-mounted; GoPro, iPhone and P40Pro are hand-held. The P40Pro subset is excluded from the initial selection until capture-device provenance is resolved. Do not treat the whole dataset as robot-mounted.
+- Faces are reported manually blurred. This does not remove the need to check residual personal data and the full record's terms.
+- **Initial target:** inspect README and one robot-mounted subset's official preview/metadata first. Do not download the full dataset. A small actual file subset is only eligible after a transfer route can preserve provenance and hashes.
+- **Gate:** A-HOLD for binary acquisition pending restricted Quarantine transfer path and capture-device/privacy review; R/B research candidate; T-Gate review required before commercial training.
+
+**NOMAD — Verti-Wheelers v3.2 (Dataverse DOI 10.13021/ORC2020/QSN50Q)**
+- Official record confirms CC0 1.0 and 150 public files containing teleoperated wheeled-robot demonstrations over vertically challenging terrain.
+- The repository says the dataset is too large for one-click bulk download. The visible file listing includes individual ROS bag files commonly around 100–325 MB; its page notes a 100 MB limit for selected GUI downloads and directs larger-file users to the Data Access API.
+- **Initial target:** select one individual public ROS bag only after API transfer into restricted Quarantine is available; retain the dataset DOI, version, filename, published size, repository MD5 and locally computed SHA-256.
+- **Gate:** A-HOLD for binary acquisition pending transfer path and inspection of bag contents, robot/sensor provenance and personal-data risk. CC0 supports broad reuse but does not replace privacy/security/provenance review.
+
+### Acquisition readiness (verified, not acquired)
+
+| Dataset | Official version / license | Scale / transfer finding | Current decision |
+|---|---|---|---|
+| MDDRobots | Zenodo v3 / CC BY 4.0 | 20 ZIPs; 34.3 GB description vs 36.3 GB file table | Research candidate; small robot-mounted subset only after Quarantine path |
+| Verti-Wheelers | Dataverse v3.2 / CC0 1.0 | 150 public ROS bags; individual files, API needed for files over 100 MB | Research and commercial-training candidate subject to provenance/privacy and Gate T |
+
+### Required execution sequence
+1. Establish an approved, persistent, access-controlled, zero-cost Quarantine destination with a working binary-transfer route. Do not store binaries in GitHub.
+2. Fetch the smallest useful authorized sample or one individual ROS bag; preserve original bytes and source metadata.
+3. Compute SHA-256 locally; compare repository-published MD5 where available; record both without treating MD5 as a substitute for SHA-256.
+4. Inspect archive/bag contents, camera/sensor make and model, capture platform, embedded metadata, privacy and annotation quality.
+5. Assign independent A, R, B and T decisions. No commercial training until T-Gate and named-use Founder approval are complete.
+
+**Verified status at this amendment:** 0 new binary files confirmed in PUI89 Quarantine; 0 new SHA-256 manifests; 0 new T-approved datasets; 0 new training runs. These counts must change only after the actual files and evidence exist.
+
+**No automatic permission or spending:** This update authorizes no paid storage, cloud compute, API, subscription or procurement. It does not authorize GitHub Actions, merging, deployment, public redistribution or physical testing.
