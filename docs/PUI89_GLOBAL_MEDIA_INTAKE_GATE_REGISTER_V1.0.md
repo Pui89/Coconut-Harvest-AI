@@ -354,3 +354,44 @@ For every batch record:
 This v1.3 amendment expands intake lanes, media modalities, source routes and scholarly research eligibility. It does not waive lawful copying, commercial rights for T, privacy, provenance, security, safety, explicit Founder approval for training, no-cost constraints, no-Kaggle, no-bypass, restricted Quarantine, or no-binary-in-GitHub rules. The v1.2 China-origin image/video content exception remains in force. China-origin media is not automatically rejected; prohibited China-origin/China-controlled technology and infrastructure remain excluded from PUI89's technology stack.
 
 **Execution principle:** Maximize lawful zero-cost evidence intake across six products × 12 topics. Separate what can be stored, what can be studied, what can be benchmarked, what can be commercially trained, and what can be reproduced in a Q1 paper. Do not delay eligible work while unrelated batches are reviewed.
+
+
+## v1.4 — Operational Source Queue & Batch Execution Register (2026-12-12)
+
+This section converts the intake policy into a source-by-source work queue. It is a discovery and screening register, **not evidence that any binary files have been downloaded, quarantined, hashed, or approved for training**. Recheck the exact release/version and terms immediately before acquisition. No dataset is T-approved by this register.
+
+### Current candidate batches
+
+| Product | Candidate / official source | Evidence and intended fit | Initial lane / gate | Required next action |
+|---|---|---|---|---|
+| Coconut Harvest AI | [Wikimedia Commons — Coconut bunch.jpg](https://commons.wikimedia.org/wiki/File:Coconut_bunch.jpg) | Single real coconut-bunch photograph; page states unrestricted commercial reuse and modification. Useful only as a tiny pipeline/label-schema smoke test, not a representative training set. | A-PASS candidate; T-HOLD until original file, attribution, provenance and rights record are captured. | Inspect original file and full structured license/source history; acquire one file only if direct download and terms are confirmed; record attribution. |
+| Coconut Harvest AI | [RawRipe](https://github.com/ai-agriculture-circuits-and-systems/RawRipe) and [Coconut Tree Crown (Mendeley)](https://data.mendeley.com/datasets/w4t73tvrf8/1) | Potential fruit maturity / coconut crown images. Repository-level license statements do not alone prove rights in every embedded image or exact subset. | M-only / A-HOLD pending item-level provenance and terms. | Verify individual image rights, capture context, labels and source chain; do not train yet. |
+| PUI89 Sentinel | [ANYmal GrandTour](https://grand-tour.leggedrobotics.com/) | 150k images, 40k LiDAR point clouds, 49+ environments; data CC BY-SA 4.0, commercial reuse allowed subject to ShareAlike. | R/B candidate; T-HOLD pending legal review of ShareAlike, derivatives and model implications. | Verify data version, sensor/platform provenance, file manifest and obligations; select a small lawful subset for review. |
+| AI HOME | [MDDRobots v3 (Zenodo)](https://zenodo.org/records/15340287) | Real indoor RGB image sequences from moving cameras, including robot-mounted cameras; CC BY 4.0; faces manually blurred in recordings containing people. | A-PASS candidate; T-Gate review still required. | Verify exact v3 files, capture-device provenance, privacy controls, citation and dataset terms; then quarantine a small subset. |
+| AI HOME | [MolmoAct Dataset](https://kineticblocks.com/open-data/molmoact-dataset) | 10,000+ robot trajectories; RGB, proprioception, actions and language; CC BY 4.0 reported; full dataset reported around 814 GB. | T-HOLD / scale-limited candidate. | Do not attempt full download. Inspect official repository terms, hardware/camera provenance and available small subset; use only if rights and storage capacity are confirmed. |
+| AI NOMAD | [Verti-Wheelers (George Mason Dataverse)](https://dataverse.orc.gmu.edu/dataset.xhtml?persistentId=doi:10.13021/ORC2020/QSN50Q) | Public ROS bag files from teleoperated wheeled robots on vertically challenging terrain; CC0 1.0. Relevant to mobility, obstacle and terrain perception, not suitcase-specific appearance. | A-PASS candidate; T-Gate verification required. | Inspect file inventory, robot/sensor provenance and metadata; select one small public ROS bag for initial pipeline review. |
+| PUI89 AI Global SUV | [Zenseact Open Dataset](https://zod.zenseact.com/) | 100k curated camera images; 1,473 sequences and 29 drives with sensor data; CC BY-SA 4.0; multi-country European vehicle fleet. | R/B candidate; T-HOLD pending ShareAlike and vehicle/sensor/privacy review. | Inspect current terms, SDK, sensor/vehicle provenance and subset sizes; define a small sequence-level evaluation slice. |
+| PUI89 AI Step-Through Scooter | [Visaitech Mixed-Traffic Vehicle Detection](https://huggingface.co/datasets/visaitech/vehicle-mixed-traffic-detection) | Early v0.1 release reports 293 annotated dashcam frames from six videos, plus a larger raw clip archive; CC BY 4.0 stated by dataset card. | A-HOLD / T-HOLD pending source rights, privacy and exact archive terms. | Verify author/source chain, raw video availability, consent/anonymization and file-level license before any binary copy. |
+| PUI89 AI Step-Through Scooter | [MOTOR two-wheeler rider dataset](https://varuniiith.github.io/MOTOR-Dataset/) | 1,629 annotated sequences, 25+ hours, multi-view video and telemetry; CC BY-NC 4.0. Strong research relevance but explicitly non-commercial. | R/B only if exact research/publication use is permitted; never T. | Record citation and non-commercial restriction; use only for eligible non-commercial research/benchmark, never product training. |
+| PUI89 AI Step-Through Scooter | [Scooter Image Classification Dataset](https://images.cv/dataset/scooter-image-classification-dataset) | 189 scooter images; page states CC0. Single-class images are weak coverage for road perception. | A-HOLD pending original-source and item-level license verification. | Verify image provenance and original source rights; if confirmed, use only as a small scooter-object smoke test. |
+
+### Batch execution order
+
+1. **First-pass small batches:** MDDRobots v3 (HOME), Verti-Wheelers (NOMAD), Commons coconut single-image candidate (Coconut), and the small scooter CC0 candidate only after item-level rights verification.
+2. **Second-pass research/evaluation:** GrandTour (Sentinel), ZOD (SUV), MOTOR (Scooter R/B only). Keep ShareAlike and non-commercial restrictions explicit.
+3. **Conditional / hold:** RawRipe, Coconut Tree Crown, MolmoAct, Visaitech mixed-traffic archive. No binary acquisition until the specific unresolved rights, provenance, privacy, or size issue is cleared.
+4. **No paid route:** Kled and commercial motorcycle dataset vendors are excluded from the current zero-cost intake queue. No paid sample, subscription, API, GPU, or procurement.
+
+### Acquisition and verification record
+
+For every batch, record: official source URL; exact version/release; access date; author/rightsholder; exact license text and version; file-level terms; commercial-training permission; research/benchmark permission; capture country and device/sensor/platform; privacy/consent review; selected filenames and byte sizes; SHA-256 per file; Quarantine locator; and gate decision. Preserve original files. A URL, preview, thumbnail, web search result, or repository README is not an acquired media file.
+
+**Operational truth at v1.4 creation:** no new media binaries have been confirmed in PUI89 Quarantine by this update; no new SHA-256 file manifest has been generated; no new training run has been performed. Report counts separately for discovered sources, metadata-only records, authorized batches, actual quarantined files, hashed files, T-approved datasets, R-approved datasets, B-approved datasets and completed runs.
+
+### Execution limitation and fallback
+
+The current connected GitHub interface supports text/repository operations, not arbitrary binary downloads from Dataverse, Zenodo, Hugging Face or Wikimedia into a restricted persistent Quarantine store. Do not place dataset binaries in GitHub. If an approved persistent storage/download connector becomes available, execute the small batches above immediately; otherwise retain these as screened source candidates and do not misreport intake as completed.
+
+### Pull-request safety
+
+All changes remain on the existing feature branch and in an open Draft PR. Do not merge, deploy, enable Actions, or modify the main branch without separate Founder approval.
