@@ -1,5 +1,10 @@
 # Coconut Harvest AI — Real-Image Validation Execution Gates
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Status:** execution plan; no new images, labels, model scores, or robot validation are claimed by this document.  
 **Policy:** zero-cost first, CPU-first, no-human-annotation for C01, automatic pseudo-labels, fail-closed, evidence before capability claims.
 
