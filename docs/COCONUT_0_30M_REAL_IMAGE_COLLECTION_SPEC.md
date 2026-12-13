@@ -1,5 +1,10 @@
 # Coconut 0–30 m Real-Image Collection Specification
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Status:** Proposed data-collection and evaluation specification; not a verified height capability, approved dataset, or physical harvesting specification.  
 **Scope:** Coconut Harvest AI only.  
 **Decision:** The target coconut-palm height range is **0–30 metres inclusive**. Palms verified to exceed 30 m are outside the core target set. Palms with unknown height must remain `height_unknown` until measured or supported by reliable metadata.
