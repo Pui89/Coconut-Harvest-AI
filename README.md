@@ -594,3 +594,14 @@ These are preliminary engineering envelopes, not released dimensions or load rat
 PUI89's engineering handover baseline for hardware partners, manufacturers and technical reviewers is documented in the [Coconut Harvest AI Hardware & Technical Readiness file](docs/HARDWARE-TECHNICAL-READINESS.md). It covers product scope, Observation / WorldState / ActionProposal / FailureReport interfaces, architecture handover, mass/power/thermal/sensor TBDs, evidence labels, safety boundaries, fault injection, OFF-01–OFF-15, regulatory planning, IP controls and partner checklist.
 
 **Maturity notice:** this is a documentation and test-planning baseline. It does not claim a built or integrated hardware prototype, completed physical tests, validation, certification or production readiness. All untested items remain NOT YET VERIFIED.
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+This project is governed by the PUI89 portfolio-wide rule covering **all six products × all 12 research topics = 72 workstreams**. No person or contractor may manually label images or video, draw bounding boxes or segmentation masks, classify frames, track objects by hand, or create per-sample annotation records.
+
+All preliminary labels and assessments must be generated automatically using task-appropriate pretrained models (after rights/origin/security screening), self-/weak-supervised learning, programmatic rules, confidence-gated pseudo-labeling, geometry, calibrated sensor measurements, simulation or synthetic data. Machine-generated labels must be traceable and must not be treated as independent ground truth. Use UNKNOWN/abstention when evidence is insufficient.
+
+Zero human labeling does not waive commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety or independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE rather than inventing metrics.
+
+**Status:** Founder-approved requirement. This README update does not claim that all automatic pipelines are implemented, trained, tested or validated.
