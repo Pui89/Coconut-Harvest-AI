@@ -594,3 +594,32 @@ These are preliminary engineering envelopes, not released dimensions or load rat
 PUI89's engineering handover baseline for hardware partners, manufacturers and technical reviewers is documented in the [Coconut Harvest AI Hardware & Technical Readiness file](docs/HARDWARE-TECHNICAL-READINESS.md). It covers product scope, Observation / WorldState / ActionProposal / FailureReport interfaces, architecture handover, mass/power/thermal/sensor TBDs, evidence labels, safety boundaries, fault injection, OFF-01–OFF-15, regulatory planning, IP controls and partner checklist.
 
 **Maturity notice:** this is a documentation and test-planning baseline. It does not claim a built or integrated hardware prototype, completed physical tests, validation, certification or production readiness. All untested items remain NOT YET VERIFIED.
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+This project is governed by the PUI89 portfolio-wide rule covering **all six products × all 12 research topics = 72 workstreams**. No person or contractor may manually label images or video, draw bounding boxes or segmentation masks, classify frames, track objects by hand, or create per-sample annotation records.
+
+All preliminary labels and assessments must be generated automatically using task-appropriate pretrained models (after rights/origin/security screening), self-/weak-supervised learning, programmatic rules, confidence-gated pseudo-labeling, geometry, calibrated sensor measurements, simulation or synthetic data. Machine-generated labels must be traceable and must not be treated as independent ground truth. Use UNKNOWN/abstention when evidence is insufficient.
+
+Zero human labeling does not waive commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety or independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE rather than inventing metrics.
+
+**Status:** Founder-approved requirement. This README update does not claim that all automatic pipelines are implemented, trained, tested or validated.
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+This project follows the PUI89 portfolio-wide rule covering **all six products × all 12 research topics = 72 workstreams**. No person or contractor may manually label images/video, draw boxes or masks, classify frames, track objects by hand, or create per-sample annotation records. AI and programmatic pipelines must generate preliminary labels automatically using appropriately screened models, self-/weak-supervision, rules, confidence-gated pseudo-labeling, geometry, calibrated sensors, simulation or synthetic data. Machine labels must be traceable and separate from independent ground truth. Use UNKNOWN/abstention when evidence is insufficient. Preserve commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety and independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE. This is an approved requirement, not proof of implementation, training, testing or validation.
+
+
+## PUI89 AI & Automation Philosophy
+
+**Make Work Easier. Reduce Human Labor. Improve Productivity and Safety.**
+
+This product is designed to automate repetitive, physically demanding and hazardous work where reliable automation is feasible. It should reduce manual workload, improve convenience and productivity, and support safer operations. Measure outcomes against a baseline: labor-hours, task time, error rate, safety events, uptime, energy and lifecycle cost.
+
+People remain in control of critical safety-sensitive decisions. The system must show uncertainty, abstain or stop safely when evidence is insufficient.
+
+**ZERO HUMAN LABELING:** no manual image/video annotation across PUI89's six products × 12 research topics. Machine-generated labels require provenance and are not independent ground truth. Preserve rights, privacy, security and independent-evaluation gates.
+
+This is a design requirement, not proof that all capabilities are implemented, trained, tested or validated.
