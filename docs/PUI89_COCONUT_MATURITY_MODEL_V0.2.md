@@ -1,5 +1,10 @@
 # PUI89 Coconut Intelligence — Appearance Model v0.2
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Status:** CPU-first experimental visual-appearance baseline. Not a validated maturity classifier, fruit detector, harvest-readiness system or safety controller.
 
 ## Canonical visual classes
