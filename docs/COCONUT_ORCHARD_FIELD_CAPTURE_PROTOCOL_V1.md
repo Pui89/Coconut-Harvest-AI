@@ -1,7 +1,7 @@
 # PUI89 Coconut Harvest AI — Orchard Field-Capture Protocol v1.0
 
 **Status:** PROPOSED protocol; not field-tested or approved by an agronomist.
-**Purpose:** collect original, traceable orchard imagery and expert-grounded observations for the four project-operational visual classes.
+**Purpose:** collect original, traceable orchard imagery for automatic appearance-feature analysis and temporal observation. C01 uses no human annotation or expert-assigned labels.
 **Constraints:** zero-cost; written landowner/participant permission; privacy by design; no China-origin/control equipment or services; no training until source, privacy, annotation and compute gates pass.
 
 ## 1. Scientific boundary
@@ -111,7 +111,7 @@ Deduplicate exact files using SHA-256 and near-duplicates using a documented per
 - `HOLD_RIGHTS`: commercial/ML permission unresolved.
 - `HOLD_ORIGIN`: equipment or source origin unresolved or prohibited.
 - `HOLD_PRIVACY`: privacy/consent review incomplete.
-- `HOLD_LABEL`: expert label or independent QA incomplete.
+- `HOLD_AUTO_LABEL`: automatic feature/pseudo-label rules or reproducibility checks incomplete.
 - `ACCEPTED_FOR_REVIEW`: metadata complete; not yet training-approved.
 - `APPROVED_FOR_TRAINING`: only after every separate gate is evidenced and approved.
 
@@ -119,7 +119,7 @@ No status in this document grants training approval. No field collection, downlo
 
 ## 11. Field session close-out
 
-Before leaving the site, verify permission scope, file count, original-file integrity, missing metadata, accidental personal data, backup status and reviewer follow-up. Record failures and exclusions honestly. Do not delete or overwrite source originals to make a session appear complete.
+Before leaving the site, verify permission scope, file count, original-file integrity, missing metadata, accidental personal data, backup status and automated metadata and integrity checks. Record failures and exclusions honestly. Do not delete or overwrite source originals to make a session appear complete.
 
 ## References
 
