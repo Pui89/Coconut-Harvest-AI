@@ -1,5 +1,10 @@
 # PUI89 Coconut Harvest AI — Orchard Field-Capture Protocol v1.0
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Status:** PROPOSED protocol; not field-tested or approved by an agronomist.
 **Purpose:** collect original, traceable orchard imagery for automatic appearance-feature analysis and temporal observation. C01 uses no human annotation or expert-assigned labels.
 **Constraints:** zero-cost; written landowner/participant permission; privacy by design; no China-origin/control equipment or services; no training until source, privacy, annotation and compute gates pass.
