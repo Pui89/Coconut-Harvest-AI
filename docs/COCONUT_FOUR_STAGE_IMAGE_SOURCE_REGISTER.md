@@ -15,7 +15,7 @@ The product currently uses these four classes:
 | C3 | `yellow` | Fruit with clearly yellow/yellowing husk appearance | Yellow may be a cultivar trait (including tender-coconut varieties), not a universal maturity stage. |
 | C4 | `brown` | Mature, dry or aging fruit with brown husk | Distinguish attached fruit from harvested/processed product when the task is canopy detection. |
 
-These are **PUI89 operational image labels**, not a claim that all coconut cultivars pass through four visually separable colour stages. A qualified coconut/agronomy reviewer must confirm the label policy for the intended cultivar and harvest use. Record biological stage and visible husk colour as separate fields where known. Use `uncertain` or `ignore` for ambiguous fruit; never force a label.
+These are **PUI89 operational image labels**, not a claim that all coconut cultivars pass through four visually separable colour stages. C01 does not ask a person or agronomist to assign or correct these image groups. A versioned automatic procedure groups observable appearance only; retain measured colour/texture/shape features and temporal evidence. Record biological stage only when independently present in source metadata; never infer it from the appearance group. Use UNKNOWN for ambiguous fruit; never force a label.
 
 ## 2. Research basis
 
@@ -32,13 +32,13 @@ The following are source-page candidates, not imported dataset records. The lice
 
 | Candidate | Source page / creator | Displayed licence | Possible use | Status |
 |---|---|---|---|---|
-| WMC-01 | [Coconut in Coconut Tree.jpg](https://commons.wikimedia.org/wiki/File:Coconut_in_Coconut_Tree.jpg) — Sarmi~Kili | CC BY-SA 4.0 | Attached green-looking fruit; canopy/occlusion and detection practice | Existing project candidate 0032; source metadata checked previously; original-byte hash and human labels still pending. |
-| WMC-02 | [Mature Coconut Palm with Coconuts](https://commons.wikimedia.org/wiki/File:Mature_Coconut_Palm_with_Coconuts_%28Cocos_nucifera%29.jpg) — Johnnybam | CC BY-SA 4.0 | Mature palm with fully grown coconuts; inspect individual fruit colour and visibility | New source candidate; maturity labels and visual suitability not independently reviewed. |
+| WMC-01 | [Coconut in Coconut Tree.jpg](https://commons.wikimedia.org/wiki/File:Coconut_in_Coconut_Tree.jpg) — Sarmi~Kili | CC BY-SA 4.0 | Attached green-looking fruit; canopy/occlusion and detection practice | Existing project candidate 0032; source metadata checked previously; original-byte hash and automatic appearance-feature extraction still pending. |
+| WMC-02 | [Mature Coconut Palm with Coconuts](https://commons.wikimedia.org/wiki/File:Mature_Coconut_Palm_with_Coconuts_%28Cocos_nucifera%29.jpg) — Johnnybam | CC BY-SA 4.0 | Mature palm with fully grown coconuts; inspect individual fruit colour and visibility | New source candidate; appearance-feature extraction and visual suitability not yet machine-checked. |
 | WMC-03 | [Coconut Yellow Gourigatram.jpg](https://commons.wikimedia.org/wiki/File:Coconut_Yellow_Gourigatram.jpg) — Giri1234 | Public domain as stated by uploader | Yellow-coloured cultivar / colour-variation reference | New source candidate; page describes a yellow variety mainly used as tender coconut. Do **not** label as biologically mature solely because it is yellow. |
 | WMC-04 | [Coconut Yellow.JPG](https://commons.wikimedia.org/wiki/File:Coconut_Yellow.JPG) — Iaminfo | CC BY-SA 3.0; GFDL also offered | Yellow-husk appearance and cultivar variation | New source candidate; biological maturity and orchard-attached context are not established by metadata. |
 | WMC-05 | [The fruit of coconut.jpg](https://commons.wikimedia.org/wiki/File:The_fruit_of_coconut.jpg) — Lotadegbemijowa | CC BY-SA 4.0 | Brown / ripened plucked fruit; close-up maturity appearance | New source candidate; plucked fruit is not a canopy-detection example. |
 
-**Important:** these five records do not mean that all four PUI89 classes are already represented by validated, labelled, orchard-attached images. In particular, a strong young-green versus mature-green image set still needs expert-confirmed fruit examples, ideally with known cultivar, age/harvest context, and images of attached fruits.
+**Important:** these five records do not mean that all four PUI89 classes are already represented by validated, labelled, orchard-attached images. In particular, the separation of the two green appearance groups must be demonstrated through reproducible measurable features; if the data do not support a stable distinction, merge/rename the visual clusters or return UNKNOWN rather than claiming biological maturity.
 
 ## 4. Required source-record fields
 
@@ -50,8 +50,8 @@ For each image actually acquired, record at minimum:
 - original dimensions, byte size, file format, SHA-256 of local original bytes;
 - cultivar, orchard/tree/session and capture context when known;
 - attached-to-palm / harvested / close-up / market / other domain label;
-- provisional maturity class, visible husk colour, reviewer and evidence/rationale;
-- annotation version, independent QA outcome, inclusion/exclusion reason;
+- automatically derived appearance group (if any), visible husk colour/features, algorithm version and evidence/rationale;
+- pseudo-label rule/version, reproducibility/consistency outcome, inclusion/exclusion reason;
 - split group (orchard/tree/session), never a random frame-only split.
 
 Do not put image files into the public repository by default. Keep originals in the local data workspace and commit only non-sensitive metadata or documentation that is safe to publish. Preserve the source bytes unchanged for hashing.
