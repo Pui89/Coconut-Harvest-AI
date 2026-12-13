@@ -605,3 +605,8 @@ All preliminary labels and assessments must be generated automatically using tas
 Zero human labeling does not waive commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety or independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE rather than inventing metrics.
 
 **Status:** Founder-approved requirement. This README update does not claim that all automatic pipelines are implemented, trained, tested or validated.
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+This project follows the PUI89 portfolio-wide rule covering **all six products × all 12 research topics = 72 workstreams**. No person or contractor may manually label images/video, draw boxes or masks, classify frames, track objects by hand, or create per-sample annotation records. AI and programmatic pipelines must generate preliminary labels automatically using appropriately screened models, self-/weak-supervision, rules, confidence-gated pseudo-labeling, geometry, calibrated sensors, simulation or synthetic data. Machine labels must be traceable and separate from independent ground truth. Use UNKNOWN/abstention when evidence is insufficient. Preserve commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety and independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE. This is an approved requirement, not proof of implementation, training, testing or validation.
