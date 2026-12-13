@@ -1,7 +1,7 @@
 # Coconut Harvest AI — Real-Image Validation Execution Gates
 
 **Status:** execution plan; no new images, labels, model scores, or robot validation are claimed by this document.  
-**Policy:** zero-cost first, CPU-first, human-reviewed, fail-closed, evidence before capability claims.
+**Policy:** zero-cost first, CPU-first, no-human-annotation for C01, automatic pseudo-labels, fail-closed, evidence before capability claims.
 
 This plan makes real-image validation the project's primary development objective. It uses the existing rights ledger, candidate-review ledger, annotation tools, promotion gate, split audit, evaluator, and simulation/mission interfaces. It does not replace those tools or silently approve existing records.
 
@@ -11,7 +11,7 @@ The repository's 29 October 2026 readiness snapshot records 34 candidate records
 
 Therefore:
 - Do not train or publish coconut-detection accuracy from the current candidate batch.
-- Do not treat geometry validation, source-page inspection, or automated smoke tests as human annotation QA.
+- Do not treat geometry validation, source-page inspection, or pseudo-label generation as independent ground truth. Evaluate pseudo-label stability and temporal consistency separately.
 - Do not infer the user's local source-image file is available to GitHub or this workflow.
 - Keep all current approval flags unchanged until the actual evidence exists.
 
@@ -29,17 +29,17 @@ A source page that displays a licence is not proof that a local copy is byte-ide
 
 **Gate 1 exit:** rights and provenance fields are complete and independently checked for each image; unresolved rights means the image stays excluded.
 
-## Gate 2 — Human annotation QA
+## Gate 2 — Automatic appearance-feature and pseudo-label QA
 
-Use the offline annotator and preserve every prior annotation version. A label represents one individually distinguishable coconut fruit, not an entire bunch, leaf, stem, or cluster.
+Use automatic image processing to extract measurable appearance features and, where supported, identify fruit instances. Preserve every algorithm/configuration version. A machine-generated label is a pseudo-label, not independent ground truth. No human annotation or manual correction is used for C01.
 
-Proposed four-class taxonomy (operational definitions must be confirmed against the project's intended harvest policy by a qualified human reviewer before labels are approved):
+Proposed four-group appearance taxonomy (appearance groups only; no biological maturity or harvest-readiness claim):
 1. `young` — visibly immature, predominantly green fruit;
 2. `mature_green` — developed fruit with predominantly green external appearance;
 3. `yellow` — fruit with a clearly yellow/yellowing maturity appearance;
 4. `brown_aging` — brown, drying, or aging fruit.
 
-Use `uncertain` / `ignore` for ambiguous, heavily occluded, blurred, or insufficiently visible fruit. These are review states, not a fifth maturity class. Do not force uncertain fruit into one of the four classes. If mixed-stage bunches occur, annotate individual fruits where separable and record bunch-level context separately.
+Use UNKNOWN for ambiguous, heavily occluded, blurred, poorly lit or insufficiently visible fruit. UNKNOWN is an abstention state, not a fifth class. Do not force uncertain observations into one of the four appearance groups. If mixed-stage bunches occur, annotate individual fruits where separable and record bunch-level context separately.
 
 Annotation rules:
 - draw a tight box around the visible extent of each individually identifiable fruit;
