@@ -1,5 +1,10 @@
 # Coconut Harvest AI — Product Definition and Evidence Boundaries
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Product:** PUI89 Coconut Harvest AI  
 **Version:** 1.0  
 **Date:** 2026-12-10  
@@ -9,7 +14,7 @@
 
 Coconut Harvest AI is structured in two tracks:
 
-1. **Current product track — local-first agricultural computer vision and decision support.** Review locally supplied images, preserve provenance, assess visible coconut appearance, handle uncertainty, and prepare human-reviewed harvest-planning records.
+1. **Current product track — local-first agricultural computer vision and decision support.** Review locally supplied images, preserve provenance, assess visible coconut appearance, handle uncertainty, and prepare traceable appearance-based harvest-planning records with automatic abstention.
 2. **Longer-term engineering track — ground-based harvesting robot.** Research a mobile vehicle with a high-reach articulated boom and controlled bunch handling. This is a concept and simulation/evaluation track, not a built or field-validated machine.
 
 The software track is the first priority. The physical harvesting concept must not be used to imply current harvesting capability.
@@ -73,7 +78,7 @@ The software uses four visible appearance labels:
 3. `yellow` — Yellow
 4. `brown_aging` — Brown
 
-Visible colour is an observation. It is not, by itself, proof of biological maturity, internal quality, or harvest suitability. The taxonomy requires qualified agricultural review and evidence from appropriate samples.
+Visible colour is an observation. It is not, by itself, proof of biological maturity, internal quality, or harvest suitability. C01 uses these as appearance groups only. No human assigns or corrects labels. Automatic rules/features must be reproducible; UNKNOWN is used when visible evidence cannot separate groups reliably.
 
 The operator interface specifies five commands:
 
@@ -85,15 +90,15 @@ The operator interface specifies five commands:
 | `MIX` | Operator-defined subset of the four classes |
 | `ALL` | All four classes |
 
-`MIX` is not equivalent to `ALL`. Uncertain, occluded, low-quality, or otherwise ambiguous cases must be withheld from automatic selection and sent for human review. These commands specify decision-support behaviour; they do not authorize actuation.
+`MIX` is not equivalent to `ALL`. Uncertain, occluded, low-quality, or otherwise ambiguous cases must be withheld from automatic selection and assigned UNKNOWN and withheld from automatic selection. These commands specify decision-support behaviour; they do not authorize actuation.
 
 ## 5. Local-first AI and software architecture
 
-The software architecture prioritizes local image review, CPU-oriented evaluation, human-in-the-loop approval, reproducibility, and data governance.
+The software architecture prioritizes local image review, CPU-oriented evaluation, automated appearance analysis with explicit uncertainty/abstention, reproducibility, and data governance.
 
 Existing repository scaffolding includes:
 
-- Local image-review and annotation utilities.
+- Local image ingestion, feature extraction and automatic pseudo-label utilities (human annotation is excluded from C01).
 - Dataset provenance, rights, manifest, quality, and leakage-validation tools.
 - Maturity assessment and evaluation scripts.
 - Optional vision/model adapter integration points, including DINOv2 and Anomalib; their presence as optional adapters is not evidence that weights are installed, approved, trained, or benchmarked.

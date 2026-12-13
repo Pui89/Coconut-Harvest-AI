@@ -1,5 +1,10 @@
 # PUI89 Coconut Harvest AI — Open-Source Image Dataset Source Audit v1.0
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Audit date:** 2026-11-23  
 **Status:** SOURCE DISCOVERY COMPLETE — IMAGE-BY-IMAGE RIGHTS, ARCHIVE INTEGRITY AND CLASS MAPPING NOT YET VERIFIED  
 **Repository:** `Pui89/Coconut-Harvest-AI`  
@@ -26,7 +31,7 @@ The product README describes four visible assessment classes:
 3. Yellow
 4. Brown
 
-These are visual appearance labels. They must not be treated as proven biological maturity, internal quality or harvest suitability without an agronomic definition and human-reviewed labels.
+These are appearance groups only. They must not be treated as proven biological maturity, internal quality or harvest suitability. Under the Founder-approved C01 scope, no human annotation or expert class assignment is used; automatic pseudo-labels are not independent ground truth.
 
 The existing dataset quality-gate documentation uses internal identifiers `young`, `developing_green`, `mature_green`, and `brown_aging`. These identifiers are not a self-evident one-to-one mapping to the four display names above, particularly for Yellow. **Resolve and version one canonical class dictionary before building the production manifest.** Do not silently relabel source categories.
 
@@ -124,7 +129,7 @@ Do not upload third-party image binaries into this repository during source disc
 2. **Archive inventory:** inspect filenames, file types, dimensions, counts, corrupt files, nested archives, annotation files and licence/attribution documents. Record observed counts; never copy the advertised count as an observed count.
 3. **Image inspection:** visually inspect representative samples for real coconut fruit, on-tree versus off-tree context, tall palm/crown visibility, viewpoint, lighting, occlusion, image quality and non-coconut content.
 4. **Duplicate and leakage audit:** compute SHA-256 and perceptual duplicate groups; compare overlapping Roboflow collections. Preserve orchard/tree/capture-session group identity where the source provides it. Do not invent missing group IDs.
-5. **Class adjudication:** preserve original labels and create a separately versioned mapping only after two independent human reviewers and a documented adjudication rule. Ambiguous cases remain uncertain/review-required.
+5. **Automatic appearance grouping:** preserve original source labels as metadata only; do not manually map them to PUI89 groups. Extract measurable appearance features and apply a documented, versioned automatic rule/grouping method. Ambiguous or unsupported cases remain UNKNOWN. Treat generated labels as pseudo-labels, not ground truth.
 6. **Dataset gate:** populate the repository's metadata gate only with truthful records. The existing validator checks declared metadata and group isolation; it does not verify image pixels, copyright, consent or label truth.
 7. **Training gate:** only rights-cleared, human-adjudicated, leakage-safe records may enter training/validation/test. Record the exact source version, manifest revision, code commit and evaluation environment.
 
@@ -139,9 +144,10 @@ Do not upload third-party image binaries into this repository during source disc
 | Archive file inventory | NOT STARTED |
 | Image pixels inspected | NOT STARTED |
 | Cross-source duplicate audit | NOT STARTED |
-| Four-class mapping approved | NOT STARTED |
+| Four-group automatic appearance mapping validated | NOT STARTED |
 | Image-level rights/permission approval | NOT STARTED |
-| Human annotation/adjudication | NOT STARTED |
+| Human annotation/adjudication | NOT USED — excluded by C01 scope |
+| Automatic appearance feature extraction / pseudo-labeling | NOT STARTED |
 | Training approval | BLOCKED |
 
 **No images have been downloaded or copied into this repository by this audit. No software has been installed. No paid API, subscription, cloud GPU or metered service has been used. No training or model evaluation has been performed.**

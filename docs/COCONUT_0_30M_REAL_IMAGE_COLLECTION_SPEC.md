@@ -1,5 +1,10 @@
 # Coconut 0–30 m Real-Image Collection Specification
 
+
+**C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
+**ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
+**Scope:** appearance-only classification from measurable visual features and temporal observations; no human annotation or expert-assigned labels. Machine-generated labels are pseudo-labels, not independent ground truth. `UNKNOWN` is used when evidence is insufficient. No claim of biological maturity, internal quality or harvest readiness.
+
 **Status:** Proposed data-collection and evaluation specification; not a verified height capability, approved dataset, or physical harvesting specification.  
 **Scope:** Coconut Harvest AI only.  
 **Decision:** The target coconut-palm height range is **0–30 metres inclusive**. Palms verified to exceed 30 m are outside the core target set. Palms with unknown height must remain `height_unknown` until measured or supported by reliable metadata.
@@ -40,7 +45,7 @@ Keep linked but separate annotation levels:
 - `bunch_id`: attached bunch, position and attachment visibility.
 - `fruit_id`: individual fruit instance and visible appearance.
 
-Keep the four PUI89 operational appearance labels—`young_green`, `mature_green`, `yellow`, `brown`—separate from biological maturity, cultivar, harvest suitability and visible husk colour. Do not infer maturity from colour alone. Use `uncertain` / `ignore` where evidence is insufficient and require qualified human review for biological-stage labels.
+Keep the four PUI89 appearance groups—`young_green`, `mature_green`, `yellow`, `brown`—separate from biological maturity, cultivar, harvest suitability and visible husk colour. C01 uses automatic visual features and temporal evidence only; no human annotation or expert class assignment. Do not infer biological maturity from appearance. Use UNKNOWN where evidence is insufficient.
 
 ## 4. Minimum source and height metadata
 
@@ -56,7 +61,7 @@ For every candidate, record:
 - camera/device and capture height when known;
 - cultivar and harvest context when known;
 - attached-to-palm / harvested / market / close-up context;
-- annotation version, human reviewer, QA status and exclusion reason;
+- automatic feature/pseudo-label algorithm version, reproducibility status and exclusion reason;
 - split group to prevent related images from the same tree/orchard/session leaking across train, validation and test.
 
 Use explicit null/unknown values rather than inventing missing metadata.

@@ -3,7 +3,11 @@
 [English](README.md) · [ภาษาไทย](README.th.md)
 
 
-**Local-first coconut maturity assessment and human-reviewed harvest decision support.**
+**Local-first automatic coconut appearance-stage classification and harvest-planning support.**
+
+**C01 research title:** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.
+
+**Approved scope:** appearance-only classification from measurable visual features and temporal observations. No human image annotation, expert-assigned labels or manual label correction. Machine-generated labels are pseudo-labels, not independent ground truth; uncertain cases return `UNKNOWN`. No claim of biological maturity, internal quality or harvest readiness.
 
 [English project page](https://pui89.github.io/coconut.html) · [ภาษาไทย](https://pui89.github.io/coconut-th.html) · [PUI89 portfolio](https://pui89.github.io/)
 
@@ -57,8 +61,8 @@ Coconut Harvest AI is an agricultural computer-vision project that helps orchard
 
 - Review locally supplied orchard images and check image quality and source provenance.
 - Use four visible assessment classes: **young green, mature green, yellow and brown**.
-- Keep colour observations separate from biological maturity and harvest suitability; these require an appropriate human-reviewed definition.
-- Record uncertain or obscured cases for human review instead of forcing a prediction.
+- Keep appearance observations separate from biological maturity and harvest suitability. C01 does not establish either biological property.
+- Record uncertain or obscured cases as `UNKNOWN`; do not force a class or route cases to human annotation for C01.
 - Prepare traceable assessment records for harvest planning.
 
 ## Operator harvest control — five commands
@@ -88,7 +92,7 @@ The local operator panel has exactly five selection commands for the four visual
 
 **Implemented — software and evaluation-preparation foundation.** This label refers to software work only; it does not mean a physical harvesting system is implemented.
 
-**Next evidence gate:** complete image-rights and provenance review, human annotation and QA, leakage-safe dataset splitting, then run a reproducible CPU evaluation. Report per-class precision, recall, F1, confusion counts, sample sizes, failure cases and measured runtime/RAM only after the evaluation has actually run.
+**Next evidence gate:** complete image-rights and provenance review, automatic pseudo-label consistency and reproducibility checks, leakage-safe dataset splitting, then run a reproducible CPU evaluation. Report per-class precision, recall, F1, confusion counts, sample sizes, failure cases and measured runtime/RAM only after the evaluation has actually run.
 
 
 ## What we are building now — 25 November 2026
@@ -142,7 +146,7 @@ The four proposed visual classes are:
 - Capture real images of complete, naturally mixed-maturity bunches before and after cutting, where safely and lawfully available.
 - Detect or segment individual coconuts within the same bunch, preserve a shared bunch identifier, and assign a per-fruit class, confidence/uncertainty and review status.
 - Produce per-bunch counts for all four classes, including zero counts where a class is absent. Mark occluded, overlapping, damaged or ambiguous fruit for human review.
-- Evaluate candidate open-source models on the same rights-cleared, human-annotated real-image dataset. Compare per-class precision, recall and F1, confusion matrix, instance-count accuracy, missed/duplicate detections, uncertainty handling, inference time and peak RAM. Use leakage-safe train/validation/test splits and report sample sizes and failure cases.
+- Evaluate candidate open-source models on the same rights-cleared, real-image dataset with reproducible machine-generated appearance pseudo-labels. Compare per-class precision, recall and F1, confusion matrix, instance-count accuracy, missed/duplicate detections, uncertainty handling, inference time and peak RAM. Use leakage-safe train/validation/test splits and report sample sizes and failure cases.
 - Treat a **single cut at the bunch attachment** as a future mechanical design requirement. The bunch must be securely supported/captured and its fall path controlled before any cutting trial. Cutting must remain operator-supervised with guarded tooling, emergency stop and a safe state; AI classification alone must never trigger a cut.
 
 **Variable geometry requirement:** investigate different bunch sizes, shapes, fruit sizes, orientations, stem/peduncle geometry, camera viewpoints, lighting and levels of occlusion. The phrase “all dimensions” is a design objective to test across a defined operating envelope—not a claim that one cutter or model can already handle every possible dimension.
