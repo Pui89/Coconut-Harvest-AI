@@ -13,7 +13,7 @@
 
 **Product architecture:** local-first agricultural computer vision and human-reviewed decision support first; a ground-based high-reach harvester remains a longer-term engineering concept. See the [Product Definition and Evidence Boundaries](docs/COCONUT_HARVEST_AI_PRODUCT_DEFINITION_V1.0.md) for the stowed envelope, six height strata, four visual classes, five operator commands, software/simulation scope, and evidence gates.
 
-![Coconut Harvest AI conceptual harvesting robot](docs/images/coconut-harvest-realistic-all-stage-concept.svg)
+![Coconut Harvest AI conceptual harvesting robot](https://pui89.github.io/images/coconut-harvest-realistic-all-stage-concept.svg)
 
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 
@@ -490,7 +490,7 @@ The four project-operational visual labels are **young_green, mature_green, yell
 - [Validation matrix](docs/VALIDATION_MATRIX.md)
 - [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
 
-- [Coconut Harvest AI overview visual](docs/images/coconut-harvest-ai-overview.svg)
+- [Coconut Harvest AI overview visual](https://pui89.github.io/images/coconut-harvest-ai-overview.svg)
 
 ## PUI89 Product Excellence Standard
 
