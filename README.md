@@ -594,3 +594,8 @@ These are preliminary engineering envelopes, not released dimensions or load rat
 PUI89's engineering handover baseline for hardware partners, manufacturers and technical reviewers is documented in the [Coconut Harvest AI Hardware & Technical Readiness file](docs/HARDWARE-TECHNICAL-READINESS.md). It covers product scope, Observation / WorldState / ActionProposal / FailureReport interfaces, architecture handover, mass/power/thermal/sensor TBDs, evidence labels, safety boundaries, fault injection, OFF-01–OFF-15, regulatory planning, IP controls and partner checklist.
 
 **Maturity notice:** this is a documentation and test-planning baseline. It does not claim a built or integrated hardware prototype, completed physical tests, validation, certification or production readiness. All untested items remain NOT YET VERIFIED.
+
+
+## Natural Rubber × AI & Robotics Integration
+
+- [Natural Rubber Integration — Coconut Harvest AI](docs/materials/PUI89_NATURAL_RUBBER_INTEGRATION_COCONUT_20261219.md) — proposed material applications, existing research-topic mapping, physical/AI interfaces, test metrics, evidence gates and validation boundaries. **DOCUMENTED / PROPOSED; no material tests or product validation are claimed.**
