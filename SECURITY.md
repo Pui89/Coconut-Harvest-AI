@@ -27,3 +27,7 @@ Prefer local/offline checks. Do not introduce paid services, GitHub Actions usag
 
 ## References
 NISTIR 8259A; NIST SP 800-193; NIST SP 800-218; CISA Secure by Design; OWASP ASVS/IoT Security Guidance. This policy is not evidence of implementation, testing, certification or production deployment.
+
+## Post-Patch Compromise Assessment
+
+[Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) is the required recovery companion: patching must be followed by privileged-identity review, persistence hunting, secret exposure assessment, downstream review, integrity restoration and evidence-based closure. A patch alone is not proof of recovery.
