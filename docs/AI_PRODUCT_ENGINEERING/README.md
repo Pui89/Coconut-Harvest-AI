@@ -7,7 +7,7 @@ Purpose: provide a traceable workflow from product concept image to engineering-
 Sequence: Generate → Selectively Edit → Inspect → Reconstruct in CAD → Validate → Approve.
 
 ## Baseline
-The repository README links to a published concept illustration at https://pui89.github.io/images/coconut-harvest-realistic-all-stage-concept.svg. It is a concept reference, not proof of a built or validated machine. The image asset is not currently confirmed as a file in this repository; obtain a founder-provided copy or verify its source path before editing.
+The repository baseline is confirmed at `docs/images/coconut-harvest-realistic-all-stage-concept.svg` (1600 × 900 SVG). The published reference is https://pui89.github.io/images/coconut-harvest-realistic-all-stage-concept.svg. The baseline is a concept illustration, not proof of a built or validated machine. Preserve it unchanged; create a separate output for every experiment.
 
 ## Design boundaries
 - Ground-based articulated boom; tree climbing is out of scope.
