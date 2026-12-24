@@ -19,6 +19,8 @@ Software-first coconut maturity assessment and human-reviewed harvest decision s
 
 **Sizing rationale:** fit orchard access and 5–7 m tree spacing where possible, traverse grass and soft/wet soil, and maintain a low centre of gravity with battery/powertrain low in the chassis. The machine must not climb trees. Track geometry, stabiliser spread and boom reach must be co-designed; never trade stability for nominal reach.
 
+**Concept visual reference:** [Interactive Coconut Harvest AI rubber-crawler 3D preview](https://pui89.github.io/coconut-3d.html). Use it to communicate the proposed twin-track layout, low chassis, stabilisers and boom arrangement only; do not use it as a manufacturing drawing, dimensional authority or verification record.
+
 
 All released drawings shall use SI units (mm, kg, N, N·m, °C) and identify datums, tolerances, revision, material, finish, drawing scale and inspection method. Dimension values must be derived from approved requirements, CAD, human-factors data, structural analysis and verification—not copied from concept images.
 
