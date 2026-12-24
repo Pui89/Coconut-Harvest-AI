@@ -119,3 +119,10 @@ Use four distinct labels: **Proposed**, **Specified**, **Tested**, and **Verifie
 ## Mandatory manufacturing handoff control
 
 This brief must be used together with the [PUI89 Global Manufacturing Handoff System v1.0](PUI89_GLOBAL_MANUFACTURING_HANDOFF_SYSTEM_V1.0.md). That system defines the mandatory part/BOM fields, material and process definitions, interface controls, work instructions, inspection and acceptance records, stop-work/TQ/NCR rules, substitution approval, traceability, factory qualification and release authority. If a required value or acceptance criterion is missing, mark it **TBD / NOT RELEASED**; do not guess or procure/build against an assumption.
+
+
+## 13. Tracked chassis package — additional transfer controls
+
+Use [Tracked Chassis Engineering Package v0.2](COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md) as the product-specific engineering input for crawler running gear, independent drive/braking, chassis and powertrain packaging, outrigger reactions, boom load chart/stability and BOM control. The companion OpenSCAD file is an editable concept envelope only; it is not a released CAD master or fabrication authority.
+
+The factory BOM shall not be released until exact track construction/pitch, sprocket and roller models, drive motor/reducer/brake, bearings/seals, chassis materials/processes, battery/BMS, outrigger actuators/pads, boom sections/actuators and sensor/control interfaces are selected and approved. Every item requires an exact manufacturer/model/revision, datasheet, critical ratings, origin/provenance, interface, inspection method, acceptance criteria and approved alternatives. Unknown values remain TBD / NOT RELEASED.
