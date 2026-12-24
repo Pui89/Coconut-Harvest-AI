@@ -78,4 +78,6 @@ Record hardware revision, loaded mass, track dimensions, soil moisture/condition
 - Amphibious operation: **HOLD / NOT SPECIFIED**
 - Physical prototype, soil tests, stability tests and field operation: **NOT YET VERIFIED**
 
+**Related visual:** [Interactive rubber-crawler 3D concept preview](https://pui89.github.io/coconut-3d.html). The geometry is illustrative and must not be used to infer dimensions, ground pressure, stability margin, ditch-crossing ability or operating limits.
+
 This document is an engineering concept specification, not a released manufacturing drawing, safety certification or evidence of a working robot.
