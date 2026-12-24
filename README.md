@@ -159,6 +159,8 @@ The four proposed visual classes are:
 
 ## Product documentation
 
+- [Tracked 3D concept reference](docs/COCONUT_HARVEST_AI_TRACKED_3D_CONCEPT_V0.1.md) — interactive visual reference and engineering evidence boundaries.
+
 - [Labour-reduction market and engineering requirements](docs/COCONUT_LABOUR_REDUCTION_MARKET_REQUIREMENTS.md) — target customers, market-validation priorities, engineering requirements, KPIs and development gates.
 - [G0 Thailand field evidence register](docs/COCONUT_G0_EVIDENCE_REGISTER.md) — blank, traceable record for site visits, interviews, operational baselines, KPIs and evidence review.
 
