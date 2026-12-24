@@ -32,7 +32,7 @@ For every final material, the controlled manufacturing package must specify the 
 
 ## 4. Component architecture — no parts selected
 
-Future platform may require chassis, wheel/track modules, guarded harvesting tool, articulated arm or lift mechanism, camera/RGB-D sensor mounts, optional depth/lighting, edge computer, MCU motor controllers, encoders, battery+BMS, DC/DC, emergency stop, guarded wiring and operator controls. No motor, battery, actuator, tool or supplier is selected.
+Future platform requires a ground-based chassis with twin rubber crawler assemblies, guarded harvesting tool, articulated arm or lift mechanism, camera/RGB-D sensor mounts, optional depth/lighting, edge computer, MCU motor controllers, encoders, battery+BMS, DC/DC, emergency stop, guarded wiring and operator controls. No motor, battery, actuator, tool or supplier is selected.
 
 For each selected component, the BOM must include: PUI89 part number; description; function; quantity; approved manufacturer and exact model; revision; critical ratings; interface/connector; operating and storage limits; country of manufacture; origin evidence; licence/provenance where relevant; approved alternatives; lifecycle status; inspection criteria; and verification record. Do not substitute a component based on name or appearance alone.
 
