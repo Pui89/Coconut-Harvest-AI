@@ -31,7 +31,9 @@
 
 ## 3D Product Render — Required View
 
-**Status: PENDING — no approved 3D render asset is committed yet.**
+**Interactive 3D concept preview:** [Open the rubber-crawler 3D model](https://pui89.github.io/coconut-3d.html). The preview shows twin rubber crawler tracks, low chassis, outriggers and a proposed boom; it is illustrative geometry, not manufacturing CAD.
+
+**Static product-render set: PENDING — no approved three-view render asset is committed yet.**
 
 Create a product-specific render showing a ground-based, high-reach harvesting platform with an articulated crane/robotic arm and appropriate harvesting end-effector. The architecture must **not** climb the coconut tree. Show a realistic orchard context with natural grass and practical tree spacing. Do not depict an operational capability as proven.
 
@@ -157,6 +159,8 @@ The four proposed visual classes are:
 
 ## Product documentation
 
+- [Tracked 3D concept reference](docs/COCONUT_HARVEST_AI_TRACKED_3D_CONCEPT_V0.1.md) — interactive visual reference and engineering evidence boundaries.
+
 - [Labour-reduction market and engineering requirements](docs/COCONUT_LABOUR_REDUCTION_MARKET_REQUIREMENTS.md) — target customers, market-validation priorities, engineering requirements, KPIs and development gates.
 - [G0 Thailand field evidence register](docs/COCONUT_G0_EVIDENCE_REGISTER.md) — blank, traceable record for site visits, interviews, operational baselines, KPIs and evidence review.
 
@@ -189,9 +193,9 @@ All nine shared capability families and their definitions, evaluation requiremen
 - **Current values:** robot dimensions, mass, payload, tool reach and fruit-handling capacity: **TBD**; no physical robot is established.
 
 ### 2. Mobility capacity
-- Define orchard ground conditions, slope, soil bearing, wheel/track choice, turning envelope, ground clearance and access around palm trees.
+- Define orchard ground conditions, slope, soil bearing, rubber-crawler geometry and track selection, turning envelope, ground clearance and access around palm trees.
 - Treat tree climbing, aerial access and operation on unstable ground as out of scope unless separately engineered and validated.
-- **Current values:** speed, slope, clearance, terrain envelope and endurance: **TBD**.
+- **Selected concept architecture:** twin independently driven rubber crawler tracks, low-mounted powertrain and deployable outriggers (PROPOSED). **Current values:** speed, gradeability, track width/contact length, ground pressure, clearance, terrain envelope and endurance remain **TBD** pending calculations and tests.
 
 ### 3. Perception capacity
 - Assess image quality, lighting, shadows, wind-driven motion, occlusion and camera viewpoint.
@@ -610,3 +614,13 @@ PUI89's engineering handover baseline for hardware partners, manufacturers and t
 ## Post-Patch Compromise Recovery
 
 [Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
+
+
+## Tracked chassis engineering package — coordinated concept
+
+The crawler concept now has an editable parametric OpenSCAD source and a coordinated engineering package covering track rollers/sprockets, independent drive and tensioning, chassis and low-mounted powertrain, outrigger reactions, boom/stability envelope, BOM and factory-transfer records. All remain concept-stage pending calculations and verification:
+
+- [Tracked Chassis Engineering Package](docs/COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md)
+- [Parametric OpenSCAD concept source](cad/concept/coconut_harvest_ai_tracked_chassis_concept_v0_1.scad)
+
+**Status:** concept geometry implemented; calculations, selected components, approved BOM, physical prototype and field validation are NOT YET VERIFIED. Do not manufacture from this source.

@@ -78,4 +78,13 @@ Record hardware revision, loaded mass, track dimensions, soil moisture/condition
 - Amphibious operation: **HOLD / NOT SPECIFIED**
 - Physical prototype, soil tests, stability tests and field operation: **NOT YET VERIFIED**
 
+**Related visual:** [Interactive rubber-crawler 3D concept preview](https://pui89.github.io/coconut-3d.html). The geometry is illustrative and must not be used to infer dimensions, ground pressure, stability margin, ditch-crossing ability or operating limits.
+
 This document is an engineering concept specification, not a released manufacturing drawing, safety certification or evidence of a working robot.
+
+
+## 10. Coordinated subsystem engineering package (revision 0.2)
+
+The six workstreams are controlled in [Tracked Chassis Engineering Package v0.2](COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md): (1) continuous track belt, drive sprocket, idler and road/return rollers; (2) independent left/right drive, steering, brakes and supplier-defined tensioning; (3) chassis structure and low-mounted battery/powertrain packaging; (4) outrigger reactions, pad bearing pressure and deployment interlocks; (5) configuration-specific boom load chart and stability envelope; and (6) traceable BOM, CAD/drawing and factory-transfer controls.
+
+The editable [OpenSCAD concept source](../cad/concept/coconut_harvest_ai_tracked_chassis_concept_v0_1.scad) communicates packaging only. Its parameters are illustrative and must not be treated as approved dimensions or load-bearing geometry. Track torque, ground pressure, CG, support reactions, structural strength, boom payload/reach and all operating limits remain TBD until measured inputs, qualified calculations and controlled tests exist.

@@ -23,6 +23,14 @@ The software track is the first priority. The physical harvesting concept must n
 
 Tree climbing is explicitly excluded. The proposed platform is a ground-based mobile vehicle with a high-reach articulated boom.
 
+### Selected mobile-base concept — twin rubber crawler tracks
+
+The proposed mobility architecture is **two independently driven rubber crawler assemblies**, with replaceable agricultural tread, guarded rollers and serviceable tensioning. The battery and primary powertrain are mounted as low as practical. A raised/rounded front track profile is proposed for approach geometry. Deployable outriggers with support-load confirmation are required before high-reach boom operation. Track width, contact length, pitch, tread compound, tension, drawbar pull, turning scrub and ground pressure remain open engineering variables to be calculated from loaded mass, measured soil bearing capacity, slope and orchard access.
+
+The preliminary study envelope is 250–350 mm contact width per track and 350–500 mm ground clearance; neither is a released dimension or verified capability. Higher clearance may raise the centre of gravity. Ditch crossing requires separately measured geometry and approved tests; track length alone does not establish bridging capability. Amphibious operation remains **HOLD** and is not specified.
+
+Interactive concept preview: [Coconut Harvest AI rubber-crawler 3D model](https://pui89.github.io/coconut-3d.html). The model is illustrative only and does not validate stability, traction, reach, load capacity or safety.
+
 ### Preliminary stowed envelope
 
 | Dimension | Preliminary target |

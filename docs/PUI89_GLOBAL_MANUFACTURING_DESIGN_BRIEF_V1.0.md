@@ -19,6 +19,8 @@ Software-first coconut maturity assessment and human-reviewed harvest decision s
 
 **Sizing rationale:** fit orchard access and 5–7 m tree spacing where possible, traverse grass and soft/wet soil, and maintain a low centre of gravity with battery/powertrain low in the chassis. The machine must not climb trees. Track geometry, stabiliser spread and boom reach must be co-designed; never trade stability for nominal reach.
 
+**Concept visual reference:** [Interactive Coconut Harvest AI rubber-crawler 3D preview](https://pui89.github.io/coconut-3d.html). Use it to communicate the proposed twin-track layout, low chassis, stabilisers and boom arrangement only; do not use it as a manufacturing drawing, dimensional authority or verification record.
+
 
 All released drawings shall use SI units (mm, kg, N, N·m, °C) and identify datums, tolerances, revision, material, finish, drawing scale and inspection method. Dimension values must be derived from approved requirements, CAD, human-factors data, structural analysis and verification—not copied from concept images.
 
@@ -30,7 +32,7 @@ For every final material, the controlled manufacturing package must specify the 
 
 ## 4. Component architecture — no parts selected
 
-Future platform may require chassis, wheel/track modules, guarded harvesting tool, articulated arm or lift mechanism, camera/RGB-D sensor mounts, optional depth/lighting, edge computer, MCU motor controllers, encoders, battery+BMS, DC/DC, emergency stop, guarded wiring and operator controls. No motor, battery, actuator, tool or supplier is selected.
+Future platform requires a ground-based chassis with twin rubber crawler assemblies, guarded harvesting tool, articulated arm or lift mechanism, camera/RGB-D sensor mounts, optional depth/lighting, edge computer, MCU motor controllers, encoders, battery+BMS, DC/DC, emergency stop, guarded wiring and operator controls. No motor, battery, actuator, tool or supplier is selected.
 
 For each selected component, the BOM must include: PUI89 part number; description; function; quantity; approved manufacturer and exact model; revision; critical ratings; interface/connector; operating and storage limits; country of manufacture; origin evidence; licence/provenance where relevant; approved alternatives; lifecycle status; inspection criteria; and verification record. Do not substitute a component based on name or appearance alone.
 
@@ -117,3 +119,10 @@ Use four distinct labels: **Proposed**, **Specified**, **Tested**, and **Verifie
 ## Mandatory manufacturing handoff control
 
 This brief must be used together with the [PUI89 Global Manufacturing Handoff System v1.0](PUI89_GLOBAL_MANUFACTURING_HANDOFF_SYSTEM_V1.0.md). That system defines the mandatory part/BOM fields, material and process definitions, interface controls, work instructions, inspection and acceptance records, stop-work/TQ/NCR rules, substitution approval, traceability, factory qualification and release authority. If a required value or acceptance criterion is missing, mark it **TBD / NOT RELEASED**; do not guess or procure/build against an assumption.
+
+
+## 13. Tracked chassis package — additional transfer controls
+
+Use [Tracked Chassis Engineering Package v0.2](COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md) as the product-specific engineering input for crawler running gear, independent drive/braking, chassis and powertrain packaging, outrigger reactions, boom load chart/stability and BOM control. The companion OpenSCAD file is an editable concept envelope only; it is not a released CAD master or fabrication authority.
+
+The factory BOM shall not be released until exact track construction/pitch, sprocket and roller models, drive motor/reducer/brake, bearings/seals, chassis materials/processes, battery/BMS, outrigger actuators/pads, boom sections/actuators and sensor/control interfaces are selected and approved. Every item requires an exact manufacturer/model/revision, datasheet, critical ratings, origin/provenance, interface, inspection method, acceptance criteria and approved alternatives. Unknown values remain TBD / NOT RELEASED.
