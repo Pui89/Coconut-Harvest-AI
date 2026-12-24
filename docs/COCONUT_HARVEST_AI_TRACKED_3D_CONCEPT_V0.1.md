@@ -51,3 +51,8 @@ These are study values, not dimensions extracted from the 3D model and not relea
 - [Rubber Crawler, Stability & Ditch-Crossing Engineering Specification](COCONUT_RUBBER_CRAWLER_STABILITY_SPEC_V0.1.md)
 - [Product Definition and Evidence Boundaries](COCONUT_HARVEST_AI_PRODUCT_DEFINITION_V1.0.md)
 - [Global Manufacturing Design Brief](PUI89_GLOBAL_MANUFACTURING_DESIGN_BRIEF_V1.0.md)
+
+
+## Coordinated engineering package v0.2
+
+See [Tracked Chassis Engineering Package](COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md) and the editable [OpenSCAD concept source](../cad/concept/coconut_harvest_ai_tracked_chassis_concept_v0_1.scad). The package covers running gear, independent drive/tensioning, chassis/powertrain packaging, outrigger load distribution, boom/stability envelope and BOM/factory transfer. All calculations and component selections remain open; the source is not suitable for fabrication.
