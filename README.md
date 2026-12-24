@@ -614,3 +614,13 @@ PUI89's engineering handover baseline for hardware partners, manufacturers and t
 ## Post-Patch Compromise Recovery
 
 [Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
+
+
+## Tracked chassis engineering package — coordinated concept
+
+The crawler concept now has an editable parametric OpenSCAD source and a coordinated engineering package covering track rollers/sprockets, independent drive and tensioning, chassis and low-mounted powertrain, outrigger reactions, boom/stability envelope, BOM and factory-transfer records. All remain concept-stage pending calculations and verification:
+
+- [Tracked Chassis Engineering Package](docs/COCONUT_TRACKED_CHASSIS_ENGINEERING_PACKAGE_V0.2.md)
+- [Parametric OpenSCAD concept source](cad/concept/coconut_harvest_ai_tracked_chassis_concept_v0_1.scad)
+
+**Status:** concept geometry implemented; calculations, selected components, approved BOM, physical prototype and field validation are NOT YET VERIFIED. Do not manufacture from this source.
