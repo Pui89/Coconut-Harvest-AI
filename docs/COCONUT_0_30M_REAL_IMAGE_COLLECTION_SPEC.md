@@ -1,4 +1,4 @@
-# Coconut 0–30 m Real-Image Collection Specification
+# Coconut 0–20 m Real-Image Collection Specification
 
 
 **C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
@@ -7,7 +7,7 @@
 
 **Status:** Proposed data-collection and evaluation specification; not a verified height capability, approved dataset, or physical harvesting specification.  
 **Scope:** Coconut Harvest AI only.  
-**Decision:** The target coconut-palm height range is **0–30 metres inclusive**. Palms verified to exceed 30 m are outside the core target set. Palms with unknown height must remain `height_unknown` until measured or supported by reliable metadata.
+**Decision:** The target coconut-palm height range is **0–20 metres inclusive**. Palms verified to exceed 20 m are outside the core target set. Palms with unknown height must remain `height_unknown` until measured or supported by reliable metadata.
 
 ## 1. Height range and strata
 
@@ -18,11 +18,9 @@ Use the measured or evidence-supported height of the whole palm, from ground lev
 | H0 | 0 m to <5 m | Short palms, young palms and low viewpoints |
 | H1 | 5 m to <10 m | Short-to-medium palms |
 | H2 | 10 m to <15 m | Medium-height palms |
-| H3 | 15 m to <20 m | Medium-to-tall palms |
-| H4 | 20 m to <25 m | Tall palms |
-| H5 | 25 m to 30 m inclusive | Very tall palms within the project limit |
+| H3 | 15 m to 20 m inclusive | Medium-to-tall palms |
 
-These are sampling strata, not claims about the frequency of each height in any region. Do not infer exact height from apparent image size, perspective, or a search-result caption. If height is estimated rather than measured, record the method, estimate, uncertainty/range, and reviewer. Keep unknown-height images in a separate pool; do not silently count them as 0–30 m.
+These are sampling strata, not claims about the frequency of each height in any region. Do not infer exact height from apparent image size, perspective, or a search-result caption. If height is estimated rather than measured, record the method, estimate, uncertainty/range, and reviewer. Keep unknown-height images in a separate pool; do not silently count them as 0–20 m.
 
 ## 2. Required visual coverage
 
@@ -84,13 +82,13 @@ Evaluate the tasks separately:
 - four-class visible-appearance assessment with human-reviewed labels;
 - uncertainty, abstention and out-of-distribution handling.
 
-Report sample counts and per-stratum/per-class Precision, Recall, F1 and suitable detection/segmentation metrics, plus failure cases and runtime/RAM when actually measured. No accuracy or F1 target is claimed by this specification. Do not report a 0–30 m capability until a leakage-safe, independently reviewed real-image evaluation demonstrates it across the required strata.
+Report sample counts and per-stratum/per-class Precision, Recall, F1 and suitable detection/segmentation metrics, plus failure cases and runtime/RAM when actually measured. No accuracy or F1 target is claimed by this specification. Do not report a 0–20 m capability until a leakage-safe, independently reviewed real-image evaluation demonstrates it across the required strata.
 
 ## 7. Status at specification creation
 
-- Target height range: **0–30 m inclusive — specified**.
+- Target height range: **0–20 m inclusive — specified**.
 - Height strata: **six bands — specified**.
-- Verified 0–30 m image coverage: **not yet established**.
+- Verified 0–20 m image coverage: **not yet established**.
 - Height-verified image count: **not yet established**.
 - Newly acquired images: **0**.
 - Newly training-approved images: **0**.
@@ -102,4 +100,4 @@ This document changes the collection specification only. It does not authorise p
 
 ## 8. Candidate register
 
-Use the [0–30 m image candidate register](COCONUT_0_30M_IMAGE_CANDIDATE_REGISTER.csv) as a discovery ledger. Current records are leads only: none has a verified tree-height measurement or is approved for training. Assign H0–H5 only after the height evidence is recorded. The register deliberately preserves `height_unknown` as blank height/stratum fields and keeps Thailand-origin material distinguishable from international supplementary leads.
+Use the [0–20 m image candidate register](COCONUT_0_30M_IMAGE_CANDIDATE_REGISTER.csv) as a discovery ledger. Current records are leads only: none has a verified tree-height measurement or is approved for training. Assign H0–H3 only after the height evidence is recorded. The register deliberately preserves `height_unknown` as blank height/stratum fields and keeps Thailand-origin material distinguishable from international supplementary leads.
