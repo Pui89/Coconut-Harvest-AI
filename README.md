@@ -1,5 +1,10 @@
 # Coconut Harvest AI
 
+## 360° Engineering — Seven Mandatory Gates
+
+Product-specific engineering workflow covering component/datasheet verification, origin and usage rights, circuit/PCB, CAD, firmware, simulation/testing and physical validation: [Open implementation record](docs/engineering/PUI89_COCONUT_HARVEST_AI_360_ENGINEERING_IMPLEMENTATION_20261226.md). **DOCUMENTED; gate evidence and physical implementation remain NOT YET VERIFIED.**
+
+
 
 **Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
 [English](README.md) · [ภาษาไทย](README.th.md)

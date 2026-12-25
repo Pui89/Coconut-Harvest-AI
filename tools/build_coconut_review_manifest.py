@@ -38,7 +38,9 @@ def safe_archive_path(value: str) -> bool:
 def build_manifest(audit_path: Path, output_path: Path) -> dict:
     with audit_path.open("r", encoding="utf-8") as stream:
         audit = json.load(stream)
-    if not isinstance(audit, dict):\n        raise ValueError("audit JSON root must be an object")\n    if audit.get("schema") != SCHEMA:
+    if not isinstance(audit, dict):
+        raise ValueError("audit JSON root must be an object")
+    if audit.get("schema") != SCHEMA:
         raise ValueError("unsupported archive audit schema")
     files = audit.get("files")
     if not isinstance(files, list):
@@ -62,6 +64,9 @@ def build_manifest(audit_path: Path, output_path: Path) -> dict:
             skipped.append({"index": index, "reason": "missing_or_invalid_sha256"})
             continue
         seen_paths.add(path)
+        raw_issues = item.get("issues", [])
+        if not isinstance(raw_issues, list):
+            raw_issues = [raw_issues]
         row = {field: "" for field in FIELDS}
         row.update({
             "relative_path": path,
