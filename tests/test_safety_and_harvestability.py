@@ -11,9 +11,11 @@ def test_safety_blocks_human_exclusion():
     r=validate_action(ActionCandidate("c1",.95,.5,.1,100,5,human_in_exclusion_zone=True))
     assert r.decision==SafetyDecision.BLOCK
 
-def test_safety_approves_safe_candidate():
-    r=validate_action(ActionCandidate("c1",.95,.5,.1,100,5))
-    assert r.decision==SafetyDecision.APPROVE
+def test_safety_requires_verified_reachability_before_approval():
+    candidate = ActionCandidate("c1",.95,.5,.1,100,5)
+    assert validate_action(candidate).decision == SafetyDecision.BLOCK
+    r = validate_action(candidate, SafetyLimits(reachability_verified=True, reachability_evidence_ref="review-record-001"))
+    assert r.decision == SafetyDecision.APPROVE
 
 
 def test_safety_blocks_non_finite_or_out_of_range_parameters():
