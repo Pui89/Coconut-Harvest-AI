@@ -15,7 +15,7 @@
 
 **Product architecture:** local-first agricultural computer vision and human-reviewed decision support first; a ground-based high-reach harvester remains a longer-term engineering concept. See the [Product Definition and Evidence Boundaries](docs/COCONUT_HARVEST_AI_PRODUCT_DEFINITION_V1.0.md) for the stowed envelope, six height strata, four visual classes, five operator commands, software/simulation scope, and evidence gates.
 
-![Coconut Harvest AI conceptual harvesting robot](https://pui89.github.io/images/coconut-harvest-realistic-all-stage-concept.svg)
+![Coconut Harvest AI conceptual harvesting robot](docs/images/coconut-harvest-realistic-all-stage-concept.svg)
 
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 
@@ -614,3 +614,10 @@ PUI89's engineering handover baseline for hardware partners, manufacturers and t
 ## Manufacturing partner and supply-chain eligibility
 
 All manufacturing partners, suppliers, components, materials, equipment, and production inputs for this product must comply with the [PUI89 Non-Chinese Ownership & China-Free Supply Chain Policy](https://github.com/Pui89/PUI89-MOS/blob/main/docs/PUI89_NON_CHINESE_OWNERSHIP_AND_CHINA_FREE_SUPPLY_CHAIN_POLICY_V1_2026-12-25.md). Thai and non-Chinese foreign ownership are permitted subject to due diligence. Chinese direct/indirect ownership or control, Chinese-company joint ventures or strategic/manufacturing partnerships, and China-origin inputs are prohibited. Every supplier and BOM line requires origin and ownership evidence; missing evidence is **HOLD / NOT VERIFIED**, not approval. This policy does not imply that any supplier has already passed screening.
+
+## Portfolio governance — 25 December 2026
+
+This repository supports one of exactly six active PUI89 product programmes. PUI89 maintains twelve separate supporting research topics; research topics are not products. **PUI89 Shared AI Core is common infrastructure, not a seventh product.** The initiative remains founder-led and unregistered; no manufacturing, certification, commercial availability or physical validation is implied. Use evidence-linked states and do not elevate a claim without its supporting artifact.
+
+- [PUI89 Portfolio, Engineering & Evidence Baseline](https://github.com/Pui89/Pui89/blob/main/docs/PUI89_PORTFOLIO_ENGINEERING_EVIDENCE_BASELINE_20261225.md)
+- [Canonical 12-Topic Research Registry](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md)
