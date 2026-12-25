@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Record evidence-backed coconut-palm height labels for research and evaluation. This protocol is a data-collection plan, not a claim that the repository already contains a verified 0–30 m dataset.
+Record evidence-backed coconut-palm height labels for research and evaluation. This protocol is a data-collection plan, not a claim that the repository already contains a verified 0–20 m dataset.
 
 ## Height bands
 
@@ -11,11 +11,10 @@ Use these bins only after recording a measured or otherwise defensible numeric h
 - H1: 0–5 m (include 5.0 m)
 - H2: >5–10 m (include 10.0 m)
 - H3: >10–15 m (include 15.0 m)
-- H4: >15–20 m (include 20.0 m)
-- H5: >20–25 m (include 25.0 m)
+- H3: >15–20 m (include 20.0 m)
 - H6: >25–30 m (include 30.0 m)
 
-If height is unknown, set `height_m` blank and `height_status=unverified`. Do not infer metres from visual appearance, perspective, or image dimensions. If a height is outside 0–30 m, preserve the measured value and mark it out-of-range for this planned evaluation rather than forcing it into a band.
+If height is unknown, set `height_m` blank and `height_status=unverified`. Do not infer metres from visual appearance, perspective, or image dimensions. If a height is outside 0–20 m, preserve the measured value and mark it out-of-range for this planned evaluation rather than forcing it into a band.
 
 ## Minimum record requirements
 
@@ -41,7 +40,7 @@ If height is unknown, set `height_m` blank and `height_status=unverified`. Do no
 - Report detection metrics per height band only where the test set has enough independently sourced examples; publish counts alongside every metric.
 - Keep fruit maturity labels separate from palm-height labels.
 - Detection performance does not prove that a robot can reach, cut, catch, or safely harvest fruit at that height. Those require separate mechanical and field validation.
-- Do not claim full 0–30 m coverage until eligible, reviewed examples actually exist across the bands.
+- Do not claim full 0–20 m coverage until eligible, reviewed examples actually exist across the bands.
 
 ## Files
 
