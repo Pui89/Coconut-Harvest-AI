@@ -34,7 +34,7 @@ class CoconutG1SafetyBoundaryTests(unittest.TestCase):
         self.assertIn("mechanical reachability is not verified", unverified.reasons)
 
         verified = validate_action(
-            candidate(), SafetyLimits(reachability_verified=True)
+            candidate(), SafetyLimits(reachability_verified=True, reachability_evidence_ref="review-record-001")
         )
         self.assertEqual(verified.decision, SafetyDecision.APPROVE)
         self.assertEqual(verified.reasons, ())
