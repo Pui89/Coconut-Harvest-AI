@@ -619,3 +619,8 @@ PUI89's engineering handover baseline for hardware partners, manufacturers and t
 ## Manufacturing partner and supply-chain eligibility
 
 All manufacturing partners, suppliers, components, materials, equipment, and production inputs for this product must comply with the [PUI89 Non-Chinese Ownership & China-Free Supply Chain Policy](https://github.com/Pui89/PUI89-MOS/blob/main/docs/PUI89_NON_CHINESE_OWNERSHIP_AND_CHINA_FREE_SUPPLY_CHAIN_POLICY_V1_2026-12-25.md). Thai and non-Chinese foreign ownership are permitted subject to due diligence. Chinese direct/indirect ownership or control, Chinese-company joint ventures or strategic/manufacturing partnerships, and China-origin inputs are prohibited. Every supplier and BOM line requires origin and ownership evidence; missing evidence is **HOLD / NOT VERIFIED**, not approval. This policy does not imply that any supplier has already passed screening.
+
+
+## Engineering CAD Standard
+
+The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
