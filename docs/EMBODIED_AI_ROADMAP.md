@@ -63,7 +63,7 @@ This roadmap is a selection guide, not a claim that every listed project is inst
 1. Finish image-source and licence review, annotation geometry review, and leakage-safe splits before training.
 2. Add maturity-class coverage checks and separate measured palm-height labels from unverified appearance-based estimates.
 3. Build a small local baseline and report precision/recall or mAP only when labels and evaluation split are ready.
-4. Add task-level simulation later for reach, approach, cut, catch and post-harvest verification. The 0–30 m reach remains a design target unless independently tested.
+4. Add task-level simulation later for reach, approach, cut, catch and post-harvest verification. The 0–20 m reach remains a design target unless independently tested.
 5. Preserve the distinction between conceptual design, software prototype, simulation and validated physical harvesting.
 
 ### PUI89 Sentinel
