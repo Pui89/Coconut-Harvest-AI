@@ -12,7 +12,7 @@
 - **Payload:** 30–50 kg carried payload target
 - **Gross / maximum:** ≤700 kg maximum operating-mass design envelope
 
-The 500–650 kg figure is the complete machine ready for operation; payload is additional carried load. Harvested-bunch handling and lifting limits require separate load-case and stability validation. These are planning values only, not final CAD, verified BOM mass, certified ratings or test results. See the [controlled six-product baseline](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md) for shared definitions and verification gates.
+The 500–650 kg figure is the complete machine ready for operation; payload is additional carried load. Harvested-bunch handling and lifting limits require separate load-case and stability validation. These are planning values only, not final CAD, verified BOM mass, certified ratings or test results. See the [controlled six-product baseline](https://github.com/Pui89/Pui89.github.io/blob/feat/shared-six-product-dimension-mass-baseline-20261226/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md) for shared definitions and verification gates.
 
 
 
