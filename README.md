@@ -42,6 +42,11 @@ The 500–650 kg figure is the complete machine ready for operation; payload is 
 
 **Image source & licence:** Image platforms are discovery sources only; neither is blanket-approved. Use an asset only after verifying its exact commercial-use, derivative-work and redistribution rights. Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
 
+
+## One-unit field capacity — proposed test target
+
+**Status: PROPOSED / NOT FIELD-VALIDATED.** Initial planning basis: one unit, one 8-hour shift, target 50 palms serviced per shift (40-palms pilot acceptance threshold; 60-palms stretch target). At a reference density of 156–177 palms/ha (8 × 8 m to 7.5 × 7.5 m square layouts), this is approximately **0.28–0.32 ha (2,825–3,205 m²) per shift**. The 40–60 palm range corresponds to approximately 0.23–0.38 ha per shift. This is equivalent area represented by palms serviced, not guaranteed complete harvesting of every bunch or all trees in that area. See [single-unit field capacity and customer sizing](docs/COCONUT_HARVEST_AI_SINGLE_UNIT_FIELD_CAPACITY_2026-12-26.md). Do not advertise these values as achieved performance until repeated field trials verify them.
+
 ## 3D Product Render — Required View
 
 **Status: PENDING — no approved 3D render asset is committed yet.**
