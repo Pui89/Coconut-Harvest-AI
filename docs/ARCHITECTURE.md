@@ -32,7 +32,7 @@ The repository does **not** currently establish a trained, independently evaluat
 | Maturity taxonomy | Four canonical visual labels: young green, mature green, yellow, brown/aging | Label schema and human-led annotation tools; annotation quality and class performance not established |
 | Coconut detector | Propose fruit boxes and class scores | No validated detector accuracy claim |
 | Depth/3D perception | Estimate target geometry and distance | Future integration; no calibrated sensor performance claimed |
-| Height metadata | Store measured palm height separately from fruit maturity | Protocol and template; no verified 0–30 m dataset claim |
+| Height metadata | Store measured palm height separately from fruit maturity | Protocol and template; no verified 0–20 m dataset claim |
 | Task/fail-safe logic | Reject missing/uncertain inputs and select review/hold outcomes | Software logic and tests; not a hardware safety controller |
 | Arm, cutter, basket, lowering path | Physical positioning, guarded cutting and controlled capture | Design concept only; not built or physically validated |
 | Simulation/evidence reports | Exercise software scenarios and validate report integrity | Software tests/CI; simulation does not prove field capability |

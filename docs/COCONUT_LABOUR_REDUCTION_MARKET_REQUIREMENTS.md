@@ -110,7 +110,13 @@ Establish a manual-harvesting baseline before setting numerical product targets.
 | AI quality | Per-class precision, recall, F1, confusion counts, sample sizes and failure cases |
 | Edge resources | Measured latency, peak RAM, energy and thermal behaviour on the target device |
 
-Do not set or advertise numerical targets until customer baseline data and engineering trials justify them. Report uncertainty, sample sizes and test conditions.
+The provisional capacity figures in section 6A are engineering test targets only, not customer-facing achieved performance. Do not publish rated productivity, hectares/shift or payback until repeatable field trials and customer baseline data justify them. Report uncertainty, sample sizes and test conditions.
+
+## 6A. Provisional one-unit area and shift-capacity target
+
+Use the customer-specific measured orchard density and an 8-hour planned shift. For initial engineering tests only, propose 40 palms/shift as a pilot acceptance threshold, 50 palms/shift as the design target, and 60 palms/shift as a stretch target. At 156–177 palms/ha (8 × 8 m to 7.5 × 7.5 m square spacing), these correspond to about 0.23–0.26, 0.28–0.32 and 0.34–0.38 ha/shift respectively. These are equivalent mapped areas, not verified hectares harvested. The values are PROPOSED / NOT FIELD-VALIDATED and must not be advertised as achieved capacity. See [single-unit field capacity and customer sizing](COCONUT_HARVEST_AI_SINGLE_UNIT_FIELD_CAPACITY_2026-12-26.md).
+
+Calculate required units as: ceil((farm area × measured palms/ha) / (verified palms per unit shift × available shifts in the harvest window)). Account for access, terrain, weather, setup, relocation, non-eligible trees, downtime, maintenance, operator breaks and service support. Compare against a measured manual/contractor baseline. Report palms, eligible/harvested bunches, kg, labour-hours, cost, skips, damage and safety outcomes separately.
 
 ## 7. Development gates
 

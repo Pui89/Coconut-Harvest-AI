@@ -1,4 +1,4 @@
-# Four-Class Coconut Harvesting and 0–30 m Validation Roadmap
+# Four-Class Coconut Harvesting and 0–20 m Validation Roadmap
 
 **Purpose:** Turn the Coconut Harvest AI concept into a staged, evidence-led development programme. This roadmap is a plan, not proof that any milestone has been achieved.
 
@@ -56,9 +56,9 @@ The repository status snapshot reports 34 candidate image records and 0 approved
 - **Pass evidence:** documented risk assessment, test protocol, calibrated measurements, independent safety review, and repeatable results for the exact hardware configuration.
 
 ### Gate 6 — Expand the verified height envelope
-The **0–30 m range is a long-term design target**, not a current reach rating. Establish a measured operating envelope only for each specific tested configuration and conditions. Do not skip from a concept or low-height trial to a 30 m claim. At high elevation, structural loading, wind, overturning, falling-fruit risk, emergency recovery, and rescue access become critical engineering constraints.
+The **0–20 m range is a long-term design target**, not a current reach rating. Establish a measured operating envelope only for each specific tested configuration and conditions. Do not skip from a concept or low-height trial to a 30 m claim. At high elevation, structural loading, wind, overturning, falling-fruit risk, emergency recovery, and rescue access become critical engineering constraints.
 
-**Pass evidence for each new height band:** approved risk assessment, secured test plan, independent safety review, successful repeat trials, recorded failures, and an explicitly bounded operating envelope. Never imply that the system can reach the full 0–30 m range until tests substantiate it.
+**Pass evidence for each new height band:** approved risk assessment, secured test plan, independent safety review, successful repeat trials, recorded failures, and an explicitly bounded operating envelope. Never imply that the system can reach the full 0–20 m range until tests substantiate it.
 
 ## Minimum evidence dashboard
 

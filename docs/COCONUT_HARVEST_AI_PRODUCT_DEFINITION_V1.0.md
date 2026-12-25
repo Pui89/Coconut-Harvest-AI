@@ -1,5 +1,7 @@
 # Coconut Harvest AI — Product Definition and Evidence Boundaries
 
+> **Controlled height scope (26 Dec 2026):** the product target is 0–20 m inclusive; palms above 20 m are outside the current product scope. This is a planning boundary, not verified mechanical reach or harvesting capability. See [the controlled decision](COCONUT_HARVEST_HEIGHT_SCOPE_DECISION_2026-12-26.md).
+
 
 **C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
 **ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
@@ -52,22 +54,20 @@ A single shared-stem cut cannot selectively detach only chosen fruits. The produ
 
 Candidate collection concepts include a basket or a controlled release into a verified clear landing zone. Reach, payload, retention, stability, cutting, and collection are all proposed and unvalidated. No uncontrolled fall is acceptable in a future physical system.
 
-## 3. 0–30 m research scope
+## 3. 0–20 m research scope
 
-The 0–30 m range is a long-term image-collection and engineering research envelope, **not** a proven robot reach or operational height. Divide collection planning into six strata:
+The 0–20 m range is a long-term image-collection and engineering research envelope, **not** a proven robot reach or operational height. Divide collection planning into six strata:
 
 | Stratum | Tree height |
 |---|---|
 | H0 | 0–<5 m |
 | H1 | 5–<10 m |
 | H2 | 10–<15 m |
-| H3 | 15–<20 m |
-| H4 | 20–<25 m |
-| H5 | 25–30 m inclusive |
+| H3 | 15–20 m inclusive |
 
 Record unknown-height images separately as `height_unknown`. Do not infer height from apparent image size or perspective alone. Keep image visibility, 3D localization, mechanical reachability, and safe harvesting as separate evidence questions. A model detecting a bunch at a given height does not mean the machine can reach it.
 
-The existing collection protocol remains the detailed authority for source metadata, views, height evidence, and six-stratum sampling: [COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md](COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
+The existing collection protocol remains the detailed authority for source metadata, views, height evidence, and four-stratum sampling: [COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md](COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
 
 ## 4. Four visible classes and five operator commands
 
@@ -128,7 +128,7 @@ The repository's latest dated dataset-readiness snapshot states that **0 candida
 - No cut if target identity, maturity, localization, reachability, stability, collision clearance, sensor health, capture readiness, communication, or emergency-stop state is missing, stale, contradictory, or uncertain.
 - Unknown or unsafe states must resolve to review, safe hold, or abort; never default to cut.
 - A human confirmation does not replace independent mechanical interlocks or safety controls.
-- No autonomous physical harvesting, tree climbing, 0–30 m reach, field productivity, or safe cutting capability is claimed.
+- No autonomous physical harvesting, tree climbing, 0–20 m reach, field productivity, or safe cutting capability is claimed.
 
 ## 8. Status summary
 
@@ -142,7 +142,7 @@ The repository's latest dated dataset-readiness snapshot states that **0 candida
 | Generated URDF / ROS 2 / Gazebo scaffolding | **PRESENT; simulation and integration status must be reported separately** |
 | Preliminary ground-vehicle envelope | **PROPOSED** |
 | High-reach boom, one-lift/one-cut and controlled bunch collection | **PROPOSED / NOT PHYSICALLY VALIDATED** |
-| 0–30 m operational reach | **NOT VALIDATED; research scope only** |
+| 0–20 m operational reach | **NOT VALIDATED; research scope only** |
 | Physical harvesting robot and field trials | **NOT YET BUILT / NOT FIELD-VALIDATED** |
 
 **Product principle:** Prove the local AI decision-support product with traceable data and reproducible evaluation first. Advance the ground-based harvester only through separate mechanical, safety, simulation, and physical evidence gates.

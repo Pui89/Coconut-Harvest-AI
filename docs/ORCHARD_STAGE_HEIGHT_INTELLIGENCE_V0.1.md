@@ -31,14 +31,13 @@ No dependencies, model weights, hosted API, GPU, or network access are required.
 
 | Band | Height |
 |---|---:|
-| H1 | 0–5 m |
-| H2 | >5–10 m |
-| H3 | >10–15 m |
-| H4 | >15–20 m |
-| H5 | >20–25 m |
-| H6 | >25–30 m |
+| H0 | 0–5 m |
+| H1 | >5–10 m |
+| H2 | >10–15 m |
+| H3 | >15–20 m |
 
-Band boundaries are explicit in code and tests. Height must be a defensible measured value; the band is not a robot-reach rating. The 0–30 m range remains a research/design envelope, not demonstrated mechanical capability.
+
+Band boundaries are explicit in code and tests. Height must be a defensible measured value; the band is not a robot-reach rating. The 0–20 m range remains a research/design envelope, not demonstrated mechanical capability.
 
 ## Integration sequence
 

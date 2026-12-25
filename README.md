@@ -1,8 +1,21 @@
 # Coconut Harvest AI
 
+> **Controlled tree-height scope:** 0–20 m inclusive is the current proposed product target; above 20 m is out of scope. This is not verified reach or harvesting capability. See [height-scope decision](docs/COCONUT_HARVEST_HEIGHT_SCOPE_DECISION_2026-12-26.md).
+
 
 **Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
 [English](README.md) · [ภาษาไทย](README.th.md)
+
+## Preliminary dimensions & mass targets — 2026-12-26
+
+**Status: PROPOSED / NOT ENGINEERING-VALIDATED.**
+- **External envelope:** 2,600 × 1,475 × 1,800 mm (L × W × H)
+- **Empty / ready mass:** 500–650 kg ready-to-operate target
+- **Payload:** 30–50 kg carried payload target
+- **Gross / maximum:** ≤700 kg maximum operating-mass design envelope
+
+The 500–650 kg figure is the complete machine ready for operation; payload is additional carried load. Harvested-bunch handling and lifting limits require separate load-case and stability validation. These are planning values only, not final CAD, verified BOM mass, certified ratings or test results. See the [controlled six-product baseline](https://github.com/Pui89/Pui89.github.io/blob/feat/shared-six-product-dimension-mass-baseline-20261226/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md) for shared definitions and verification gates.
+
 
 
 **Local-first automatic coconut appearance-stage classification and harvest-planning support.**
@@ -25,9 +38,14 @@
 
 **PUI89 concept image:** label every proposed mobile harvester, robotic arm, cutting tool, basket and high-reach mechanism as a PUI89 concept unless a physical prototype and test record exist. Concept renders are not evidence of a working robot.
 
-**Evidence caption:** distinguish *Real-world reference*, *PUI89 concept*, *simulation* and *verified test evidence*. State what is actually visible and what remains untested. Four visual classes (young green, mature green, yellow, brown), mixed-stage selection, cutting, basket collection and the 0–30 m reach ambition must not be presented as validated performance without test evidence.
+**Evidence caption:** distinguish *Real-world reference*, *PUI89 concept*, *simulation* and *verified test evidence*. State what is actually visible and what remains untested. Four visual classes (young green, mature green, yellow, brown), mixed-stage selection, cutting, basket collection and the 0–20 m reach ambition must not be presented as validated performance without test evidence.
 
 **Image source & licence:** Image platforms are discovery sources only; neither is blanket-approved. Use an asset only after verifying its exact commercial-use, derivative-work and redistribution rights. Record the original page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use and derivative-work conditions before adding it to the repository.
+
+
+## One-unit field capacity — proposed test target
+
+**Status: PROPOSED / NOT FIELD-VALIDATED.** Initial planning basis: one unit, one 8-hour shift, target 50 palms serviced per shift (40-palms pilot acceptance threshold; 60-palms stretch target). At a reference density of 156–177 palms/ha (8 × 8 m to 7.5 × 7.5 m square layouts), this is approximately **0.28–0.32 ha (2,825–3,205 m²) per shift**. The 40–60 palm range corresponds to approximately 0.23–0.38 ha per shift. This is equivalent area represented by palms serviced, not guaranteed complete harvesting of every bunch or all trees in that area. See [single-unit field capacity and customer sizing](docs/COCONUT_HARVEST_AI_SINGLE_UNIT_FIELD_CAPACITY_2026-12-26.md). Do not advertise these values as achieved performance until repeated field trials verify them.
 
 ## 3D Product Render — Required View
 
@@ -86,7 +104,7 @@ The local operator panel has exactly five selection commands for the four visual
 ## What is not established
 
 - No approved real-orchard training dataset or held-out detector accuracy is established.
-- No validated 0–30 m perception or reach capability is claimed; 0–30 m is a long-term research challenge. The image-collection target is divided into six height strata (0–<5, 5–<10, 10–<15, 15–<20, 20–<25 and 25–30 m inclusive); unknown-height images remain separate until verified. See [0–30 m real-image collection specification](docs/COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
+- No validated 0–20 m perception or reach capability is claimed; 0–20 m is a long-term research challenge. The image-collection target is divided into four height strata (0–<5, 5–<10, 10–<15 and 15–20 m inclusive); unknown-height images remain separate until verified. See [0–20 m real-image collection specification](docs/COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
 - No autonomous cutting, tree climbing, physical harvesting robot or field safety performance is established.
 - A concept illustration or software test is not evidence of harvesting performance.
 
@@ -114,7 +132,7 @@ Orchard camera/image input → image-quality and provenance checks → bunch and
 A mixed-maturity bunch must be assessed fruit by fruit. The five operator commands define which maturity stages are eligible; they do not by themselves define the cutting mechanism. Two mechanical cases must remain distinct: (1) **whole-bunch harvest** may use one controlled cut at the shared bunch attachment only when every fruit in that bunch satisfies the selected command; the bunch must be supported and its release controlled; (2) **selective individual-fruit harvest** requires a separately addressable cut at each selected fruit's own stalk/peduncle, leaving non-selected fruit attached. A single shared-stem cut cannot selectively detach only some fruits. Future collection options include a basket or a controlled drop into a verified clear landing area. Both cases are design requirements, not implemented capabilities.
 
 ### Robotics research direction
-The longer-term concept is a mobile orchard vehicle with perception sensors, navigation, a robotic arm and a guarded cutting/retention mechanism. The **0–30 m** palm-height range is a long-term research challenge: seeing a bunch, reaching it mechanically and safely harvesting it are separate problems requiring separate evidence. No height range, autonomous cutting, basket handling or field operation is currently validated.
+The longer-term concept is a mobile orchard vehicle with perception sensors, navigation, a robotic arm and a guarded cutting/retention mechanism. The **0–20 m** palm-height range is a long-term research challenge: seeing a bunch, reaching it mechanically and safely harvesting it are separate problems requiring separate evidence. No height range, autonomous cutting, basket handling or field operation is currently validated.
 
 **Immediate next gate:** complete image-rights/provenance review and human annotation QA, freeze leakage-safe dataset splits, then run and publish the first reproducible CPU vision benchmark. Do not advance to physical harvesting trials until a separate mission definition, engineering design, hazard analysis and supervised test plan are approved.
 
@@ -162,7 +180,7 @@ The four proposed visual classes are:
 
 - [Software MVP product specification](docs/COCONUT_SOFTWARE_MVP_PRODUCT_SPEC.md)
 - [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
-- [Four-class and 0–30 m validation roadmap](docs/FOUR_CLASS_0_30M_VALIDATION_ROADMAP.md)
+- [Four-class and 0–20 m validation roadmap](docs/FOUR_CLASS_0_30M_VALIDATION_ROADMAP.md)
 - [Coconut maturity, location and harvest requirements](docs/COCONUT_MATURITY_LOCATION_HARVEST_REQUIREMENTS.md)
 
 ## Shared PUI89 engineering
@@ -197,7 +215,7 @@ All nine shared capability families and their definitions, evaluation requiremen
 - Assess image quality, lighting, shadows, wind-driven motion, occlusion and camera viewpoint.
 - Detect and count visible coconuts; classify visible appearance into young green, mature green, yellow and brown classes.
 - Distinguish visual colour class from biological maturity and harvest suitability; retain uncertainty and human review.
-- Estimate fruit/bunch location and 3D reachability only when suitable calibrated depth/geometry evidence exists. The 0–30 m range remains a research challenge, not a validated range.
+- Estimate fruit/bunch location and 3D reachability only when suitable calibrated depth/geometry evidence exists. The 0–20 m range remains a research challenge, not a validated range.
 - **Current validated accuracy and detection range:** not established.
 
 ### 4. Computing capacity
@@ -227,7 +245,7 @@ All nine shared capability families and their definitions, evaluation requiremen
 
 ### 9. Operating limits
 - Current scope: software-first image assessment and decision-support foundations.
-- No physical harvesting robot, field mobility, 0–30 m detection/reach, autonomous cutting, crop-yield guarantee or validated field accuracy is established.
+- No physical harvesting robot, field mobility, 0–20 m detection/reach, autonomous cutting, crop-yield guarantee or validated field accuracy is established.
 - Unknown, occluded or out-of-distribution cases must be marked uncertain and referred for human review.
 
 **Capacity evidence status:** Software requirements documented; physical capacities **TBD / not built / not validated**. Only measured results with reproducible test records may be labelled *Tested* or *Verified*.
@@ -265,7 +283,7 @@ These are development requirements, not claims of implemented, tested or validat
 - Added offline-first requirements, local-operation boundaries and verification status to the README and engineering documentation.
 - Shared AI Core has added a Coconut multi-view image-intake/ZIP-validation workflow and annotation-quality diagnostics; these are evidence-intake controls, not detector-performance results.
 
-**Not established:** an approved rights-cleared orchard dataset, held-out detector accuracy, field harvesting, a built harvesting robot, or validated 0–30 m perception/reach.
+**Not established:** an approved rights-cleared orchard dataset, held-out detector accuracy, field harvesting, a built harvesting robot, or validated 0–20 m perception/reach.
 
 **Next evidence gate:** complete source-rights/provenance review, human annotation and QA, leakage-safe dataset splitting, then execute a reproducible CPU evaluation reporting per-class precision, recall, F1, confusion counts, sample sizes, failure cases, runtime and RAM. Record the exact dataset, code commit, environment and results before making performance claims.
 
@@ -476,7 +494,7 @@ This is an evidence-weighted readiness estimate, not code completion, product ce
 
 ## Portfolio alignment update — 28 November 2026
 
-Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–30 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
+Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–20 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
 
 Prototype BOM and verified cost are **TBD** until the camera/lens/lighting configuration, compute reuse, exact part numbers, origin evidence and dated supplier quotations are documented. See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
 
@@ -506,7 +524,7 @@ The product must be clear to design, build, test, operate and maintain, with a p
 - **Safety:** no autonomous cutting; define guarded tooling, emergency stop, safe states and supervised test procedures before physical trials.
 - **Commercial objective:** validate grower needs, willingness to pay, service costs and positive unit economics. Profitability and best-seller status are goals, not established results.
 
-**Experience goal:** make maturity review and harvest planning understandable for growers. The current scope is software-first; physical harvesting, autonomous cutting and the 0–30 m reach ambition are not validated.
+**Experience goal:** make maturity review and harvest planning understandable for growers. The current scope is software-first; physical harvesting, autonomous cutting and the 0–20 m reach ambition are not validated.
 
 **Mass-production gate:** document design/prototype verification, engineering and safety validation, manufacturing/quality readiness, applicable regulatory review and accepted pilot production before any production-approval claim.
 
@@ -531,7 +549,7 @@ Handbook status is SPECIFIED. It defines labels and review rules; it does not me
 
 ## 2027–2028 engineering upgrade direction
 
-The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
+The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–20 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
 
 Engineering priorities: (1) fruit/bunch detection and four-stage maturity assessment; (2) 3D localization and height/reachability estimation; (3) arm/crane workspace, collision and safe cutting-point planning; (4) orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; (5) human-supervised harvest sequencing and load handling; and (6) dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists.
 
@@ -539,7 +557,7 @@ No successful harvest, autonomous cutting, payload, cycle-time or field reliabil
 
 ## 2027–2028 engineering upgrade direction
 
-The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–30 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
+The product direction is a ground-based, high-reach crane/robotic-arm harvesting system. **Tree climbing is out of scope.** The perception stack will study four maturity classes—Young Green, Mature Green, Yellow and Brown—using more than colour alone, with uncertainty-aware visual assessment and expert-reviewable annotations. The proposed reach envelope is 0–20 m as a research/design target; a 0–20 m operating envelope is acceptable for staged evaluation. These are targets, not verified reach or harvesting performance.
 
 Engineering priorities: fruit/bunch detection and four-stage maturity assessment; 3D localization and height/reachability estimation; arm/crane workspace, collision and safe cutting-point planning; orchard mapping for practical 5–7 m spacing and natural grass/weed conditions; human-supervised harvest sequencing and load handling; and dataset provenance, expert annotation agreement, unseen-orchard evaluation and controlled physical trials when a prototype exists. No successful harvest, autonomous cutting, payload, cycle-time or field reliability is claimed until measured and documented.
 
@@ -587,7 +605,7 @@ The engineering calculations, interlocks, test gates and evidence requirements a
 - **Transport envelope (boom stowed):** 2,400–2,800 L × 1,350–1,600 W × 1,650–1,950 H mm.
 - **Crawler tracks:** study 250–350 mm contact width per track; maintain a low centre of gravity. Preliminary ground-clearance study: 350–500 mm, subject to stability trade-off.
 - **Stabiliser footprint:** 2,800–3,600 mm deployed width, subject to orchard access and soil-bearing analysis.
-- **Boom reach:** first practical sizing study 8–12 m; 0–20 m is a later target and 20–30 m remains a long-term research challenge, not a validated capability.
+- **Boom reach:** first practical sizing study 8–12 m; 0–20 m is a later target and 20–20 m remains a long-term research challenge, not a validated capability.
 
 These are preliminary engineering envelopes, not released dimensions or load ratings. They must be checked against 5–7 m orchard spacing, soft/wet soil, drainage ditches, transport limits, boom loads, centre of gravity and outrigger reactions. Tree climbing remains out of scope. See the product Global Manufacturing Design Brief for the sizing and verification gates.
 
