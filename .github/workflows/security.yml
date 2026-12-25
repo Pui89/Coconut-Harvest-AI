@@ -62,7 +62,7 @@ jobs:
                   "upgrade to a fixed release, and remove the temporary audit exception."
               )
           PY
-          if grep -R -n -E 'from PIL import ImageMath|import PIL\\.ImageMath|ImageMath\\.(eval|lambda_eval)' --include='*.py' . --exclude-dir=.git; then
+          if grep -R -n -E 'from PIL import ImageMath|import PIL\.ImageMath|ImageMath\.(eval|lambda_eval)' --include='*.py' . --exclude-dir=.git; then
             echo "PIL.ImageMath usage is not permitted while CVE-2026-137940 is temporarily excepted."
             exit 1
           fi
