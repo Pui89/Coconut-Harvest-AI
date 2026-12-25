@@ -29,9 +29,15 @@ def candidate(**overrides):
 
 class CoconutG1SafetyBoundaryTests(unittest.TestCase):
     def test_in_range_software_candidate_passes_only_the_software_gate(self):
-        result = validate_action(candidate())
-        self.assertEqual(result.decision, SafetyDecision.APPROVE)
-        self.assertEqual(result.reasons, ())
+        unverified = validate_action(candidate())
+        self.assertEqual(unverified.decision, SafetyDecision.BLOCK)
+        self.assertIn("mechanical reachability is not verified", unverified.reasons)
+
+        verified = validate_action(
+            candidate(), SafetyLimits(reachability_verified=True)
+        )
+        self.assertEqual(verified.decision, SafetyDecision.APPROVE)
+        self.assertEqual(verified.reasons, ())
 
     def test_emergency_stop_blocks_candidate(self):
         result = validate_action(candidate(emergency_stop=True))
