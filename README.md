@@ -99,7 +99,7 @@ The local operator panel has exactly five selection commands for the four visual
 ## What is not established
 
 - No approved real-orchard training dataset or held-out detector accuracy is established.
-- No validated 0–20 m perception or reach capability is claimed; 0–20 m is a long-term research challenge. The image-collection target is divided into six height strata (0–<5, 5–<10, 10–<15, 15–<20, 20–<25 and 25–30 m inclusive); unknown-height images remain separate until verified. See [0–20 m real-image collection specification](docs/COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
+- No validated 0–20 m perception or reach capability is claimed; 0–20 m is a long-term research challenge. The image-collection target is divided into four height strata (0–<5, 5–<10, 10–<15 and 15–20 m inclusive); unknown-height images remain separate until verified. See [0–20 m real-image collection specification](docs/COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
 - No autonomous cutting, tree climbing, physical harvesting robot or field safety performance is established.
 - A concept illustration or software test is not evidence of harvesting performance.
 
