@@ -16,7 +16,8 @@ class SafetyLimits:
     min_clearance_m: float = 0.20
     max_speed_mps: float = 0.50
     max_force_n: float = 500.0
-    max_workspace_height_m: float = 14.0
+    max_workspace_height_m: float = 20.0
+    reachability_verified: bool = False
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,17 @@ def validate_action(
     """
     reasons: list[str] = []
 
+    if not isinstance(a, ActionCandidate):
+        return SafetyResult(SafetyDecision.BLOCK, ("action candidate is missing or malformed",))
+    if not isinstance(limits, SafetyLimits):
+        return SafetyResult(SafetyDecision.BLOCK, ("safety limits are missing or malformed",))
+    if type(limits.reachability_verified) is not bool or not limits.reachability_verified:
+        reasons.append("mechanical reachability is not verified")
+    if any(type(flag) is not bool for flag in (
+        a.emergency_stop, a.human_in_exclusion_zone, a.collision_free
+    )):
+        reasons.append("safety state flags are invalid")
+
     limit_values = (
         limits.min_clearance_m,
         limits.max_speed_mps,
@@ -66,16 +78,17 @@ def validate_action(
         or limits.max_speed_mps <= 0
         or limits.max_force_n <= 0
         or limits.max_workspace_height_m <= 0
+        or limits.max_workspace_height_m > 20.0
     ):
         reasons.append("safety limits are outside allowed ranges")
 
     if not isinstance(a.target_id, str) or not a.target_id.strip():
         reasons.append("target identifier missing")
-    if a.emergency_stop:
+    if a.emergency_stop is True:
         reasons.append("emergency stop active")
-    if a.human_in_exclusion_zone:
+    if a.human_in_exclusion_zone is True:
         reasons.append("human detected in exclusion zone")
-    if not a.collision_free:
+    if a.collision_free is not True:
         reasons.append("collision check failed")
 
     if not _valid_number(a.confidence) or not 0.0 <= a.confidence <= 1.0:
