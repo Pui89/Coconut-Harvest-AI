@@ -18,6 +18,7 @@ class SafetyLimits:
     max_force_n: float = 500.0
     max_workspace_height_m: float = 20.0
     reachability_verified: bool = False
+    reachability_evidence_ref: str = ""
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,8 @@ def validate_action(
         return SafetyResult(SafetyDecision.BLOCK, ("safety limits are missing or malformed",))
     if type(limits.reachability_verified) is not bool or not limits.reachability_verified:
         reasons.append("mechanical reachability is not verified")
+    if not isinstance(limits.reachability_evidence_ref, str) or not limits.reachability_evidence_ref.strip():
+        reasons.append("mechanical reachability evidence reference is missing")
     if any(type(flag) is not bool for flag in (
         a.emergency_stop, a.human_in_exclusion_zone, a.collision_free
     )):
