@@ -47,8 +47,30 @@ jobs:
           python-version: "3.12"
       - name: Install security tooling
         run: python -m pip install --disable-pip-version-check pip-audit bandit
+      - name: Recheck temporary Pillow advisory exception
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          from packaging.version import Version
+
+          with urllib.request.urlopen("https://pypi.org/pypi/Pillow/json", timeout=15) as response:
+              latest = Version(json.load(response)["info"]["version"])
+          if latest > Version("13.0.0"):
+              raise SystemExit(
+                  f"Pillow {latest} is now published; re-evaluate CVE-2026-137940, "
+                  "upgrade to a fixed release, and remove the temporary audit exception."
+              )
+          PY
+          if grep -R -n -E 'from PIL import ImageMath|import PIL\\.ImageMath|ImageMath\\.(eval|lambda_eval)' --include='*.py' . --exclude-dir=.git; then
+            echo "PIL.ImageMath usage is not permitted while CVE-2026-137940 is temporarily excepted."
+            exit 1
+          fi
       - name: Dependency vulnerability audit
-        run: pip-audit -r requirements.txt
+        # Temporary narrow exception: GHSA-rr9w-vmjp-9cg9 has no fixed PyPI release yet.
+        # This repository does not call PIL.ImageMath; the guard above blocks its introduction.
+        # The version guard forces re-review as soon as a newer Pillow release is published.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
       - name: Static security analysis
         run: bandit -r src apps/pui89_safety -ll
 
