@@ -63,13 +63,11 @@ The 0–20 m range is a long-term image-collection and engineering research enve
 | H0 | 0–<5 m |
 | H1 | 5–<10 m |
 | H2 | 10–<15 m |
-| H3 | 15–<20 m |
-| H4 | 20–<25 m |
-| H5 | 25–30 m inclusive |
+| H3 | 15–20 m inclusive |
 
 Record unknown-height images separately as `height_unknown`. Do not infer height from apparent image size or perspective alone. Keep image visibility, 3D localization, mechanical reachability, and safe harvesting as separate evidence questions. A model detecting a bunch at a given height does not mean the machine can reach it.
 
-The existing collection protocol remains the detailed authority for source metadata, views, height evidence, and six-stratum sampling: [COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md](COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
+The existing collection protocol remains the detailed authority for source metadata, views, height evidence, and four-stratum sampling: [COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md](COCONUT_0_30M_REAL_IMAGE_COLLECTION_SPEC.md).
 
 ## 4. Four visible classes and five operator commands
 
