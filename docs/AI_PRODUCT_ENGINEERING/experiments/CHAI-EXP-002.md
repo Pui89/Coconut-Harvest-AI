@@ -26,5 +26,16 @@
 - [ ] Render is inspected at full resolution and compared with the baseline.
 - [ ] Engineering review records pinch-point, impact, ingress, vibration and maintenance risks.
 
+## Verification record
+
+- Baseline SVG (main): `docs/images/coconut-harvest-realistic-all-stage-concept.svg`
+- Baseline blob SHA: `746147db6c200e83bf370993da27f73e06706353` (read-back verified unchanged).
+- Output SVG blob SHA: `9d01b80ccbfca372732139f2acc04d1f5637b2ab` (read-back verified).
+- Source-level checks: experiment group exists; shroud element is present; pivot center and adjacent arm-link source geometry were retained by the edit.
+- Render comparison: NOT YET PERFORMED.
+- CAD swept-volume / articulation check: NOT YET PERFORMED.
+- Mechanical, guarding, serviceability and safety validation: NOT PERFORMED.
+
 ## Decision
-HOLD. This is a scoped design brief, not an implemented design. Do not promote to IMPLEMENTED until a separate experiment output exists and has been inspected. Do not promote to TESTED or VALIDATED without recorded test evidence.
+
+**HOLD — source implementation only.** The isolated SVG edit is IMPLEMENTED as a concept-source change. It is not yet visually inspected, CAD-checked, tested or validated. The earlier brief-only wording is superseded by this verification record. Do not describe the housing as certified guarding or claim reduced pinch risk until engineering evidence supports those claims.
