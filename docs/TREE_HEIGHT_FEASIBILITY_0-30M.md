@@ -1,12 +1,12 @@
-# Coconut-tree height feasibility and harvest-success criteria (0–30 m)
+# Coconut-tree height feasibility and harvest-success criteria (0–20 m)
 
 ## Purpose
 
-The 0–30 m range is the orchard/tree-height envelope for research planning, **not** a claim that the current robot can reach or harvest every height. The repository's concept illustrations are not photos of a built machine. A vision model may detect fruit at heights that the robot cannot safely access.
+The 0–20 m range is the orchard/tree-height envelope for research planning, **not** a claim that the current robot can reach or harvest every height. The repository's concept illustrations are not photos of a built machine. A vision model may detect fruit at heights that the robot cannot safely access.
 
 ## Concept architecture requirements — design only
 
-The system-level concept should compare a **slim telescopic mast/arm with a sensor head** against specialist access methods. A tracked or wheeled mobile base is only a candidate architecture; a ground base with a short arm must not be represented as reaching a tall crown. The intended 0–30 m tree-height envelope is a feasibility/design challenge, not a demonstrated mechanism reach.
+The system-level concept should compare a **slim telescopic mast/arm with a sensor head** against specialist access methods. A tracked or wheeled mobile base is only a candidate architecture; a ground base with a short arm must not be represented as reaching a tall crown. The intended 0–20 m tree-height envelope is a feasibility/design challenge, not a demonstrated mechanism reach.
 
 | ID | Requirement | Evidence needed before the requirement can be called verified | Current status |
 |---|---|---|---|
@@ -34,9 +34,9 @@ The system-level concept should compare a **slim telescopic mast/arm with a sens
 | 3–6 m | Engineered extension mast or rated lift/platform | Feasibility only | Stability under full load, wind envelope, structural margin, collision checks, safe exclusion zone and repeatable physical tests |
 | 6–12 m | Purpose-built high-reach or climbing mechanism | Research concept; not demonstrated by the compact pictured base | Rated load path, independent retention/braking, recovery plan, fall protection, full risk review and supervised subsystem tests |
 | 12–20 m | Specialized tall-palm access/harvesting solution | Unvalidated | Independent engineering review and staged tests; no autonomous cutting until all safety and success gates pass |
-| 20–30 m | Specialized tall-palm solution or alternate method | Outside current demonstrated capability | Feasibility study, access-method comparison, redundant retention and extensive validation; do not imply present capability |
+| 20–20 m | Specialized tall-palm solution or alternate method | Outside current demonstrated capability | Feasibility study, access-method comparison, redundant retention and extensive validation; do not imply present capability |
 
-The bands are planning categories, not universal engineering limits. Actual feasibility depends on palm geometry, trunk diameter, canopy shape, terrain, wind, payload, reach envelope, fruit mass, mechanism design and local safety rules. A compact ground robot with a short arm must never be described as reaching a 20–30 m crown.
+The bands are planning categories, not universal engineering limits. Actual feasibility depends on palm geometry, trunk diameter, canopy shape, terrain, wind, payload, reach envelope, fruit mass, mechanism design and local safety rules. A compact ground robot with a short arm must never be described as reaching a 20–20 m crown.
 
 ## Per-tree workflow
 
@@ -72,7 +72,7 @@ Stop without cutting if height/pose uncertainty is excessive, target is outside 
 
 **Image status:** no new image file is included by this document change. Use this brief if a separate concept illustration is commissioned/generated later.
 
-> Create a clearly labelled engineering-concept illustration for a coconut-orchard robot feasibility study. Show a compact tracked/wheeled base on level, marked ground; a slim, staged telescopic mast/arm; a sensor head with RGB camera and optional depth/LiDAR modules; and a controlled fruit capture/lowering path. Show the intended 0–30 m tree-height envelope as a measurement/design challenge using clearly separated height bands, not as a claim that one pictured mechanism can safely reach 30 m. Include exclusion-zone symbols for people, animals, overhead electrical lines, wind exposure, nearby structures and unstable ground. Depict the cut tool disabled whenever localization, reachability, stability, sensor health or capture readiness is uncertain. Use dashed outlines and explicit labels for conceptual components; do not show certification marks, NASA logos, claimed load ratings, wind limits, reach accuracy, measured performance, or successful physical harvesting. Add a prominent caption: “CONCEPT ONLY — NOT A BUILT OR VALIDATED ROBOT; 0–30 m IS A DESIGN ENVELOPE, NOT DEMONSTRATED REACH.” Avoid photorealistic presentation that could make the concept look like a verified product.
+> Create a clearly labelled engineering-concept illustration for a coconut-orchard robot feasibility study. Show a compact tracked/wheeled base on level, marked ground; a slim, staged telescopic mast/arm; a sensor head with RGB camera and optional depth/LiDAR modules; and a controlled fruit capture/lowering path. Show the intended 0–20 m tree-height envelope as a measurement/design challenge using clearly separated height bands, not as a claim that one pictured mechanism can safely reach 30 m. Include exclusion-zone symbols for people, animals, overhead electrical lines, wind exposure, nearby structures and unstable ground. Depict the cut tool disabled whenever localization, reachability, stability, sensor health or capture readiness is uncertain. Use dashed outlines and explicit labels for conceptual components; do not show certification marks, NASA logos, claimed load ratings, wind limits, reach accuracy, measured performance, or successful physical harvesting. Add a prominent caption: “CONCEPT ONLY — NOT A BUILT OR VALIDATED ROBOT; 0–20 m IS A DESIGN ENVELOPE, NOT DEMONSTRATED REACH.” Avoid photorealistic presentation that could make the concept look like a verified product.
 
 ## Current status
 
