@@ -1,5 +1,7 @@
 # Coconut-tree height feasibility and harvest-success criteria (0–20 m)
 
+> **Scope decision:** This feasibility plan now uses a 0–20 m product planning envelope. The former 0–30 m range is superseded for product scope. Heights above 20 m are out of scope; no physical reach or harvesting capability is implied. See [controlled decision](COCONUT_HARVEST_HEIGHT_SCOPE_DECISION_2026-12-26.md).
+
 ## Purpose
 
 The 0–20 m range is the orchard/tree-height envelope for research planning, **not** a claim that the current robot can reach or harvest every height. The repository's concept illustrations are not photos of a built machine. A vision model may detect fruit at heights that the robot cannot safely access.
