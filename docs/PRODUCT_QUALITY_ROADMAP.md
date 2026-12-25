@@ -26,4 +26,4 @@ Prefer dependency-light tests and local CPU/GPU execution. Do not auto-download 
 
 ## Honest status rule
 
-The 0–30 m palm-height range is a design goal, not demonstrated reach. CI success establishes only the checks actually run. Do not claim detector accuracy, real harvest success, or physical safety without corresponding evidence.
+The 0–20 m palm-height range is a design goal, not demonstrated reach. CI success establishes only the checks actually run. Do not claim detector accuracy, real harvest success, or physical safety without corresponding evidence.
