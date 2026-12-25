@@ -14,7 +14,7 @@ def test_safety_blocks_human_exclusion():
 def test_safety_requires_verified_reachability_before_approval():
     candidate = ActionCandidate("c1",.95,.5,.1,100,5)
     assert validate_action(candidate).decision == SafetyDecision.BLOCK
-    r = validate_action(candidate, SafetyLimits(reachability_verified=True))
+    r = validate_action(candidate, SafetyLimits(reachability_verified=True, reachability_evidence_ref="review-record-001"))
     assert r.decision == SafetyDecision.APPROVE
 
 
