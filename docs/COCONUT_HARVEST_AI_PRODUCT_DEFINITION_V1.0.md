@@ -1,5 +1,7 @@
 # Coconut Harvest AI — Product Definition and Evidence Boundaries
 
+> **Controlled height scope (26 Dec 2026):** the product target is 0–20 m inclusive; palms above 20 m are outside the current product scope. This is a planning boundary, not verified mechanical reach or harvesting capability. See [the controlled decision](COCONUT_HARVEST_HEIGHT_SCOPE_DECISION_2026-12-26.md).
+
 
 **C01 research title (Founder-approved 13 December 2026):** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.  
 **ชื่อภาษาไทย:** การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา.  
