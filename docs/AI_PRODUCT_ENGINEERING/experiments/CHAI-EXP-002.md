@@ -7,7 +7,9 @@
 - Proposed visual treatment: segmented two-piece enclosure with a removable service panel, rounded external edges, visible fastener locations, and a contrasting seam that makes the service boundary legible.
 - Must preserve: boom centerline, pivot location, arm length, joint axis, adjacent links, cables/hoses, sensors, robot base, tree, fruit, labels and overall composition.
 - Must not imply: certified guarding, a specific ingress-protection rating, structural strength, load capacity, weather resistance, service interval or safe operating status.
-- Status: PROPOSED / DOCUMENTED. No image edit, CAD model, prototype, or test has been completed for this experiment.
+- Status: IMPLEMENTED (isolated SVG visual source edit); RENDER INSPECTION NOT YET PERFORMED; CAD / ENGINEERING VALIDATION NOT PERFORMED.
+- Output: `docs/images/experiments/CHAI-EXP-002-boom-elbow-housing.svg`.
+- Edit scope: added a removable-looking shroud around the elbow pivot at the existing pivot center; original pivot center coordinates and adjacent arm-link path were retained. This is a visual concept only.
 
 ## Required inputs before visual implementation
 1. Identify the exact joint and its baseline bounding box from the source SVG.
