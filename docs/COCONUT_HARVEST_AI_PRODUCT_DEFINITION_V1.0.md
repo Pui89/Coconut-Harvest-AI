@@ -52,9 +52,9 @@ A single shared-stem cut cannot selectively detach only chosen fruits. The produ
 
 Candidate collection concepts include a basket or a controlled release into a verified clear landing zone. Reach, payload, retention, stability, cutting, and collection are all proposed and unvalidated. No uncontrolled fall is acceptable in a future physical system.
 
-## 3. 0–30 m research scope
+## 3. 0–20 m research scope
 
-The 0–30 m range is a long-term image-collection and engineering research envelope, **not** a proven robot reach or operational height. Divide collection planning into six strata:
+The 0–20 m range is a long-term image-collection and engineering research envelope, **not** a proven robot reach or operational height. Divide collection planning into six strata:
 
 | Stratum | Tree height |
 |---|---|
@@ -128,7 +128,7 @@ The repository's latest dated dataset-readiness snapshot states that **0 candida
 - No cut if target identity, maturity, localization, reachability, stability, collision clearance, sensor health, capture readiness, communication, or emergency-stop state is missing, stale, contradictory, or uncertain.
 - Unknown or unsafe states must resolve to review, safe hold, or abort; never default to cut.
 - A human confirmation does not replace independent mechanical interlocks or safety controls.
-- No autonomous physical harvesting, tree climbing, 0–30 m reach, field productivity, or safe cutting capability is claimed.
+- No autonomous physical harvesting, tree climbing, 0–20 m reach, field productivity, or safe cutting capability is claimed.
 
 ## 8. Status summary
 
@@ -142,7 +142,7 @@ The repository's latest dated dataset-readiness snapshot states that **0 candida
 | Generated URDF / ROS 2 / Gazebo scaffolding | **PRESENT; simulation and integration status must be reported separately** |
 | Preliminary ground-vehicle envelope | **PROPOSED** |
 | High-reach boom, one-lift/one-cut and controlled bunch collection | **PROPOSED / NOT PHYSICALLY VALIDATED** |
-| 0–30 m operational reach | **NOT VALIDATED; research scope only** |
+| 0–20 m operational reach | **NOT VALIDATED; research scope only** |
 | Physical harvesting robot and field trials | **NOT YET BUILT / NOT FIELD-VALIDATED** |
 
 **Product principle:** Prove the local AI decision-support product with traceable data and reproducible evaluation first. Advance the ground-based harvester only through separate mechanical, safety, simulation, and physical evidence gates.
