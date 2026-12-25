@@ -610,3 +610,7 @@ PUI89's engineering handover baseline for hardware partners, manufacturers and t
 ## Post-Patch Compromise Recovery
 
 [Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
+
+## Manufacturing partner and supply-chain eligibility
+
+All manufacturing partners, suppliers, components, materials, equipment, and production inputs for this product must comply with the [PUI89 Non-Chinese Ownership & China-Free Supply Chain Policy](https://github.com/Pui89/PUI89-MOS/blob/main/docs/PUI89_NON_CHINESE_OWNERSHIP_AND_CHINA_FREE_SUPPLY_CHAIN_POLICY_V1_2026-12-25.md). Thai and non-Chinese foreign ownership are permitted subject to due diligence. Chinese direct/indirect ownership or control, Chinese-company joint ventures or strategic/manufacturing partnerships, and China-origin inputs are prohibited. Every supplier and BOM line requires origin and ownership evidence; missing evidence is **HOLD / NOT VERIFIED**, not approval. This policy does not imply that any supplier has already passed screening.
