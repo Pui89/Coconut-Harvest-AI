@@ -1,0 +1,11 @@
+instance_id,assembly_id,parent_instance_id,part_id,revision,instance_quantity,installation_location,orientation_or_datum,fastener_group_id,tool_access_check,cable_or_fluid_interface,assembly_step,inspection_checkpoint,service_removal_path,source_cad_ref,status,notes
+TBD-001,TBD,TBD,TBD,A,TBD,Mobile base and chassis,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-002,TBD,TBD,TBD,A,TBD,Stability / outrigger / ground-contact system,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-003,TBD,TBD,TBD,A,TBD,Mast and sensor payload,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-004,TBD,TBD,TBD,A,TBD,Harvesting mechanism / end-effector (if approved),TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-005,TBD,TBD,TBD,A,TBD,Actuators and transmissions,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-006,TBD,TBD,TBD,A,TBD,Electrical power and protection,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-007,TBD,TBD,TBD,A,TBD,Compute, sensors and communications,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-008,TBD,TBD,TBD,A,TBD,Harness, connectors and cable protection,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-009,TBD,TBD,TBD,A,TBD,Guards, emergency stop and safety,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-010,TBD,TBD,TBD,A,TBD,Service access, fixtures and test equipment,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
