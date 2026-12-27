@@ -1,0 +1,86 @@
+# Master Completeness & Evidence Audit — Three Research Volumes
+
+**Rule:** every row must have an explicit status, evidence location, reviewer/check date and blocking issue. Never infer completion from a planned document, source code existing, or a generated dataset merely being present.
+
+Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECKED`, `EXECUTED_NOT_REPRODUCED`, `VERIFIED`, `BLOCKED`, `NOT_APPLICABLE_WITH_REASON`.
+
+| ID | Required item | Applies to | Completion evidence | Initial status |
+|---|---|---|---|---|
+| GOV-01 | Approved English title, scope, research question and contribution | All | Signed/versioned scope record | PLANNED |
+| GOV-02 | Novelty map against current peer-reviewed literature | All | Search log, inclusion/exclusion criteria, comparison matrix | NOT_STARTED |
+| GOV-03 | No overlap / salami-slicing audit across three manuscripts | All | Claim-to-volume matrix and independent editorial review | NOT_STARTED |
+| GOV-04 | Author/contributor roles, affiliations, ORCID and AI-use disclosure policy | All | Authorship confirmation; no invented affiliation/credentials | NOT_STARTED |
+| GOV-05 | Ethics, safety, conflicts, funding and data availability statements | All | Journal-specific completed declarations | NOT_STARTED |
+| GOV-06 | No fabricated claims, citations, experiments or publication status | All | Claim-to-evidence audit | PLANNED |
+| DATA-01 | Dataset specification, schema and version | All | Versioned schema and example records | PLANNED |
+| DATA-02 | Procedural scene generator and fixed random-seed policy | All | Source, deterministic rerun and test logs | PLANNED |
+| DATA-03 | Asset/software/texture/font/model provenance and licence audit | All | Per-asset register, URLs, licence text, SHA-256 | NOT_STARTED |
+| DATA-04 | ZCOR-6 origin/control audit for every dependency and input | All | Supplier/maintainer/origin evidence; exclusion log | PLANNED |
+| DATA-05 | Automated deterministic labels from simulator state only | All | Label code, derivation spec, consistency tests | PLANNED |
+| DATA-06 | Explicit UNKNOWN / invalid / ambiguous handling | All | Unit and adversarial tests | PLANNED |
+| DATA-07 | Source-group, scene-family and tree-instance IDs | All | Manifest and split audit | PLANNED |
+| DATA-08 | Train/validation/test split frozen before model selection | All | Immutable manifests and hashes | NOT_STARTED |
+| DATA-09 | Exact/near-duplicate and leakage checks | All | Audit report and thresholds | NOT_STARTED |
+| DATA-10 | Dataset counts, class balance, distributions and exclusions | All | Machine-generated report | NOT_STARTED |
+| EXP-01 | Baselines, ablations, sensitivity and robustness protocol | All | Versioned experiment plan | PLANNED |
+| EXP-02 | CPU-only feasibility, runtime and memory budget | All | Benchmark logs on declared hardware | PLANNED |
+| EXP-03 | Raw per-example predictions, simulator state and run configs | All | Immutable run bundle | NOT_STARTED |
+| EXP-04 | Statistical analysis and uncertainty intervals | All | Script, assumptions, output and limitations | NOT_STARTED |
+| EXP-05 | Failure analysis and negative/adversarial cases | All | Curated cases linked to raw logs | NOT_STARTED |
+| EXP-06 | Independent clean-checkout rerun | All | Reproduction log from pinned commit | NOT_STARTED |
+| EXP-07 | Synthetic-vs-real claim boundary | All | Explicit limitations and evidence classification | PLANNED |
+| CODE-01 | Environment, dependency and licence lock | All | Reproducible environment manifest | NOT_STARTED |
+| CODE-02 | Automated unit/integration tests | All | Passing logs and test coverage map | NOT_STARTED |
+| CODE-03 | Static checks, input validation and numerical stability | All | Tool versions and reports | NOT_STARTED |
+| CODE-04 | README, run commands, expected outputs and troubleshooting | All | Tested instructions | NOT_STARTED |
+| PUB-01 | Related work, verified citations and reference metadata | All | DOI/URL and bibliographic audit | NOT_STARTED |
+| PUB-02 | Journal scope and article-type fit | Each | Official aims/scope and editor policy | NOT_STARTED |
+| PUB-03 | Current Q1/Q2/Q3 ranking and subject category | Each | Dated Scopus/SJR or JCR evidence | NOT_STARTED |
+| PUB-04 | Submission/APC/page/colour/overlength/optional-OA fee audit | Each | Official publisher fee policy, dated | NOT_STARTED |
+| PUB-05 | Review/publication speed evidence (not promises) | Each | Publisher-reported median/estimate with date | NOT_STARTED |
+| PUB-06 | Author instructions, template, word/figure limits | Each | Journal-specific compliance report | NOT_STARTED |
+| PUB-07 | Cover letter, highlights, graphical abstract if required | Each | Final journal-specific files | NOT_STARTED |
+| PUB-08 | Preprint, copyright, licence and self-archiving compatibility | Each | Policy comparison and author approval | NOT_STARTED |
+| PUB-09 | Submission receipt / decision / DOI | Each | Official system record | NOT_STARTED |
+| FINAL-01 | Complete manuscript with tables, figures and supplements | Each | Final version hash | NOT_STARTED |
+| FINAL-02 | Complete code/data/evidence archive | Each | Archive manifest and SHA-256 | NOT_STARTED |
+| FINAL-03 | Claim-to-evidence traceability matrix | Each | Every quantitative claim maps to run ID | NOT_STARTED |
+| FINAL-04 | Final cross-volume consistency and completeness audit | All | Signed audit report | NOT_STARTED |
+
+## Volume-specific audit
+
+### Volume 1 — Appearance-stage classification
+- [ ] Visual class semantics are explicitly appearance-only: `young_green`, `mature_green`, `yellow`, `brown_aging`.
+- [ ] These labels are not described as botanical maturity, internal quality or harvest readiness.
+- [ ] Rendering parameters include lighting, camera, scale, pose, occlusion, cultivar/shape variation and background variation.
+- [ ] Deterministic labels are derived from simulator metadata and declared appearance rules; label rule version is stored per sample.
+- [ ] Unknown/out-of-domain scenes abstain rather than force a class.
+- [ ] Baselines include simple colour/texture features and at least one appropriately justified model.
+- [ ] Metrics include per-class precision/recall/F1, macro-F1, confusion matrix, calibration/abstention coverage, robustness and CPU latency.
+- [ ] Test scenes/source families are unseen during training and tuning.
+- [ ] No self-generated pseudo-label score is presented as independent biological ground truth.
+
+### Volume 2 — 3D localization and reachability
+- [ ] Coordinate frames, units, handedness, origin and transforms are fully declared.
+- [ ] Camera intrinsics/extrinsics and depth noise/dropout are documented and deterministic.
+- [ ] Ground-truth target position, bounding geometry and uncertainty are machine-generated from scene geometry.
+- [ ] Localization estimates are compared to exact simulator coordinates on held-out scene families.
+- [ ] Metrics include 3D Euclidean error, axis-wise error, failure/abstention rate and error vs distance/occlusion.
+- [ ] Robot kinematics, joint limits, collision geometry, base footprint and stabilizer assumptions are explicit.
+- [ ] Reachable/unreachable/unknown derives from validated workspace and collision checks, not visual detection alone.
+- [ ] Reachability metrics include precision/recall, false-safe rate, clearance margin and conservative unknown rate.
+- [ ] 30 m orchard/tree-height envelope is never equated with a verified 30 m robot reach.
+
+### Volume 3 — Safe planning and recovery
+- [ ] Hazard taxonomy includes people, overhead lines, unstable base, wind/environmental limits, obstacles, sensor faults, stale state, communication loss, target uncertainty, dropped/unsupported bunch and blocked path.
+- [ ] Fail-closed rule: missing, invalid, stale, contradictory or non-finite safety input means STOP/HOLD.
+- [ ] Planning and recovery are simulation-only and have no actuator command path.
+- [ ] Collision checking, swept volume, clearance, exclusion zones and stopping/recovery states are modelled.
+- [ ] Fault injection covers sensor dropout, localization jump, obstacle appearance, blocked route, actuator-model fault and emergency stop.
+- [ ] Recovery state machine includes detect fault, stop, stabilize, retreat only if verified safe, replan, require supervised reset.
+- [ ] Metrics include collision/violation rate, minimum clearance, task success, safe-stop rate, recovery success, false-safe rate and time/cost.
+- [ ] Safety claims are limited to the simulator and tested scenarios; no certification or real-world safety claim.
+
+## Final release gate
+
+No document or volume can be marked complete while a required row is missing evidence. Any unresolved rights, origin, dependency, leakage, safety, novelty, journal fee or indexing issue blocks the affected item. If evidence cannot be generated within free/local constraints, document the limitation rather than inventing it.
