@@ -86,9 +86,9 @@ def convert_jsonl(input_path: Path, output_path: Path) -> tuple[int,int]:
       for line_number,line in enumerate(source,start=1):
         if not line.strip(): continue
         try:
-          clean=normalize_record(json.loads(line)); target.write(_canonical_json(clean)+"\\n"); accepted+=1
+          clean=normalize_record(json.loads(line)); target.write(_canonical_json(clean)+"\n"); accepted+=1
         except (json.JSONDecodeError,TruthRecordError,TypeError) as exc:
-          target.write(_canonical_json({"status":"REJECTED","line":line_number,"reason":str(exc)})+"\\n"); rejected+=1
+          target.write(_canonical_json({"status":"REJECTED","line":line_number,"reason":str(exc)})+"\n"); rejected+=1
     return accepted,rejected
 
 def main() -> int:
