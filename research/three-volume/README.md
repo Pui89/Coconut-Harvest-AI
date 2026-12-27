@@ -37,6 +37,15 @@ This programme extends rather than replaces existing material:
 
 These are not proof that all experiments have run. The C01 model document explicitly says real-image training is not run and real-image accuracy is not measured.
 
+## Control documents
+
+- [Master Completeness & Evidence Audit](MASTER_COMPLETENESS_AUDIT.md) — item-by-item audit for governance, data, experiments, code, publication and final release.
+- [Journal Screening & Zero-Cost Publication Policy](JOURNAL_SCREENING_ZERO_COST_POLICY.md) — exact ranking, indexing, fee and review-speed verification gates.
+- [Volume 1 Protocol](VOLUME_1_PROTOCOL.md)
+- [Volume 2 Protocol](VOLUME_2_PROTOCOL.md)
+- [Volume 3 Protocol](VOLUME_3_PROTOCOL.md)
+- [Research Evidence Checklist](../../docs/RESEARCH_EVIDENCE_CHECKLIST.md) — aligned to deterministic simulator truth; no human image annotation or manual label correction.
+
 ## Workstreams (parallel)
 
 - **WS-A — Common infrastructure:** scene schema, deterministic seed policy, provenance, manifest, split/leakage audit, run registry, reproducibility.
