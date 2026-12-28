@@ -147,6 +147,10 @@ The available evidence supports a deterministic 2D software smoke study of fault
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual records and journal-specific rules. Do not invent affiliations, ORCID identifiers, funding, or approvals.
 
+## Related-work update — 2026-12-29
+
+Recent work already addresses dynamic geometry and inter-sample clearance in agricultural robot navigation (Ge et al., 2026), vision-based fault diagnosis and self-recovery in fruit-harvesting robots (Sun et al., 2026), and integrated harvesting-target positioning with robotic-arm obstacle avoidance (Xu, 2026). Orchard manipulator planning and risk-aware planning are also established (Liu et al., 2024; Ma et al., 2024; Wu et al., 2026). Therefore, dynamic hazard screening, motion-bound inflation, fault injection, STOP_HOLD, or a generic recovery state machine are not claimed as novel algorithms. The potential contribution is a frozen, reproducible coconut-orchard hazard/fault benchmark that links hazard timing, planner decisions, independently checked retreat feasibility, and false-safe accounting. The newly implemented DH-arm checker is a generic simulation component; it is not a continuous collision proof, a product-robot safety controller, or evidence of standards compliance.
+
 ## References
 
 1. International Organization for Standardization. (2010). *ISO 12100:2010 Safety of machinery — General principles for design — Risk assessment and risk reduction*. https://www.iso.org/standard/51528.html
@@ -159,6 +163,10 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 8. Song, L., Bai, Z., Ma, W., Yang, S. X., Hong, S., & Su, L. (2026). Risk-aware Neural Lazy-Theta* path planning for orchard picking robots in complex terrains. *Computers and Electronics in Agriculture, 251*, 112015. https://doi.org/10.1016/j.compag.2026.112015
 
 9. Wu, Y., Tian, Z., & Ma, W. (2026). Research status and challenges of robot arms and motion path planning for ground-based fruit and vegetable harvesting robots. *Agronomy, 16*(19), 1915. https://doi.org/10.3390/agronomy16191915
+
+10. Sun, M., Zhao, C., Yang, L., Liu, H., Hu, S., & Xiong, Y. (2026). Vision-based early fault diagnosis and self-recovery for strawberry harvesting robots. *Artificial Intelligence in Agriculture, 16*(3), 1552–1566. https://doi.org/10.1016/j.aiia.2026.05.009
+11. Ge, Z., Lu, W., Gao, H., & Chen, P. (2026). Morphology-aware model predictive path integral control for agricultural robot navigation. *Frontiers in Robotics and AI, 13*. https://doi.org/10.3389/frobt.2026.2033499
+12. Xu, Y. (2026). Harvesting target positioning and robotic arm obstacle avoidance algorithm based on improved YOLOv8 and BIT*. *Frontiers in Mechanical Engineering, 12*, 1741396. https://doi.org/10.3389/fmech.2026.1741396
 
 **Reference verification note:** confirm standard editions/status and complete article metadata immediately before submission.
 

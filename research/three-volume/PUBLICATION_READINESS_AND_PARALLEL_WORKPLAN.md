@@ -151,3 +151,15 @@ The Thai companions were harmonized to Draft B in commit `e361ee66bf2ff157d7597d
 Commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b` passed the automatically triggered Coconut Research CI on both push and pull-request events: 24 existing tool tests plus 71 three-volume tests, 95/95 per run. This validates the tests executed at that commit, not the scientific hypotheses or manuscript claims. Commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3` subsequently corrected a root README integrity link; its complete repository-wide CI result must be checked independently.
 
 **Publication decision remains NO-GO for all three volumes.** Do not submit these Draft B texts as if their smoke-test results were full benchmark studies.
+
+
+## 12. Expanded literature review and GPT-side pilot diagnostics — 2026-12-29
+
+The dated literature register and all six manuscript related-work sections now include coconut maturity classification, occlusion-aware multi-class coconut detection, coconut climbing robot design, the harvesting perception-to-actionability review, dynamic-geometry agricultural control, and fruit-harvester fault recovery. The review explicitly removes any unsupported “first” claims for coconut maturity classification, cluster detection, picking-point localization, generic RGB-D planning, dynamic collision checking or generic recovery.
+
+GPT-side CPU-only diagnostics were also executed in parallel:
+- V1: 1,000 scenes / 200 families, oracle fruit instance-mask features, kNN k=15 and validation-derived distance/vote thresholds; 92.9% known coverage, 78.8% accepted accuracy, macro-F1 with abstention penalty 0.771, 100% unknown rejection on 28 held-out test families. This is an upper-bound synthetic classification pilot, not non-oracle detection or field evidence.
+- V2: depth-only point-cloud proposals on the current point-splat renderer gave low precision/recall (nominal 0.305/0.460; stress 0.179/0.490 in 100-scene diagnostic runs). The pipeline needs redesign; no target localization or robot reachability claim is supported.
+- V3: the 500-scenario generic two-link dynamic-retreat pilot and eight fail-closed tests are documented above; no product robot or physical validation is present.
+
+These are diagnostic pilots, not confirmatory manuscript results. Do not promote them into final Results sections until the exact experiment runners, raw outputs and hashes are committed and a clean-checkout reproduction is completed. The literature review remains focused rather than systematic; Scopus/Web of Science/IEEE Xplore/CAB Abstracts searches and inclusion/exclusion records remain required.

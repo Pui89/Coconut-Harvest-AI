@@ -129,6 +129,10 @@ The current evidence supports a reproducible software pilot for simulator-native
 - **Author contributions:** To be completed by the actual contributors; no roles are to be invented.
 - **AI assistance disclosure:** Complete according to the selected journal's current policy and actual use.
 
+## Related-work update — 2026-12-29
+
+Prior work has already applied deep learning to coconut maturity-level identification (Mandava et al., 2024), while recent coconut-harvesting studies address multi-class cluster detection under occlusion (Fu et al., 2025) and broader canopy target recognition (Fu et al., 2026). This study therefore does not claim the first coconut maturity classifier, first coconut detector, or first automated coconut picking-point method. Its four labels remain simulator-defined visible-appearance codes, not biological maturity states. Any defensible contribution is restricted to deterministic coconut-specific synthetic rendering and a family-disjoint synthetic-domain benchmark with explicit OOD/selective prediction and calibration analysis. The oracle instance mask used in the current pilot is an upper-bound classification input, not a deployed detector; no real-world transfer or field performance is claimed.
+
 ## References
 
 1. Barth, R., IJsselmuiden, J., Hemming, J., & van Henten, E. J. (2018). Data synthesis methods for semantic segmentation in agriculture: A Capsicum annuum dataset. *Computers and Electronics in Agriculture, 144*, 284–296. https://doi.org/10.1016/j.compag.2017.12.001
@@ -137,6 +141,9 @@ The current evidence supports a reproducible software pilot for simulator-native
 4. Moonen, S., Jansen, W., Liao, W., Rahmani, M. H., Ahar, A., Bey-Temsamani, A., Steckel, J., & Michiels, N. (2026). Synthetic Data for Data-Efficient Agricultural Computer Vision: Three Datasets and a Multi-Task Benchmark Across Real and Simulated Domains. *AgriEngineering, 8*(10), 414. https://doi.org/10.3390/agriengineering8100414
 
 5. Hueller, J., Vecchio, M., & Antonelli, F. (2026). Designing effective synthetic datasets for fruit detection in agriculture. *Smart Agricultural Technology, 15*, 102605. https://doi.org/10.1016/j.atech.2026.102605
+
+6. Mandava, R. K., Mittal, H., & Hemalatha, N. (2024). Identifying the maturity level of coconuts using deep learning algorithms. *Materials Today: Proceedings, 103*, 410–414. https://doi.org/10.1016/j.matpr.2023.09.071
+7. Fu, Y., Zheng, H., Wang, Z., Huang, J., & Fu, W. (2025). Detection of multi-class coconut clusters for robotic picking under occlusion conditions. *International Journal of Agricultural and Biological Engineering, 18*(1), 267–278. https://doi.org/10.25165/j.ijabe.20251801.9031
 
 **Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
 

@@ -262,7 +262,7 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | PUB-19 | Three Thai full-text manuscripts harmonized to English Draft B | All | Three `manuscripts/VOLUME_*_MANUSCRIPT_TH.md` files; commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2` | IMPLEMENTED; editorial terminology/reference check remains |
 | PUB-20 | Prospective experiment preregistration and per-volume evaluation matrix | All | `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md`; commit `1d1c70bd97058bf7033fa84fa103e37227663850` | IMPLEMENTED; protocol is prospective, confirmatory runs not executed |
 | PUB-21 | Bilingual manuscript claim-to-evidence consistency audit | All | English/Thai paired review against retained smoke artifacts and protocol | IN_PROGRESS; independent reviewer required |
-| PUB-22 | Novelty and reference verification against current peer-reviewed work | All | Dated search log, DOI/publisher verification, inclusion/exclusion and comparison matrix | NOT_STARTED / BLOCKING |
+| PUB-22 | Novelty and reference verification against current peer-reviewed work | All | Expanded 2024–2026 publisher/index-checked literature register and six manuscript related-work updates | IN_PROGRESS; focused review expanded, systematic database search and complete DOI/metadata audit still BLOCKING |
 | PUB-23 | Complete figures/tables generated from raw confirmatory outputs | All | Machine-generated source data and figure scripts | BLOCKED; full confirmatory outputs absent |
 
 The Thai manuscripts were revised to replace future-tense editorial prompts with evidence-bounded discussion, incorporate the relevant calibration/uncertainty/planning tools, and explicitly state their limitations. This is harmonization, not certified translation or new experimental evidence.
@@ -290,3 +290,15 @@ These additions are implementation milestones only. Do not upgrade the manuscrip
 | EXP-3D-04 | Deterministic 500-scenario dynamic retreat pilot with dense temporal reference | Vol. 3 | `tools/run_dynamic_retreat_campaign.py`; seed 901; 166 dense-reference collision scenarios; 248 sampled-verified retreats; 252 STOP_HOLD; 0 false-safe against the dense sampled reference | PILOT_ONLY_NOT_CONFIRMATORY; generic two-link fixture |
 
 The new verifier is separate from the Cartesian retreat screen but shares the repository DH forward-kinematics/capsule collision implementation. The dense reference is a high-resolution temporal sampler, not a formal continuous proof or an independent physical validation. Product-specific robot geometry, non-oracle hazard perception/prediction, dynamics, independent clean-checkout reproduction and family-level confirmatory statistics remain blockers.
+
+
+## Expanded literature and pilot evidence status — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status / blocker |
+|---|---|---|---|---|
+| PUB-24 | Direct coconut appearance/detection, perception-actionability, dynamic planning and fault-recovery literature integrated into all six manuscripts | All | Updated six manuscripts and LITERATURE_NOVELTY_GAP_REGISTER.md; publisher/index DOI records checked for cited additions | IMPLEMENTED_PARTIAL; exhaustive systematic review, deduplication and independent reference audit pending |
+| PUB-25 | Narrow novelty claims to exclude established coconut maturity classification, coconut cluster/picking-point detection, generic RGB-D planning and generic dynamic recovery | All | Related-work updates in all six manuscripts and revised novelty firewall | IMPLEMENTED; independent academic review pending |
+| EXP-3D-05 | GPT-side 1,000-scene V1 mask-conditioned kNN diagnostic | Vol. 1 | 200 scene families; 735/125/140 family split; 28 held-out test families; 92.9% known coverage, 78.8% accepted accuracy, 0.771 macro-F1 with abstention penalty, 100% unknown rejection | DIAGNOSTIC_ONLY_NOT_CONFIRMATORY; oracle mask, local renderer reimplementation, no clean-checkout bundle |
+| EXP-3D-06 | GPT-side V2 depth-only point-cloud proposal diagnostic on current point-splat renderer | Vol. 2 | 100-scene nominal run: precision 0.305, recall 0.460; 100-scene stress run: precision 0.179, recall 0.490 | FAIL / REDESIGN; high false positives and low recall; no robot reachability claim |
+
+The V1 pilot is an oracle-mask classification upper bound and does not validate non-oracle detection. The V2 proposal pilot is a diagnostic of the current renderer/proposal combination and is not a publishable result. These rows record failures and limits so they cannot be silently omitted from later manuscript revisions.
