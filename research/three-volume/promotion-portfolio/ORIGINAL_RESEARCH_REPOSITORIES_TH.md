@@ -6,9 +6,15 @@
 
 | ลำดับ | Repository ต้นฉบับ | การเข้าถึง | ชื่อภาษาไทย | ชื่อภาษาอังกฤษ | Commit ที่แก้ README ภาษาไทย |
 |---|---|---|---|---|---|
-| 1 | [coconut-maturity-classification-research](https://github.com/Pui89/coconut-maturity-classification-research) | Private | การพัฒนาแบบจำลองปัญญาประดิษฐ์เพื่อจำแนกระดับความแก่ของผลมะพร้าวจากภาพถ่าย | Development of an Artificial Intelligence Model for Coconut Fruit Maturity Classification Using Image Analysis | `955c970292b252297edbff8820923a989236c184` |
-| 2 | [coconut-fruit-detection-counting-research](https://github.com/Pui89/coconut-fruit-detection-counting-research) | Private | การพัฒนาแบบจำลองปัญญาประดิษฐ์เพื่อการตรวจจับและนับจำนวนผลมะพร้าวจากภาพถ่าย | Development of an Artificial Intelligence Model for Coconut Fruit Detection and Counting Using Image Analysis | `eed189b5f2c7a18cd474ae38c4c43afa2e048063` |
-| 3 | [coconut-harvest-decision-support-research](https://github.com/Pui89/coconut-harvest-decision-support-research) | Private | การพัฒนาระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าวโดยใช้ปัญญาประดิษฐ์และข้อมูลระดับความแก่ของผล | Development of an AI-Based Decision Support System for Coconut Harvesting Using Fruit Maturity Information | `af88679c90ed4146169ce447f6ddb7e34627fd0b` |
+| 1 | [coconut-maturity-classification-research](https://github.com/Pui89/coconut-maturity-classification-research) | Private | การพัฒนาแบบจำลองปัญญาประดิษฐ์เพื่อจำแนกระดับความแก่ของผลมะพร้าวจากภาพถ่าย | Development of an Artificial Intelligence Model for Coconut Fruit Maturity Classification Using Image Analysis | `6ac0d67f2c983a4f2d7c247be8c1cf56317acf12` |
+| 2 | [coconut-fruit-detection-counting-research](https://github.com/Pui89/coconut-fruit-detection-counting-research) | Private | การพัฒนาแบบจำลองปัญญาประดิษฐ์เพื่อการตรวจจับและนับจำนวนผลมะพร้าวจากภาพถ่าย | Development of an Artificial Intelligence Model for Coconut Fruit Detection and Counting Using Image Analysis | `092c09e718fcbe3ce539684c35a78f6f2bbac545` |
+| 3 | [coconut-harvest-decision-support-research](https://github.com/Pui89/coconut-harvest-decision-support-research) | Private | การพัฒนาระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าวโดยใช้ปัญญาประดิษฐ์และข้อมูลระดับความแก่ของผล | Development of an AI-Based Decision Support System for Coconut Harvesting Using Fruit Maturity Information | `4a63791a0925fae836ddda8759ecc1918f9c8fb9` |
+
+## ระเบียบวิธีภาษาไทยที่จัดทำเพิ่ม
+
+- งานที่ 1: [ระเบียบวิธีวิจัยภาษาไทย](https://github.com/Pui89/coconut-maturity-classification-research/blob/main/docs/research-protocol-th.md) — commit `4eefbfc52c19f66a848f0c143436eeed972d87c6`
+- งานที่ 2: [ระเบียบวิธีวิจัยภาษาไทย](https://github.com/Pui89/coconut-fruit-detection-counting-research/blob/main/docs/research-protocol-th.md) — commit `4197b7f0bf70cad0e3cf7a392a1e8a26828512c3`
+- งานที่ 3: [ระเบียบวิธีวิจัยภาษาไทย](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/docs/research-protocol.md) — commit `9b70e3f1546ad40c2e8b74046502dc3f8e890db1`
 
 ## สิ่งที่ทำแล้ว
 
