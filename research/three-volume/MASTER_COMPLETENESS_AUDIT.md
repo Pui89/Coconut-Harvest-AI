@@ -188,3 +188,5 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | SEC-04 | Transformers/Hugging Face Hub resolver compatibility | All | `transformers>=5.25.0,<6.0.0` with `huggingface-hub>=2.4.0,<3.0`; CI resolver and pip-audit result pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 | SEC-05 | Core requirements pip-audit and Bandit security scan | All | CI run 52334458036; no known vulnerabilities and no Bandit issues | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+
+| SEC-06 | CodeQL static analysis for Python and GitHub Actions | All | CI run 52334458036 completed successfully | IMPLEMENTED_TESTED_NOT_REPRODUCED |
