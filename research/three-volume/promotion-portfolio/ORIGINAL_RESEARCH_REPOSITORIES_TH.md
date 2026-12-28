@@ -24,6 +24,20 @@
 - ปรับหนังสือรวมและต้นฉบับบทความทั้งสามในแฟ้มผลงานให้ตรงกับชื่อและขอบเขตเดิม
 - ทำเครื่องหมายข้อจำกัดที่เกี่ยวกับ human annotation, synthetic ground truth และการยืนยันผลภาคสนาม
 
+## หลักฐาน implementation ที่เพิ่มในงานที่ 1 และ 2
+
+**งานที่ 1 — ตัวชี้วัดการจำแนกภาพ**
+- `src/classification_metrics.py`: `523ada286d1482ff10a0650ad92f880198dd36dc`
+- `tests/test_classification_metrics.py`: `31967d9dee5221b0e6f06eb85ce40187df7b6271`
+- `reports/classification_metrics_test_run_2026-12-28.md`: `3dbb0d89c73625a0ada42ba41b5b7306f6fd02ed`
+- ผลทดสอบ 9/9 ผ่าน; เป็น metrics utility ไม่ใช่การฝึกแบบจำลองหรือผลความแก่ทางชีววิทยา
+
+**งานที่ 2 — ตัวชี้วัดการตรวจจับและนับผล**
+- `src/detection_counting_metrics.py`: `8d16697a930527338f73f03896977263f28424b5`
+- `tests/test_detection_counting_metrics.py`: `bed1c9128efe531942648f7a376b36ae75d59a47`
+- `reports/detection_counting_metrics_test_run_2026-12-28.md`: `b3f473b8efce639ec803ac16249ea4c6af3bdcbd`
+- ผลทดสอบ 9/9 ผ่าน; เป็น metrics utility ไม่ใช่ detector ที่ผ่านการฝึกหรือผลนับในสวนจริง
+
 ## หลักฐาน implementation ที่เพิ่มในงานที่ 3
 
 - โมดูลกฎสนับสนุนการตัดสินใจ: `src/decision_support.py`, Git blob SHA `249d96d55d0019a030c5e8278b69ed3f510dc946`
