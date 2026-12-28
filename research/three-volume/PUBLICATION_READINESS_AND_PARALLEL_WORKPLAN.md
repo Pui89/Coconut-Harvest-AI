@@ -113,3 +113,17 @@ Independent workstreams can progress in parallel, but final manuscript claims mu
 ## 9. Final release rule
 
 A volume can be marked **submission-ready** only when every mandatory scientific, technical, rights, provenance, reproducibility, novelty, journal, and author-approval gate has evidence. If a gate cannot be satisfied under the free/local-first constraints, record the blocker and revise the target or scope; never fabricate evidence.
+
+## Executed smoke evidence — 2026-12-28
+
+Latest full run: [CI 52333402010](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010). All 59 tests passed (24 tool tests + 35 three-volume tests). Machine-readable evidence is retained in [CI artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592), SHA-256 `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`.
+
+| Volume | Executed smoke evidence | Interpretation / limits |
+|---|---|---|
+| 1 | 800 2D procedural scenes; manifest audit passed; 530 train known, 74 held-out known, 16 held-out unknown; known accuracy/coverage/macro-F1 1.00; unknown rejection 13/16 (0.8125) | Toy 64×64 orthographic palette classification only. Perfect score signals a simple task; no biological, real-image or field claim. |
+| 2 | Pinhole depth fixture: 5 valid pixels; oracle-mask centre error 0.000 m on a symmetric noise-free fixture; generic 2-link DH IK error 0.0000311 m | Code-path/known-answer check only; no calibrated RGB-D, non-oracle localization, product robot, or physical reach. |
+| 3 | Fault campaign 140 scenarios: 126/126 faults detected, 7/14 retreat requests verified, 133/140 STOP_HOLD. Grid campaign 120 scenarios: 39 dynamic hazards, 55/55 faults detected, 20/39 hazard-conditioned STOP_HOLD, zero grid collisions/false-safe, minimum grid clearance 0.103553 m | 2D deterministic simulation only; not physical risk, safety certification, or real orchard performance. |
+
+A safe-stop metric denominator defect in the first grid campaign report was corrected and regression-tested. The corrected rate is 20/39 (0.5128), not the earlier invalid value above 1.0. All tests passed after correction.
+
+**Publication decision remains NO-GO for all three volumes.** Smoke-test outputs do not replace the full scientific experiments, novelty validation, 3D/robot models, independent validation, or journal-specific compliance.
