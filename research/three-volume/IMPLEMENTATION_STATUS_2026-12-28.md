@@ -74,3 +74,7 @@ Additional CPU-only research modules added:
 - Dedicated CI is being expanded to run the original 24 tool tests plus 27 tests in `research/three-volume/tests`, generate a 5,000-record metadata audit, render and train on an 800-scene 2D synthetic sample, run the Volume 2 geometry fixture and evaluate a 140-scenario Volume 3 fault campaign.
 
 **Verification:** the initial 13-test + 5,000-record metadata CI passed. A later 140-scenario fault campaign and the first numeric-feature proxy also ran successfully, but they are not the full renderer-trained experiment. The comprehensive CI for the new 51-test and rendered pipeline is pending; do not promote the new modules to tested/verified until its logs are reviewed.
+
+- Volume 2 addition: `tools/depth_mask_localization.py` estimates a 3D median from simulator point-ID masks and depth, explicitly an oracle-mask baseline rather than RGB segmentation. Rotation matrices are now checked for right-handed orthonormality. Added abstention and transform regression tests.
+- Volume 3 addition: `tools/run_grid_safety_campaign.py` couples deterministic 2D A* replanning with dynamic blocked-cell insertion and fail-closed injected faults. It is grid-level simulation only, not a 3D orchard or physical safety validation.
+- Test inventory now: 24 existing tests in the tools suite plus 34 tests under `research/three-volume/tests` (58 authored in total). The latest comprehensive CI run must confirm these exact counts and the rendered Volume 1 pipeline.
