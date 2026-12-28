@@ -44,6 +44,18 @@
 - [ทะเบียนควบคุมความครบถ้วนฉบับหลักภาษาไทย](MASTER_COMPLETENESS_REGISTER_TH.md)
 - [ทะเบียนหลักฐานประกอบการประเมินตำแหน่ง](PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
 
+## การ implement ที่ยืนยันแล้วในงานที่ 1 และ 2
+
+**งานที่ 1 — ตัวชี้วัดการจำแนกภาพ**
+- [ตัวคำนวณ metrics](https://github.com/Pui89/coconut-maturity-classification-research/blob/main/src/classification_metrics.py)
+- [ชุดทดสอบ 9 รายการ](https://github.com/Pui89/coconut-maturity-classification-research/blob/main/tests/test_classification_metrics.py)
+- [รายงานผลทดสอบ: 9 ผ่าน, 0 ล้มเหลว](https://github.com/Pui89/coconut-maturity-classification-research/blob/main/reports/classification_metrics_test_run_2026-12-28.md)
+
+**งานที่ 2 — ตัวชี้วัดการตรวจจับและนับผล**
+- [ตัวคำนวณ IoU/detection/count metrics](https://github.com/Pui89/coconut-fruit-detection-counting-research/blob/main/src/detection_counting_metrics.py)
+- [ชุดทดสอบ 9 รายการ](https://github.com/Pui89/coconut-fruit-detection-counting-research/blob/main/tests/test_detection_counting_metrics.py)
+- [รายงานผลทดสอบ: 9 ผ่าน, 0 ล้มเหลว](https://github.com/Pui89/coconut-fruit-detection-counting-research/blob/main/reports/detection_counting_metrics_test_run_2026-12-28.md)
+
 ## การ implement ที่ยืนยันแล้วในงานที่ 3
 
 - [โมดูลกฎสนับสนุนการตัดสินใจ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/src/decision_support.py)
