@@ -4,10 +4,10 @@
   "title": "PUI89 Coconut Synthetic Scene Record",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "source_type", "generator_version", "seed", "scene_id", "scene_family_id", "split", "object_id", "appearance_code", "appearance_class", "label_rule_version", "position_3d_m", "coordinate_frame"],
+  "required": ["schema_version", "source_type", "generator_version", "simulator_version", "seed", "scene_id", "scene_family_id", "split", "object_id", "appearance_code", "appearance_class", "label_rule_version", "position_3d_m", "coordinate_frame"],
   "properties": {
     "schema_version": {"const": "pui89-coconut-scene-1.0"},
-    "source_type": {"const": "procedural_simulator_metadata"},
+    "source_type": {"const": "simulator"},
     "generator_version": {"type": "string", "minLength": 1},
     "seed": {"type": "integer", "minimum": 0},
     "scene_id": {"type": "string", "minLength": 1},
