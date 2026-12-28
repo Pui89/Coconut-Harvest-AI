@@ -1,7 +1,7 @@
 # Implementation Status — 2026-12-28
 
 **Repository:** `Pui89/Coconut-Harvest-AI`  
-**Branch:** `research/three-volume-parallel-plan-20261228`  
+**Branch:** `research/synthetic-only-two-coconut-q1-20261228` (created from `research/three-volume-parallel-plan-20261228`)  
 **Status:** research utilities and corrective hardening committed to this branch; no merge to main.
 
 ## Implemented in this branch
@@ -57,9 +57,24 @@ Every deliverable must be tracked in `MASTER_COMPLETENESS_AUDIT.md` with status,
 Added and fetched back from the research branch:
 - promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md — integrated Thai-English book draft with title, abstracts, introduction, contents, methods, evaluation plan, conclusion and starter references.
 - promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md
-- promotion-portfolio/MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md
+- promotion-portfolio/MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md
 - promotion-portfolio/MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md
 - promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md
 - README index updated; Master Completeness Audit expanded.
 
 These are structured manuscript drafts, not completed journal submissions. Experiments/results remain pending. The three older private-repository works requested in prior conversations are not all identified; do not claim these new Coconut Harvest AI volumes are the same three until repository provenance confirms it. Official DOA/OCSC criteria, journal quartiles, fees and promotion eligibility require separate verification.
+
+
+## Scope correction — two active synthetic-only AI Coconut Q1 targets (2026-12-28)
+
+The governing scope is now recorded in [ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md](ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md).
+
+- **COC-Q1-01:** Volume 1 — synthetic-only coconut appearance-stage classification, with deterministic simulator labels.
+- **COC-Q1-02:** Volume 2 — synthetic-only 3D coconut-bunch localization and simulator/robot-model reachability assessment.
+- These are two Q1-target manuscripts inside the canonical 12-topic programme. Q1 remains a target; journal ranking, scope, indexing and all fees are not yet verified for a final submission route.
+- The earlier three-topic real-image set (real-image maturity classification; real-image fruit detection/localization; real-image robotic harvest planning/integration) is CANCELLED and excluded from active scope. It must not be revived by renaming or merging.
+- The three original private-repository works and the promotion-portfolio book/manuscripts remain separate historical/source records. Their original methods are not silently converted into synthetic-only work. See the promotion portfolio's original-repository index.
+- Volume 3 simulation-only safety/recovery material is preserved but is not one of the two active AI Coconut Q1 manuscripts. Its inclusion in the canonical 12 topics requires an explicit topic-ID crosswalk and overlap review; it is not a replacement for the cancelled real-image topic.
+- The canonical 12-topic register remains authoritative for the other ten topics. This repository folder does not invent or renumber them.
+
+**Current evidence boundary:** the 2D proxy renderer and code utilities do not constitute a calibrated RGB-D dataset, trained model, completed experiment, physical reachability validation, field validation, journal submission or publication. Existing authored tests remain unexecuted unless a separate retained test log proves otherwise.
