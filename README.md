@@ -22,6 +22,8 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 ![Coconut Harvest AI conceptual harvesting robot](https://pui89.github.io/images/coconut-harvest-realistic-all-stage-concept.svg)
 
+Repository source asset: [Open the concept SVG](docs/images/coconut-harvest-realistic-all-stage-concept.svg).
+
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 
 ## Image Evidence & Licensing Standard
