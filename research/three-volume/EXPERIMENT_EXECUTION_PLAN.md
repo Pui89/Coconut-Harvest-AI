@@ -11,7 +11,7 @@
 
 ## Parallel volume workstreams
 
-### WS-B — Volume 1
+### WS-B — C01: Automatic Coconut Appearance-Group Classification
 1. Implement appearance/material parameter distributions and documented label mapping.
 2. Render image sequences and instance masks from the same scene graph.
 3. Train a transparent colour/texture baseline and CPU-feasible classical ML baseline.
@@ -19,7 +19,7 @@
 5. Evaluate per-class precision/recall/F1, macro-F1, balanced accuracy, coverage/selective risk, robustness slices, CPU latency and memory.
 6. Keep UNKNOWN/out-of-domain samples separate; never claim botanical maturity.
 
-### WS-C — Volume 2
+### WS-C — C02: Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
 1. Define world/tree/base/camera/tool coordinate frames, SI units and transform convention.
 2. Add deterministic RGB-D camera intrinsics/extrinsics, noise, dropout and invalid-depth states.
 3. Export simulator-exact target coordinates, geometry, masks and point clouds.
@@ -27,7 +27,7 @@
 5. Compute inverse-kinematics, collision and clearance feasibility; unknown if any model/input is missing.
 6. Evaluate 3D Euclidean and axis-wise error, range/occlusion slices, valid-depth coverage, reachability confusion matrix and false-safe rate.
 
-### WS-D — Volume 3
+### WS-D — Separate technical R&D: simulation-only safety planning/recovery (outside the canonical 12 topics)
 1. Parameterize hazards and operational constraints independently.
 2. Implement fail-closed supervisor and simulation-only planner interface.
 3. Add collision/swept-volume checks, exclusion zones and clearance margins.
@@ -52,9 +52,13 @@
 1. Run metadata generator and tests.
 2. Validate data schema and family split isolation.
 3. Implement and test renderer adapter with fully cleared asset provenance.
-4. Execute Volume 1/2/3 simulation experiments in parallel where interfaces are frozen.
+4. Execute C01 and C02 experiments in parallel where interfaces are frozen; keep Volume 3 technical R&D separate from the canonical 12-topic paper count.
 5. Train/evaluate only within local resource budget; record runtime and peak memory.
 6. Draft manuscripts only after experiment outputs and citations exist.
 
 ## Stop conditions
 Stop a data source on unclear rights/origin; stop a split on family leakage; stop a safety result on missing/invalid input; stop a scientific claim without raw run evidence; stop a journal target if ranking or total zero-fee route is not verified. Do not substitute invented evidence.
+
+
+## Canonical 12-topic correction
+The two Coconut Q1-target manuscripts are exactly C01 (Automatic Coconut Appearance-Group Classification under Visual Variations) and C02 (Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction). The earlier three-topic real-image set is cancelled. Volume 3 safety/recovery work is separate technical R&D outside the canonical 12-topic count; do not treat it as a third Coconut paper.
