@@ -78,3 +78,17 @@ Additional CPU-only research modules added:
 - Volume 2 addition: `tools/depth_mask_localization.py` estimates a 3D median from simulator point-ID masks and depth, explicitly an oracle-mask baseline rather than RGB segmentation. Rotation matrices are now checked for right-handed orthonormality. Added abstention and transform regression tests.
 - Volume 3 addition: `tools/run_grid_safety_campaign.py` couples deterministic 2D A* replanning with dynamic blocked-cell insertion and fail-closed injected faults. It is grid-level simulation only, not a 3D orchard or physical safety validation.
 - Test inventory now: 24 existing tests in the tools suite plus 34 tests under `research/three-volume/tests` (58 authored in total). The latest comprehensive CI run must confirm these exact counts and the rendered Volume 1 pipeline.
+
+## Executed CI evidence — 2026-12-28 (run 52333402010)
+
+**59/59 tests passed:** 24 tests in the original tool suite and 35 tests in the three-volume regression suite.
+
+- Shared generator: 5,000 records / 1,000 families; train 3,940, validation 550, test 510; deterministic split/hash audit passed with no errors.
+- Volume 1: 800 2D procedural scenes rendered; manifest audit passed; 530 known-class training records; 74 known held-out records; 16 unknown held-out records. Accuracy, coverage and macro-F1 were 1.00 on known test samples; unknown rejection was 13/16 (0.8125). This is a low-fidelity palette task only and is not evidence of biological maturity or field generalization.
+- Volume 2: 9×9 pinhole camera fixture yielded five valid target pixels; oracle point-ID mask localization returned the exact [0,0,2] m centre on a symmetric noise-free fixture (0.000 m fixture error); generic two-link DH IK error was 0.0000311 m. These are mathematical code-path checks, not sensor calibration or a real robot reach test.
+- Volume 3: standalone fault campaign (140 scenarios) detected 126/126 injected faults; 14 retreat requests included 7 verified successes; 133/140 STOP_HOLD (0.95). Grid campaign (120 scenarios) included 39 dynamic hazards and 55 injected faults; all 55 faults were detected; 20/39 hazard scenarios entered STOP_HOLD (0.5128); grid-path collisions and false-safe decisions were zero; minimum grid clearance was 0.103553 m. These are simulation-relative metrics, not real-world safety evidence.
+- A safe-stop metric denominator error was identified in the earlier run, corrected, covered by a new regression test, and rerun successfully. The corrected hazard-conditioned rate is 20/39 for the grid campaign.
+
+Evidence artifact: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592 (ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`).
+
+**Remaining blockers:** full 3D orchard scene graph, non-oracle target localization, product-specific robot geometry and swept-volume collision checking, full dynamic 3D orchard safety simulation, broader baselines/stress tests, family-level confidence intervals, novelty proof, complete references, rights/provenance audits and journal-specific zero-fee verification.
