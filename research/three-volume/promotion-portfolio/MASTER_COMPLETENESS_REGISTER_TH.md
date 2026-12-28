@@ -91,8 +91,8 @@
 | ID | บทความ | เกณฑ์ผ่าน | สถานะ |
 |---|---|---|---|
 | PAPER-01 | เรื่องที่ 1: จำแนกลักษณะปรากฏภายนอกของมะพร้าว | คำถามและผลเฉพาะ; ไม่เรียก appearance ว่าความแก่ชีวภาพ | สร้างร่างแล้ว |
-| PAPER-02 | เรื่องที่ 2: ตำแหน่งสามมิติและการเข้าถึง | แยก localization จาก reachability; ต้องมี robot model ก่อนอ้างผล | สร้างร่างแล้ว |
-| PAPER-03 | เรื่องที่ 3: วางแผนปลอดภัยและฟื้นคืน | มี planner/fault simulation และผลทดสอบก่อนสรุป | สร้างร่างแล้ว |
+| PAPER-02 | เรื่องที่ 2: การตรวจจับและนับจำนวนผลมะพร้าวจากภาพถ่าย | แยก localization จาก reachability; ต้องมี robot model ก่อนอ้างผล | สร้างร่างแล้ว |
+| PAPER-03 | เรื่องที่ 3: ระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าว | มี planner/fault simulation และผลทดสอบก่อนสรุป | สร้างร่างแล้ว |
 | PAPER-04 | ตรวจไม่แบ่งผลเดียวเป็นสามบทความ | independent novelty/claims/evidence matrix | ยังไม่เริ่ม |
 | PAPER-05 | ตรวจความสอดคล้องหนังสือกับบทความ | title, methods, data, numbers, citations ตรงกัน | ยังไม่เริ่ม |
 
@@ -178,7 +178,7 @@
 - README โครงการภาษาไทย: ../README.md
 - README แฟ้มผลงาน: README.md
 - หนังสือรวมสามเรื่อง: BOOK_TH_EN_MASTER_DRAFT.md
-- บทความทั้งสาม: MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md, MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md, MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md
+- บทความทั้งสาม: MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md, MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md, MANUSCRIPT_3_HARVEST_DECISION_SUPPORT_TH_EN.md
 - ทะเบียนตรวจสอบทางเทคนิค: ../MASTER_COMPLETENESS_AUDIT.md
 - นโยบายวารสาร: ../JOURNAL_SCREENING_ZERO_COST_POLICY.md
 - กรมวิชาการเกษตร: https://www.doa.go.th/human/?page_id=28646
