@@ -61,4 +61,4 @@ This study proposes a simulator-grounded method for generating deterministic 3D 
 ## References — verified starting set
 1. Hou, G., Chen, H., Jiang, M., & Niu, R. (2023). An overview of the application of machine vision in recognition and localization of fruit and vegetable harvesting robots. *Agriculture*, 13(9), 1814. https://doi.org/10.3390/agriculture13091814
 2. Zhang, K., & Lammers, K. (2023). An automated apple harvesting robot—From system design to field evaluation. *Journal of Field Robotics*, 41(7), 2384–2400. https://doi.org/10.1002/rob.22268
-3. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture*. Verify complete volume/pages/DOI metadata from publisher before submission.
+3. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture, 193*, 106716. https://doi.org/10.1016/j.compag.2022.106716
