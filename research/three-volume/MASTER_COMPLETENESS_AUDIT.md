@@ -85,7 +85,7 @@ Statuses above distinguish implementation from test verification. `IMPLEMENTED_N
 - [ ] Test scenes/source families are unseen during training and tuning.
 - [ ] No self-generated pseudo-label score is presented as independent biological ground truth.
 
-### Volume 2 — 3D localization and reachability
+### Volume 2 — C02 3D localization and geometric reconstruction
 - [ ] Coordinate frames, units, handedness, origin and transforms are fully declared.
 - [ ] Camera intrinsics/extrinsics and depth noise/dropout are documented and deterministic.
 - [ ] Ground-truth target position, bounding geometry and uncertainty are machine-generated from scene geometry.
@@ -120,7 +120,7 @@ No document or volume can be marked complete while a required row is missing evi
 | PROMO-03 | Independent manuscript 2: coconut fruit detection/counting | promotion-portfolio/MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-04 | Independent manuscript 3: coconut harvest decision support | promotion-portfolio/MANUSCRIPT_3_HARVEST_DECISION_SUPPORT_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-05 | Official promotion evidence and no-omission register | promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-06 | Retrieve the three previously created private-repository works | Exact original repository/file/commit evidence | BLOCKED: only Coconut Harvest AI is identified in this branch; two earlier private works remain unidentified |
+| PROMO-06 | Retrieve the three previously created private-repository works | Exact original repository/file/commit evidence | PRESERVED/INDEXED: three original private-repository works are identified in ORIGINAL_RESEARCH_REPOSITORIES_TH.md; historical methods remain distinct from the synthetic-only track |
 | PROMO-07 | Confirm current DOA eligibility, work group, required work count/type, authorship rules and submission window | Current official forms and written HR confirmation | NOT_STARTED |
 | PROMO-08 | Verify Q1-Q3 journal quartile, scope and total zero-fee route for each target | Dated official ranking and publisher policy evidence | NOT_STARTED |
 | PROMO-09 | Complete experiments, results, figures, statistics and reproducibility package for each manuscript | Raw run bundles, clean rerun logs and hashes | NOT_STARTED |
@@ -136,15 +136,20 @@ The active two-paper scope and cancelled real-image set are governed by `ACTIVE_
 
 | ID | Required item | Applies to | Completion evidence | Initial status |
 |---|---|---|---|---|
-| SCOPE-01 | Preserve exactly two active AI Coconut Q1-target manuscript IDs: COC-Q1-01 and COC-Q1-02 | 12-topic programme | ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md; Volume 1 and Volume 2 protocols | RECORDED |
-| SCOPE-02 | COC-Q1-01 remains synthetic-only appearance-stage classification | COC-Q1-01 | Simulator appearance/material code, deterministic label rule and versioned synthetic render manifest | IMPLEMENTED_PARTIAL; dataset/training/evaluation not verified |
-| SCOPE-03 | COC-Q1-02 remains synthetic-only 3D coconut-bunch localization/reachability | COC-Q1-02 | Scene-graph coordinates, virtual sensor/calibration records, robot model and held-out evaluation | PROTOCOL_DEFINED; end-to-end implementation not verified |
+| SCOPE-01 | Preserve exactly two active AI Coconut Q1-target manuscript IDs: C01 and C02 | 12-topic programme | ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md; Volume 1 and Volume 2 protocols | RECORDED |
+| SCOPE-02 | C01 remains synthetic-only appearance-group classification | C01 | Simulator appearance/material code, deterministic label rule and versioned synthetic render manifest | IMPLEMENTED_PARTIAL; dataset/training/evaluation not verified |
+| SCOPE-03 | C02 remains synthetic-only occlusion-aware 3D coconut localization/geometric reconstruction | C02 | Scene-graph coordinates, virtual sensor/calibration records, robot model and held-out evaluation | PROTOCOL_DEFINED; end-to-end implementation not verified |
 | SCOPE-04 | Exclude the cancelled real-image maturity-classification topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
 | SCOPE-05 | Exclude the cancelled real-image fruit detection/localization topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
 | SCOPE-06 | Exclude the cancelled real-image robotic harvest planning/integration topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
 | SCOPE-07 | Keep the three original private-repository promotion works as historical/source records; do not relabel their methods as synthetic-only | Promotion portfolio | Original repository index, immutable source history and explicit policy-conflict notes | PRESERVED; policy compatibility unresolved |
-| SCOPE-08 | Keep Volume 3 safety/recovery utilities outside the two active Coconut Q1 manuscripts pending canonical 12-topic crosswalk | Volume 3 | Topic-ID mapping and overlap review | BLOCKED_PENDING_CROSSWALK |
-| SCOPE-09 | Verify exact Q1 journal category/year, scope, indexing and all fees for both target manuscripts | COC-Q1-01/02 | Dated authoritative ranking and publisher fee evidence | NOT_STARTED |
-| SCOPE-10 | Preserve the other ten canonical research topics without renaming, renumbering or inferred replacement | 12-topic programme | Canonical 12-topic register and crosswalk | REGISTER_NOT_PRESENT_IN_THIS_FOLDER; retrieve/align before full 12-topic audit |
+| SCOPE-08 | Keep Volume 3 safety/recovery utilities outside the canonical 12 topics and the two active Coconut Q1 manuscripts | Volume 3 | Topic-ID mapping and overlap review | OUTSIDE_CANONICAL_12; TECHNICAL_R&D_ONLY |
+| SCOPE-09 | Verify exact Q1 journal category/year, scope, indexing and all fees for both target manuscripts | C01/02 | Dated authoritative ranking and publisher fee evidence | NOT_STARTED |
+| SCOPE-10 | Preserve the other ten canonical research topics without renaming, renumbering or inferred replacement | 12-topic programme | Canonical 12-topic crosswalk file and controlling programme register | RECORDED; retain crosswalk parity |
 
-**No-omission note:** The exact titles/IDs of the other ten canonical topics are not reconstructed from this three-volume directory. Their authoritative register must be consulted before claiming the entire 12-topic programme has been reconciled. Q1-target status is not a journal ranking, submission, acceptance or publication.
+**No-omission note:** The 12-topic crosswalk is recorded in CANONICAL_12_TOPIC_CROSSWALK.md; maintain parity with the controlling programme register. Q1-target status is not a journal ranking, submission, acceptance or publication.
+
+
+## Canonical register parity correction — 2026-12-28
+
+The canonical IDs and titles are C01 and C02, not local aliases. See CANONICAL_12_TOPIC_CROSSWALK.md for all 12 topic IDs and exact titles. C01 is appearance-group classification under visual variations; C02 is occlusion-aware 3D localization and geometric reconstruction. Volume 3 is technical R&D outside the canonical 12-topic count. The historical promotion-portfolio manuscript 2 (fruit detection/counting) is not C02.
