@@ -58,3 +58,8 @@ hazard taxonomy, scenario generator, safety constraints, planner implementation,
 ## ขอบเขตการกล่าวอ้างในการตีพิมพ์
 
 กล่าวอ้างได้เฉพาะอันตรายที่นิยามไว้ใน simulator และผลการทดสอบ simulation ที่ดำเนินการจริงเท่านั้น ห้ามกล่าวอ้างการรับรอง functional safety การลดความเสี่ยงในโลกจริง ความเชื่อถือได้ภาคสนาม ความสำเร็จในการเก็บเกี่ยว หรือความปลอดภัยทางกายภาพ หากไม่มีการตรวจสอบทางวิศวกรรมแยกต่างหากและหลักฐานการทดสอบทางกายภาพภายใต้การกำกับดูแล
+
+
+## การตรวจสอบการชนตลอด trajectory ของข้อต่อ
+
+สำหรับ DH model และลำดับ joint waypoints ที่กำหนด ให้ interpolate configuration ระหว่างจุดด้วยขนาดก้าวสูงสุดต่อข้อต่อที่ระบุ แทน link ด้วย capsule และสิ่งกีดขวางด้วย sphere พร้อมเพิ่มรัศมีสิ่งกีดขวางตาม uncertainty margin ที่กำหนดก่อนตรวจทุก configuration ที่สุ่มตัวอย่าง ต้องเก็บตำแหน่ง collision แรก, segment fraction, จำนวน configuration ที่ตรวจ และสมมติฐานของโมเดล ผล `SAMPLED_CLEAR` หมายถึงไม่พบ collision เฉพาะ configuration ที่สุ่มตรวจเท่านั้น ไม่ใช่การพิสูจน์ swept volume แบบต่อเนื่อง ไม่ใช่ผล dynamic feasibility และไม่ใช่การยืนยันความปลอดภัยทางกายภาพ ดู `tools/swept_volume_verifier.py` และ `tests/test_swept_volume_verifier.py`

@@ -221,3 +221,18 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | TEST-21 | Dynamic blocker waiting, static obstacle, finite horizon, no-wait and blocked-state tests | Vol. 3 | `tests/test_time_expanded_hazard_planner.py`; two test expectation defects corrected in follow-up commit | CORRECTED_PENDING_RECHECK |
 
 **Evidence boundary:** Volume 2 workspace voxels are a finite sampled approximation of a supplied generic DH model; they omit orientation, dynamics, payload and continuous swept collision. Volume 3's time-expanded planner assumes the future occupancy schedule is already known; it does not perceive or predict hazards and is not a physical motion planner.
+
+
+## Parallel implementation addition — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| INFRA-31 | Multiclass confidence calibration, Brier score and reliability bins | Vol. 1 | `tools/appearance_calibration.py`; strict probability validation and fixed-bin ECE | IMPLEMENTED_NOT_TESTED |
+| INFRA-32 | Selective risk/coverage curve for confidence-based abstention | Vol. 1 | `tools/appearance_calibration.py`; thresholds are supplied explicitly; choose thresholds on validation only | IMPLEMENTED_NOT_TESTED |
+| INFRA-33 | First-order pixel/depth/intrinsic uncertainty propagation to 3D covariance | Vol. 2 | `tools/pose_uncertainty.py`; Jacobian propagation with optional camera-to-world rotation | IMPLEMENTED_NOT_TESTED |
+| INFRA-34 | Joint-space interpolated capsule/sphere trajectory collision screening | Vol. 3 | `tools/swept_volume_verifier.py`; sample budget and obstacle inflation by declared uncertainty margin | IMPLEMENTED_NOT_TESTED |
+| TEST-22 | Calibration/ECE/Brier/selective-risk regression tests | Vol. 1 | `tests/test_appearance_calibration.py`; clean-checkout run pending | IMPLEMENTED_NOT_TESTED |
+| TEST-23 | Pose covariance and input-validation regression tests | Vol. 2 | `tests/test_pose_uncertainty.py`; clean-checkout run pending | IMPLEMENTED_NOT_TESTED |
+| TEST-24 | Intermediate-configuration collision and uncertainty-margin regression tests | Vol. 3 | `tests/test_swept_volume_verifier.py`; clean-checkout run pending | IMPLEMENTED_NOT_TESTED |
+
+**Evidence boundary:** Volume 1 calibration metrics apply only to supplied held-out synthetic predictions. Volume 2 covariance is a first-order approximation assuming independent input errors and does not include calibration correlations, segmentation uncertainty or non-Gaussian effects. Volume 3 checks sampled joint configurations with capsule/sphere approximations; a sampled-clear result is not a continuous collision proof and does not establish physical safety.

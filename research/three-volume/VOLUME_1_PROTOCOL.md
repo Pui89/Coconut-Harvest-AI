@@ -47,3 +47,8 @@ Generator source, parameter schema, deterministic seeds, asset provenance, raw r
 
 ## Publication boundary
 Synthetic test accuracy is performance on the declared synthetic distribution. It is not real-orchard accuracy. Do not use the C01 pseudo-label rules as independent biological ground truth. Any real-image comparison requires separately approved rights and an explicit non-training evaluation protocol; no manual labels are permitted under this project rule.
+
+
+## Calibration and selective-prediction analysis
+
+In addition to confusion-matrix and family-cluster uncertainty analysis, report multiclass Brier score, fixed-bin expected calibration error (ECE), reliability-bin counts, and risk–coverage curves for abstention. Declare the bin count and confidence thresholds before evaluating the held-out test split. Select any operational abstention threshold using validation data only. Calibration on synthetic data is distribution-specific and must not be described as real-orchard or biological calibration. The implementation is `tools/appearance_calibration.py`; regression tests are in `tests/test_appearance_calibration.py`.

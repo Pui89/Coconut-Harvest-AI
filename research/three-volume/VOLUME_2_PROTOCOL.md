@@ -44,3 +44,8 @@ Scene generator, sensor model, calibration files, coordinate-frame diagram, exac
 
 ## Publication boundary
 This is a synthetic geometric benchmark unless a separately documented physical reference study exists. It cannot prove real-world localization accuracy or physical reach at 30 m. A tree-height design envelope is not the same as the verified workspace of a built robot. No physical motion or actuator commands are in scope.
+
+
+## First-order pose-uncertainty propagation
+
+For each depth-derived pixel estimate, propagate declared variances in pixel coordinates, depth and camera intrinsics through the pinhole projection Jacobian to a 3×3 position covariance. If a camera-to-world rotation is supplied, rotate the covariance into the declared world frame. Report the input variance assumptions and resulting covariance/standard deviations with every estimate. The current implementation assumes independent input errors and local linearity; it does not model correlated calibration errors, distortion, segmentation uncertainty or non-Gaussian tails. It is a sensitivity/uncertainty tool, not a calibrated physical sensor claim. See `tools/pose_uncertainty.py` and `tests/test_pose_uncertainty.py`.

@@ -54,3 +54,8 @@ scene generator, sensor model, calibration files, แผนภาพ coordinate 
 ## ขอบเขตการกล่าวอ้างในการตีพิมพ์
 
 งานนี้เป็น benchmark เรขาคณิตสังเคราะห์ เว้นแต่จะมีการศึกษาด้วยข้อมูลอ้างอิงทางกายภาพที่จัดทำและบันทึกแยกต่างหาก งานนี้ไม่สามารถพิสูจน์ความแม่นยำการระบุตำแหน่งในโลกจริง หรือการเอื้อมถึงทางกายภาพที่ 30 เมตรได้ ขอบเขตความสูงของต้นไม้ที่ใช้ในการออกแบบไม่ใช่ workspace ที่ผ่านการยืนยันของหุ่นยนต์ที่สร้างจริง และไม่ครอบคลุมการเคลื่อนที่จริงหรือคำสั่ง actuator
+
+
+## การส่งผ่านความไม่แน่นอนของตำแหน่งสามมิติ
+
+สำหรับตำแหน่งพิกเซลที่ได้จาก depth ให้ส่งผ่าน variance ที่กำหนดของพิกัดพิกเซล ระยะ depth และ camera intrinsics ผ่าน Jacobian ของ pinhole projection เพื่อคำนวณ position covariance ขนาด 3×3 หากกำหนด camera-to-world rotation ให้หมุน covariance เข้าสู่ world frame พร้อมรายงานสมมติฐาน variance และ standard deviation ของแต่ละแกน วิธีปัจจุบันสมมติให้ input errors เป็นอิสระและใช้ linear approximation เฉพาะบริเวณ จึงยังไม่ครอบคลุม calibration errors ที่สัมพันธ์กัน, distortion, segmentation uncertainty หรือ distribution ที่ไม่ใช่ Gaussian เครื่องมือนี้ใช้วิเคราะห์ sensitivity/uncertainty ไม่ใช่หลักฐานว่า sensor จริงผ่าน calibration ดู `tools/pose_uncertainty.py` และ `tests/test_pose_uncertainty.py`

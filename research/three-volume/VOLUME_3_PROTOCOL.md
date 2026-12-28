@@ -47,3 +47,8 @@ Hazard taxonomy, scenario generator, safety constraints, planner implementation,
 
 ## Publication boundary
 Only simulator-defined hazards and tested simulation outcomes may be claimed. No functional-safety certification, real-world risk reduction, field reliability, harvesting success or physical safety claim is permitted without separate engineering verification and supervised physical evidence.
+
+
+## Joint-trajectory collision screening
+
+For a supplied DH model and joint-space waypoint sequence, interpolate intermediate configurations at a declared maximum per-joint increment. Approximate links as capsules and obstacles as spheres, and inflate obstacle radii by a declared uncertainty margin before checking each sampled configuration. Retain the first collision location, segment fraction, checked-configuration count and model assumptions. A `SAMPLED_CLEAR` result means only that no collision was found at the sampled configurations; it is not a continuous swept-volume proof, dynamic feasibility result, or physical safety validation. See `tools/swept_volume_verifier.py` and `tests/test_swept_volume_verifier.py`.

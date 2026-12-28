@@ -57,3 +57,8 @@ Precision/recall/F1 รายคลาส, macro-F1, confusion matrix, balanced 
 ## ขอบเขตการกล่าวอ้างในการตีพิมพ์
 
 ความแม่นยำบนชุดทดสอบสังเคราะห์หมายถึงสมรรถนะบนการกระจายข้อมูลสังเคราะห์ที่ประกาศไว้เท่านั้น ไม่ใช่ความแม่นยำในสวนจริง ห้ามใช้กฎ pseudo-label ของ C01 เป็น ground truth ทางชีววิทยาที่เป็นอิสระ การเปรียบเทียบกับภาพจริงต้องมีการอนุมัติสิทธิ์แยกต่างหากและกำหนด protocol ประเมินโดยไม่ใช้ฝึก ทั้งนี้กฎโครงการปัจจุบันไม่อนุญาตให้ใช้ป้ายกำกับที่มนุษย์จัดทำ
+
+
+## การวิเคราะห์ calibration และ selective prediction
+
+นอกเหนือจาก confusion matrix และความไม่แน่นอนแบบ cluster ตาม scene family ให้รายงาน multiclass Brier score, expected calibration error (ECE) แบบแบ่งช่วงคงที่, จำนวนตัวอย่างในแต่ละช่วง และกราฟ risk–coverage สำหรับการ abstain ต้องกำหนดจำนวน bin และ confidence threshold ก่อนประเมิน test split และเลือก threshold จาก validation data เท่านั้น การ calibration ด้วยข้อมูลสังเคราะห์เป็นคุณสมบัติเฉพาะ distribution ใน simulator ห้ามอธิบายว่าเป็นการ calibration สำหรับสวนจริงหรือความแก่ทางชีววิทยา ดู `tools/appearance_calibration.py` และ `tests/test_appearance_calibration.py`
