@@ -117,8 +117,8 @@ No document or volume can be marked complete while a required row is missing evi
 |---|---|---|---|
 | PROMO-01 | Integrated Thai-English three-study book draft | promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-02 | Independent manuscript 1: appearance classification | promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-03 | Independent manuscript 2: 3D localization/reachability | promotion-portfolio/MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-04 | Independent manuscript 3: safety planning/recovery | promotion-portfolio/MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
+| PROMO-03 | Independent manuscript 2: coconut fruit detection/counting | promotion-portfolio/MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
+| PROMO-04 | Independent manuscript 3: coconut harvest decision support | promotion-portfolio/MANUSCRIPT_3_HARVEST_DECISION_SUPPORT_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-05 | Official promotion evidence and no-omission register | promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-06 | Retrieve the three previously created private-repository works | Exact original repository/file/commit evidence | BLOCKED: only Coconut Harvest AI is identified in this branch; two earlier private works remain unidentified |
 | PROMO-07 | Confirm current DOA eligibility, work group, required work count/type, authorship rules and submission window | Current official forms and written HR confirmation | NOT_STARTED |
