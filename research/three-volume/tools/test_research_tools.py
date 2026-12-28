@@ -5,13 +5,13 @@ from pathlib import Path
 from generate_scene_records import generate
 from audit_dataset_splits import audit
 from evaluate_classification import evaluate
-from safety_supervisor import assess, recovery_transition, REQUIRED
+from safety_supervisor import assess, recovery_transition, REQUIRED\nfrom synthetic_truth import normalize_record
 
 class ResearchToolsTests(unittest.TestCase):
     def test_generator_is_deterministic(self):
         self.assertEqual(generate(30, 17), generate(30, 17))
 
-    def test_family_never_crosses_splits(self):
+    def test_generated_record_is_accepted_as_simulator_truth(self):\n        normalized = normalize_record(generate(1, 31)[0])\n        self.assertEqual(normalized["source_type"], "simulator")\n\n    def test_family_never_crosses_splits(self):
         records = generate(100, 19)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "records.jsonl"
