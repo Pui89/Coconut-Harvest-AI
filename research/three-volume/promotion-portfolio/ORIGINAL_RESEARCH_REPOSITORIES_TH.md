@@ -46,6 +46,10 @@
 - รายงานการทดสอบ: `reports/decision_support_test_run_2026-12-28.md`, Git blob SHA `97c132e02d5fcccd3009f8619b98e526f660003e`
 - ผลทดสอบ 22/22 ผ่าน; ยังไม่ใช่ผลประเมิน usability หรือภาคสนาม
 
+## สรุปหลักฐานทดสอบร่วม
+
+- [รายงานผลทดสอบรวม 40 รายการ: ผ่าน 40/40](TEST_EXECUTION_SUMMARY_2026-12-28_TH.md)
+
 ## สิ่งที่ยังต้องตรวจ
 
 1. อ่านไฟล์ทั้งหมดในแต่ละ repository และทำ inventory ของ source, docs, code, configs, tests, reports และ experiment artifacts
