@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit JSONL synthetic scene records for duplicate IDs, hash drift and family leakage."""
 from __future__ import annotations
-import argparse, hashlib, json
+import argparse, hashlib, json, math
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -19,16 +19,42 @@ def audit(path):
                 continue
             try:
                 record = json.loads(line)
-                required = ("scene_id", "scene_family_id", "object_id", "split", "appearance_class", "record_sha256")
+                required = ("schema_version", "source_type", "seed", "scene_id", "scene_family_id", "object_id", "split", "appearance_code", "appearance_class", "appearance_status", "label_rule_version", "position_3d_m", "coordinate_frame", "record_sha256")
                 missing = [key for key in required if key not in record]
                 if missing:
                     errors.append(f"line {line_no}: missing {','.join(missing)}")
                     continue
+                if record["schema_version"] != "pui89-coconut-scene-1.0" or record["source_type"] != "simulator":
+                    errors.append(f"line {line_no}: unsupported schema/source_type")
+                if isinstance(record["seed"], bool) or not isinstance(record["seed"], int) or record["seed"] < 0:
+                    errors.append(f"line {line_no}: invalid seed")
+                code = record["appearance_code"]
+                expected_label = None if code == "unknown" else code
+                if code not in {"young_green", "mature_green", "yellow", "brown_aging", "unknown"} or record["appearance_class"] != expected_label:
+                    errors.append(f"line {line_no}: appearance label does not match simulator appearance code")
+                expected_status = "UNKNOWN" if expected_label is None else "classified"
+                if record["appearance_status"] != expected_status:
+                    errors.append(f"line {line_no}: inconsistent appearance status")
+                position = record["position_3d_m"]
+                if not isinstance(position, list) or len(position) != 3 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in position):
+                    errors.append(f"line {line_no}: invalid 3D position")
+                if not isinstance(record["coordinate_frame"], str) or not record["coordinate_frame"]:
+                    errors.append(f"line {line_no}: missing coordinate frame")
+                for field in ("occlusion_fraction", "illumination_level"):
+                    if not isinstance(record.get(field), (int, float)) or not math.isfinite(record[field]) or not 0 <= record[field] <= 1:
+                        errors.append(f"line {line_no}: invalid {field}")
+                for field in ("tree_height_m", "camera_range_m"):
+                    if not isinstance(record.get(field), (int, float)) or not math.isfinite(record[field]) or record[field] <= 0:
+                        errors.append(f"line {line_no}: invalid {field}")
                 rid = (record["scene_id"], record["object_id"])
                 if rid in ids:
                     errors.append(f"line {line_no}: duplicate scene/object {rid}")
                 ids.add(rid)
                 family_splits[record["scene_family_id"]].add(record["split"])
+                bucket = int(hashlib.sha256(record["scene_family_id"].encode()).hexdigest()[:8], 16) % 100
+                expected_split = "train" if bucket < 80 else ("validation" if bucket < 90 else "test")
+                if record["split"] != expected_split:
+                    errors.append(f"line {line_no}: split does not match deterministic family assignment")
                 counts[record["split"]] += 1
                 classes[str(record["appearance_class"])] += 1
                 actual, claimed = canonical_digest(record)
