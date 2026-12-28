@@ -57,3 +57,15 @@ For a supplied DH model and joint-space waypoint sequence, interpolate intermedi
 ## 3D hazard/recovery implementation status (2026-12-29)
 
 `tools/orchard_hazard_3d.py` adds deterministic moving spherical hazard schedules and a fail-closed Cartesian segment-to-moving-sphere retreat screen. The future hazard schedule is oracle input. This is not a robot-link swept-volume verifier, a dynamics model, or a physical safety controller. The full V3 3D campaign remains incomplete pending robot geometry, integrated path/hazard timing, an independently implemented retreat verifier and confirmatory family-level experiments.
+
+
+## Time-aligned 3D robot-link dynamic hazard screening
+
+The new `tools/dynamic_robot_retreat.py` checks a time-aligned DH joint-space retreat against moving spherical hazards. It treats a hazard as active for the entire interval if active at either endpoint, samples each joint segment at a bounded joint increment, and inflates the hazard by an upper bound on robot-link displacement, hazard displacement and a declared uncertainty margin. Missing/wrong-frame/incomplete hazard schedules, joint-limit violations and exhausted sample budgets fail closed to `STOP_HOLD`. The output `RETREAT_VERIFIED_SAMPLED` is limited to this generic capsule/sphere simulation model; it is not a continuous proof, dynamics result or physical safety assurance.
+
+The reproducible pilot runner is `tools/run_dynamic_retreat_campaign.py`. It uses a generic two-revolute-joint fixture, synthetic moving spheres and a separate dense temporal reference sampler. Run with:
+
+```bash
+python research/three-volume/tools/run_dynamic_retreat_campaign.py --count 500 --seed 901 --output build/v3-dynamic-retreat-500.json
+python -m unittest discover -s research/three-volume/tests -p "test_dynamic_robot_retreat.py" -v
+```

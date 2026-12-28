@@ -40,3 +40,10 @@ Five renderer tests and six 3D hazard/recovery tests were run in the ChatGPT-sid
 6. Run independent clean-checkout reproduction, provenance/licence/origin audit, complete literature review and journal-specific checks.
 
 **No result in this note establishes biological maturity, real-orchard accuracy, robot reachability, safe harvesting, standards compliance or publication readiness.**
+
+
+## Dynamic robot-link retreat verifier — 2026-12-29
+
+Added `tools/dynamic_robot_retreat.py` and eight fail-closed regression tests. Unlike the earlier Cartesian screen, this checker uses the supplied DH joint model and capsule/sphere collision routine, aligns joint waypoints to the hazard time grid, and conservatively inflates moving hazards by a per-substep robot/hazard motion bound plus uncertainty margin. It remains a generic simulation fixture and does not replace the product robot model, perception, dynamics, or physical safety validation.
+
+The GPT-side Python pilot ran 500 deterministic scenarios (seed 901), 10 hazard intervals per scenario, with a 50-subdivision-per-interval dense reference sampler. It reported 166 dense-reference collision scenarios, 248 sampled-verified retreats, 252 STOP_HOLD decisions, zero false-safe decisions against that sampled reference, and 86 conservative stops where the dense reference found no collision. The robot was a generic 0.60 m + 0.40 m two-link DH fixture, not the coconut-harvester robot. The pilot used the new module source with a local copy of the repository kinematics dependency; it is not yet a clean-checkout independent reproduction or confirmatory paper result.

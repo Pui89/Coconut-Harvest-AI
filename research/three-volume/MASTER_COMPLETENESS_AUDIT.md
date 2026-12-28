@@ -243,7 +243,7 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | ID | Required item | Applies to | Completion evidence | Current status / blocker |
 |---|---|---|---|---|
 | PUB-10 | Three English full-text narratives with abstract, introduction, methods, results, discussion, limitations, conclusion, declarations and references | All | `manuscripts/VOLUME_1_MANUSCRIPT_EN.md`, `VOLUME_2_MANUSCRIPT_EN.md`, `VOLUME_3_MANUSCRIPT_EN.md` | IMPLEMENTED; still working drafts, not submission-ready |
-| PUB-11 | Thai companion texts scientifically harmonized with English Draft B | All | Three `*_MANUSCRIPT_TH.md` files | IN_PROGRESS; still Draft A |
+| PUB-11 | Thai companion texts scientifically harmonized with English Draft B | All | Three `*_MANUSCRIPT_TH.md` files; commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2` | IMPLEMENTED; editorial terminology/reference check remains |
 | PUB-12 | Results section maps every numeric statement to retained run evidence | All | CI artifact/run references and experiment records | PARTIAL; pilot/smoke evidence only, full benchmarks absent |
 | PUB-13 | Discussion states actual interpretation and does not leave editorial prompts | All | English Draft B discussions | IMPLEMENTED; requires independent scientific review |
 | PUB-14 | Volume 1 calibration metrics applied to frozen held-out predictions | Vol. 1 | Brier/ECE/reliability/risk-coverage report | BLOCKED; full prediction bundle not generated |
@@ -280,3 +280,13 @@ The new experiment preregistration defines shared run identity, family-level spl
 | REPRO-3D-01 | Clean-checkout reproduction of new 3D modules and generated evidence bundle | All | Independent run log from pinned commit | NOT_STARTED |
 
 These additions are implementation milestones only. Do not upgrade the manuscript submission gate until confirmatory runs, independent reproduction, reference verification, figures/tables, provenance audit and author/journal checks are complete.
+
+
+## Dynamic 3D robot-link verification — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status / blocker |
+|---|---|---|---|---|
+| INFRA-18 | Time-aligned DH joint-trajectory verifier against moving 3D spherical hazards with conservative motion inflation | Vol. 3 | `tools/dynamic_robot_retreat.py`; 8 focused GPT-side tests passed; current-head CI pending for this commit | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| EXP-3D-04 | Deterministic 500-scenario dynamic retreat pilot with dense temporal reference | Vol. 3 | `tools/run_dynamic_retreat_campaign.py`; seed 901; 166 dense-reference collision scenarios; 248 sampled-verified retreats; 252 STOP_HOLD; 0 false-safe against the dense sampled reference | PILOT_ONLY_NOT_CONFIRMATORY; generic two-link fixture |
+
+The new verifier is separate from the Cartesian retreat screen but shares the repository DH forward-kinematics/capsule collision implementation. The dense reference is a high-resolution temporal sampler, not a formal continuous proof or an independent physical validation. Product-specific robot geometry, non-oracle hazard perception/prediction, dynamics, independent clean-checkout reproduction and family-level confirmatory statistics remain blockers.

@@ -63,3 +63,15 @@ hazard taxonomy, scenario generator, safety constraints, planner implementation,
 ## การตรวจสอบการชนตลอด trajectory ของข้อต่อ
 
 สำหรับ DH model และลำดับ joint waypoints ที่กำหนด ให้ interpolate configuration ระหว่างจุดด้วยขนาดก้าวสูงสุดต่อข้อต่อที่ระบุ แทน link ด้วย capsule และสิ่งกีดขวางด้วย sphere พร้อมเพิ่มรัศมีสิ่งกีดขวางตาม uncertainty margin ที่กำหนดก่อนตรวจทุก configuration ที่สุ่มตัวอย่าง ต้องเก็บตำแหน่ง collision แรก, segment fraction, จำนวน configuration ที่ตรวจ และสมมติฐานของโมเดล ผล `SAMPLED_CLEAR` หมายถึงไม่พบ collision เฉพาะ configuration ที่สุ่มตรวจเท่านั้น ไม่ใช่การพิสูจน์ swept volume แบบต่อเนื่อง ไม่ใช่ผล dynamic feasibility และไม่ใช่การยืนยันความปลอดภัยทางกายภาพ ดู `tools/swept_volume_verifier.py` และ `tests/test_swept_volume_verifier.py`
+
+
+## การตรวจสอบ hazard 3D ตามเวลาและ robot-link
+
+เพิ่ม `tools/dynamic_robot_retreat.py` สำหรับตรวจ trajectory ใน joint space ของ DH model เทียบกับ hazard ทรงกลมที่เคลื่อนที่ตามเวลา โดยถือว่า hazard active ตลอดช่วงหาก active ที่ปลายช่วงด้านใดด้านหนึ่ง แบ่งช่วง joint trajectory ตาม maximum joint increment และเพิ่มรัศมี hazardด้วยขอบเขตบนของการเคลื่อนที่ของ link, การเคลื่อนที่ของ hazard และ uncertainty margin ที่กำหนด หาก schedule ขาดหาย กรอบพิกัดผิด ข้อมูลไม่ครบ joint limit ผิด หรือเกิน sample budget จะ fail-closed เป็น `STOP_HOLD` ผล `RETREAT_VERIFIED_SAMPLED` จำกัดเฉพาะ generic capsule/sphere simulation นี้ ไม่ใช่ continuous proof, dynamics result หรือหลักฐานความปลอดภัยทางกายภาพ
+
+สคริปต์ pilot ที่ทำซ้ำได้คือ `tools/run_dynamic_retreat_campaign.py` ใช้ generic fixture แขนสอง revolute joints, moving sphere hazards และ dense temporal reference sampler แยกต่างหาก คำสั่งรัน:
+
+```bash
+python research/three-volume/tools/run_dynamic_retreat_campaign.py --count 500 --seed 901 --output build/v3-dynamic-retreat-500.json
+python -m unittest discover -s research/three-volume/tests -p "test_dynamic_robot_retreat.py" -v
+```
