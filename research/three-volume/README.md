@@ -1,43 +1,58 @@
-# งานวิจัยวิศวกรรมมะพร้าวด้วยข้อมูลสังเคราะห์ — โครงการแยกจากแฟ้มผลงานเดิม
+# Synthetic-Only Coconut Research — Separate from the Historical Promotion Portfolio
 
-**สถานะ:** โครงการวิจัย/วิศวกรรมด้าน simulator และ robotics ที่จัดทำแยกต่างหาก  
-**ข้อสำคัญ:** เอกสารสาม volume ในโฟลเดอร์นี้ **ไม่ใช่** ผลงานเดิมสามเรื่องที่ใช้เป็นแกนหนังสือเพื่อประเมินตำแหน่ง และห้ามนำไปแทนที่ผลงานเดิมจาก Private repositories
+**Current research decision (2026-12-28):** exactly two AI Coconut manuscripts are active as Q1-target work within the canonical 12-topic programme. Both use synthetic data and deterministic simulator ground truth. See [Active 12-Topic Coconut Q1 Alignment](ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md).
 
-## แฟ้มผลงานเดิมสามเรื่องสำหรับหนังสือและบทความ
+## The two active AI Coconut Q1-target manuscripts
 
-ให้ใช้ผลงานเดิมจาก repositories ต่อไปนี้เป็นแกนหลักของหนังสือรวมหนึ่งเล่มและบทความวิจัยสามเรื่อง:
+1. **COC-Q1-01 — Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation** ([protocol](VOLUME_1_PROTOCOL.md)). Synthetic RGB only; labels derive from simulator appearance/material state. No claim of biological maturity or field accuracy.
+2. **COC-Q1-02 — Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment** ([protocol](VOLUME_2_PROTOCOL.md)). 3D coordinates derive from simulator geometry and virtual sensor calibration. No claim of physical robot reach or field localization accuracy.
 
-1. [การจำแนกระดับความแก่ของผลมะพร้าวจากภาพถ่าย](https://github.com/Pui89/coconut-maturity-classification-research)
-2. [การตรวจจับและนับจำนวนผลมะพร้าวจากภาพถ่าย](https://github.com/Pui89/coconut-fruit-detection-counting-research)
-3. [ระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าว](https://github.com/Pui89/coconut-harvest-decision-support-research)
+Q1 is a publication target, not a verified ranking or publication status. Both manuscripts still require completed experiments, reproducibility evidence, novelty review and journal-specific quartile/scope/fee verification.
 
-**เปิดแฟ้มหนังสือและบทความฉบับรวม:** [promotion-portfolio/](promotion-portfolio/README.md)
+## Cancelled real-image set — do not revive
 
-## ขอบเขตของโครงการวิศวกรรมแยกนี้
+The following earlier topics are cancelled because they were based on real images:
+1. Real-image AI coconut maturity classification.
+2. Real-image computer-vision coconut fruit detection/localization.
+3. Real-image AI robotic harvesting planning/integration.
 
-โฟลเดอร์ปัจจุบันเก็บระเบียบวิธีและเครื่องมือสำหรับการศึกษาสภาพแวดล้อมสวนจำลอง การสร้างข้อมูลสังเคราะห์ การสร้างค่าความจริงจาก simulator การประเมินตำแหน่งสามมิติ/การเข้าถึง และการวางแผนด้านความปลอดภัยของหุ่นยนต์ งานเหล่านี้เป็นงานวิจัย/วิศวกรรมเพิ่มเติม ไม่ใช่หัวข้อแทนสามผลงานเดิม และไม่ใช่หลักฐานการทำงานภาคสนาม
+These are not the two active synthetic-only manuscripts above. Do not merge, rename or reintroduce the cancelled set.
 
-## ข้อจำกัดและความถูกต้อง
+## Separate historical promotion portfolio
 
-- ข้อมูลจาก simulator เป็นค่าความจริงภายในแบบจำลอง ไม่ใช่ค่าความจริงทางชีววิทยาหรือผลการเกษตรภาคสนาม
-- ห้ามสร้างตัวเลขผลทดลองหรือกล่าวอ้างความแม่นยำก่อนมี log ที่ตรวจสอบได้
-- ใช้เครื่องมือฟรีและ local-first; ห้ามใช้บริการแบบชำระเงินหรือ Kaggle
-- ห้ามใช้ human annotation/manual correction/pseudo-label เป็น ground truth ภายใต้กฎปัจจุบัน
-- ตรวจสอบแหล่งที่มา ใบอนุญาต การควบคุม/แหล่งกำเนิด และ SHA-256 ของข้อมูลและ dependency
-- ไม่อ้างว่าระบบผ่านการรับรองหรือพร้อมใช้งานจริง
+The three original private-repository works remain preserved as historical/source records for the separate promotion portfolio. Their original methods and history must not be silently rewritten as synthetic-only. Any conflict between human/expert annotation in those historical repositories and the current synthetic-only policy must remain explicitly documented. The historical book/manuscripts are not the two active synthetic-only Q1 manuscripts.
 
-## เอกสารควบคุม
+## Volume 3 boundary
 
-- [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
-- [นโยบายตรวจสอบวารสารและค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
-- [แผนการทดลอง](EXPERIMENT_EXECUTION_PLAN.md)
-- [แฟ้มผลงานเดิมสามเรื่องและหนังสือรวม](promotion-portfolio/README.md)
-- [ทะเบียนควบคุมความครบถ้วนฉบับหลักภาษาไทย](promotion-portfolio/MASTER_COMPLETENESS_REGISTER_TH.md)
+`VOLUME_3_PROTOCOL.md` and its simulation-only safety/recovery utilities are preserved as technical material, but are not one of the two active AI Coconut Q1 manuscripts confirmed above. Do not count it as a third Coconut Q1 paper or use it to revive the cancelled real-image harvesting-planning topic. Its placement in the canonical 12-topic register requires an explicit topic-ID crosswalk and overlap review.
 
-## สถานะการประเมินตำแหน่ง
+## Research framework and engineering controls
 
-เป้าหมายการประเมินตำแหน่งคือ **นักวิชาการเกษตรชำนาญการพิเศษ (ระดับความรู้ความสามารถ 3)** ต้องใช้หลักฐานผลงานเดิมสามเรื่องและหลักฐานที่สัมพันธ์กับหน้าที่ราชการจริง งานวิศวกรรม/วิจัยอิสระ PUI89 ไม่ถือเป็นผลงานในหน้าที่ราชการโดยอัตโนมัติ ต้องตรวจสอบการมอบหมาย การอนุมัติ สิทธิ์ข้อมูล และสัดส่วนผลงานก่อนยื่น
+This folder contains protocols and tools for procedural orchard simulation, synthetic data generation, simulator-grounded truth, 3D localization/reachability research and simulation-only robotic safety work. It is separate from the three historical promotion-portfolio works and is not evidence of field deployment.
 
-## สถานะวารสาร
+## Data integrity and claim boundaries
 
-บทความสามเรื่องเป็นเป้าหมายการพัฒนา ไม่ใช่สถานะตีพิมพ์ ต้องตรวจ Q1/Q2/Q3 ตามฐานข้อมูล สาขาวิชา และปีที่จัดอันดับ รวมทั้งค่าใช้จ่ายทุกประเภทก่อนส่ง ไม่มีการรับประกันการตอบรับหรือการตีพิมพ์ฟรี
+- Simulator state is ground truth only for the simulated world, not biological truth or field performance.
+- Do not invent experiment results, accuracy figures, dataset counts or publication status.
+- Free/local-first tools only; no paid services or Kaggle.
+- No human annotation, manual label correction, expert labels or model pseudo-labels as ground truth in the two active synthetic-only manuscripts.
+- Record provenance, licence, commercial-use permission, origin/control and SHA-256 for data, assets and dependencies; apply ZCOR-6.
+- Use UNKNOWN/NOT_EVALUABLE/abstention for invalid, missing or ambiguous states.
+- Do not claim certification, physical harvesting safety, real-orchard accuracy or product readiness without separate evidence.
+
+## Controlled documents
+
+- [Active 12-topic Coconut Q1 alignment and cancellation record](ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md)
+- [Master technical completeness audit](MASTER_COMPLETENESS_AUDIT.md)
+- [Journal screening and zero-cost policy](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
+- [Experiment execution plan](EXPERIMENT_EXECUTION_PLAN.md)
+- [Historical promotion portfolio](promotion-portfolio/README.md)
+- [Thai promotion completeness register](promotion-portfolio/MASTER_COMPLETENESS_REGISTER_TH.md)
+
+## Promotion boundary
+
+The promotion target is **นักวิชาการเกษตรชำนาญการพิเศษ (ระดับความรู้ความสามารถ 3)**. Official-duty evidence must be distinguished from independent PUI89 work. Eligibility, work attribution, authorization, data rights and authorship must be verified before submission.
+
+## Journal boundary
+
+The two synthetic-only manuscripts are Q1-target research, not submitted/accepted/published papers. Verify current quartile by exact category/year, journal scope, indexing, article type, and every mandatory or optional fee before selecting a journal. No acceptance or free-publication outcome is guaranteed.
