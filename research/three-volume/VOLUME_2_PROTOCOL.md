@@ -1,11 +1,8 @@
 # Volume 2 Protocol
 
-## Proposed title (English)
-****Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment****
+## Proposed title
 
-## ชื่อเรื่องภาษาไทย
-**การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว**
-**Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment**
+*Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment*
 
 ## Research question and bounded contribution
 Can a procedural orchard simulator generate exact, reproducible 3D target coordinates and robot-workspace truth, enabling separate evaluation of perception/localization error and mechanical reachability?
