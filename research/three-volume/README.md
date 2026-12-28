@@ -54,6 +54,8 @@ These are not proof that all experiments have run. The C01 model document explic
 - [Deterministic scene metadata generator](tools/generate_scene_records.py)
 - [Dataset split / integrity auditor](tools/audit_dataset_splits.py)
 - [Classification metrics evaluator](tools/evaluate_classification.py)
+- [3D localization and reachability evaluator](tools/evaluate_3d_reachability.py)
+- [Safety and recovery run evaluator](tools/evaluate_safety_runs.py)
 - [Fail-closed simulation safety supervisor](tools/safety_supervisor.py)
 - [Research utility tests](tools/test_research_tools.py)
 - [Integrated experiment execution plan](EXPERIMENT_EXECUTION_PLAN.md)
