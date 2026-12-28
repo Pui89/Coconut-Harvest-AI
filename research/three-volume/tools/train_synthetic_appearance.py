@@ -5,8 +5,10 @@ No real images, human annotations, pseudo-labels or external weights are used.
 This is a simulator-palette pipeline check, not field or biological validation.
 """
 from __future__ import annotations
-import argparse,json,math,statistics
+import argparse,json,math,statistics,sys
 from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT))
 from pui89_models.coconut_maturity import CLASSES,train,predict_features,save_model
 
 def read_ppm_features(path):
