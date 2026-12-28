@@ -1,6 +1,6 @@
 # Manuscript 3 — Bilingual Draft Framework
 ## ชื่อภาษาไทย
-**การวางแผนเก็บเกี่ยวมะพร้าวโดยคำนึงถึงความปลอดภัยและการจัดการความผิดปกติในสภาพแวดล้อมสวนจำลอง**
+**การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสวนมะพร้าวจำลอง**
 
 ## English title
 **Safety-Aware Robotic Coconut Harvest Planning and Fault Recovery in Synthetic Orchard Environments**
