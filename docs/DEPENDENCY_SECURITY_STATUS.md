@@ -26,3 +26,12 @@ The repository security workflow ran `pip-audit -r requirements.txt` and reporte
 2. Recheck Pillow advisories before restoring Pillow to any installable requirements file.
 3. Keep the Transformers lower bound at or above the patched version unless a later advisory requires a higher minimum.
 4. Complete an SBOM and per-dependency licence/origin audit before journal or product release.
+
+## Remediation verification
+
+On 2026-12-28, CI run [52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036) completed:
+- `pip-audit -r requirements.txt`: **No known vulnerabilities found**.
+- Bandit static security analysis: **No issues identified**.
+- Secret-pattern scan: **passed**.
+
+This result applies to the declared core requirements at that commit. It does not make the blocked optional Pillow-dependent legacy tools safe, and it does not replace a full SBOM, model-weight provenance, or origin/licence audit.
