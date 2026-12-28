@@ -1,10 +1,10 @@
-# Volume 1 Protocol
+# Volume 1 Protocol — Canonical Topic C01
 
 ## Proposed title
-**Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation**
+**Automatic Coconut Appearance-Group Classification under Visual Variations**
 
 ## Research question and bounded contribution
-Can procedural synthetic orchard imagery, paired with deterministic simulator metadata, support a reproducible benchmark for four operational coconut appearance categories while explicitly measuring uncertainty and domain-randomization robustness?
+Can procedural synthetic orchard imagery and deterministic simulator metadata support a reproducible benchmark for automatic coconut appearance-group classification under visual variations, with explicit uncertainty and domain-randomization robustness?
 
 This volume studies image appearance only. It does not infer physiological maturity, internal quality, harvest readiness, yield, or harvest authorization.
 
@@ -46,3 +46,7 @@ Generator source, parameter schema, deterministic seeds, asset provenance, raw r
 
 ## Publication boundary
 Synthetic test accuracy is performance on the declared synthetic distribution. It is not real-orchard accuracy. Do not use the C01 pseudo-label rules as independent biological ground truth. Any real-image comparison requires separately approved rights and an explicit non-training evaluation protocol; no manual labels are permitted under this project rule.
+
+
+## Canonical C01 alignment
+This protocol implements canonical topic **C01 — Automatic Coconut Appearance-Group Classification under Visual Variations**. The four classes are simulator-defined appearance groups only. They are not biological maturity labels, internal quality grades, harvest-readiness states or evidence of real-orchard accuracy. The C01 manuscript is one of exactly two AI Coconut Q1-target papers in the canonical 12-topic programme; the other is C02, defined in VOLUME_2_PROTOCOL.md.
