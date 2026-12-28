@@ -65,7 +65,7 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
 | INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
-| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 51 authored unit tests across eight suites (24 existing tool tests + 27 new three-volume tests); comprehensive CI run pending | IMPLEMENTED_NOT_TESTED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 58 authored unit tests across eight tool suites and 34 new three-volume tests; comprehensive CI run pending | IMPLEMENTED_NOT_TESTED |
 | TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
 | TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
 | TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
@@ -158,3 +158,8 @@ These new evaluators summarize supplied logs only. They do not implement RGB-D c
 | TEST-13 | End-to-end PPM render → synthetic training → held-out evaluation test | Vol. 1 | `tests/test_synthetic_appearance_pipeline.py` | IMPLEMENTED_NOT_TESTED |
 
 **Evidence boundary:** Volume 1 uses the repository's toy 2D orthographic renderer and simulator-native palette labels. Volume 2 uses pinhole math and a generic two-link fixture, not a selected product robot or calibrated physical sensor. Volume 3 uses a 2D occupancy grid and deterministic event fixtures, not a full orchard physics/safety simulator. Comprehensive CI is pending.
+
+| INFRA-24 | Oracle-mask RGB-D target localization with simulator point IDs and abstention | Vol. 2 | `tools/depth_mask_localization.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-25 | Integrated 2D grid hazard replan and fault campaign | Vol. 3 | `tools/run_grid_safety_campaign.py`; no actuator interface | IMPLEMENTED_NOT_TESTED |
+| TEST-14 | RGB-D depth-mask localization and transform tests | Vol. 2 | `tests/test_depth_mask_localization.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-15 | Integrated grid hazard/replan/fault campaign tests | Vol. 3 | `tests/test_grid_safety_campaign.py` | IMPLEMENTED_NOT_TESTED |
