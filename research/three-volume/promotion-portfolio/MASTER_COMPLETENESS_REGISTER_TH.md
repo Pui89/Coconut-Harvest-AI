@@ -96,6 +96,8 @@
 | PAPER-04 | ตรวจไม่แบ่งผลเดียวเป็นสามบทความ | independent novelty/claims/evidence matrix | ยังไม่เริ่ม |
 | PAPER-05 | ตรวจความสอดคล้องหนังสือกับบทความ | title, methods, data, numbers, citations ตรงกัน | ยังไม่เริ่ม |
 
+**ความคืบหน้าการ implement งานที่ 3:** มีโมดูลกฎสนับสนุนการตัดสินใจแบบ fail-closed ใน `Pui89/coconut-harvest-decision-support-research/src/decision_support.py` และชุดทดสอบ 17 รายการรันผ่าน 17/17 ใน Python 3.13.5 โดยตรวจสอบ Git blob SHA ของ source/test ตรงกับไฟล์ใน repository แล้ว หลักฐาน: `reports/decision_support_test_run_2026-12-28.md` ใน repository งานที่ 3 ทั้งนี้ priority policy ใน test เป็น fixture เท่านั้น ไม่ใช่เกณฑ์เกษตรที่อนุมัติ และยังไม่มี usability/field validation.
+
 ## D. การทดลอง ข้อมูล โค้ด และการทำซ้ำ
 
 | ID | รายการ | เกณฑ์ผ่าน/หลักฐาน | สถานะ |
