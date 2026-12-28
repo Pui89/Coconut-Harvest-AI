@@ -1,11 +1,8 @@
 # Volume 1 Protocol
 
-## Proposed title (English)
-****Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation****
+## Proposed title
 
-## ชื่อเรื่องภาษาไทย
-**การจำแนกระยะลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ**
-**Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation**
+*Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation*
 
 ## Research question and bounded contribution
 Can procedural synthetic orchard imagery, paired with deterministic simulator metadata, support a reproducible benchmark for four operational coconut appearance categories while explicitly measuring uncertainty and domain-randomization robustness?
