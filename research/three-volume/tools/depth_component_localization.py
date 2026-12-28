@@ -51,6 +51,7 @@ def localize_depth_components(
     is required; multiple candidates produce an explicit ambiguous abstention.
     """
     h, w = _validate_depth(depth_m)
+    unproject_pixel(0, 0, 1.0, intrinsics)  # validate the camera calibration contract even on empty frames
     for name, value in (("depth_jump_abs_m", depth_jump_abs_m), ("depth_jump_rel", depth_jump_rel)):
         if not _finite(value) or value < 0:
             raise ValueError(name + " must be finite and non-negative")
