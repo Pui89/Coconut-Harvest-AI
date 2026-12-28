@@ -26,7 +26,7 @@
 
 `IDLE → ASSESS → PLAN → VERIFY → SUPERVISED_REVIEW → SIMULATED_EXECUTION → COMPLETE`
 
-เมื่อ safety input ไม่ถูกต้อง ขาดหาย ล้าสมัย ขัดแย้งกัน ไม่เป็น finite หรืออยู่นอกช่วง ต้องเปลี่ยนสถานะเป็น `STOP_HOLD` การจัดการ fault ดำเนินตามลำดับ `FAULT_DETECTED → STOP_HOLD → STABILIZE → SAFE_RETREAT_IF_VERIFIED → REPLAN → SUPERVISED_RESET` อนุญาตให้ retreat เฉพาะเมื่อมีการตรวจสอบเส้นทางถอยว่า 안전ปลอดภัยอย่างเป็นอิสระแล้วเท่านั้น มิฉะนั้นให้หยุดค้างไว้ ไม่มี state ใดสร้างคำสั่ง actuator สำหรับฮาร์ดแวร์
+เมื่อ safety input ไม่ถูกต้อง ขาดหาย ล้าสมัย ขัดแย้งกัน ไม่เป็น finite หรืออยู่นอกช่วง ต้องเปลี่ยนสถานะเป็น `STOP_HOLD` การจัดการ fault ดำเนินตามลำดับ `FAULT_DETECTED → STOP_HOLD → STABILIZE → SAFE_RETREAT_IF_VERIFIED → REPLAN → SUPERVISED_RESET` อนุญาตให้ retreat เฉพาะเมื่อมีการตรวจสอบเส้นทางถอยว่าปลอดภัยอย่างเป็นอิสระแล้วเท่านั้น มิฉะนั้นให้หยุดค้างไว้ ไม่มี state ใดสร้างคำสั่ง actuator สำหรับฮาร์ดแวร์
 
 ## วิธีดำเนินการวิจัย
 
