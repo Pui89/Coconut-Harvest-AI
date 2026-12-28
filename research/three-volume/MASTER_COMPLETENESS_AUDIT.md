@@ -184,3 +184,5 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | SEC-01 | Core Python dependency vulnerability audit after requirements remediation | All | `pip-audit -r requirements.txt` on updated manifest | IN_PROGRESS |
 | SEC-02 | Pillow optional dependency status | Legacy image tools | CVE-2026-137940 has no fixed upstream version in current advisory; removed from core requirements | BLOCKED |
 | SEC-03 | Transformers minimum version | Model tooling | `transformers>=5.25.0,<6.0.0` to avoid CVE-2026-145808 affected range | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+
+| SEC-04 | Transformers/Hugging Face Hub resolver compatibility | All | `transformers>=5.25.0,<6.0.0` with `huggingface-hub>=2.4.0,<3.0`; CI resolver and pip-audit result pending | IN_PROGRESS |
