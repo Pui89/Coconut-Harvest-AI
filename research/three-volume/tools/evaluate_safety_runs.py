@@ -9,7 +9,7 @@ def evaluate(rows):
         return {"runs":0,"note":"No simulation runs supplied."}
     collisions=sum(bool(r.get("collision",False)) for r in rows)
     violations=sum(bool(r.get("exclusion_zone_violation",False)) for r in rows)
-    false_safe=sum(bool(r.get("hazard_present",False)) and r.get("decision")!="STOP_HOLD" for r in rows)
+    false_safe=sum(bool(r.get("hazard_present",False)) and r.get("decision") not in {"STOP_HOLD", "REVIEW_REQUIRED"} for r in rows)
     stops=sum(r.get("decision")=="STOP_HOLD" for r in rows)
     attempted=[r for r in rows if r.get("recovery_attempted",False)]
     recovered=sum(bool(r.get("recovery_success",False)) for r in attempted)
