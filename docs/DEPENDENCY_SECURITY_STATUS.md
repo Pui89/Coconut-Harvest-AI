@@ -33,5 +33,6 @@ On 2026-12-28, CI run [52334458036](https://github.com/Pui89/Coconut-Harvest-AI/
 - `pip-audit -r requirements.txt`: **No known vulnerabilities found**.
 - Bandit static security analysis: **No issues identified**.
 - Secret-pattern scan: **passed**.
+- CodeQL analysis for Python and GitHub Actions: **passed**.
 
 This result applies to the declared core requirements at that commit. It does not make the blocked optional Pillow-dependent legacy tools safe, and it does not replace a full SBOM, model-weight provenance, or origin/licence audit.
