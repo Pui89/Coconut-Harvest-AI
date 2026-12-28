@@ -21,13 +21,16 @@ class OrchardHazard3DTests(unittest.TestCase):
         r=verify_cartesian_retreat([[0,0,0],[1,0,0]],s,clearance_margin_m=0.1)
         self.assertFalse(r["verified"]); self.assertEqual(r["decision"],"STOP_HOLD")
     def test_clear_retreat_is_verified_only_in_declared_simulation_scope(self):
-        s={"horizon_steps":1,"hazards":[{"hazard_id":"H","samples":[
+        s={"coordinate_frame":"world_xyz_m","horizon_steps":1,"hazards":[{"hazard_id":"H","samples":[
           {"active":True,"center_world_xyz_m":[0,2,0],"radius_m":0.5},
           {"active":True,"center_world_xyz_m":[0,2,0],"radius_m":0.5}]}]}
         r=verify_cartesian_retreat([[0,0,0],[1,0,0]],s)
         self.assertTrue(r["verified"]); self.assertIn("no robot links",r["scope"])
     def test_incomplete_schedule_fails_closed(self):
-        s={"horizon_steps":2,"hazards":[{"samples":[{"active":True}]}]}
+        s={"coordinate_frame":"world_xyz_m","horizon_steps":2,"hazards":[{"samples":[{"active":True}]}]}
+        self.assertEqual(verify_cartesian_retreat([[0,0,0],[1,0,0]],s)["decision"],"STOP_HOLD")
+    def test_empty_hazard_schedule_fails_closed(self):
+        s={"coordinate_frame":"world_xyz_m","horizon_steps":2,"hazards":[]}
         self.assertEqual(verify_cartesian_retreat([[0,0,0],[1,0,0]],s)["decision"],"STOP_HOLD")
 
 if __name__=="__main__": unittest.main()

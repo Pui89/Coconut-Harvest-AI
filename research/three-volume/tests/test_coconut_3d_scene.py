@@ -27,6 +27,8 @@ class Coconut3DSceneTests(unittest.TestCase):
         with self.assertRaises(ValueError): render_scene(c)
         c=self.config(); c["fruits"][0]["radii_m"]=[0,0.1,0.1]
         with self.assertRaises(ValueError): render_scene(c)
+        c=self.config(); c["fruits"][1]["object_id"]="a"
+        with self.assertRaises(ValueError): render_scene(c)
     def test_jsonl_bundle_has_hashes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); src=root/"scenes.jsonl"; out=root/"out"
@@ -36,5 +38,9 @@ class Coconut3DSceneTests(unittest.TestCase):
             self.assertEqual(set(manifest[0]["files"]),{"rgb","depth","instance_mask","ground_truth"})
             for item in manifest[0]["files"].values():
                 self.assertEqual(len(item["sha256"]),64); self.assertTrue((out/item["path"]).is_file())
+            mask_path=out/manifest[0]["files"]["instance_mask"]["path"]
+            header=mask_path.read_text().splitlines()[:3]
+            values=[int(v) for line in mask_path.read_text().splitlines()[3:] for v in line.split()]
+            self.assertGreaterEqual(int(header[2]),max(values))
 
 if __name__=="__main__": unittest.main()

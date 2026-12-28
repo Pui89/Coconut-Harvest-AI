@@ -53,8 +53,9 @@ def verify_cartesian_retreat(path_xyz_m,hazard_schedule,*,clearance_margin_m=0.1
     path=[_vec3(p,"retreat waypoint") for p in path_xyz_m]
     if not _finite(clearance_margin_m) or clearance_margin_m<0:
         return {"decision":"STOP_HOLD","verified":False,"reason":"invalid_clearance_margin"}
-    if not isinstance(hazard_schedule,dict) or not isinstance(hazard_schedule.get("hazards"),list):
-        return {"decision":"STOP_HOLD","verified":False,"reason":"hazard_schedule_missing"}
+    if (not isinstance(hazard_schedule,dict) or hazard_schedule.get("coordinate_frame")!="world_xyz_m"
+            or not isinstance(hazard_schedule.get("hazards"),list) or not hazard_schedule["hazards"]):
+        return {"decision":"STOP_HOLD","verified":False,"reason":"hazard_schedule_missing_or_invalid"}
     horizon=hazard_schedule.get("horizon_steps")
     if isinstance(horizon,bool) or not isinstance(horizon,int) or len(path)-1>horizon:
         return {"decision":"STOP_HOLD","verified":False,"reason":"retreat_exceeds_hazard_horizon"}
@@ -65,7 +66,9 @@ def verify_cartesian_retreat(path_xyz_m,hazard_schedule,*,clearance_margin_m=0.1
             if not isinstance(samples,list) or len(samples)<len(path):
                 return {"decision":"STOP_HOLD","verified":False,"reason":"incomplete_hazard_schedule"}
             s0,s1=samples[seg],samples[seg+1]
-            if not (s0.get("active",False) or s1.get("active",False)): continue
+            if not isinstance(s0.get("active"),bool) or not isinstance(s1.get("active"),bool):
+                return {"decision":"STOP_HOLD","verified":False,"reason":"invalid_hazard_activity_flag"}
+            if not (s0["active"] or s1["active"]): continue
             c0=_vec3(s0.get("center_world_xyz_m"),"hazard center"); c1=_vec3(s1.get("center_world_xyz_m"),"hazard center")
             r0,r1=s0.get("radius_m"),s1.get("radius_m")
             if not _finite(r0) or not _finite(r1) or r0<0 or r1<0:

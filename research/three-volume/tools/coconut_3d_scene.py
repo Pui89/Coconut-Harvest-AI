@@ -122,10 +122,12 @@ def render_scene(config):
     if not isinstance(fruit_specs,list) or not fruit_specs or len(fruit_specs)>100:
         raise ValueError("fruits must be a non-empty list of at most 100 objects")
     objects=[]
+    seen_object_ids=set()
     for idx,spec in enumerate(fruit_specs,1):
         if not isinstance(spec,dict): raise ValueError("fruit spec must be object")
         oid=spec.get("object_id",f"coconut-{idx:03d}")
-        if not isinstance(oid,str) or not oid or len(oid)>80: raise ValueError("invalid object_id")
+        if not isinstance(oid,str) or not oid or len(oid)>80 or oid in seen_object_ids: raise ValueError("invalid or duplicate object_id")
+        seen_object_ids.add(oid)
         center=_vec(spec.get("center_m"),3,"center_m"); radii=_vec(spec.get("radii_m",[0.105,0.16,0.105]),3,"radii_m")
         angles=_vec(spec.get("euler_xyz_rad",[0,0,0]),3,"euler_xyz_rad")
         if any(x<=0 or x>1 for x in radii): raise ValueError("coconut radii must be in (0,1] m")
@@ -179,7 +181,7 @@ def render_jsonl(source,output):
         rgb=output/f"{sid}.ppm"; dep=output/f"{sid}.depth.pgm"; mask=output/f"{sid}.mask.pgm"; gt=output/f"{sid}.ground_truth.json"
         _write_ppm(rgb,result["rgb"])
         depth_mm=[[0 if z<=0 else min(65535,max(1,int(round(z*1000)))) for z in row] for row in result["depth_m"]]
-        _write_pgm(dep,depth_mm,65535); _write_pgm(mask,result["instance_id"],max(1,len(result["ground_truth"]["objects"])))
+        _write_pgm(dep,depth_mm,65535); _write_pgm(mask,result["instance_id"],max(907,len(result["ground_truth"]["objects"])))
         gt.write_text(json.dumps(result["ground_truth"],indent=2,sort_keys=True)+"\n",encoding="utf-8")
         files={}
         for name,path in (("rgb",rgb),("depth",dep),("instance_mask",mask),("ground_truth",gt)):
