@@ -7,7 +7,16 @@ def _finite(x): return not isinstance(x,bool) and isinstance(x,(int,float)) and 
 def _matrix3(m):
     if not isinstance(m,(list,tuple)) or len(m)!=3 or any(not isinstance(row,(list,tuple)) or len(row)!=3 for row in m): raise ValueError("rotation must be 3x3")
     if not all(_finite(x) for row in m for x in row): raise ValueError("rotation must be finite")
-    return [[float(x) for x in row] for row in m]
+    out=[[float(x) for x in row] for row in m]
+    for i in range(3):
+        for j in range(3):
+            dot=sum(out[i][k]*out[j][k] for k in range(3))
+            if abs(dot-(1.0 if i==j else 0.0))>1e-5: raise ValueError("rotation must be orthonormal")
+    det=(out[0][0]*(out[1][1]*out[2][2]-out[1][2]*out[2][1])
+        -out[0][1]*(out[1][0]*out[2][2]-out[1][2]*out[2][0])
+        +out[0][2]*(out[1][0]*out[2][1]-out[1][1]*out[2][0]))
+    if abs(det-1.0)>1e-5: raise ValueError("rotation must be right-handed with determinant +1")
+    return out
 def _vec3(v,name):
     if not isinstance(v,(list,tuple)) or len(v)!=3 or not all(_finite(x) for x in v): raise ValueError(f"{name} must be a finite 3-vector")
     return [float(x) for x in v]
