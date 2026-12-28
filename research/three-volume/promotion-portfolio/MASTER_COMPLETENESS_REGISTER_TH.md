@@ -43,9 +43,9 @@
 | ID | รายการบังคับ | เกณฑ์ผ่าน/หลักฐาน | สถานะ |
 |---|---|---|---|
 | SRC-01 | ระบุชื่อผลงานเดิมเรื่องที่ 1 | repository URL, path, commit, title, author | ยืนยันชื่อจาก README; ตรวจประวัติและผู้จัดทำต่อ |
-| SRC-02 | ระบุชื่อผลงานเดิมเรื่องที่ 2 | repository URL, path, commit, title, author | ยืนยันชื่อจาก README; ตรวจประวัติและผู้จัดทำต่อ |
-| SRC-03 | ระบุชื่อผลงานเดิมเรื่องที่ 3 | repository URL, path, commit, title, author | ยืนยันชื่อจาก README; ตรวจประวัติและผู้จัดทำต่อ |
-| SRC-04 | ยืนยันว่าเป็นผลงานเดิมตามที่ผู้ใช้สั่ง | ประวัติ Git, commit date, source files | ยังไม่เริ่ม |
+| SRC-02 | ระบุชื่อผลงานเดิมเรื่องที่ 2 | repository URL, path, commit, title, author | ยืนยันชื่อจาก README; ตรวจไฟล์/ผู้จัดทำต่อ |
+| SRC-03 | ระบุชื่อผลงานเดิมเรื่องที่ 3 | repository URL, path, commit, title, author | ยืนยันชื่อจาก README; ตรวจไฟล์/ผู้จัดทำต่อ |
+| SRC-04 | ยืนยันชื่อและขอบเขตจาก README ของผลงานเดิมทั้งสาม | README ในสาม Private repositories และ commit ของการแปลภาษาไทย | ตรวจสอบยืนยันแล้ว; ประวัติ Git และไฟล์ต้นฉบับฉบับเต็มยังต้องตรวจ |
 | SRC-05 | ตรวจความซ้ำซ้อนระหว่างสามเรื่อง | ตารางวัตถุประสงค์/ข้อมูล/วิธี/ผล/ข้อค้นพบ | ยังไม่เริ่ม |
 | SRC-06 | ตรวจผู้แต่งและผู้ร่วมสร้าง | commit attribution, contribution statement, consent | ยังไม่เริ่ม |
 | SRC-07 | ตรวจสิทธิ์ข้อมูล ซอฟต์แวร์ ภาพ และทรัพย์สินทางปัญญา | license/permission/ownership register | ยังไม่เริ่ม |
