@@ -100,3 +100,12 @@ A repository security CI run identified two vulnerable declarations: Pillow 13.0
 - Raised the Transformers minimum to 5.25.0.
 - Added `docs/DEPENDENCY_SECURITY_STATUS.md` and `requirements-optional-vision.txt` to document the unresolved optional dependency.
 - The updated dependency audit is queued in the current PR checks; do not claim clean until `pip-audit` passes.
+
+## Dependency security scan result — 2026-12-28
+
+The updated core dependency manifest passed CI run [52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036):
+- `pip-audit -r requirements.txt`: no known vulnerabilities found.
+- Bandit static analysis: no issues identified.
+- Secret-pattern scan: passed.
+
+Pillow remains excluded from core because the current upstream advisory has no fixed version. Legacy PIL-based preview tools remain blocked; this is an explicit compatibility trade-off, not a claim that those tools were tested without Pillow. A full SBOM, model-weight provenance and origin/licence review remain open.
