@@ -128,3 +128,12 @@ Added `tools/cluster_bootstrap_metrics.py`, a standard-library-only nonparametri
 Added `tests/test_cluster_bootstrap_metrics.py` covering deterministic seeded output, family-map failures, single-family rejection and abstention effects. **Four local CPU tests passed** in the authoring environment. A full-dataset run and clean-checkout reproduction remain pending; no Actions workflow was triggered.
 
 The bootstrap cannot repair a weak or unrealistic synthetic renderer. It quantifies uncertainty only over the synthetic scene families supplied to it and must not be interpreted as real-orchard or biological generalization.
+
+
+## Parallel CPU-only continuation — Volume 3 compound faults
+
+Added `tools/compound_fault_campaign.py`, which generates deterministic scenarios with 1–4 simultaneous failed supervisor preconditions and periodic stale-state faults, then evaluates them through the timestamp-aware fail-closed supervisor. It records scenario/family IDs, injected fault fields, decision and reason; all rows explicitly state simulation-only and no actuator commands.
+
+Added `tests/test_compound_fault_campaign.py` covering deterministic replay, compound-fault STOP_HOLD behavior, nominal REVIEW_REQUIRED-only behavior, and invalid campaign configuration. **Three local CPU tests passed** in the authoring environment. A clean-checkout reproduction and repository-wide run remain pending; GitHub Actions was not triggered.
+
+This validates only supervisor decision logic over synthetic state records. It does not establish physical hazard detection, dynamic orchard safety, actuator safety, or certification.
