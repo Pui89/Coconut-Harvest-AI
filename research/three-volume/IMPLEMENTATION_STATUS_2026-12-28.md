@@ -92,3 +92,11 @@ Additional CPU-only research modules added:
 Evidence artifact: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592 (ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`).
 
 **Remaining blockers:** full 3D orchard scene graph, non-oracle target localization, product-specific robot geometry and swept-volume collision checking, full dynamic 3D orchard safety simulation, broader baselines/stress tests, family-level confidence intervals, novelty proof, complete references, rights/provenance audits and journal-specific zero-fee verification.
+
+## Dependency security remediation — 2026-12-28
+
+A repository security CI run identified two vulnerable declarations: Pillow 13.0.0 (CVE-2026-137940) and Transformers 5.24.1 (CVE-2026-145808). Remediation applied:
+- Removed Pillow from core `requirements.txt` because the current advisory reports no fixed upstream version. Legacy tools importing PIL are documented as blocked until a patched release is available.
+- Raised the Transformers minimum to 5.25.0.
+- Added `docs/DEPENDENCY_SECURITY_STATUS.md` and `requirements-optional-vision.txt` to document the unresolved optional dependency.
+- The updated dependency audit is queued in the current PR checks; do not claim clean until `pip-audit` passes.
