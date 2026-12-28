@@ -119,16 +119,9 @@ Retain scenario seed, hazard configuration, planner configuration, all state tra
 
 ## 3. Results
 
-**Pending.** Results may be added only after the following are implemented and executed:
-- Integrated orchard path planner and collision/swept-volume model.
-- Deterministic hazard and fault-injection simulator.
-- Unit, integration, boundary, and adversarial test results.
-- Fixed-seed scenario manifests and family-level test split.
-- Raw state/action/decision traces.
-- Collision, clearance, false-safe, safe-stop, and recovery metrics.
-- Clean-checkout reproduction.
+**Preliminary simulation smoke evidence (CI run 52333402010; not a physical safety result).** A standalone seeded fault campaign ran 140 scenarios: 126 injected faults were detected (126/126); 14 retreat requests were evaluated, of which 7 had a verified retreat path (7/14); 133/140 scenarios entered STOP_HOLD (0.95). The supplied logs recorded zero collisions, exclusion-zone violations, and false-safe decisions. A separate 2D grid replanning campaign ran 120 scenarios, including 39 dynamic-hazard scenarios and 55 injected faults; all 55 injected faults were detected, 20/39 hazard scenarios entered STOP_HOLD (0.5128), and the grid-path audit recorded zero path collisions and zero false-safe decisions. Minimum grid clearance was 0.10355 m under the declared 0.25 m cell and one-cell footprint model.
 
-No numerical safety improvement, risk reduction, or recovery performance is available to report in this draft.
+These are deterministic software/simulation smoke metrics only. They are conditional on the scenario generator and event definitions; they are not accident rates, risk-reduction estimates, physical collision tests, or safety certification. The 2D grid does not model 3D swept volumes, human/animal dynamics, real stopping distances, or orchard physics.
 
 ## 4. Discussion — Required analysis after execution
 
@@ -138,7 +131,7 @@ A lower simulated collision count does not establish a lower field accident rate
 
 ## 5. Limitations
 
-The current repository contains a 2D grid A* baseline, a timestamp-aware fail-closed supervisor, and a standalone seeded fault-campaign generator, but not an integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model, or validated recovery route. The software is not a certified safety controller. No hardware interface is in scope. The simulator cannot represent all real orchard hazards or establish functional safety.
+The current repository contains a 2D grid A* baseline, a timestamp-aware fail-closed supervisor, a standalone seeded fault-campaign generator, and an integrated 2D grid hazard/replanning smoke campaign, but not an integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model, or validated physical recovery route. The software is not a certified safety controller. No hardware interface is in scope. The simulator cannot represent all real orchard hazards or establish functional safety.
 
 ## 6. Conclusion
 
