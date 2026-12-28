@@ -1,0 +1,43 @@
+name: Coconut Research CI
+
+on:
+  push:
+    branches:
+      - research/three-volume-parallel-plan-20261228
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-research-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run CPU-only research regression tests
+        run: |
+          python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v
+      - name: Deterministic metadata smoke test
+        run: |
+          mkdir -p /tmp/coconut-ci
+          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/a.jsonl
+          python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/a.jsonl --report /tmp/coconut-ci/audit.json
+          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/b.jsonl
+          cmp /tmp/coconut-ci/a.jsonl /tmp/coconut-ci/b.jsonl
+      - name: Upload reproducibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coconut-research-ci-evidence
+          path: /tmp/coconut-ci/
+          if-no-files-found: ignore
