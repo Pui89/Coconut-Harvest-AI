@@ -107,5 +107,6 @@ The updated core dependency manifest passed CI run [52334458036](https://github.
 - `pip-audit -r requirements.txt`: no known vulnerabilities found.
 - Bandit static analysis: no issues identified.
 - Secret-pattern scan: passed.
+- CodeQL analysis for Python and GitHub Actions: passed.
 
 Pillow remains excluded from core because the current upstream advisory has no fixed version. Legacy PIL-based preview tools remain blocked; this is an explicit compatibility trade-off, not a claim that those tools were tested without Pillow. A full SBOM, model-weight provenance and origin/licence review remain open.
