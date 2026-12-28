@@ -35,6 +35,10 @@
 
 - [บัญชี repository ต้นฉบับทั้งสามและ commit ของ README ภาษาไทย](ORIGINAL_RESEARCH_REPOSITORIES_TH.md)
 
+## รายงานผลทดสอบรวม
+
+- [สรุปผลทดสอบเครื่องมือวิจัยทั้งสามเรื่อง: 40 ผ่าน, 0 ล้มเหลว](TEST_EXECUTION_SUMMARY_2026-12-28_TH.md)
+
 ## เอกสารในแฟ้มนี้
 
 - [หนังสือรวมผลงานเดิมสามเรื่อง](BOOK_TH_EN_MASTER_DRAFT.md)
