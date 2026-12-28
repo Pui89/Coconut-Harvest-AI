@@ -61,8 +61,8 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-09 | Robot kinematics/collision/reachability implementation | Vol. 2 | Validated robot model, solver and test suite | NOT_STARTED |
 | INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
-| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
-| INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py`; known-answer and invalid-input fixtures authored | IMPLEMENTED_NOT_TESTED |
+| INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
 | INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
 | TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 24 authored unit tests across four suites (14 + 6 + 2 + 2); no execution evidence yet | IMPLEMENTED_NOT_TESTED |
@@ -127,3 +127,16 @@ No document or volume can be marked complete while a required row is missing evi
 | PUB-13 | Claim-to-evidence traceability | Each | Every claim linked to retained raw experiment outputs | NOT_STARTED |
 
 **Important:** Creating a manuscript draft does not satisfy the final release gate. All three volumes remain NO-GO for journal submission until results, novelty, reproducibility, provenance, and journal checks are complete.
+
+## Additional implementation — 2026-12-28
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| INFRA-16 | Timestamp-aware fail-closed safety gate | Vol. 3 | `tools/safety_supervisor.py::assess_timestamped`; freshness and invalid-time checks | IMPLEMENTED_NOT_TESTED |
+| INFRA-17 | Localization and reachability log evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-18 | Safety/fault/recovery log evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-05 | Localization/reachability evaluator regression tests | Vol. 2 | `tests/test_localization_reachability_metrics.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-06 | Safety/recovery evaluator regression tests | Vol. 3 | `tests/test_safety_recovery_metrics.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-07 | Timestamp freshness and fail-closed regression tests | Vol. 3 | `tests/test_timestamped_safety_supervisor.py` | IMPLEMENTED_NOT_TESTED |
+
+These new evaluators summarize supplied logs only. They do not implement RGB-D calibration, 3D reconstruction, robot kinematics, collision planning, orchard hazard simulation, or physical safety validation. Tests have been authored but no execution log is yet available.
