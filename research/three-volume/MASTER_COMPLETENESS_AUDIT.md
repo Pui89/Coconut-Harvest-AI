@@ -128,3 +128,23 @@ No document or volume can be marked complete while a required row is missing evi
 | PROMO-10 | Evidence that work is attributable to official duties and provides agricultural benefit | Authorization, assignment, supervisor confirmation, utilization evidence | NOT_STARTED |
 
 Draft existence is not evidence of experimental completion, journal acceptance, publication, or promotion eligibility.
+
+
+## Scope-governance additions — 2026-12-28
+
+The active two-paper scope and cancelled real-image set are governed by `ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md`. These rows prevent scope drift between the 12-topic programme, the synthetic technical track and the separate historical promotion portfolio.
+
+| ID | Required item | Applies to | Completion evidence | Initial status |
+|---|---|---|---|---|
+| SCOPE-01 | Preserve exactly two active AI Coconut Q1-target manuscript IDs: COC-Q1-01 and COC-Q1-02 | 12-topic programme | ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md; Volume 1 and Volume 2 protocols | RECORDED |
+| SCOPE-02 | COC-Q1-01 remains synthetic-only appearance-stage classification | COC-Q1-01 | Simulator appearance/material code, deterministic label rule and versioned synthetic render manifest | IMPLEMENTED_PARTIAL; dataset/training/evaluation not verified |
+| SCOPE-03 | COC-Q1-02 remains synthetic-only 3D coconut-bunch localization/reachability | COC-Q1-02 | Scene-graph coordinates, virtual sensor/calibration records, robot model and held-out evaluation | PROTOCOL_DEFINED; end-to-end implementation not verified |
+| SCOPE-04 | Exclude the cancelled real-image maturity-classification topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
+| SCOPE-05 | Exclude the cancelled real-image fruit detection/localization topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
+| SCOPE-06 | Exclude the cancelled real-image robotic harvest planning/integration topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
+| SCOPE-07 | Keep the three original private-repository promotion works as historical/source records; do not relabel their methods as synthetic-only | Promotion portfolio | Original repository index, immutable source history and explicit policy-conflict notes | PRESERVED; policy compatibility unresolved |
+| SCOPE-08 | Keep Volume 3 safety/recovery utilities outside the two active Coconut Q1 manuscripts pending canonical 12-topic crosswalk | Volume 3 | Topic-ID mapping and overlap review | BLOCKED_PENDING_CROSSWALK |
+| SCOPE-09 | Verify exact Q1 journal category/year, scope, indexing and all fees for both target manuscripts | COC-Q1-01/02 | Dated authoritative ranking and publisher fee evidence | NOT_STARTED |
+| SCOPE-10 | Preserve the other ten canonical research topics without renaming, renumbering or inferred replacement | 12-topic programme | Canonical 12-topic register and crosswalk | REGISTER_NOT_PRESENT_IN_THIS_FOLDER; retrieve/align before full 12-topic audit |
+
+**No-omission note:** The exact titles/IDs of the other ten canonical topics are not reconstructed from this three-volume directory. Their authoritative register must be consulted before claiming the entire 12-topic programme has been reconciled. Q1-target status is not a journal ranking, submission, acceptance or publication.
