@@ -15,14 +15,14 @@
 - Fail-closed simulation-only safety supervisor and guarded retreat transition.
 - Integrated execution plan for three parallel volume workstreams.
 - Expanded Master Completeness Audit with implementation-vs-verification states.
-- Dependency-free deterministic toy renderer producing ASCII PPM RGB, PGM depth proxies and PGM fruit instance masks, with per-file SHA-256 manifest.\n- Renderer documentation states the strict 2D proxy limitations and blocks photorealistic, calibrated RGB-D, biological maturity and physical robot claims.\n- Regression tests expanded to cover generator/schema field compatibility, deterministic generation, simulator-truth compatibility, family split isolation, tampered hashes, boolean-as-numeric rejection, classification abstention, 3D localization, reachability false-safe handling, safety metrics, recovery gating and renderer determinism/output files.
+- Dependency-free deterministic toy renderer producing ASCII PPM RGB, PGM depth proxies and PGM fruit instance masks, with per-file SHA-256 manifest.\n- Render-bundle auditor validating manifest structure, local paths, per-file hashes, PPM/PGM dimensions and pixel ranges, non-empty masks, and depth/mask agreement.\n- Renderer documentation states the strict 2D proxy limitations and blocks photorealistic, calibrated RGB-D, biological maturity and physical robot claims.\n- Regression tests expanded to cover generator/schema field compatibility, deterministic generation, simulator-truth compatibility, family split isolation, tampered hashes, boolean-as-numeric rejection, classification abstention, 3D localization, reachability false-safe handling, safety metrics, recovery gating and renderer determinism/output files.
 
 ## Exact boundary of this implementation
 The metadata generator produces procedural scene records. A separate toy renderer now produces low-resolution **2D proxy** RGB, constant-per-fruit depth and instance masks. It is not a calibrated RGB-D or physically based 3D renderer; it does not create point clouds, train models, run robot kinematics, calculate physical reachability, execute a path planner, or establish field performance. These remain open blockers.
 
 ## Verification status
 - The schema, auditor and regression-test updates were committed to this branch and their GitHub file contents were fetched back for inspection.
-- **22 unit tests across three suites are authored (14 research-tool tests + 6 simulator-truth tests + 2 renderer tests) but have not been executed.** No passing test suite, clean-checkout run or CI result is claimed.
+- **24 unit tests across four suites are authored (14 research-tool tests + 6 simulator-truth tests + 2 renderer tests + 2 render-auditor tests) but have not been executed.** No passing test suite, clean-checkout run or CI result is claimed.
 - The schema contract test checks that every generated record key is declared and every required schema key is generated; full JSON Schema Draft 2020-12 validation still requires an available validator or a dedicated dependency-free validator.
 - No rendered dataset, trained model, benchmark result, manuscript result, journal submission, acceptance or publication is claimed.
 - GitHub Actions execution is not assumed available; use local CPU execution and preserve logs. Do not spend unavailable Actions minutes.
@@ -31,9 +31,9 @@ The metadata generator produces procedural scene records. A separate toy rendere
 From `research/three-volume/tools`:
 
 ```bash
-python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py
+python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py test_render_manifest_audit.py
 python generate_scene_records.py --count 1000 --seed 20261228 --output ../data/scene_records.jsonl
-python audit_dataset_splits.py ../data/scene_records.jsonl --report ../data/split_audit.json
+python audit_dataset_splits.py ../data/scene_records.jsonl --report ../data/split_audit.json\npython render_procedural_scenes.py ../data/scene_records.jsonl --output-dir ../data/rendered\npython audit_render_manifest.py ../data/rendered/render_manifest.json --report ../data/rendered/render_audit.json
 ```
 
 The generated records are metadata fixtures, not rendered training images. A successful metadata audit does not establish visual model performance.
