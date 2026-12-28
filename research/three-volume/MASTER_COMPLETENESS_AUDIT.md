@@ -206,3 +206,9 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | TEST-18 | Cluster bootstrap determinism, family mapping, minimum-cluster and abstention tests | Vol. 1 | `tests/test_cluster_bootstrap_metrics.py`; 4 local CPU tests passed in the authoring environment | EXECUTED_NOT_REPRODUCED |
 
 **Evidence boundary:** bootstrap intervals describe only the supplied synthetic scene-family population. They do not establish orchard, cultivar, sensor, site, seasonal or biological generalization. The evaluator requires at least two scene families and never treats individual images as independent bootstrap units.
+
+
+| INFRA-28 | Deterministic compound-fault campaign using timestamp-aware fail-closed supervisor | Vol. 3 | `tools/compound_fault_campaign.py`; 1–4 simultaneous failed preconditions plus stale-state combinations | IMPLEMENTED |
+| TEST-19 | Compound-fault determinism, fail-closed response, review-only nominal state and configuration validation | Vol. 3 | `tests/test_compound_fault_campaign.py`; 3 local CPU tests passed in the authoring environment | EXECUTED_NOT_REPRODUCED |
+
+**Evidence boundary:** this campaign tests only the software supervisor's decision logic with synthetic state records. A nominal state yields `REVIEW_REQUIRED`, never authorization. It does not model physical sensors, actuator dynamics, orchard hazards, or certified safety.
