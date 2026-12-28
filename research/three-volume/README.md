@@ -31,6 +31,7 @@
 ## Manuscripts / ต้นฉบับบทความวิจัย
 
 - [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
+- [แผนการทดลองแบบลงทะเบียนล่วงหน้าและเกณฑ์ประเมินทั้งสามเล่ม](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
 - **Volume 1:** [English manuscript](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_1_MANUSCRIPT_TH.md)
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
