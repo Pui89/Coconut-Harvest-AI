@@ -34,6 +34,15 @@ jobs:
           python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/a.jsonl --report /tmp/coconut-ci/audit.json
           python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/b.jsonl
           cmp /tmp/coconut-ci/a.jsonl /tmp/coconut-ci/b.jsonl
+      - name: Run Volume 1 synthetic appearance proxy experiment
+        run: |
+          python research/three-volume/tools/appearance_proxy_experiment.py --count 4000 --seed 20261228 --output /tmp/coconut-ci/volume1-appearance-proxy.json
+      - name: Run Volume 3 fault campaign and metrics
+        env:
+          PYTHONPATH: research/three-volume
+        run: |
+          python research/three-volume/tools/fault_campaign.py --count 140 --seed 20261228 --output /tmp/coconut-ci/volume3-fault-campaign.jsonl
+          python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-fault-campaign.jsonl --output /tmp/coconut-ci/volume3-safety-metrics.json
       - name: Upload reproducibility evidence
         if: always()
         uses: actions/upload-artifact@v4
