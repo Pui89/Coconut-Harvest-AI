@@ -1,7 +1,7 @@
 # Volume 3 — Full Manuscript Working Draft (English)
 
 **Title:** Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments  
-**Document status:** Manuscript Draft A — safety case framing and simulation protocol drafted; planner, fault simulator, experiments, results, and independent review remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft A — safety case framing and protocol drafted; preliminary 2D grid/fault smoke campaigns executed; integrated 3D orchard experiments and independent review remain open. **Not for journal submission.**
 
 ## Abstract
 
@@ -15,7 +15,7 @@ This study is designed to evaluate a fail-closed planning and recovery superviso
 A simulator-only architecture separates task objectives from safety constraints. The proposed state machine validates safety inputs before planning, rejects invalid or stale states, checks exclusion zones and obstacle clearance, and permits retreat only when the retreat path is independently verified. Fault injection covers sensor dropout, stale timestamps, localization jumps, blocked paths, communication loss, and modelled actuator faults. The planner and supervisor are evaluated using raw transition logs and predeclared safety metrics.
 
 ### Results
-**Partial software implementation; integrated safety experiment pending.** The repository now contains a deterministic 2D A* grid planner with footprint inflation, timestamp-aware fail-closed supervision, a seeded simulation fault/retreat campaign generator, and safety/recovery log metrics. These components are not yet integrated into a dynamic 3D orchard simulator, do not implement swept-volume collision checking or human/animal dynamics, and are not a safety controller. No safety improvement or real-world risk reduction is claimed.
+**Preliminary simulation smoke tests only.** A 140-scenario fault campaign detected 126/126 injected faults, verified 7/14 retreat requests, and entered STOP_HOLD in 133/140 scenarios. A separate 120-scenario 2D grid campaign detected 55/55 injected faults and recorded no grid-path collision or false-safe decision. These deterministic event/grid results are not physical safety evidence, do not include a 3D orchard or swept-volume model, and do not establish risk reduction.
 
 ### Conclusions
 The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
