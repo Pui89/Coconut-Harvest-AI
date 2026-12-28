@@ -90,7 +90,7 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 
 ## 3. ผลการศึกษา
 
-**หลักฐานเบื้องต้นสำหรับ smoke test ของซอฟต์แวร์ (CI run 52333080689; ไม่ใช่ผลยืนยันทางวิทยาศาสตร์)** pipeline การสร้างภาพ procedural แบบ 2 มิติ 800 ฉากทำงานสำเร็จ และ render-manifest integrity audit ผ่าน โมเดล baseline ใช้ระเบียน training ที่มี known class 530 รายการ และประเมินกับ held-out known class 74 รายการ พร้อม unknown 16 รายการ ภายใต้การกระจายข้อมูล toy นี้ known-class accuracy, coverage และ macro-F1 เท่ากับ 1.00 ทั้งหมด และปฏิเสธ unknown ได้ 13/16 รายการ (0.8125) การทดลองใช้ 64×64 orthographic palette renderer และ simulator-native labels
+**หลักฐานเบื้องต้นสำหรับ smoke test ของซอฟต์แวร์ (CI run 52333402010; ไม่ใช่ผลยืนยันทางวิทยาศาสตร์)** pipeline การสร้างภาพ procedural แบบ 2 มิติ 800 ฉากทำงานสำเร็จ และ render-manifest integrity audit ผ่าน โมเดล baseline ใช้ระเบียน training ที่มี known class 530 รายการ และประเมินกับ held-out known class 74 รายการ พร้อม unknown 16 รายการ ภายใต้การกระจายข้อมูล toy นี้ known-class accuracy, coverage และ macro-F1 เท่ากับ 1.00 ทั้งหมด และปฏิเสธ unknown ได้ 13/16 รายการ (0.8125) การทดลองใช้ 64×64 orthographic palette renderer และ simulator-native labels
 
 ตัวเลขนี้รายงานในฐานะ pipeline smoke test เท่านั้น ผลที่สมบูรณ์แบบบนข้อมูล palette ความเที่ยงตรงต่ำและขนาดเล็กเป็นสัญญาณว่างานง่ายเกินไป ไม่ได้ยืนยันความถูกต้องของระยะชีววิทยา ความสมจริง ความทนทาน sim-to-real transfer หรือสมรรถนะในสวนจริง จำนวน known test 74 รายการยังไม่ใช่ benchmark ระดับวารสาร การส่งบทความยังต้องมี coconut appearance model ที่มีเหตุผลรองรับ, stress tests ด้านฉาก/แสง/การบดบังที่กว้างขึ้น, uncertainty intervals, baselines ที่แข็งแรง และ novelty ที่ตรวจสอบได้ ต้องเก็บ run artifact และ SHA-256 linkage ไว้
 
