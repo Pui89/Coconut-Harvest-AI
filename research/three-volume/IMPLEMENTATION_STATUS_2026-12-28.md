@@ -119,3 +119,12 @@ Added `tools/depth_component_localization.py`: a depth-only connected-component 
 Added `tests/test_depth_component_localization.py` with six tests covering a single component, multiple-component abstention, depth-prior filtering, isolated-pixel rejection, invalid values/settings, and camera-intrinsics validation on empty frames. **Six local CPU tests passed** in the authoring environment. A clean-checkout reproduction and CI execution have not been performed; GitHub Actions were intentionally not triggered to conserve the repository quota.
 
 This is a baseline implementation only. It is not calibrated sensor performance, a learned coconut detector, physical robot localization, or field evidence. It is a new starting point for later noise/occlusion/cluster-merge stress testing and comparison against the oracle-mask upper bound.
+
+
+## Parallel CPU-only continuation — Volume 1 uncertainty
+
+Added `tools/cluster_bootstrap_metrics.py`, a standard-library-only nonparametric bootstrap that resamples complete procedural scene families rather than individual images. It reports percentile 95% intervals for known-class coverage, covered accuracy, all-sample accuracy and macro-F1 with abstentions penalized. It validates scene-to-family mapping, duplicate scene IDs, unique class names and minimum independent family count; seed and replicate count are explicit.
+
+Added `tests/test_cluster_bootstrap_metrics.py` covering deterministic seeded output, family-map failures, single-family rejection and abstention effects. **Four local CPU tests passed** in the authoring environment. A full-dataset run and clean-checkout reproduction remain pending; no Actions workflow was triggered.
+
+The bootstrap cannot repair a weak or unrealistic synthetic renderer. It quantifies uncertainty only over the synthetic scene families supplied to it and must not be interpreted as real-orchard or biological generalization.
