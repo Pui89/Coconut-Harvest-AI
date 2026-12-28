@@ -14,7 +14,7 @@ The repository security workflow ran `pip-audit -r requirements.txt` and reporte
 
 ## Current dependency policy
 
-- `requirements.txt` contains the core project dependencies and requires `transformers>=5.25.0,<6.0.0`.
+- `requirements.txt` contains the core project dependencies and requires `transformers>=5.25.0,<6.0.0` and `huggingface-hub>=2.4.0,<3.0` to satisfy the Transformers v5 dependency contract.
 - Pillow is intentionally not installable through core or optional requirements until an upstream fix is available and verified by `pip-audit`.
 - Some legacy image preview/inspection utilities import Pillow and therefore remain unavailable from the core-only install until that dependency can be safely restored.
 - The current synthetic research pipeline uses standard-library PPM/PGM parsing and does not require Pillow.
