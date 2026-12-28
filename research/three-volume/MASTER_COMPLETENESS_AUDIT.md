@@ -51,9 +51,9 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 
 
 | INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_NOT_TESTED |
-| INFRA-02 | JSON Schema for scene metadata | All | Schema validation against valid/invalid fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-02 | JSON Schema for scene metadata; generator/schema required-field alignment corrected | All | Schema contract regression test; full Draft 2020-12 validation still pending | IMPLEMENTED_NOT_TESTED |
 | INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_NOT_TESTED |
-| INFRA-04 | Family-level split leakage auditor | All | Positive and adversarial leakage fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-04 | Family-level split leakage auditor with hash, numeric and deterministic split checks | All | Adversarial fixtures authored; execution log pending | IMPLEMENTED_NOT_TESTED |
 | INFRA-05 | Classification metrics evaluator with abstention | Vol. 1 | Hand-calculated fixture comparison | IMPLEMENTED_NOT_TESTED |
 | INFRA-06 | Fail-closed simulation safety supervisor | Vol. 3 | Missing/invalid/fault and safe-retreat tests | IMPLEMENTED_NOT_TESTED |
 | INFRA-07 | Integrated experiment execution plan | All | Workstream-to-artifact acceptance review | IMPLEMENTED |
@@ -63,7 +63,9 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
 | INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
-| INFRA-14 | Deep scene schema/label/range/split auditor | All | Valid, tampered, malformed and leakage fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 14 authored unit tests; no execution evidence yet | IMPLEMENTED_NOT_TESTED |
+| TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
 
 Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.
 
