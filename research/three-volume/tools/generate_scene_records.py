@@ -31,7 +31,8 @@ def generate(count=1000, seed=20261228):
         position = [round(rng.uniform(-15, 15), 4), round(rng.uniform(-15, 15), 4), round(rng.uniform(2, 25), 4)]
         record = {
             "schema_version": "pui89-coconut-scene-1.0",
-            "source_type": "simulator",\n            "simulator_version": VERSION,
+            "source_type": "simulator",
+            "simulator_version": VERSION,
             "generator_version": VERSION,
             "seed": seed,
             "scene_id": scene_id,
