@@ -96,17 +96,9 @@ Every run must record commit SHA, environment, dependency versions, seed, split-
 
 ## 3. Results
 
-**This section is intentionally unpopulated until experiments are executed.** The following evidence is required before submission:
+**Preliminary software smoke evidence (CI run 52333080689; not a scientific validation result).** An 800-scene 2D procedural-rendering pipeline completed, and the render-manifest integrity audit passed. The baseline used 530 known-class training records and was evaluated on 74 held-out known-class records plus 16 held-out unknown records. On this toy distribution, known-class accuracy, coverage, and macro-F1 were each 1.00; 13/16 unknown records were rejected (0.8125). The experiment used a 64×64 orthographic palette renderer and simulator-native labels.
 
-- Final record counts, family counts, split counts, and class balance.
-- Schema-validation and data-leakage audit reports.
-- Renderer-integrity and deterministic-rerun reports.
-- Baseline training logs and frozen test predictions.
-- Per-class metrics, confusion matrix, coverage-risk curve, stress-slice analysis, and uncertainty intervals.
-- CPU runtime, peak memory, and model-size measurements.
-- Clean-checkout reproduction record with pinned commit and environment.
-
-No numerical result may be inserted without a retained run artifact and SHA-256 linkage.
+These results are intentionally reported as a pipeline smoke test only. Perfect performance on a small, low-fidelity palette distribution is a warning that the task is too easy; it does not establish biological-stage validity, visual realism, robustness, sim-to-real transfer, or orchard performance. The 74 known test records are not a journal-grade benchmark. A submission still requires a defensible coconut appearance model, substantially broader scene/lighting/occlusion stress tests, uncertainty intervals, stronger baselines, and a verified novelty contribution. Retain the run artifact and its SHA-256 linkage.
 
 ## 4. Discussion — Questions to resolve after experiments
 
