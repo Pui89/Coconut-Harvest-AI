@@ -65,7 +65,7 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
 | INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
-| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 24 authored unit tests across four suites (14 + 6 + 2 + 2); no execution evidence yet | IMPLEMENTED_NOT_TESTED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 51 authored unit tests across eight suites (24 existing tool tests + 27 new three-volume tests); comprehensive CI run pending | IMPLEMENTED_NOT_TESTED |
 | TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
 | TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
 | TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
@@ -140,3 +140,21 @@ No document or volume can be marked complete while a required row is missing evi
 | TEST-07 | Timestamp freshness and fail-closed regression tests | Vol. 3 | `tests/test_timestamped_safety_supervisor.py` | IMPLEMENTED_NOT_TESTED |
 
 These new evaluators summarize supplied logs only. They do not implement RGB-D calibration, 3D reconstruction, robot kinematics, collision planning, orchard hazard simulation, or physical safety validation. Tests have been authored but no execution log is yet available.
+
+## Parallel implementation additions — 2026-12-28
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| INFRA-19 | PPM feature extraction and synthetic appearance model training/evaluation | Vol. 1 | `tools/train_synthetic_appearance.py`; simulator-only 2D render input; held-out family split | IMPLEMENTED_NOT_TESTED |
+| INFRA-20 | Deterministic pinhole depth-camera projection, z-buffer, noise/dropout and unprojection | Vol. 2 | `tools/rgbd_camera_model.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-21 | Parameterized DH forward kinematics, position-only damped least-squares IK and sphere-link collision checks | Vol. 2 | `tools/robot_kinematics.py`; illustrative fixture only | IMPLEMENTED_NOT_TESTED |
+| INFRA-22 | Deterministic A* grid planner with footprint inflation and diagonal corner protection | Vol. 3 | `tools/grid_hazard_planner.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-23 | Seeded simulation fault-campaign generator | Vol. 3 | `tools/fault_campaign.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-08 | Synthetic appearance feature/model regression tests | Vol. 1 | `tests/test_appearance_proxy_experiment.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-09 | RGB-D camera projection/unprojection tests | Vol. 2 | `tests/test_rgbd_camera_model.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-10 | DH FK/IK and collision regression tests | Vol. 2 | `tests/test_robot_kinematics.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-11 | A* path and footprint-inflation tests | Vol. 3 | `tests/test_grid_hazard_planner.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-12 | Deterministic fault campaign tests | Vol. 3 | `tests/test_fault_campaign.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-13 | End-to-end PPM render → synthetic training → held-out evaluation test | Vol. 1 | `tests/test_synthetic_appearance_pipeline.py` | IMPLEMENTED_NOT_TESTED |
+
+**Evidence boundary:** Volume 1 uses the repository's toy 2D orthographic renderer and simulator-native palette labels. Volume 2 uses pinhole math and a generic two-link fixture, not a selected product robot or calibrated physical sensor. Volume 3 uses a 2D occupancy grid and deterministic event fixtures, not a full orchard physics/safety simulator. Comprehensive CI is pending.
