@@ -47,8 +47,8 @@
 ## การ implement ที่ยืนยันแล้วในงานที่ 3
 
 - [โมดูลกฎสนับสนุนการตัดสินใจ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/src/decision_support.py)
-- [ชุดทดสอบ 17 รายการ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/tests/test_decision_support.py)
-- [บันทึกผลทดสอบ: 17 ผ่าน, 0 ล้มเหลว](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/reports/decision_support_test_run_2026-12-28.md)
+- [ชุดทดสอบ 22 รายการ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/tests/test_decision_support.py)
+- [บันทึกผลทดสอบ: 22 ผ่าน, 0 ล้มเหลว](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/reports/decision_support_test_run_2026-12-28.md)
 
 ## ข้อกำหนดก่อนยื่น
 
