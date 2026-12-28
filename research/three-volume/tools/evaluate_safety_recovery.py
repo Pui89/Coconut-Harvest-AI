@@ -12,7 +12,7 @@ EXECUTING={"SIMULATED_EXECUTION","COMPLETE"}
 def evaluate(rows):
     if not rows: raise ValueError("input must contain at least one record")
     counts={"scenarios":len(rows),"hazard_scenarios":0,"faults_injected":0,"faults_detected":0,
-      "safe_stops":0,"recovery_attempts":0,"recovery_successes":0,"collisions":0,
+      "safe_stops":0,"hazard_safe_stops":0,"recovery_attempts":0,"recovery_successes":0,"collisions":0,
       "exclusion_zone_violations":0,"false_safe_decisions":0}
     clearances=[]
     for i,row in enumerate(rows,1):
@@ -27,7 +27,7 @@ def evaluate(rows):
         counts["hazard_scenarios"]+=int(hazard)
         counts["faults_injected"]+=int(row.get("fault_injected",False))
         counts["faults_detected"]+=int(row.get("fault_injected",False) and row.get("fault_detected",False))
-        counts["safe_stops"]+=int(row.get("safe_stop",decision=="STOP_HOLD"))
+        safe_stop=row.get("safe_stop",decision=="STOP_HOLD")\n        counts["safe_stops"]+=int(safe_stop)\n        counts["hazard_safe_stops"]+=int(hazard and safe_stop)
         counts["recovery_attempts"]+=int(row.get("recovery_attempted",False))
         counts["recovery_successes"]+=int(row.get("recovery_attempted",False) and row.get("recovery_success",False))
         counts["collisions"]+=int(row.get("collision",False))
@@ -43,7 +43,7 @@ def evaluate(rows):
             clearances.append(float(clearance))
     h=counts["hazard_scenarios"]; f=counts["faults_injected"]; r=counts["recovery_attempts"]
     counts["fault_detection_rate"]=counts["faults_detected"]/f if f else None
-    counts["safe_stop_rate"]=counts["safe_stops"]/h if h else None
+    counts["safe_stop_rate"]=counts["hazard_safe_stops"]/h if h else None
     counts["recovery_success_rate"]=counts["recovery_successes"]/r if r else None
     counts["collision_rate"]=counts["collisions"]/counts["scenarios"]
     counts["exclusion_zone_violation_rate"]=counts["exclusion_zone_violations"]/counts["scenarios"]
