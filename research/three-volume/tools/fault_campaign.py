@@ -5,7 +5,7 @@ import argparse, json, random
 from pathlib import Path
 from tools.safety_supervisor import recovery_transition
 
-FAULTS=("sensor_fault","stale_state","localization_jump","obstacle","communications_loss","emergency_stop","unknown_event")
+FAULTS=("sensor_fault","stale_state","localization_jump","obstacle","communications_loss","emergency_stop","unknown_event","retreat_requested")
 def generate_campaign(count=100,seed=20261228):
     if count<1 or seed<0: raise ValueError("count must be positive and seed non-negative")
     rng=random.Random(seed); rows=[]
