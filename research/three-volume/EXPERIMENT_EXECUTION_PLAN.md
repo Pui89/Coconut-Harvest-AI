@@ -25,7 +25,7 @@
 3. Export simulator-exact target coordinates, geometry, masks and point clouds.
 4. Add a named robot kinematic model only when its geometry and joint limits are documented.
 5. Compute inverse-kinematics, collision and clearance feasibility; unknown if any model/input is missing.
-6. Evaluate 3D Euclidean and axis-wise error, range/occlusion slices, valid-depth coverage, reachability confusion matrix and false-safe rate.
+6. Evaluate supplied localization/reachability logs with `tools/evaluate_localization_reachability.py`; 3D sensor, localization estimator and robot feasibility solver remain to be implemented.
 
 ### WS-D — Volume 3
 1. Parameterize hazards and operational constraints independently.
@@ -33,7 +33,7 @@
 3. Add collision/swept-volume checks, exclusion zones and clearance margins.
 4. Inject sensor dropout, stale timestamps, localization jumps, obstacle appearance, blocked retreat, communications loss and emergency stop.
 5. Log every state, decision, transition, constraint and seed.
-6. Evaluate collision/violation rates, minimum clearance, fault detection, safe-stop, false-safe, recovery success and computation time.
+6. Use `tools/evaluate_safety_recovery.py` to summarize retained scenario logs; implement and execute planner/hazard/fault simulation before claiming performance.
 
 ### WS-E — Scientific publication
 - Search current peer-reviewed literature; save query/date/inclusion/exclusion logs.
