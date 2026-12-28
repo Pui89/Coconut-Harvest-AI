@@ -1,45 +1,59 @@
-# Volume 2 Protocol
+# Volume 2 Protocol — Canonical Topic C02
 
-## Proposed title
-**Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment**
+## Canonical topic title
+**Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction**
+
+## Proposed manuscript framing
+**Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction from Synthetic Orchard Scenes with Deterministic Simulator Ground Truth**
 
 ## Research question and bounded contribution
-Can a procedural orchard simulator generate exact, reproducible 3D target coordinates and robot-workspace truth, enabling separate evaluation of perception/localization error and mechanical reachability?
+Can a procedural orchard simulator and calibrated virtual sensing pipeline produce deterministic, auditable 3D ground truth for coconut bunch localization and geometric reconstruction under partial occlusion, sensor noise and viewpoint variation?
 
-Seeing a bunch, estimating its image location, estimating its 3D location and proving that a particular robot can safely reach it are separate tasks.
+The core scientific task is 3D localization and geometric reconstruction. Image-level detection, 2D boxes, 3D localization, surface/shape reconstruction and downstream robot reachability are distinct tasks. Do not substitute one for another or claim reconstruction from a 2D proxy renderer.
 
 ## Hypotheses to test (not results)
-- H1: simulator geometry and calibrated camera/depth models provide deterministic 3D reference coordinates for localization benchmarking.
-- H2: depth noise, range, occlusion and calibration perturbations have measurable effects on localization error and abstention.
-- H3: explicit workspace and collision analysis rejects targets that appear visible but are mechanically unreachable.
+- H1: scene-graph geometry and declared virtual sensor calibration provide exact, reproducible 3D reference coordinates and geometry for synthetic coconut bunches.
+- H2: occlusion, range, depth noise/dropout and calibration perturbations measurably affect localization and reconstruction error.
+- H3: uncertainty-aware estimation and explicit NOT_EVALUABLE handling reduce unsupported coordinate outputs under severe occlusion or invalid sensor data.
 
 ## Geometry and data model
-Declare SI units, coordinate handedness, world origin, tree/base/camera/tool frames, transform conventions, camera intrinsics/extrinsics, depth scale, robot configuration, joint limits, collision meshes, base footprint, stabilizer geometry and safety margins. Store exact target centre/surface geometry, bounding volume, visible mask, depth map, point cloud, sensor validity masks, camera pose, robot state, workspace result, nearest obstacle and clearance.
+Declare SI units, coordinate handedness, world origin, tree and camera frames, transform conventions, camera intrinsics/extrinsics, depth scale, surface/instance identity and reconstruction representation. Store exact target centre/surface geometry, bounding volume, visible/occluded state, masks, depth observations, point-cloud representation when implemented, sensor validity masks, camera pose, uncertainty, scene ID and object ID.
 
-Every output includes frame ID, transform chain, calibration version, uncertainty representation, seed, scene ID, model/config version and SHA-256. Unknown is not zero. Invalid depth, out-of-range values, non-finite coordinates or stale calibration yield `NOT_EVALUABLE`.
+Every output includes frame ID, transform chain, calibration version, uncertainty representation, seed, scene-family ID, model/config version, provenance and SHA-256. Unknown is not zero. Invalid depth, out-of-range values, non-finite coordinates, unresolved instance identity or stale calibration yield NOT_EVALUABLE.
 
-## Method
-1. Generate varied synthetic palms, trunk/canopy geometry, bunch positions, overlapping foliage, orchard layouts and ground conditions.
-2. Create calibrated virtual RGB/depth sensors with controllable noise, dropout, multipath-like artifacts and occlusion.
-3. Derive exact 3D target truth from simulator scene graph; export RGB, depth, masks, point cloud and metadata.
-4. Estimate 3D position using at least a declared depth-based baseline and a geometry/point-cloud baseline if CPU-feasible.
-5. Model a specific robot's kinematics and conservative collision geometry. Do not infer reachability from tree height alone.
-6. Compute reachability by inverse-kinematics/workspace feasibility plus collision and clearance checks; classify `reachable`, `unreachable`, or `unknown`.
-7. Evaluate on unseen tree/scene families, distances, camera poses and occlusion regimes.
+## Synthetic-only method
+1. Generate varied synthetic coconut palms, trunk/canopy geometry, bunch positions, fruit instances, overlapping foliage, orchard layouts and backgrounds.
+2. Generate controlled camera poses and virtual RGB/depth observations with declared calibration, noise, dropout, range and occlusion parameters.
+3. Derive exact 3D target coordinates and geometry from the versioned simulator scene graph. Generate instance masks, projected boxes and depth/point-cloud references only where the renderer genuinely supports them.
+4. Preserve scene-family, tree-family, seed, object identity, transform/calibration version, renderer version, source asset provenance and per-artifact hashes.
+5. Evaluate at least a transparent geometric/depth baseline; add a CPU-feasible learned estimator only if the local free toolchain supports reproducible training.
+6. Freeze family-level train/validation/test splits before model selection; keep all views and derived observations from one family in one split.
+7. Evaluate on held-out scene/tree families and report performance by occlusion, distance, viewpoint, sensor noise and invalid-data regime.
+8. Perform geometric reconstruction evaluation only after the output representation and alignment protocol are specified (for example, point-to-surface distance or an explicitly justified geometry metric). Do not report a reconstruction metric for data that contains only boxes or 2D masks.
 
 ## Minimum metrics
-3D Euclidean position error (m), axis-wise error, median/95th percentile error, error by range/occlusion, valid-depth coverage, abstention rate, reachable/unreachable/unknown confusion matrix, reachability precision/recall, false-safe rate, minimum clearance, workspace margin and runtime. Report coordinate-frame and calibration errors separately.
+- 3D Euclidean localization error (m) and axis-wise error.
+- Median, 95th-percentile and worst-case error with declared aggregation.
+- Valid-depth/valid-observation coverage and NOT_EVALUABLE/abstention rate.
+- Error stratified by occlusion, range, viewpoint, noise and calibration perturbation.
+- Reconstruction completeness and geometry error using a declared representation and metric, only when 3D reconstruction outputs exist.
+- Runtime, peak memory and model size on declared CPU hardware.
+- Uncertainty calibration or interval coverage when the selected estimator supports it.
 
 ## Baselines and ablations
-- Ideal simulator depth vs noisy depth.
-- RGB-only image geometry vs RGB-D.
-- Calibrated vs perturbed intrinsics/extrinsics.
-- Point estimate vs uncertainty-aware conservative decision.
-- Reachability without vs with collision checking.
-- Workspace-only vs workspace plus stability/clearance margins.
+- Ideal simulator sensor vs noisy/dropout sensor.
+- Low vs high occlusion and range.
+- Nominal vs perturbed intrinsics/extrinsics.
+- Geometry/depth baseline vs learned estimator, if implemented.
+- Point estimate vs uncertainty-aware estimate and abstention.
+- Single-view vs multi-view reconstruction, only if sequence/multi-view data are actually generated.
 
 ## Reproducibility artifacts
-Scene generator, sensor model, calibration files, coordinate-frame diagram, exact simulator truth, point clouds, robot URDF/CAD provenance, kinematic/collision model, split manifest, solver settings, raw predictions, per-target errors, reachability logs, tests and SHA-256 manifest.
+Scene generator, sensor model, calibration files, coordinate-frame diagram, exact simulator geometry, synthetic RGB/depth/masks and point clouds when supported, split manifests, provenance/licence/origin register, solver/training settings, raw predictions, per-target errors, reconstruction outputs, failure cases, tests, logs and SHA-256 manifest.
 
-## Publication boundary
-This is a synthetic geometric benchmark unless a separately documented physical reference study exists. It cannot prove real-world localization accuracy or physical reach at 30 m. A tree-height design envelope is not the same as the verified workspace of a built robot. No physical motion or actuator commands are in scope.
+## Explicit non-goals and publication boundary
+- This is a synthetic geometric benchmark. It does not establish real-orchard localization accuracy or biological truth.
+- It does not prove physical robot reach, harvesting success, machine safety or field reliability.
+- Robot kinematics/reachability may be retained as a separate engineering extension, but it is not the canonical C02 research question and must not dominate the C02 manuscript.
+- No claim of photorealistic or calibrated RGB-D reconstruction is allowed while the available renderer only produces 2D proxy RGB/depth/mask outputs.
+- No real images, human annotation, manual correction, expert labels or pseudo-labels are used as ground truth under the current policy.
