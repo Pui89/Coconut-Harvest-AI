@@ -57,6 +57,7 @@
 - [แผนการทดลองและการดำเนินงาน](EXPERIMENT_EXECUTION_PLAN.md)
 - [ต้นฉบับหนังสือรวมสามเรื่อง ภาษาไทย–อังกฤษ](promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md)
 - [ทะเบียนหลักฐานประกอบการประเมินตำแหน่ง](promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
+- [ทะเบียนควบคุมความครบถ้วนภาษาไทยฉบับหลัก](promotion-portfolio/MASTER_COMPLETENESS_REGISTER_TH.md)
 - [โฟลเดอร์ต้นฉบับบทความวิจัยทั้งสามเรื่อง](promotion-portfolio/)
 
 ## เครื่องมือและวิธีดำเนินงาน
