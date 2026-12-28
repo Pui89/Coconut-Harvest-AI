@@ -1,7 +1,7 @@
 # Volume 2 — Full Manuscript Working Draft (English)
 
 **Title:** Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment  
-**Document status:** Manuscript Draft A — research framing and methods drafted; 3D sensor model, robot model, experiments, results, and novelty verification remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft A — research framing and methods drafted; preliminary pinhole/oracle-mask and generic kinematics smoke fixtures executed; full 3D scene/robot experiments and novelty verification remain open. **Not for journal submission.**
 
 ## Abstract
 
@@ -15,7 +15,7 @@ This study proposes a reproducible synthetic benchmark that derives exact target
 The planned pipeline defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. A named robot model is then evaluated using joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
 
 ### Results
-**Partial software implementation; scientific experiment pending.** The repository now contains a deterministic pinhole depth-camera model, oracle-mask depth localization from simulator point IDs, parameterized DH forward kinematics/position-only inverse kinematics, and sphere-link collision utilities, with a small mathematical smoke fixture. These utilities are not a calibrated physical sensor, complete RGB point-cloud estimator, selected product-robot model, or full collision-checked orchard experiment. No localization accuracy or product-specific reachability performance is claimed.
+**Preliminary mathematical smoke test only.** A symmetric, noise-free oracle-mask fixture localized its declared centre with 0.000 m error, and a generic two-link DH fixture reached a separate target with 0.0000311 m position error. These known-answer fixtures test code paths only; they are not calibrated sensor accuracy, non-oracle localization, a selected product robot, or product-specific reachability.
 
 ### Conclusions
 The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
