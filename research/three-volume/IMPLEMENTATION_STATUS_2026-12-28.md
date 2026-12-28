@@ -50,3 +50,16 @@ The generated records are metadata fixtures, not rendered training images. A suc
 
 ## No-omission rule
 Every deliverable must be tracked in `MASTER_COMPLETENESS_AUDIT.md` with status, evidence, reviewer/check date and blocker. Never promote a planned or merely implemented item to verified without its acceptance evidence.
+
+
+## Bilingual book and promotion portfolio update (2026-12-28)
+
+Added and fetched back from the research branch:
+- promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md — integrated Thai-English book draft with title, abstracts, introduction, contents, methods, evaluation plan, conclusion and starter references.
+- promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md
+- promotion-portfolio/MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md
+- promotion-portfolio/MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md
+- promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md
+- README index updated; Master Completeness Audit expanded.
+
+These are structured manuscript drafts, not completed journal submissions. Experiments/results remain pending. The three older private-repository works requested in prior conversations are not all identified; do not claim these new Coconut Harvest AI volumes are the same three until repository provenance confirms it. Official DOA/OCSC criteria, journal quartiles, fees and promotion eligibility require separate verification.
