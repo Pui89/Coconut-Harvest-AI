@@ -6,14 +6,14 @@ from tools.time_expanded_hazard_planner import plan_time_expanded
 class TimeExpandedPlannerTests(unittest.TestCase):
     def test_waits_for_transient_blocker(self):
         grid=[[False]*4 for _ in range(2)]
-        schedule=[[],[[1,0]],[],[],[]]
+        schedule=[[],[[1,0]],[],[],[],[],[]]
         r=plan_time_expanded(grid,[0,0],[3,0],schedule,horizon=6)
         self.assertEqual(r["status"],"PATH_FOUND")
         self.assertGreater(r["wait_steps"],0)
         self.assertEqual(r["path"][-1]["x"],3)
     def test_static_obstacle_respected(self):
         grid=[[False,True,False],[False,True,False],[False,False,False]]
-        r=plan_time_expanded(grid,[0,0],[2,0],[[],[],[],[],[]],horizon=4)
+        r=plan_time_expanded(grid,[0,0],[2,0],[[],[],[],[],[],[],[]],horizon=6)
         self.assertEqual(r["status"],"PATH_FOUND")
         self.assertTrue(all(not grid[p["y"]][p["x"]] for p in r["path"]))
     def test_no_path_when_horizon_too_short(self):
