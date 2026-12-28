@@ -65,4 +65,4 @@ All tools are CPU-first and simulation-only. The 2D renderer is not calibrated R
 
 - Core `requirements.txt` raises Transformers to `>=5.25.0` and excludes Pillow pending an upstream fix for CVE-2026-137940.
 - Legacy image utilities that import PIL are blocked from the core install until a patched Pillow release passes the security audit.
-- See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md).
+- See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md). The updated core manifest passed pip-audit and Bandit in [CI run 52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036).
