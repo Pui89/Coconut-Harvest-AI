@@ -58,8 +58,8 @@ A claim-to-volume map must be maintained. Shared generator infrastructure is a c
 | Split leakage auditor | Implemented | Run against generated dataset; fix any findings; archive report |
 | Toy renderer | Implemented; 2D orthographic proxy only | Integrity test logs; do not present as calibrated RGB-D |
 | Volume 1 evaluator | Classification metrics utility exists | Baselines, training runs, held-out predictions, uncertainty and stress-slice results |
-| Volume 2 3D pipeline | Not verified in repository; 3D camera/point-cloud/robot solver not found at expected paths | 3D sensor model, localization estimator, named robot model, IK/collision solver and tests |
-| Volume 3 safety supervisor | Initial fail-closed utility exists | Integrated planner, hazard model, fault injection, recovery tests and raw logs |
+| Volume 2 3D pipeline | Localization/reachability log evaluator added; no verified 3D camera/point-cloud/robot solver | 3D sensor model, localization estimator, named robot model, IK/collision solver and executed tests |
+| Volume 3 safety supervisor | Boolean gate extended with timestamp-aware fail-closed assessment; safety/recovery metrics evaluator added | Integrated planner, hazard model, fault injection, recovery tests and raw logs |
 | End-to-end reproduction | Not evidenced | Clean-checkout run with pinned commit/environment |
 | Provenance and licensing | Not complete | Asset/dependency register, licence evidence, origin/control audit, SHA-256 |
 | Statistics | Not complete | Predeclared analysis, family-level uncertainty intervals, raw outputs |
