@@ -2,6 +2,8 @@
 **Target:** นักวิชาการเกษตรชำนาญการพิเศษ only. Not เชี่ยวชาญ.  
 **Purpose:** organize evidence for official evaluation; not a guarantee of eligibility or appointment.
 
+> **ข้อควรระวังเรื่องผลงานเดิม:** ผู้ใช้กำหนดให้ใช้ผลงานเดิม 3 เรื่องจาก GitHub Private repositories ไม่ใช่สร้างหัวข้อใหม่แทน ปัจจุบันหลักฐานที่ค้นคืนได้ยังยืนยันชื่อ/เนื้อหาครบทั้งสามเรื่องไม่ได้ และมีเพียง Coconut Harvest AI กับเบาะแส PUI89-MOS ที่ปรากฏในบริบทเดิม ดังนั้นสามหัวข้อวิจัยมะพร้าวในแฟ้มนี้เป็นโครงร่างงานวิจัยที่กำลังจัดทำ ยังห้ามระบุว่าเป็นผลงานเดิมทั้งสามหรือใช้แทนต้นฉบับเดิมจนกว่าจะตรวจสอบ repository, path และ commit ของทั้งสามเรื่องได้
+
 ## Critical distinction
 The Department of Agriculture HR portal publishes evaluation forms for academic positions at ชำนาญการ/ชำนาญการพิเศษ, full-research-report guidance, score forms, and concept-proposal forms. The exact current form, group, work type, required number of works, authorship/contribution rules, and submission window must be confirmed with the responsible HR office before finalizing the portfolio. Do not assume three Q1-Q3 papers or a combined book are mandatory or sufficient.
 
