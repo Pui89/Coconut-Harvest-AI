@@ -46,3 +46,7 @@ Hazard taxonomy, scenario generator, safety constraints, planner implementation,
 
 ## Publication boundary
 Only simulator-defined hazards and tested simulation outcomes may be claimed. No functional-safety certification, real-world risk reduction, field reliability, harvesting success or physical safety claim is permitted without separate engineering verification and supervised physical evidence.
+
+
+## Scope status — separate technical R&D, outside the canonical 12 topics
+This protocol is retained as simulation-only internal technical R&D. It is **not** one of the canonical 12 research topics, not one of the two AI Coconut Q1-target manuscripts (C01/C02), and not a third Coconut Q1 paper. It must not be used to revive or rename the cancelled real-image topic “AI robotic harvesting planning/integration”. The cancelled real-image topic remains cancelled. This protocol concerns only simulator-defined hazard, planning and recovery behavior and makes no field-safety or physical-harvesting claim.
