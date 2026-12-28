@@ -24,6 +24,8 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 Repository source asset: [Open the concept SVG](docs/images/coconut-harvest-realistic-all-stage-concept.svg).
 
+Architecture references: [Complete system blueprint](docs/COMPLETE_SYSTEM_BLUEPRINT.md) · [Validation matrix](docs/VALIDATION_MATRIX.md) · [Project overview SVG](docs/images/coconut-harvest-ai-overview.svg).
+
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 
 ## Image Evidence & Licensing Standard
