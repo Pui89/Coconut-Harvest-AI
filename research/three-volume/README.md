@@ -28,6 +28,15 @@
 - ตรวจสอบแหล่งที่มา ใบอนุญาต การควบคุม/แหล่งกำเนิด และ SHA-256 ของข้อมูลและ dependency
 - ไม่อ้างว่าระบบผ่านการรับรองหรือพร้อมใช้งานจริง
 
+## Manuscripts / ต้นฉบับบทความวิจัย
+
+- [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
+- **Volume 1:** [English manuscript](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_1_MANUSCRIPT_TH.md)
+- **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
+- **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
+
+สถานะต้นฉบับทั้งหกฉบับเป็น Working Draft A ไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองและหลักฐานความใหม่ทางวิชาการยังไม่ครบ
+
 ## เอกสารควบคุม
 
 - [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
