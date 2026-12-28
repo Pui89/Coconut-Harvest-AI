@@ -87,6 +87,18 @@ jobs:
           print("Observability schema smoke test passed; no live system or hardware was tested.")
           PY
 
+      - name: Run three-volume CPU-only research tests and experiments
+        id: research-tests
+        run: |
+          python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v
+          mkdir -p /tmp/coconut-ci
+          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/shared-scenes.jsonl
+          python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/shared-scenes.jsonl --report /tmp/coconut-ci/shared-audit.json
+          python research/three-volume/tools/appearance_proxy_experiment.py --count 4000 --seed 20261228 --output /tmp/coconut-ci/volume1-appearance-proxy.json
+          python research/three-volume/tools/volume2_geometry_smoke.py --output /tmp/coconut-ci/volume2-geometry-smoke.json
+          PYTHONPATH=research/three-volume python research/three-volume/tools/fault_campaign.py --count 140 --seed 20261228 --output /tmp/coconut-ci/volume3-fault-campaign.jsonl
+          python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-fault-campaign.jsonl --output /tmp/coconut-ci/volume3-safety-metrics.json
+
       - name: Finalize verification report
         if: always()
         run: |
@@ -97,11 +109,11 @@ jobs:
           report = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
           outcome = os.environ.get("SMOKE_CHECK_OUTCOME", "unknown")
           report["smoke_check_step_outcome"] = outcome
-          report["status"] = "checks_passed" if outcome == "success" else "review_required"
+          research_outcome = os.environ.get("RESEARCH_TESTS_OUTCOME", "unknown")\nreport["research_tests_step_outcome"] = research_outcome\nreport["status"] = "checks_passed" if outcome == "success" and research_outcome == "success" else "review_required"
           report["limitations"] = [
               "A successful run does not validate perception accuracy, physical safety, autonomy, or real-world robot performance.",
               "Unit tests are discovered explicitly from the tests directory; a green run only covers the tests present there.",
-              "Optional model, hardware, and robotics-simulation tests are not run by this lightweight workflow."
+              "Optional model, hardware, and robotics-simulation tests are not run by this lightweight workflow.",\n              "Volume 1 output is a synthetic numeric-RGB proxy; Volume 2 is an illustrative two-link fixture; Volume 3 is a grid/fault simulation only."
           ]
           p.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           Path("pui89-verification-summary.md").write_text(
@@ -115,7 +127,7 @@ jobs:
               encoding="utf-8")
           PY
         env:
-          SMOKE_CHECK_OUTCOME: ${{ steps.smoke-check.outcome }}
+          SMOKE_CHECK_OUTCOME: ${{ steps.smoke-check.outcome }}\n          RESEARCH_TESTS_OUTCOME: ${{ steps.research-tests.outcome }}
 
       - name: Upload verification reports
         if: always()
