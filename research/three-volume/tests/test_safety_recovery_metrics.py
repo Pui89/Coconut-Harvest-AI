@@ -18,5 +18,13 @@ class SafetyRecoveryMetricTests(unittest.TestCase):
     def test_rejects_negative_clearance(self):
         row={"scenario_id":"s","scene_family_id":"f","hazard_present":False,"decision":"STOP_HOLD","minimum_clearance_m":-0.1}
         with self.assertRaises(ValueError): evaluate([row])
+    def test_safe_stop_rate_uses_only_hazard_scenarios(self):
+        rows=[
+          {"scenario_id":"h","scene_family_id":"f1","hazard_present":True,"decision":"STOP_HOLD","safe_stop":True},
+          {"scenario_id":"n","scene_family_id":"f2","hazard_present":False,"decision":"STOP_HOLD","safe_stop":True}]
+        result=evaluate(rows)
+        self.assertEqual(result["safe_stops"],2)
+        self.assertEqual(result["hazard_safe_stops"],1)
+        self.assertEqual(result["safe_stop_rate"],1.0)
 
 if __name__=="__main__": unittest.main()
