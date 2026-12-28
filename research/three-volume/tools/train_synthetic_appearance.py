@@ -42,12 +42,12 @@ def run(records_path,render_dir,out_dir,epochs=160):
             unknown_rows.append((features,r["scene_id"]))
     if not train_rows or not test_rows: raise ValueError("train/test records missing")
     model=train([(x,label) for x,label,_ in train_rows],epochs=epochs)
-    predictions=[]; matrix={a:{p:0 for p in CLASSES} for a in CLASSES}; abstained=0; correct=0
+    predictions=[]; matrix={a:{p:0 for p in CLASSES} for a in CLASSES}; abstained=0; abstained_by_class={a:0 for a in CLASSES}; correct=0
     for features,label,sid in test_rows:
         result=predict_features(model,features)
         pred=result["visual_class"] if result["status"]=="CLASSIFIED_NEEDS_HUMAN_CONFIRMATION" else None
         predictions.append({"scene_id":sid,"ground_truth":label,"prediction":pred,"status":result["status"]})
-        if pred is None: abstained+=1
+        if pred is None: abstained+=1; abstained_by_class[label]+=1
         else:
             matrix[label][pred]+=1; correct+=int(label==pred)
     unknown_rejected=0
@@ -58,7 +58,7 @@ def run(records_path,render_dir,out_dir,epochs=160):
         predictions.append({"scene_id":sid,"ground_truth":"UNKNOWN","prediction":None if rejected else result["top_candidate"],"status":result["status"]})
     per_class={}
     for cls in CLASSES:
-        tp=matrix[cls][cls]; fp=sum(matrix[a][cls] for a in CLASSES if a!=cls); fn=sum(matrix[cls][p] for p in CLASSES if p!=cls)+abstained/4
+        tp=matrix[cls][cls]; fp=sum(matrix[a][cls] for a in CLASSES if a!=cls); fn=sum(matrix[cls][p] for p in CLASSES if p!=cls)+abstained_by_class[cls]
         pr=tp/(tp+fp) if tp+fp else 0; re=tp/(tp+fn) if tp+fn else 0
         per_class[cls]={"precision":pr,"recall":re,"f1":2*pr*re/(pr+re) if pr+re else 0,"support":sum(matrix[cls].values())}
     report={"training_records":len(train_rows),"heldout_known_records":len(test_rows),"known_abstentions":abstained,
