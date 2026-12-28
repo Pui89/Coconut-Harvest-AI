@@ -37,6 +37,9 @@ jobs:
       - name: Run Volume 1 synthetic appearance proxy experiment
         run: |
           python research/three-volume/tools/appearance_proxy_experiment.py --count 4000 --seed 20261228 --output /tmp/coconut-ci/volume1-appearance-proxy.json
+      - name: Run Volume 2 camera and kinematics smoke fixture
+        run: |
+          python research/three-volume/tools/volume2_geometry_smoke.py --output /tmp/coconut-ci/volume2-geometry-smoke.json
       - name: Run Volume 3 fault campaign and metrics
         env:
           PYTHONPATH: research/three-volume
