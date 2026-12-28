@@ -52,3 +52,8 @@ Only simulator-defined hazards and tested simulation outcomes may be claimed. No
 ## Joint-trajectory collision screening
 
 For a supplied DH model and joint-space waypoint sequence, interpolate intermediate configurations at a declared maximum per-joint increment. Approximate links as capsules and obstacles as spheres, and inflate obstacle radii by a declared uncertainty margin before checking each sampled configuration. Retain the first collision location, segment fraction, checked-configuration count and model assumptions. A `SAMPLED_CLEAR` result means only that no collision was found at the sampled configurations; it is not a continuous swept-volume proof, dynamic feasibility result, or physical safety validation. See `tools/swept_volume_verifier.py` and `tests/test_swept_volume_verifier.py`.
+
+
+## 3D hazard/recovery implementation status (2026-12-29)
+
+`tools/orchard_hazard_3d.py` adds deterministic moving spherical hazard schedules and a fail-closed Cartesian segment-to-moving-sphere retreat screen. The future hazard schedule is oracle input. This is not a robot-link swept-volume verifier, a dynamics model, or a physical safety controller. The full V3 3D campaign remains incomplete pending robot geometry, integrated path/hazard timing, an independently implemented retreat verifier and confirmatory family-level experiments.

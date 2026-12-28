@@ -49,3 +49,8 @@ This is a synthetic geometric benchmark unless a separately documented physical 
 ## First-order pose-uncertainty propagation
 
 For each depth-derived pixel estimate, propagate declared variances in pixel coordinates, depth and camera intrinsics through the pinhole projection Jacobian to a 3×3 position covariance. If a camera-to-world rotation is supplied, rotate the covariance into the declared world frame. Report the input variance assumptions and resulting covariance/standard deviations with every estimate. The current implementation assumes independent input errors and local linearity; it does not model correlated calibration errors, distortion, segmentation uncertainty or non-Gaussian tails. It is a sensitivity/uncertainty tool, not a calibrated physical sensor claim. See `tools/pose_uncertainty.py` and `tests/test_pose_uncertainty.py`.
+
+
+## 3D geometry implementation status (2026-12-29)
+
+The shared prototype `tools/coconut_3d_scene.py` now emits pinhole depth, per-instance masks and object-level 3D simulator truth. This is an initial point-splat renderer, not a validated calibrated sensor. The separate `tools/rgbd_camera_model.py` remains the point-cloud pinhole fixture; an end-to-end non-oracle estimator and actual dimensioned product robot/tool/base model are still missing. Therefore product reachability must remain UNKNOWN.

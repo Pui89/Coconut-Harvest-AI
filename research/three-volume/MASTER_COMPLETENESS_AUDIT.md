@@ -268,3 +268,15 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 The Thai manuscripts were revised to replace future-tense editorial prompts with evidence-bounded discussion, incorporate the relevant calibration/uncertainty/planning tools, and explicitly state their limitations. This is harmonization, not certified translation or new experimental evidence.
 
 The new experiment preregistration defines shared run identity, family-level splits, statistical handling, raw artifact retention, per-volume factors/baselines/metrics/negative controls and stop/go gates. It is prospective and must not be described as an executed experiment.
+
+
+## 3D implementation additions (2026-12-29)
+
+| INFRA-16 | Deterministic low-fidelity 3D coconut/orchard renderer with pinhole projection, z-buffer depth, instance masks and object-level simulator truth | Vol. 1–2 | `tools/coconut_3d_scene.py`; 5 focused tests passed in ChatGPT-side Python; independent reproduction and geometric validation pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-17 | Deterministic 3D moving-hazard schedule and fail-closed Cartesian retreat screen | Vol. 3 | `tools/orchard_hazard_3d.py`; 6 focused tests passed in ChatGPT-side Python; not robot-link or dynamics verification | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| EXP-3D-01 | Full V1 3D family-disjoint confirmatory benchmark with nuisance/OOD/calibration and cluster intervals | Vol. 1 | Frozen family split, raw run bundle, complete baselines and uncertainty report | NOT_STARTED |
+| EXP-3D-02 | Non-oracle V2 RGB-D localization and robot-specific reachability benchmark | Vol. 2 | Non-oracle estimator, sensor model and dimensioned robot/tool/base CAD or URDF | BLOCKED |
+| EXP-3D-03 | Integrated V3 3D robot-link dynamic-hazard campaign and independently implemented retreat verifier | Vol. 3 | Dynamic scenario logs, robot geometry, independent verifier and false-safe audit | IN_PROGRESS |
+| REPRO-3D-01 | Clean-checkout reproduction of new 3D modules and generated evidence bundle | All | Independent run log from pinned commit | NOT_STARTED |
+
+These additions are implementation milestones only. Do not upgrade the manuscript submission gate until confirmatory runs, independent reproduction, reference verification, figures/tables, provenance audit and author/journal checks are complete.

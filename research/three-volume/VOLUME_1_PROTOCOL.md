@@ -52,3 +52,8 @@ Synthetic test accuracy is performance on the declared synthetic distribution. I
 ## Calibration and selective-prediction analysis
 
 In addition to confusion-matrix and family-cluster uncertainty analysis, report multiclass Brier score, fixed-bin expected calibration error (ECE), reliability-bin counts, and risk–coverage curves for abstention. Declare the bin count and confidence thresholds before evaluating the held-out test split. Select any operational abstention threshold using validation data only. Calibration on synthetic data is distribution-specific and must not be described as real-orchard or biological calibration. The implementation is `tools/appearance_calibration.py`; regression tests are in `tests/test_appearance_calibration.py`.
+
+
+## 3D renderer implementation status (2026-12-29)
+
+A first low-fidelity 3D point-splat prototype is implemented in `tools/coconut_3d_scene.py`. It generates coconut ellipsoid surface samples, procedural colour variation, pinhole RGB projection, z-buffer depth, per-instance masks and deterministic simulator metadata. The current renderer does not yet establish biological morphology validity, material realism, a non-trivial appearance ontology, or benchmark performance. The earlier 2D renderer remains the only renderer wired to the existing appearance training pipeline. Full 3D V1 confirmatory experiments are still pending.

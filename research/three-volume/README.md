@@ -77,3 +77,14 @@ Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tool
 The three English and three Thai full-text working manuscripts are Draft B. Thai manuscripts were harmonized in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`; methods and discussions now reflect the calibration, pose-uncertainty, dynamic-planning and sampled-trajectory tools and their limitations. Quantitative results remain limited to explicitly identified pilot/smoke campaigns. Final terminology, reference verification and journal styling remain open.
 
 **Submission status: NO-GO.** The repository test suite is not a substitute for scientific benchmark results, novelty validation, complete figures/tables, independent reproduction or author approval.
+
+
+## 3D simulator implementation — 2026-12-29
+
+A first dependency-free 3D geometric prototype is now available:
+- [3D coconut/orchard renderer](tools/coconut_3d_scene.py): ellipsoid coconut surfaces, trunk/frond occlusion proxies, pinhole projection, z-buffer depth, instance masks, object-level simulator truth and SHA-256 output manifest.
+- [3D orchard hazard schedule and Cartesian retreat screen](tools/orchard_hazard_3d.py): deterministic moving sphere hazards and fail-closed Cartesian retreat screening. Future occupancy is oracle input; the checker does not model robot links or dynamics.
+- [Implementation note and scientific limitations](3D_ENGINE_IMPLEMENTATION_NOTE.md).
+- [Literature and novelty gap register](LITERATURE_NOVELTY_GAP_REGISTER.md).
+
+Focused ChatGPT-side regression: 11/11 tests passed for these two modules. This is not repository-wide CI, an independent reproduction, or a confirmatory scientific benchmark. The earlier 2D renderer remains available for historical pipeline checks; the 3D prototype does not yet replace it in the V1 training pipeline. V2 reachability remains UNKNOWN without a dimensioned product robot. V3 remains simulation-only and not a safety assurance case.
