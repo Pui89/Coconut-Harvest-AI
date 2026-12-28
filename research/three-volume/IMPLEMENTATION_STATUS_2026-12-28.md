@@ -63,3 +63,14 @@ Added and fetched back from the research branch:
 - README index updated; Master Completeness Audit expanded.
 
 These are structured manuscript drafts, not completed journal submissions. Experiments/results remain pending. The three older private-repository works requested in prior conversations are not all identified; do not claim these new Coconut Harvest AI volumes are the same three until repository provenance confirms it. Official DOA/OCSC criteria, journal quartiles, fees and promotion eligibility require separate verification.
+
+## Parallel implementation update — 2026-12-28
+
+Additional CPU-only research modules added:
+- Volume 1: `tools/train_synthetic_appearance.py` extracts 30-dimensional RGB histogram/mean/std features directly from ASCII PPM outputs, trains the existing standard-library logistic-regression model using simulator-native labels from the training split, and evaluates held-out known-class samples plus unknown rejection. It uses the existing 2D toy renderer; it is not a real-image, photorealistic or biological-maturity result.
+- Volume 2: `tools/rgbd_camera_model.py` adds deterministic pinhole projection, nearest-depth z-buffer, optional Gaussian depth noise/dropout, and unprojection. `tools/robot_kinematics.py` adds parameterized DH forward kinematics, position-only damped least-squares IK and sphere/link collision checks. The included two-link smoke fixture is illustrative only; no product robot geometry or physical sensor calibration has been selected.
+- Volume 3: `tools/grid_hazard_planner.py` adds deterministic A* on a 2D occupancy grid with conservative footprint inflation. `tools/fault_campaign.py` adds seeded simulation-only fault/retreat events. These are not a 3D orchard planner, dynamic physics simulator, swept-volume safety case or actuator interface.
+- Added regression suites for the new modules and an end-to-end synthetic PPM training pipeline test.
+- Dedicated CI is being expanded to run the original 24 tool tests plus 27 tests in `research/three-volume/tests`, generate a 5,000-record metadata audit, render and train on an 800-scene 2D synthetic sample, run the Volume 2 geometry fixture and evaluate a 140-scenario Volume 3 fault campaign.
+
+**Verification:** the initial 13-test + 5,000-record metadata CI passed. A later 140-scenario fault campaign and the first numeric-feature proxy also ran successfully, but they are not the full renderer-trained experiment. The comprehensive CI for the new 51-test and rendered pipeline is pending; do not promote the new modules to tested/verified until its logs are reviewed.
