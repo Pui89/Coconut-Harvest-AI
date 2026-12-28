@@ -4,14 +4,20 @@
 
 เอกสารสาม volume ในโฟลเดอร์นี้กำหนดงานวิจัยด้านข้อมูลสังเคราะห์ การสร้างค่าความจริงจากแบบจำลอง การระบุตำแหน่งสามมิติ/การประเมินการเข้าถึง และการวางแผนหุ่นยนต์โดยคำนึงถึงความปลอดภัย
 
-## ขอบเขตการวิจัย
+## ขอบเขตการวิจัย / Research scope
 
-1. **Volume 1 — การจำแนกระยะลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ**
-   ชื่อภาษาอังกฤษ: *Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation*
-2. **Volume 2 — การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว**
-   ชื่อภาษาอังกฤษ: *Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment*
-3. **Volume 3 — การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง**
-   ชื่อภาษาอังกฤษ: *Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments*
+1. **Volume 1**
+   - ไทย: การจำแนกระยะลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ
+   - English: *Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation*
+   - [Protocol ภาษาไทย](VOLUME_1_PROTOCOL_TH.md) · [English protocol](VOLUME_1_PROTOCOL.md)
+2. **Volume 2**
+   - ไทย: การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว
+   - English: *Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment*
+   - [Protocol ภาษาไทย](VOLUME_2_PROTOCOL_TH.md) · [English protocol](VOLUME_2_PROTOCOL.md)
+3. **Volume 3**
+   - ไทย: การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง
+   - English: *Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments*
+   - [Protocol ภาษาไทย](VOLUME_3_PROTOCOL_TH.md) · [English protocol](VOLUME_3_PROTOCOL.md)
 
 ## ข้อจำกัดและความถูกต้อง
 
