@@ -181,8 +181,10 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 
 | TEST-16 | Hazard-conditioned safe-stop-rate denominator regression | Vol. 3 | `tests/test_safety_recovery_metrics.py::test_safe_stop_rate_uses_only_hazard_scenarios` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
-| SEC-01 | Core Python dependency vulnerability audit after requirements remediation | All | `pip-audit -r requirements.txt` on updated manifest | IN_PROGRESS |
+| SEC-01 | Core Python dependency vulnerability audit after requirements remediation | All | `pip-audit -r requirements.txt` on updated manifest | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 | SEC-02 | Pillow optional dependency status | Legacy image tools | CVE-2026-137940 has no fixed upstream version in current advisory; removed from core requirements | BLOCKED |
 | SEC-03 | Transformers minimum version | Model tooling | `transformers>=5.25.0,<6.0.0` to avoid CVE-2026-145808 affected range | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
-| SEC-04 | Transformers/Hugging Face Hub resolver compatibility | All | `transformers>=5.25.0,<6.0.0` with `huggingface-hub>=2.4.0,<3.0`; CI resolver and pip-audit result pending | IN_PROGRESS |
+| SEC-04 | Transformers/Hugging Face Hub resolver compatibility | All | `transformers>=5.25.0,<6.0.0` with `huggingface-hub>=2.4.0,<3.0`; CI resolver and pip-audit result pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+
+| SEC-05 | Core requirements pip-audit and Bandit security scan | All | CI run 52334458036; no known vulnerabilities and no Bandit issues | IMPLEMENTED_TESTED_NOT_REPRODUCED |
