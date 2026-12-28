@@ -1,7 +1,7 @@
 # Volume 2 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว  
-**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบวิจัยและวิธีการแล้ว แต่แบบจำลองเซนเซอร์สามมิติ แบบจำลองหุ่นยนต์ การทดลอง ผลลัพธ์ และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบวิจัยและวิธีการแล้ว และรัน smoke fixtures ของ pinhole/oracle-mask กับ generic kinematics แต่ full 3D scene/robot experiments และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -15,7 +15,7 @@
 กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และประเมินหุ่นยนต์รุ่นที่ระบุชัดด้วย joint limits, inverse kinematics, collision geometry, workspace constraints และ clearance margins ป้ายกำกับ reachability จำกัดเป็น reachable, unreachable หรือ unknown
 
 ### ผลการศึกษา
-**พัฒนา software บางส่วนแล้ว แต่การทดลองทางวิทยาศาสตร์ยังรออยู่** repository มีแบบจำลองกล้อง depth แบบ pinhole ที่กำหนดแน่นอน, oracle-mask depth localization จาก simulator point IDs, DH forward kinematics/position-only inverse kinematics แบบกำหนดพารามิเตอร์ และ sphere-link collision utilities พร้อม smoke fixture เชิงคณิตศาสตร์ขนาดเล็ก เครื่องมือเหล่านี้ยังไม่ใช่เซนเซอร์จริงที่สอบเทียบแล้ว, RGB point-cloud estimator ที่สมบูรณ์, แบบจำลองหุ่นยนต์ผลิตภัณฑ์ที่เลือกแล้ว หรือการทดลองในสวนที่ตรวจ collision ครบถ้วน จึงยังไม่กล่าวอ้างความแม่นยำ localization หรือสมรรถนะ reachability ของหุ่นยนต์ผลิตภัณฑ์
+**มีเพียงผล smoke test เชิงคณิตศาสตร์เบื้องต้น** oracle-mask fixture แบบสมมาตรและไม่มี noise ระบุตำแหน่งศูนย์กลางตามที่กำหนดได้ด้วย error 0.000 เมตร และ generic two-link DH fixture เข้าถึงเป้าหมายอีกจุดหนึ่งโดยมี position error 0.0000311 เมตร ผลนี้ตรวจสอบ code paths แบบ known-answer เท่านั้น ไม่ใช่ความแม่นยำเซนเซอร์ที่สอบเทียบแล้ว, non-oracle localization, หุ่นยนต์ผลิตภัณฑ์ที่เลือกแล้ว หรือ product-specific reachability
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
