@@ -6,7 +6,7 @@
 
 ## ผลรวม
 
-<badge>40 tests passed, 0 failed</badge>
+**40 tests passed, 0 failed**
 
 | งานวิจัย | ชุดทดสอบ | ผล |
 |---|---:|---|
