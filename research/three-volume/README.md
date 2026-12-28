@@ -54,3 +54,9 @@
 - Volume 3: [A* grid hazard planner](tools/grid_hazard_planner.py), [integrated grid hazard/fault campaign](tools/run_grid_safety_campaign.py), [fault campaign](tools/fault_campaign.py), [safety/recovery metrics](tools/evaluate_safety_recovery.py).
 
 All tools are CPU-first and simulation-only. The 2D renderer is not calibrated RGB-D; the DH arm is a generic fixture, not a selected product robot; the A* planner is a 2D grid prototype, not an orchard physics or certified safety system.
+
+## Latest reproducibility evidence
+
+- [Full CPU-only three-volume CI run — 59 tests passed](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010)
+- [Machine-readable experiment artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592)
+- Artifact ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`
