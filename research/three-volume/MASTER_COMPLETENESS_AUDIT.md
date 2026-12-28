@@ -190,3 +190,13 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | SEC-05 | Core requirements pip-audit and Bandit security scan | All | CI run 52334458036; no known vulnerabilities and no Bandit issues | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 | SEC-06 | CodeQL static analysis for Python and GitHub Actions | All | CI run 52334458036 completed successfully | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+
+
+## Parallel CPU-only continuation — 2026-12-28
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| INFRA-26 | Non-oracle depth-only connected-component localization baseline | Vol. 2 | `tools/depth_component_localization.py`; consumes depth + intrinsics only, no simulator point IDs or instance masks | IMPLEMENTED |
+| TEST-17 | Depth-only localization, ambiguity abstention, depth-prior, noise filtering and invalid-input regression tests | Vol. 2 | `tests/test_depth_component_localization.py`; 5 local CPU tests passed in the authoring environment; clean-checkout reproduction pending | EXECUTED_NOT_REPRODUCED |
+
+**Evidence boundary:** this is a simple depth-discontinuity connected-component baseline, not a trained RGB segmentation model, calibrated physical RGB-D system, coconut detector, or field-validated localization system. It is deliberately conservative: if more than one qualifying component remains after an optional depth prior, it abstains.
