@@ -1,0 +1,128 @@
+# Volume 2 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
+
+**ชื่อเรื่อง:** การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว  
+**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบวิจัยและวิธีการแล้ว แต่แบบจำลองเซนเซอร์สามมิติ แบบจำลองหุ่นยนต์ การทดลอง ผลลัพธ์ และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+
+## บทคัดย่อ
+
+### ที่มาและความสำคัญ
+การเก็บเกี่ยวด้วยหุ่นยนต์ต้องทำมากกว่าตรวจพบผลไม้ในภาพ การตรวจจับในภาพ การระบุตำแหน่งสามมิติ และความสามารถในการเข้าถึงทางกลเป็นปัญหาคนละส่วน เป้าหมายที่มองเห็นได้อาจอยู่นอก workspace ที่หุ่นยนต์เข้าถึงได้โดยไม่ชนสิ่งกีดขวาง
+
+### วัตถุประสงค์
+เสนอ benchmark สังเคราะห์ที่สร้างเรขาคณิตเป้าหมายที่แน่นอนจาก scene graph ของ simulator และประเมินความคลาดเคลื่อนการระบุตำแหน่งสามมิติแยกจากความสามารถในการเข้าถึงของหุ่นยนต์
+
+### วิธีการ
+กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และประเมินหุ่นยนต์รุ่นที่ระบุชัดด้วย joint limits, inverse kinematics, collision geometry, workspace constraints และ clearance margins ป้ายกำกับ reachability จำกัดเป็น reachable, unreachable หรือ unknown
+
+### ผลการศึกษา
+**รอการพัฒนาและการทดลอง** ปัจจุบัน repository ยังไม่มีแบบจำลองกล้องสามมิติและ point-cloud localization ที่ผ่านการตรวจสอบ ไม่มี robot kinematics solver และไม่มีการทดลอง reachability ที่ตรวจ collision แล้ว จึงยังไม่กล่าวอ้างค่าความคลาดเคลื่อนสามมิติหรือสมรรถนะ reachability
+
+### สรุป
+ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
+
+**คำสำคัญ:** หุ่นยนต์เกษตร; การเก็บเกี่ยวมะพร้าว; การระบุตำแหน่งสามมิติ; ground truth; RGB-D; inverse kinematics; reachability; collision checking; synthetic benchmark
+
+## 1. บทนำ
+
+หุ่นยนต์เก็บเกี่ยวทางการเกษตรทำงานในสภาพแวดล้อมที่ซับซ้อน เป้าหมายอาจถูกใบ กิ่ง และผลอื่นบดบัง ระบบที่เชื่อถือได้ต้องประมาณตำแหน่งเป้าหมายใน coordinate frame ที่สอดคล้องกัน และตรวจสอบว่าฐานเคลื่อนที่กับแขนกลรุ่นที่กำหนดสามารถเข้าถึงเป้าหมายโดยไม่ชนสิ่งกีดขวางได้หรือไม่ จึงไม่ควรรวมงานเหล่านี้ไว้ในคะแนน object detection เพียงค่าเดียว
+
+งานก่อนหน้าได้ศึกษาการประมาณ grasp pose โดยคำนึงถึงเรขาคณิตและ workspace ของสวนผลไม้ รวมถึงการใช้ reachability และ inverse-reachability maps เพื่อจัดลำดับเป้าหมายและปรับตำแหน่งฐานหุ่นยนต์ ดังนั้นการกล่าวอ้างทั่วไปว่าเป็นผู้เสนอ reachability map ใหม่ย่อมไม่เพียงพอ งานนี้จึงจำกัด contribution ที่จะทดสอบไว้ที่ deterministic scene-graph ground-truth contract, การจัดการ uncertainty/invalid-depth, การประเมินกับ scene families ที่กันออกจากชุดพัฒนา และการวิเคราะห์ false-safe ที่เชื่อม localization เข้ากับ feasibility เฉพาะหุ่นยนต์อย่างตรวจสอบได้
+
+### 1.1 คำถามวิจัย
+
+simulator สวนมะพร้าวเชิง procedural สามารถสร้าง ground truth สามมิติของเป้าหมายและ workspace ของหุ่นยนต์ที่แน่นอนและทำซ้ำได้ เพื่อให้ประเมิน localization error และ mechanical reachability ที่ตรวจ collision แล้วแยกจากกันได้หรือไม่
+
+### 1.2 วัตถุประสงค์
+
+1. กำหนด coordinate frames หน่วย การสอบเทียบ และ transform metadata ที่ไม่กำกวม
+2. สร้างเรขาคณิตเป้าหมายที่แน่นอนจากสถานะ simulator
+3. จำลอง RGB-D sensing ด้วย calibration และ noise/dropout ที่ระบุชัด
+4. ประเมิน 3D localization เทียบกับพิกัด simulator
+5. ประเมิน reachability เฉพาะหุ่นยนต์ด้วย kinematics, joint limits, collision geometry และ clearance
+6. วัด unknown และ false-safe decisions ภายใต้ occlusion, range, calibration perturbation และข้อมูลเซนเซอร์ที่ใช้ไม่ได้
+
+### 1.3 สมมติฐาน
+
+- H1: scene-graph truth ที่กำหนดแน่นอนให้พิกัดอ้างอิงที่ทำซ้ำได้สำหรับทดสอบ localization
+- H2: ระยะ การบดบัง depth noise และ calibration perturbation ส่งผลต่อ localization error และ valid-depth coverage อย่างวัดได้
+- H3: แบบจำลองหุ่นยนต์ที่ตรวจ collision สามารถแยกเป้าหมายที่ตรวจพบด้วยภาพแต่เข้าถึงทางกลไม่ได้
+- H4: สถานะ unknown ช่วยลด false-safe classification เมื่อเทียบกับการบังคับตัดสินใจแบบสองค่า โดยต้องวัดผลต่อ coverage ด้วย
+
+## 2. วัสดุและวิธีการ
+
+### 2.1 ขอบเขต benchmark
+
+benchmark นี้เป็น simulation-only ไม่ได้ยืนยัน localization accuracy ในภาคสนาม ระยะเอื้อมทางกายภาพ ความสำเร็จในการเก็บเกี่ยว หรือการรับรองความปลอดภัย ground truth ทางเรขาคณิตถูกต้องเฉพาะภายใน simulator และ coordinate conventions ที่ประกาศไว้
+
+### 2.2 ข้อตกลง coordinate frame
+
+implementation ต้องประกาศ world frame และ handedness, หน่วย SI และทิศแรงโน้มถ่วง, frame ของต้นไม้/ลำต้น ฐานเคลื่อนที่ กล้อง ฐานแขนกล และ tool, ทิศทางและรูปแบบการประกอบ homogeneous transform, camera intrinsic matrix, distortion model, extrinsic transform, depth scale, valid range และ calibration version ตลอดจนลำดับ joint, joint types/limits, link geometry, footprint ฐาน, stabilizer และ tool reference point
+
+แต่ละระเบียนต้องเก็บ transform chain และ version identifiers ทั้งหมด พิกัดที่ไม่ finite, depth ไม่ถูกต้อง, calibration ล้าสมัย หรือ frame mismatch ต้องให้ผลเป็น NOT_EVALUABLE ห้ามแทนด้วยพิกัดศูนย์ที่สร้างขึ้นเอง
+
+### 2.3 ฉากและ ground truth แบบ deterministic
+
+สร้างฉากเชิง procedural ที่ปรับความหลากหลายของต้นปาล์ม ลำต้น พุ่ม ตำแหน่งทะลาย เรขาคณิตกลุ่มผล การบดบังจากใบไม้ ภูมิประเทศ ระยะเป้าหมาย และตำแหน่งกล้อง ส่งออก target centre, surface geometry, bounding volume, visible mask และ scene-graph object ID ที่แน่นอน พร้อม scene-family IDs และ fixed seeds เพื่อใช้แบ่งชุดข้อมูลโดยป้องกัน leakage
+
+### 2.4 แบบจำลองเซนเซอร์เสมือน
+
+แบบจำลอง RGB-D ที่สอบเทียบแล้วต้องระบุ projection, intrinsics/extrinsics, depth units, quantization, noise distribution, dropout, invalid-pixel codes และ range limits แยกการทดลอง ideal-depth และ perturbed-depth ออกจากกัน renderer 2 มิติที่ใช้ depth คงที่ต่อผลในปัจจุบันไม่เพียงพอสำหรับขั้นตอนนี้ และห้ามอธิบายว่าเป็น RGB-D ground truth
+
+### 2.5 วิธีระบุตำแหน่ง
+
+อย่างน้อยต้องประเมิน (1) ideal-depth geometric reference baseline (2) depth-based centroid หรือ surface estimator ที่ระบุ masking ชัดเจน และ (3) point-cloud หรือ geometric fitting หากทำได้บน CPU ทุกวิธีต้องส่งออกพิกัดใน frame เดียวกัน หากประมาณไม่ได้ต้อง abstain พร้อม reason code และเก็บ raw estimates กับ error vectors รายเป้าหมาย
+
+### 2.6 Reachability เฉพาะหุ่นยนต์
+
+ต้องคำนวณ reachability จากแบบจำลองหุ่นยนต์หนึ่งรุ่นที่ระบุครบ หลักฐานประกอบต้องมี link dimensions, joint axes/limits, tool geometry, base pose, collision meshes และสมมติฐาน stabilizer/การรองรับน้ำหนัก solver ต้องตรวจ inverse-kinematic feasibility พร้อม collision และ clearance constraints ห้ามใช้ความสูงต้นไม้เป็นตัวแทน reachability
+
+ป้ายกำกับประกอบด้วย:
+- **reachable:** พบ configuration ที่เป็นไปได้และผ่าน collision/margin checks ทั้งหมด
+- **unreachable:** solver แสดงความเป็นไปไม่ได้ภายใน model/search envelope ที่ระบุครบ
+- **unknown:** แบบจำลอง solver calibration หรือหลักฐานไม่เพียงพอ
+
+ห้ามนับ unknown เป็น reachable ต้องรายงาน false-safe rate คือสัดส่วนกรณีที่ unreachable หรือ unknown แต่ระบบกลับประกาศว่า reachable โดยแยกองค์ประกอบทั้งสอง
+
+### 2.7 ตัวชี้วัดและการวิเคราะห์
+
+Localization metrics ได้แก่ 3D Euclidean error, signed axis-wise error, median, 95th percentile, valid-depth coverage, abstention rate และ error แยกตาม range/occlusion/calibration condition
+
+Reachability metrics ได้แก่ confusion matrix ของ reachable/unreachable/unknown, precision/recall สำหรับเป้าหมายที่ reachable, false-safe rate, false-unreachable rate, unknown rate, minimum clearance, workspace margin, solver runtime และ failure reasons
+
+ช่วงความเชื่อมั่นต้อง resample ที่ระดับ scene family ส่วน calibration perturbations และ noise settings ต้องประกาศก่อนประเมิน test
+
+### 2.8 Baselines และ ablations
+
+เปรียบเทียบ ideal depth กับ noisy/dropout depth; RGB-only กับ RGB-D; calibration ปกติกับค่าที่ถูกรบกวน; point estimate กับ uncertainty-aware conservative decision; workspace-only กับ workspace ที่รวม collision/clearance checks; และ reachability แบบไม่มี unknown กับแบบมี unknown
+
+## 3. ผลการศึกษา
+
+**รอการทดลอง** ก่อนรายงานผลต้องพัฒนา 3D scene generator และ scene-graph export, calibrated virtual RGB-D camera และ depth-validity masks, point-cloud/localization implementation พร้อม known-answer tests, robot kinematic/collision model ที่มี provenance, inverse-kinematics และ collision/clearance solver พร้อม fixtures, frozen family-level splits, raw estimates/logs, statistical analysis และ clean reproduction
+
+ขณะนี้ยังไม่มี localization error, ระยะเอื้อมหุ่นยนต์, reachability accuracy หรือ clearance result ที่นำมารายงานได้
+
+## 4. อภิปรายผล — ประเด็นที่ต้องวิเคราะห์หลังทดลอง
+
+ต้องเปรียบเทียบ benchmark กับงาน geometry-aware grasp estimation และ reachability/inverse-reachability ที่มีอยู่ และแสดง contribution ที่มากกว่าการนำวิธีเดิมไปใช้กับภาพมะพร้าว ประเด็นสำคัญคือ deterministic simulator truth, การจัดการข้อมูลผิดปกติอย่างชัดเจน และ false-safe evaluation ที่ตรวจสอบได้ เพิ่มคุณค่าเหนือการศึกษาจำลองสวนผลไม้เดิมหรือไม่
+
+ต้องแยกพิกัด simulator ที่แน่นอนออกจากพิกัดที่เซนเซอร์ประมาณได้ และแยก mathematical reachability ออกจากความเป็นไปได้ทางกายภาพที่ได้รับผลจาก compliance, vibration, wind, base stability และผลที่แบบจำลองไม่ได้ครอบคลุม ขอบเขตการเอื้อมต้องมาจากแบบจำลองหุ่นยนต์ที่ผ่านการตรวจสอบ ไม่ใช่ความสูงต้นไม้ตามข้อกำหนดเบื้องต้น
+
+## 5. ข้อจำกัด
+
+repository ปัจจุบันยังไม่มี 3D renderer/sensor model, point-cloud estimator, robot kinematic model, collision solver และ benchmark ที่รันจริง renderer 2 มิติไม่สามารถรองรับการกล่าวอ้าง 3D localization หรือ physical reachability ได้ เรขาคณิตจำลองยังอาจไม่ครอบคลุมความยืดหยุ่นของใบไม้ การเคลื่อนที่ของผล ลม calibration drift และ mechanical compliance
+
+## 6. สรุป
+
+ร่างนี้กำหนด protocol เพื่อประเมิน coconut-bunch localization และ robot-specific reachability เป็นคนละภารกิจ contribution ทางวิทยาศาสตร์ยังไม่พิสูจน์จนกว่าจะพัฒนาแบบจำลอง 3D sensor และ robot ทดสอบ และประเมินกับฉาก held-out ที่ตรึงไว้ ไม่มีการกล่าวอ้างระยะเอื้อมทางกายภาพ 30 เมตร
+
+## คำประกาศ
+
+ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องยืนยันจากข้อมูลจริงและนโยบายวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือพันธมิตรตรวจสอบ
+
+## เอกสารอ้างอิง
+
+1. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture, 193*, 106716. https://doi.org/10.1016/j.compag.2022.106716
+2. Zhang, K., Lammers, K., Chu, P., Li, Z., & Lu, R. (2024). An automated apple harvesting robot—From system design to field evaluation. *Journal of Field Robotics, 41*(7), 2384–2400. https://doi.org/10.1002/rob.22268
+3. Han, J.-W., Cho, J.-H., & Kim, Y.-T. (2025). Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map. *AgriEngineering, 7*(12), 417. https://doi.org/10.3390/agriengineering7120417
+
+**หมายเหตุการตรวจอ้างอิง:** metadata ของรายการอ้างอิงทั้งสามตรวจจากหน้าผู้จัดพิมพ์/ฐานข้อมูลระหว่างจัดทำ ต้องตรวจรูปแบบ citation และสิทธิ์การใช้งานก่อนส่ง
