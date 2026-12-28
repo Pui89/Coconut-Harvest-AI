@@ -97,9 +97,9 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 ## 3. ผลการศึกษา
 
-**รอการพัฒนาและรันทดลอง** ก่อนเพิ่มผล ต้องมี orchard path planner และ collision/swept-volume model ที่ทำงานร่วมกัน; deterministic hazard/fault-injection simulator; ผล unit, integration, boundary และ adversarial tests; fixed-seed scenario manifests และ family-level test split; raw state/action/decision traces; collision, clearance, false-safe, safe-stop และ recovery metrics; และ clean-checkout reproduction
+**หลักฐาน smoke test จาก simulation เบื้องต้น (CI run 52333402010; ไม่ใช่ผลความปลอดภัยทางกายภาพ)** standalone seeded fault campaign รัน 140 สถานการณ์: ตรวจพบ fault ที่ฉีด 126/126 รายการ; ประเมิน retreat requests 14 ครั้ง โดยมี 7 ครั้งที่เส้นทางถอยผ่านการตรวจสอบ (7/14); และ 133/140 สถานการณ์เข้าสู่ STOP_HOLD (0.95) log ที่ป้อนให้ evaluator บันทึก collision, exclusion-zone violation และ false-safe เท่ากับศูนย์ อีก campaign หนึ่งเป็น 2D grid replanning 120 สถานการณ์ มี dynamic hazards 39 สถานการณ์และ injected faults 55 รายการ ตรวจพบ fault 55/55; 20/39 hazard scenarios เข้าสู่ STOP_HOLD (0.5128); grid-path audit ไม่พบ path collision หรือ false-safe และ minimum grid clearance เท่ากับ 0.10355 เมตร ภายใต้ cell size 0.25 เมตรและ footprint หนึ่ง cell
 
-ปัจจุบันยังไม่มีตัวเลขการลด collision, risk reduction หรือ recovery performance ที่นำมารายงานได้
+ตัวเลขเหล่านี้เป็นเพียง deterministic software/simulation smoke metrics ซึ่งขึ้นกับ scenario generator และนิยาม event ไม่ใช่อัตราอุบัติเหตุ ค่าการลดความเสี่ยง การทดสอบ collision ทางกายภาพ หรือการรับรองความปลอดภัย 2D grid ไม่ได้จำลอง 3D swept volumes, human/animal dynamics, ระยะหยุดจริง หรือฟิสิกส์ของสวน
 
 ## 4. อภิปรายผล — ประเด็นที่ต้องวิเคราะห์หลังทดลอง
 
@@ -109,7 +109,7 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 ## 5. ข้อจำกัด
 
-repository มี 2D grid A* baseline, timestamp-aware fail-closed supervisor และ seeded fault-campaign generator แบบแยกส่วนแล้ว แต่ยังไม่มี integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model หรือ recovery route ที่ผ่านการตรวจสอบ software นี้ไม่ใช่ safety controller ที่ผ่านการรับรอง ไม่มี hardware interface และ simulator ไม่สามารถแทนอันตรายจริงในสวนได้ทั้งหมดหรือยืนยัน functional safety
+repository มี 2D grid A* baseline, timestamp-aware fail-closed supervisor, seeded fault-campaign generator และ integrated 2D grid hazard/replanning smoke campaign แล้ว แต่ยังไม่มี integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model หรือ recovery route ที่ผ่านการตรวจสอบ software นี้ไม่ใช่ safety controller ที่ผ่านการรับรอง ไม่มี hardware interface และ simulator ไม่สามารถแทนอันตรายจริงในสวนได้ทั้งหมดหรือยืนยัน functional safety
 
 ## 6. สรุป
 
