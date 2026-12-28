@@ -10,6 +10,8 @@
 - Deterministic CPU-only metadata generator with fixed seed, scene-family IDs and family-level split assignment.
 - Dataset split / duplicate / SHA-256 auditor.
 - Classification metrics evaluator with explicit abstention coverage.
+- 3D localization error and reachability confusion / false-safe evaluators.
+- Safety and recovery metrics evaluator with collision, exclusion-zone, stop, clearance and recovery summaries.
 - Fail-closed simulation-only safety supervisor and guarded retreat transition.
 - Integrated execution plan for three parallel volume workstreams.
 - Expanded Master Completeness Audit with implementation-vs-verification states.
@@ -19,7 +21,7 @@ The generator produces **procedural scene metadata records only**. It does not r
 
 ## Verification status
 - Files were written to GitHub and need a clean-checkout execution.
-- The Python unit tests are authored but have **not been run in GitHub Actions or independently in a clean environment**.
+- The Python unit tests now cover deterministic generation, simulator-truth compatibility, family split isolation, classification abstention metrics, 3D localization, reachability false-safe handling, fail-closed safety and recovery gating (11 tests authored). They have **not been run in GitHub Actions or independently in a clean environment**.
 - No rendered dataset, trained model, benchmark result, manuscript result, journal submission, acceptance or publication is claimed.
 - GitHub Actions execution is not assumed available; use local CPU execution and preserve logs.
 
