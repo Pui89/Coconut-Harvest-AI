@@ -180,3 +180,7 @@ These new evaluators summarize supplied logs only. They do not implement RGB-D c
 The corrected evaluator now counts only hazard-conditioned safe stops in the numerator and denominator. All 59 tests passed after the correction. This does not complete the full scientific benchmark or journal submission gates.
 
 | TEST-16 | Hazard-conditioned safe-stop-rate denominator regression | Vol. 3 | `tests/test_safety_recovery_metrics.py::test_safe_stop_rate_uses_only_hazard_scenarios` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+
+| SEC-01 | Core Python dependency vulnerability audit after requirements remediation | All | `pip-audit -r requirements.txt` on updated manifest | IN_PROGRESS |
+| SEC-02 | Pillow optional dependency status | Legacy image tools | CVE-2026-137940 has no fixed upstream version in current advisory; removed from core requirements | BLOCKED |
+| SEC-03 | Transformers minimum version | Model tooling | `transformers>=5.25.0,<6.0.0` to avoid CVE-2026-145808 affected range | IMPLEMENTED_TESTED_NOT_REPRODUCED |
