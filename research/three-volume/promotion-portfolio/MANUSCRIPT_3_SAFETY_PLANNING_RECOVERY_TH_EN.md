@@ -1,63 +1,79 @@
-# Manuscript 3 — Bilingual Draft Framework
-## ชื่อภาษาไทย
-**การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสวนมะพร้าวจำลอง**
+# บทความวิจัยเรื่องที่ 3: ระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าว
 
-## English title
-**Safety-Aware Robotic Coconut Harvest Planning and Fault Recovery in Synthetic Orchard Environments**
+**สถานะ:** ต้นฉบับร่างตามขอบเขตผลงานเดิม; ยังไม่มีต้นแบบที่ผ่านการประเมินผู้ใช้หรือผลการใช้ประโยชน์  
+**คลังต้นฉบับ:** `Pui89/coconut-harvest-decision-support-research` (Private)
 
-**Article type:** Original research article (target)  
-**Status:** Manuscript framework; planner, fault-injection experiments and quantitative results remain pending.
+## ชื่อเรื่อง
+
+**ภาษาไทย:** การพัฒนาระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าวโดยใช้ปัญญาประดิษฐ์และข้อมูลระดับความแก่ของผล
+
+**English:** *Development of an AI-Based Decision Support System for Coconut Harvesting Using Fruit Maturity Information*
 
 ## บทคัดย่อภาษาไทย
-งานวิจัยนี้มุ่งประเมินกรอบการวางแผนงานเก็บเกี่ยวมะพร้าวในสภาพแวดล้อมจำลอง โดยให้ระบบปฏิเสธการดำเนินงานเมื่อข้อมูลด้านความปลอดภัยไม่ครบ ล้าสมัย ขัดแย้ง หรือไม่ผ่านข้อจำกัดที่กำหนด กรอบวิธีวิจัยประกอบด้วยการจำแนกอันตราย การตรวจสอบเส้นทางและระยะห่าง การกำกับการเปลี่ยนสถานะ และกลไกหยุด/ฟื้นคืนสภาวะที่อนุญาตให้ถอยกลับได้เฉพาะเมื่อเส้นทางถอยผ่านการตรวจสอบอย่างอิสระ การทดลองจะฉีดข้อผิดพลาดของเซนเซอร์ การระบุตำแหน่ง การสื่อสาร และสิ่งกีดขวาง แล้วประเมิน false-safe rate, collision rate, safe-stop rate, fault detection และ recovery success งานนี้เป็นการทดสอบในแบบจำลอง ไม่ใช่การรับรองความปลอดภัยของเครื่องจักรหรือการอนุญาตให้ทำงานจริง
+
+งานวิจัยนี้มุ่งออกแบบและประเมินระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าวที่ใช้ข้อมูลระดับความแก่จากแบบจำลองปัญญาประดิษฐ์ร่วมกับข้อมูลบริบทของการสังเกต ระบบมีหน้าที่จัดระเบียบข้อมูล แสดงระดับความเชื่อมั่น แจ้งเตือนข้อมูลขาดหาย ล้าสมัย หรือขัดแย้ง และจัดลำดับผลหรือทะลายที่ควรได้รับการตรวจสอบโดยผู้ใช้ ระบบต้องแยกผลทำนายของแบบจำลองออกจากผลที่มนุษย์ยืนยัน และต้องไม่อนุมัติการเก็บเกี่ยวหรือควบคุมเครื่องจักรโดยอัตโนมัติ
+
+วิธีวิจัยประกอบด้วยการกำหนดผู้ใช้และขอบเขตการตัดสินใจ การออกแบบสัญญาข้อมูลนำเข้า/ส่งออกที่มีรุ่น การพัฒนากฎการจัดลำดับที่โปร่งใส การตรวจสอบ provenance และ uncertainty การทดสอบกรณีปกติและกรณีผิดปกติ และการประเมินการใช้งานเมื่อได้รับอนุมัติ ตัวชี้วัดที่กำหนด ได้แก่ ความถูกต้องของการตรวจสอบข้อมูล ความสอดคล้องกับกฎที่กำหนด ความครบถ้วนในการตรวจสอบย้อนกลับ เวลา/ข้อผิดพลาดของผู้ใช้ และตัวชี้วัด usability ตามแบบการศึกษาที่ได้รับอนุมัติ งานนี้ยังไม่มีผลการใช้งานจริงหรือหลักฐานว่าช่วยเพิ่มผลผลิต ลดแรงงาน หรือเพิ่มประโยชน์ทางเศรษฐกิจ จึงไม่กล่าวอ้างผลดังกล่าวก่อนมีการวัดโดยตรง
+
+**คำสำคัญ:** มะพร้าว; ระบบสนับสนุนการตัดสินใจ; ปัญญาประดิษฐ์; ความไม่แน่นอน; การเก็บเกี่ยว
 
 ## Abstract
-This study evaluates a safety-aware task-planning framework for coconut harvesting in synthetic orchard environments. The system rejects execution proposals when safety inputs are missing, stale, contradictory, invalid, or outside declared constraints. The framework combines hazard modelling, path and clearance verification, guarded state transitions, and a stop/recovery mechanism that permits retreat only after an independent safety check. Sensor, localization, communication, and obstacle faults will be injected systematically. Evaluation metrics include false-safe rate, collision rate, safe-stop rate, fault-detection rate, and recovery success. This is simulation-only research and does not certify machinery or authorize physical operation.
 
-**Keywords:** agricultural robotics; safety-aware planning; fault injection; fail-closed; recovery; synthetic orchard; collision avoidance
+This study designs and evaluates an AI-based decision-support system for coconut harvest inspection and prioritization. The system combines maturity-related model outputs with observation context. It organizes records, displays confidence information, flags missing, stale, or conflicting inputs, and prioritizes fruits or bunches for human inspection. Model predictions remain distinct from human-confirmed outcomes. The system must not autonomously authorize harvesting or control harvesting machinery.
 
-## 1. บทนำ / Introduction
-หุ่นยนต์เก็บเกี่ยวในสวนต้องทำงานท่ามกลางใบ กิ่ง พื้นต่างระดับ สิ่งกีดขวาง และความไม่แน่นอนของตำแหน่งเป้าหมาย การวางแผนเส้นทางที่สั้นที่สุดอาจไม่ใช่เส้นทางที่ปลอดภัย การศึกษานี้จึงเน้นการกำกับการตัดสินใจและการจัดการความผิดปกติ โดยกำหนดให้ความปลอดภัยเป็นข้อจำกัดก่อนประสิทธิภาพ
+The method includes defining intended users and decision boundaries, specifying a versioned input/output contract, implementing transparent prioritization rules, validating provenance and uncertainty, testing normal and adverse input conditions, and conducting usability evaluation only after relevant approvals. Planned measures include input-validation correctness, agreement with declared rules, traceability completeness, user task time/error, and approved usability measures. No real-world adoption, yield improvement, labour reduction, or economic benefit is claimed because no direct measurement evidence is currently available.
 
-## 2. วัตถุประสงค์ / Objectives
-- สร้าง hazard/fault taxonomy สำหรับฉากสวนจำลอง
-- ออกแบบ supervisor ที่ fail-closed เมื่อข้อมูลไม่ผ่านเกณฑ์
-- เปรียบเทียบ planner ปกติกับ planner ที่มี safety constraints
-- ประเมินการหยุดและ recovery ภายใต้ fault injection
+**Keywords:** coconut; decision support system; artificial intelligence; uncertainty; harvesting
 
-## 3. วิธีการ / Methods
-1. สร้าง scene families ที่มีต้น ใบ กิ่ง พื้นลาด และ exclusion zones
-2. ระบุ operational constraints และ safety constraints แยกกัน
-3. กำหนด states เช่น IDLE, ASSESS, PLAN, VERIFY, STOP_HOLD, STABILIZE, SAFE_RETREAT_IF_VERIFIED, REPLAN และ SUPERVISED_RESET
-4. สร้าง fault injection: missing/stale sensor, NaN/Inf, frame mismatch, localization jump, communication loss, obstacle appearance, blocked retreat และ emergency stop
-5. เปรียบเทียบ nominal planner กับ safety-supervised planner
-6. บันทึกทุก state transition, decision, seed, constraint check และ raw log
-7. ไม่มีคำสั่ง actuator จริง; retreat เป็น transition จำลองเท่านั้น
+## 1. บทนำ
 
-## 4. การประเมินผล / Evaluation
-- collision rate และ constraint-violation count
-- exclusion-zone violation rate และ minimum clearance
-- false-safe rate (critical metric)
-- fault detection rate และ detection latency
-- safe-stop rate, recovery success, recovery time
-- task completion, unnecessary stop rate, path length และ compute time
-- ทดสอบ single/compound faults และ unseen scenario families
+การตัดสินใจเก็บเกี่ยวต้องพิจารณาข้อมูลมากกว่าผลจำแนกภาพเพียงค่าเดียว ทั้งระดับความแก่ที่ประเมินได้ ความน่าเชื่อถือของข้อมูล เวลาและบริบทการสังเกต ตลอดจนข้อจำกัดของผู้ปฏิบัติงาน ระบบสนับสนุนการตัดสินใจจึงควรทำหน้าที่จัดข้อมูลและอธิบายเหตุผลของข้อเสนอแนะ โดยไม่แทนที่ผู้มีหน้าที่ตัดสินใจ
 
-## 5. ผลการวิจัย / Results
-ยังไม่มีผล path-planning/fault-injection runs ที่ตรวจสอบได้:
-| Policy | Scenarios | False-safe | Collision | Safe-stop | Recovery success | Evidence |
-|---|---:|---:|---:|---:|---:|---|
-| Nominal baseline | — | — | — | — | — | NOT RUN |
-| Fail-closed supervisor | — | — | — | — | — | NOT RUN |
-| Compound-fault stress | — | — | — | — | — | NOT RUN |
+งานด้าน machine vision และหุ่นยนต์เก็บเกี่ยวชี้ให้เห็นความท้าทายของการรับรู้และระบุตำแหน่งผลผลิตในสภาพแวดล้อมซับซ้อน (Hou et al., 2023) ขณะที่ระบบเก็บเกี่ยวผลไม้เชิงหุ่นยนต์แสดงให้เห็นการประสาน perception, planning และ operation (Zhang et al., 2024) อย่างไรก็ดี งานนี้มีขอบเขตเป็นระบบสนับสนุนการตัดสินใจ ไม่ใช่ระบบควบคุมหุ่นยนต์หรือระบบอนุมัติการเก็บเกี่ยวอัตโนมัติ
 
-## 6. อภิปรายผล / Discussion
-อภิปราย trade-off ระหว่าง safety และ task completion, false positive stops, fault observability, blocked retreat, uncertainty margins และข้อจำกัดที่แบบจำลองไม่ครอบคลุมสภาพแวดล้อมจริง
+## 2. วัตถุประสงค์และคำถามวิจัย
 
-## 7. สรุป / Conclusion
-กรอบนี้เสนอวิธีประเมิน safety-aware planning และ recovery แบบ fail-closed ในสวนจำลอง โดยให้ความสำคัญกับ false-safe และการหยุดอย่างปลอดภัย ผลการจำลองไม่ใช่หลักฐานการรับรองความปลอดภัยหรือสมรรถนะภาคสนาม
+1. ออกแบบสัญญาข้อมูลที่รับผลการประเมินระดับความแก่และข้อมูลบริบทได้อย่างตรวจสอบย้อนกลับ
+2. พัฒนากฎจัดลำดับการตรวจสอบที่โปร่งใสและจัดการความไม่แน่นอน
+3. ประเมินความถูกต้องของการตรวจสอบข้อมูลและความสอดคล้องของระบบกับกฎ
+4. ประเมินความสะดวกและข้อผิดพลาดของผู้ใช้ภายใต้การอนุมัติที่เกี่ยวข้อง
 
-## References — verified starting set
-1. Hou, G., Chen, H., Jiang, M., & Niu, R. (2023). An overview of the application of machine vision in recognition and localization of fruit and vegetable harvesting robots. *Agriculture*, 13(9), 1814. https://doi.org/10.3390/agriculture13091814
-2. Zhang, K., & Lammers, K. (2023). An automated apple harvesting robot—From system design to field evaluation. *Journal of Field Robotics*, 41(7), 2384–2400. https://doi.org/10.1002/rob.22268
-3. Increasing Fruit Reachability in Semi-Structured Orchards with Tree Templates. (2025). *IFAC-PapersOnLine*, 59(23), 12–16. https://doi.org/10.1016/j.ifacol.2025.11.755
+คำถามวิจัย: (ก) ผลแบบจำลองสามารถแปลงเป็น workflow ตรวจสอบที่เข้าใจและตรวจสอบย้อนกลับได้หรือไม่ (ข) การแจ้ง confidence/uncertainty/abstention ช่วยให้ระบบจัดการข้อมูลกำกวมได้ถูกต้องตามกฎหรือไม่ (ค) ผู้ใช้ทำภารกิจได้อย่างมีประสิทธิภาพและสม่ำเสมอเพียงใด
+
+## 3. วิธีการวิจัย
+
+### 3.1 ผู้ใช้และขอบเขตการตัดสินใจ
+ระบุกลุ่มผู้ใช้ ภารกิจ ข้อมูลที่จำเป็น และจุดที่ต้องให้ผู้มีหน้าที่ตรวจสอบ ระบบเป็นเครื่องมือจัดลำดับการตรวจ ไม่อนุมัติการเก็บเกี่ยวและไม่ส่งคำสั่งควบคุมเครื่องจักร
+
+### 3.2 สัญญาข้อมูล
+กำหนด versioned observation record ประกอบด้วย observation ID, fruit/bunch ID, predicted class, confidence/calibration status, model ID/version, timestamp, capture metadata, provenance, quality flags และ abstention state ข้อมูลที่ขาดหาย ล้าสมัย ขัดแย้ง หรือไม่ผ่าน schema ต้องเข้าสู่สถานะ review/abstain ไม่แปลงเป็นคำแนะนำมั่นใจ
+
+### 3.3 กฎการจัดลำดับ
+พัฒนากฎที่เปิดเผยและปรับตั้งค่าได้ ระบุ input ที่ใช้ น้ำหนัก/เงื่อนไข รุ่นกฎ และเหตุผลของผลลัพธ์ แยก model prediction, system recommendation และ human-confirmed decision ออกจากกันอย่างชัดเจน
+
+### 3.4 การทดสอบ
+สร้าง test cases สำหรับข้อมูลปกติ ขอบเขต ขาดหาย ล้าสมัย confidence ต่ำ provenance ไม่ครบ และข้อมูลขัดแย้ง เก็บ expected outputs และ audit trail โดยใช้ synthetic/example records ที่ระบุแหล่งที่มา
+
+### 3.5 การประเมินผู้ใช้
+การทดสอบ usability หรือ workflow กับบุคคลจริงต้องผ่านการอนุมัติด้านจริยธรรม/หน่วยงานและการยินยอมที่เกี่ยวข้องก่อน ห้ามสร้างผล usability หรือความคิดเห็นผู้ใช้ขึ้นเอง
+
+## 4. การประเมินผล
+
+ตัวชี้วัดระบบ ได้แก่ schema validation pass rate, correct reject/abstain rate, rule agreement, traceability completeness, stale/conflict detection, audit-log completeness และ latency ตัวชี้วัดผู้ใช้ (เมื่อได้รับอนุมัติ) อาจรวม task completion rate, time-on-task, user error, comprehension และ usability questionnaire ที่กำหนดล่วงหน้า
+
+การกล่าวอ้างว่าระบบช่วยเพิ่มผลผลิต ลดต้นทุน ลดแรงงาน หรือเพิ่มความแม่นยำในการเลือกเวลาเก็บเกี่ยว ต้องมีการศึกษาเปรียบเทียบในบริบทจริงและการวัดผลโดยตรง ซึ่งยังไม่มีหลักฐานในปัจจุบัน
+
+## 5. ผลการวิจัยและอภิปรายผล
+
+ส่วนนี้จะรายงานเมื่อมี prototype, test logs และการประเมินผู้ใช้ที่ได้รับอนุมัติเท่านั้น ต้องแยกผลทดสอบซอฟต์แวร์จากผลการใช้งานจริง และระบุข้อจำกัดของข้อมูลนำเข้าจากแบบจำลองจำแนก/ตรวจจับอย่างชัดเจน
+
+## 6. สรุป
+
+ระบบสนับสนุนการตัดสินใจมีบทบาทเชื่อมข้อมูลจากการประเมินผลมะพร้าวเข้ากับ workflow ตรวจสอบของผู้ใช้ โดยเน้นความโปร่งใส การตรวจสอบย้อนกลับ และการจัดการข้อมูลไม่แน่นอน ระบบต้องคงมนุษย์เป็นผู้ยืนยันการตัดสินใจเก็บเกี่ยว และไม่ควรกล่าวอ้างประโยชน์เชิงผลผลิตหรือเศรษฐกิจจนกว่าจะมีผลประเมินที่เหมาะสม
+
+## เอกสารอ้างอิง
+
+1. Hou, G., Chen, H., Jiang, M., & Niu, R. (2023). An overview of the application of machine vision in recognition and localization of fruit and vegetable harvesting robots. *Agriculture, 13*(9), 1814. https://doi.org/10.3390/agriculture13091814
+2. Zhang, K., Lammers, K., Chu, P., Li, Z., & Lu, R. (2024). An automated apple harvesting robot—from system design to field evaluation. *Journal of Field Robotics, 41*(7), 2384–2400. https://doi.org/10.1002/rob.22268
+
+**สถานะต้นฉบับ:** ร่างกรอบระบบและวิธีประเมิน; prototype integration, usability study, field use, benefit measurement และ journal-ready results ยังไม่เสร็จ
