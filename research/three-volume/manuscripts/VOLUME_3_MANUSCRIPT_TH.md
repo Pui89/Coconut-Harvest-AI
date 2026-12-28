@@ -1,7 +1,7 @@
 # Volume 3 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง  
-**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบ safety case และ protocol simulation แล้ว แต่ planner, fault simulator, การทดลอง ผลลัพธ์ และการทบทวนโดยอิสระยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบ safety case และ protocol simulation แล้ว และรัน 2D grid/fault smoke campaigns เบื้องต้น แต่ integrated 3D orchard experiments และการทบทวนโดยอิสระยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -15,7 +15,7 @@
 สถาปัตยกรรมจำลองแยกเป้าหมายงานออกจากข้อจำกัดด้านความปลอดภัย state machine ตรวจสอบ safety inputs ก่อนวางแผน ปฏิเสธสถานะที่ไม่ถูกต้องหรือล้าสมัย ตรวจ exclusion zones และ obstacle clearance และอนุญาตให้ถอยเฉพาะเมื่อมีการตรวจสอบเส้นทางถอยอย่างเป็นอิสระ การฉีด fault ครอบคลุม sensor dropout, stale timestamps, localization jumps, เส้นทางถูกปิดกั้น, communication loss และ actuator faults ในแบบจำลอง ประเมิน planner และ supervisor ด้วย raw transition logs และตัวชี้วัดความปลอดภัยที่กำหนดไว้ล่วงหน้า
 
 ### ผลการศึกษา
-**พัฒนา software บางส่วนแล้ว แต่การทดลอง safety แบบบูรณาการยังรออยู่** repository มี 2D A* grid planner ที่เพิ่ม footprint inflation, timestamp-aware fail-closed supervisor, ตัวสร้าง fault/retreat campaign แบบ seeded และ safety/recovery log metrics แล้ว อย่างไรก็ตาม ส่วนประกอบเหล่านี้ยังไม่ได้รวมเป็น dynamic 3D orchard simulator ไม่มี swept-volume collision checking หรือ human/animal dynamics และไม่ใช่ safety controller จึงยังไม่กล่าวอ้างการเพิ่มความปลอดภัยหรือการลดความเสี่ยงในโลกจริง
+**มีเพียง smoke tests จาก simulation เบื้องต้น** fault campaign 140 สถานการณ์ตรวจพบ injected faults 126/126 ครั้ง ตรวจสอบ retreat requests ผ่าน 7/14 ครั้ง และเข้าสู่ STOP_HOLD 133/140 สถานการณ์ ส่วน 2D grid campaign 120 สถานการณ์ตรวจพบ injected faults 55/55 ครั้ง และไม่พบ grid-path collision หรือ false-safe decision ผลจาก event/grid แบบ deterministic นี้ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ ไม่มี 3D orchard หรือ swept-volume model และไม่ยืนยันการลดความเสี่ยง
 
 ### สรุป
 ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
