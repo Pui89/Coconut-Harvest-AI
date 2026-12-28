@@ -2,7 +2,7 @@
 
 **Rule:** every row must have an explicit status, evidence location, reviewer/check date and blocking issue. Never infer completion from a planned document, source code existing, or a generated dataset merely being present.
 
-Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECKED`, `EXECUTED_NOT_REPRODUCED`, `VERIFIED`, `BLOCKED`, `NOT_APPLICABLE_WITH_REASON`.
+Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECKED`, `EXECUTED_NOT_REPRODUCED`, `VERIFIED`, `BLOCKED`, `NOT_APPLICABLE_WITH_REASON`, `IMPLEMENTED_NOT_TESTED`, `IMPLEMENTED_TESTED_NOT_REPRODUCED`, `REPRODUCED`.
 
 | ID | Required item | Applies to | Completion evidence | Initial status |
 |---|---|---|---|---|
@@ -47,7 +47,9 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | FINAL-03 | Claim-to-evidence traceability matrix | Each | Every quantitative claim maps to run ID | NOT_STARTED |
 | FINAL-04 | Final cross-volume consistency and completeness audit | All | Signed audit report | NOT_STARTED |
 
-## Implementation additions (2026-12-28)\n\n
+## Implementation additions (2026-12-28)
+
+
 | INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_NOT_TESTED |
 | INFRA-02 | JSON Schema for scene metadata | All | Schema validation against valid/invalid fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_NOT_TESTED |
@@ -60,7 +62,9 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
 
-Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.\n\n| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
+Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.
+
+| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Valid, tampered, malformed and leakage fixtures | IMPLEMENTED_NOT_TESTED |
 
