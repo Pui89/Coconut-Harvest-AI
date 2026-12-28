@@ -3,8 +3,12 @@
 from __future__ import annotations
 import argparse,json,math,random
 from pathlib import Path
-from grid_hazard_planner import plan
-from tools.safety_supervisor import recovery_transition
+try:
+    from .grid_hazard_planner import plan
+    from .safety_supervisor import recovery_transition
+except ImportError:
+    from grid_hazard_planner import plan
+    from safety_supervisor import recovery_transition
 
 FAULTS=("sensor_fault","stale_state","localization_jump","obstacle","communications_loss","emergency_stop","unknown_event")
 
