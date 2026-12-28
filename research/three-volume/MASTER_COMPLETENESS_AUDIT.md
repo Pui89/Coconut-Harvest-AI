@@ -50,7 +50,7 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 ## Implementation additions (2026-12-28)
 
 
-| INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_NOT_TESTED |
+| INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_TESTED |
 | INFRA-02 | JSON Schema for scene metadata; generator/schema required-field alignment corrected | All | Schema contract regression test; full Draft 2020-12 validation still pending | IMPLEMENTED_NOT_TESTED |
 | INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_NOT_TESTED |
 | INFRA-04 | Family-level split leakage auditor with hash, numeric and deterministic split checks | All | Adversarial fixtures authored; execution log pending | IMPLEMENTED_NOT_TESTED |
@@ -65,7 +65,7 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
 | INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
-| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 58 authored unit tests across eight tool suites and 34 new three-volume tests; comprehensive CI run pending | IMPLEMENTED_NOT_TESTED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 59 authored unit tests (24 tool-suite tests + 35 three-volume regression tests); all passed in CI run 52333402010 | IMPLEMENTED_NOT_TESTED |
 | TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
 | TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
 | TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
@@ -163,3 +163,18 @@ These new evaluators summarize supplied logs only. They do not implement RGB-D c
 | INFRA-25 | Integrated 2D grid hazard replan and fault campaign | Vol. 3 | `tools/run_grid_safety_campaign.py`; no actuator interface | IMPLEMENTED_NOT_TESTED |
 | TEST-14 | RGB-D depth-mask localization and transform tests | Vol. 2 | `tests/test_depth_mask_localization.py` | IMPLEMENTED_NOT_TESTED |
 | TEST-15 | Integrated grid hazard/replan/fault campaign tests | Vol. 3 | `tests/test_grid_safety_campaign.py` | IMPLEMENTED_NOT_TESTED |
+
+| TEST-16 | Hazard-conditioned safe-stop-rate denominator regression | Vol. 3 | `tests/test_safety_recovery_metrics.py::test_safe_stop_rate_uses_only_hazard_scenarios` | PASSED — CI 52333402010 |
+
+## Executed evidence snapshot — 2026-12-28
+
+- CI run: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010
+- Test suites: 24 tool tests + 35 three-volume tests = 59 passed.
+- Shared synthetic metadata: 5,000 records; 1,000 scene families; train 3,940 / validation 550 / test 510; hash/split audit passed with zero errors.
+- Volume 1: 800 procedural 2D scenes rendered; manifest integrity audit passed; 530 known-class training samples; 74 known-class held-out samples; 16 unknown held-out samples; known accuracy/coverage/macro-F1 1.00; unknown rejection 13/16 (0.8125). **Toy 2D palette only; not a real-world result.**
+- Volume 2: pinhole smoke fixture 5 valid depth pixels; oracle-mask localization error 0.000 m on a symmetric noise-free target fixture; generic two-link IK position error 0.0000311 m. **Mathematical fixture only; not a selected robot or calibrated sensor.**
+- Volume 3: standalone fault campaign 140 scenarios, 126/126 injected faults detected, 14 retreat requests, 7 verified retreat successes, safe-stop rate 133/140 (0.95); grid campaign 120 scenarios, 39 dynamic-hazard scenarios, 55/55 faults detected, hazard-conditioned safe-stop rate 20/39 (0.5128), zero grid path collisions/false-safe decisions, minimum grid clearance 0.103553 m. **2D simulation only; not physical safety evidence.**
+- Artifact: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592
+- Artifact ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`
+
+The corrected evaluator now counts only hazard-conditioned safe stops in the numerator and denominator. All 59 tests passed after the correction. This does not complete the full scientific benchmark or journal submission gates.
