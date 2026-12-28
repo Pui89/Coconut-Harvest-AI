@@ -2,7 +2,7 @@
 **Target:** นักวิชาการเกษตรชำนาญการพิเศษ only. Not เชี่ยวชาญ.  
 **Purpose:** organize evidence for official evaluation; not a guarantee of eligibility or appointment.
 
-> **ข้อควรระวังเรื่องผลงานเดิม:** ผู้ใช้กำหนดให้ใช้ผลงานเดิม 3 เรื่องจาก GitHub Private repositories ไม่ใช่สร้างหัวข้อใหม่แทน ปัจจุบันหลักฐานที่ค้นคืนได้ยังยืนยันชื่อ/เนื้อหาครบทั้งสามเรื่องไม่ได้ และมีเพียง Coconut Harvest AI กับเบาะแส PUI89-MOS ที่ปรากฏในบริบทเดิม ดังนั้นสามหัวข้อวิจัยมะพร้าวในแฟ้มนี้เป็นโครงร่างงานวิจัยที่กำลังจัดทำ ยังห้ามระบุว่าเป็นผลงานเดิมทั้งสามหรือใช้แทนต้นฉบับเดิมจนกว่าจะตรวจสอบ repository, path และ commit ของทั้งสามเรื่องได้
+> **ข้อควรระวังเรื่องผลงานเดิม:** ค้นพบและยืนยันชื่อจาก README ของ GitHub Private repositories ทั้งสามแล้ว ได้แก่ (1) การจำแนกระดับความแก่ของผลมะพร้าวจากภาพถ่าย (2) การตรวจจับและนับจำนวนผลมะพร้าวจากภาพถ่าย และ (3) ระบบสนับสนุนการตัดสินใจเก็บเกี่ยวมะพร้าว แฟ้มนี้ปรับให้ใช้สามเรื่องดังกล่าวเป็นแกนแล้ว แต่ยังต้องตรวจไฟล์ต้นฉบับอื่น ประวัติ commit ผู้จัดทำ และสิทธิ์ผลงาน
 
 ## Critical distinction
 The Department of Agriculture HR portal publishes evaluation forms for academic positions at ชำนาญการ/ชำนาญการพิเศษ, full-research-report guidance, score forms, and concept-proposal forms. The exact current form, group, work type, required number of works, authorship/contribution rules, and submission window must be confirmed with the responsible HR office before finalizing the portfolio. Do not assume three Q1-Q3 papers or a combined book are mandatory or sufficient.
@@ -19,8 +19,8 @@ The DOA position standard describes the special-professional knowledge level as 
 | Study | Agricultural contribution to establish | Required official evidence |
 |---|---|---|
 | 1. External coconut appearance classification | Reproducible method supporting agricultural observation/assessment; appearance-only boundary | Official project authorization, work plan, data rights, validated use case, beneficiary evidence, author's contribution |
-| 2. 3D localization and reachability | Orchard geometry/field assessment and feasibility analysis, if relevant to assigned duties | Approved problem statement, technical validation, contribution record, documented operational relevance |
-| 3. Safety-aware planning/recovery | Risk analysis and decision-support framework for safer agricultural mechanization research | Hazard analysis, simulation evidence, expert review, authorized demonstration/use evidence |
+| 2. Coconut fruit detection and counting | Reproducible image-based visible-fruit detection/counting; no inference of hidden fruits from a single image | Approved data protocol, valid reference counts, held-out evaluation, contribution record |
+| 3. Coconut harvest decision support | Traceable, uncertainty-aware prioritization for human inspection; human retains harvest decision | Approved workflow, input validation, usability/field evidence, contribution record |
 
 ## Portfolio deliverables
 | ID | Deliverable | Acceptance evidence | Status |
