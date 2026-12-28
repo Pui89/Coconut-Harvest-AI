@@ -2,7 +2,10 @@
 """Oracle-mask RGB-D localization baseline from deterministic simulator point IDs."""
 from __future__ import annotations
 import math
-from rgbd_camera_model import camera_to_world,unproject_pixel
+try:
+    from .rgbd_camera_model import camera_to_world,unproject_pixel
+except ImportError:
+    from rgbd_camera_model import camera_to_world,unproject_pixel
 
 def _median(values):
     s=sorted(values); n=len(s)
