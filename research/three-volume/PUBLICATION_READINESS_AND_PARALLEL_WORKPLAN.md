@@ -64,26 +64,25 @@ A claim-to-volume map must be maintained. Shared generator infrastructure is a c
 | Provenance and licensing | Not complete | Asset/dependency register, licence evidence, origin/control audit, SHA-256 |
 | Statistics | Not complete | Predeclared analysis, family-level uncertainty intervals, raw outputs |
 
-## 6. Publication target screen — no journal approved
+## 6. Publication target screen — dated 2026-12-28; no journal approved
 
-### Computers and Electronics in Agriculture
-- Scope includes AI, sensors, machine vision, robotics, and simulation modelling in agriculture.
-- Its publisher guidance emphasizes substantial novelty and says applying existing technology to a crop for the first time is not sufficient. It also describes previously published datasets as preliminary and calls for rigorous datasets collected by authors under controlled conditions.
-- SCImago search result reports **SJR 2025 Q1 in Animal Science and Zoology**; quartile must always be recorded by exact category and year.
-- Open-access APC is listed as USD 3,680 on the publisher page. A traditional/subscription no-fee route and all mandatory charges have **not** yet been conclusively verified.
-- Disposition: **POTENTIAL Q1 LEAD ONLY; not approved**. Volume 1 in its current synthetic-only form is a weak fit; Volumes 2/3 need much stronger technical novelty and experiments.
+Quartiles below are **SCImago SJR 2025** category results, not a blanket claim of JCR quartile. The category must be matched to the author's promotion criteria and journal record at the actual submission date.
 
-### Biosystems Engineering
-- Scope is engineering and physical sciences applied to biological systems.
-- Publisher guidance states that AI/ML/DL applications without independent operational validation and/or analysis of impact on the biological application, and non-validated models based primarily on assumptions, are not suitable.
-- SCImago 2025 Q1 lead requires exact category verification at submission. Publisher page lists an open-access APC; no-fee traditional route still needs confirmation.
-- Disposition: **POTENTIAL Q1 LEAD ONLY; currently blocked by validation and fee gates**.
+| Journal | SJR 2025 evidence | Scope fit | Published OA APC | Zero-fee subscription route | Current disposition |
+|---|---|---|---:|---|---|
+| Computers and Electronics in Agriculture | Q1, including Animal Science and Zoology; SJR 2.165 | Strongest agricultural-computing fit for Volume 1; also possible for Vol. 2/3 if technical novelty is substantial | USD 3,680 | Subscription options exist, but the official no-mandatory-author-charge route is not conclusively documented in this audit | POTENTIAL LEAD; Volume 1 currently too low-fidelity for this journal |
+| Biosystems Engineering | Q1, including Animal Science and Zoology; SJR 1.299 | Engineering in biological systems; potentially Vol. 2/3 | USD 2,750 | Not conclusively verified | HIGH-RISK LEAD; publisher excludes AI/ML without independent operational validation and models based mainly on assumptions |
+| Journal of Field Robotics | Q1 in Control and Systems Engineering and Computer Science Applications; SJR 1.141 | Strong fit for a genuinely novel field-robotics contribution in Vol. 2/3 | USD 3,600 | Wiley page confirms the APC applies when Open Access is selected; exact no-fee subscription policy still needs written/official confirmation | POTENTIAL LEAD only after robot-specific evidence and validation |
+| Robotics and Autonomous Systems | Q1 in 2025 across its listed SJR categories; SJR 1.436 | Strong fit for fundamental autonomous robotics methods, particularly Vol. 2/3 | USD 3,050 | Elsevier Journal Finder explicitly lists Subscription: No publishing charge | BEST VERIFIED ZERO-PUBLISHING-CHARGE ROUTE CANDIDATE for Vol. 2/3, but current A*/grid methods are far below its novelty bar |
+| International Journal of Robotics Research | Ranking/category and current fee policy not reverified in this review | Only if the contribution becomes fundamental robotics | Not verified | Not verified | UNVERIFIED LEAD |
 
-### The International Journal of Robotics Research
-- Prior screening identified a potentially no-mandatory-fee route, but current journal ranking/category, exact fit, and official fee policy have not been reverified in this review.
-- Disposition: **UNVERIFIED LEAD** for Volumes 2/3 only if the robotics contribution becomes fundamental rather than crop-application-only.
+### Decision rules
 
-No Q1/Q2/Q3 status, zero-cost route, acceptance probability, or publication date is guaranteed. Do not submit until current indexing, category, fee, scope, article type, and publisher policies are archived as dated evidence.
+- **Volume 1:** CEIA is the most natural agricultural-computing target, but the 64×64 orthographic renderer and simulator-palette classification are preliminary. The 2026 agricultural synthetic-data benchmark already reports high-fidelity procedural generation and systematic real/synthetic comparisons. Our synthetic-only restriction means the paper must not claim sim-to-real transfer. A 2D smoke experiment alone is not Q1-ready.
+- **Volume 2:** JFR or RAS are plausible only after a real 3D scene/scene-graph benchmark, calibrated virtual RGB-D, non-oracle localization, a fully specified product-relevant robot model, IK/swept-volume collision validation, baselines and uncertainty analysis. The current generic two-link fixture is not a robot contribution.
+- **Volume 3:** RAS is the strongest no-publishing-charge candidate if the work becomes a fundamental safety-aware planning/recovery method. CEIA or Biosystems Engineering would require strong agricultural-system relevance and validation. A 2D A* grid and standalone fault campaign are not enough.
+- A no-fee subscription route does not necessarily mean no costs of any kind. Before submission, verify any page, colour, excess-length, data, language-editing, or optional services charges; do not select Open Access if it triggers an unaffordable APC.
+- Record the exact journal, article type, SJR/JCR category and year, official APC, subscription policy, mandatory charges, and author instructions as dated evidence. Recheck immediately before submission.
 
 ## 7. Submission package required for each volume
 
