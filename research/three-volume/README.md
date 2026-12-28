@@ -35,7 +35,7 @@
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
 
-สถานะต้นฉบับทั้งหกฉบับเป็น Working Draft A ไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองและหลักฐานความใหม่ทางวิชาการยังไม่ครบ
+ต้นฉบับภาษาอังกฤษทั้งสามเล่มปรับเป็น Full-text Working Draft B แล้ว ส่วนต้นฉบับภาษาไทยเป็น Draft A ที่รอปรับให้สอดคล้องกัน ทั้งหมดยังไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองเต็มรูปแบบ หลักฐานความใหม่ และการทำซ้ำโดยอิสระยังไม่ครบ
 
 ## เอกสารควบคุม
 
@@ -66,3 +66,10 @@ Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tool
 - Core `requirements.txt` raises Transformers to `>=5.25.0` and excludes Pillow pending an upstream fix for CVE-2026-137940.
 - Legacy image utilities that import PIL are blocked from the core install until a patched Pillow release passes the security audit.
 - See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md). The updated core manifest passed pip-audit and Bandit in [CI run 52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036).
+
+
+## Manuscript revision status — 2026-12-29
+
+The three English full-text manuscripts now contain expanded methods and evidence-bounded discussions covering the newly implemented calibration, pose-uncertainty, dynamic-planning and sampled-trajectory tools. Their quantitative results remain limited to the explicitly identified pilot/smoke campaigns. The three Thai companion manuscripts require terminology and evidence harmonization against English Draft B before they can be treated as parallel final texts.
+
+**Submission status: NO-GO.** The repository test suite is not a substitute for scientific benchmark results, novelty validation, complete figures/tables, independent reproduction or author approval.

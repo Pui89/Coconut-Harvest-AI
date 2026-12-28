@@ -1,15 +1,15 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
-**Review date:** 2026-12-28  
-**Status:** Six working manuscript drafts created (three English, three Thai). This is not a submission approval. Results and core simulation implementations remain incomplete.
+**Review date:** 2026-12-29  
+**Status:** Three English full-text manuscripts revised to Draft B; three Thai companion manuscripts remain Draft A pending terminology and evidence harmonization. This is not a submission approval. The available results are pilot/smoke evidence only.
 
 ## 1. Manuscript inventory
 
 | Volume | English manuscript | Thai manuscript | Current manuscript status |
 |---|---|---|---|
-| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | Draft A; introduction/methods drafted; results pending |
-| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | Draft A; introduction/methods drafted; 3D implementation/results pending |
-| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | Draft A; introduction/methods drafted; planner/fault simulation/results pending |
+| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; pilot only; submission NO-GO |
+| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; fixture evidence only; submission NO-GO |
+| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; 2D smoke evidence only; submission NO-GO |
 
 The Thai and English drafts are parallel working texts, not certified translations. Scientific terms and final journal style must be harmonized during the next revision.
 
@@ -127,3 +127,27 @@ Latest full run: [CI 52333402010](https://github.com/Pui89/Coconut-Harvest-AI/ac
 A safe-stop metric denominator defect in the first grid campaign report was corrected and regression-tested. The corrected rate is 20/39 (0.5128), not the earlier invalid value above 1.0. All tests passed after correction.
 
 **Publication decision remains NO-GO for all three volumes.** Smoke-test outputs do not replace the full scientific experiments, novelty validation, 3D/robot models, independent validation, or journal-specific compliance.
+
+
+## 10. Draft B full-text revision — 2026-12-29
+
+The three English manuscripts have been revised in parallel as complete narrative working texts. The revision replaces internal “discussion to be written later” prompts with evidence-bounded interpretation, adds the recently implemented evaluation tools to the methods, and states what the current results do and do not establish.
+
+| Volume | Added to the full text | Evidence status |
+|---|---|---|
+| 1 | Brier score, fixed-bin ECE, reliability bins, selective risk/coverage and family-level uncertainty analysis | Evaluator and focused tests implemented; full held-out prediction calibration results not yet generated |
+| 2 | First-order 3D pose covariance propagation; sampled joint-grid workspace estimation; explicit oracle-mask boundary | Utilities and focused tests implemented; no full 3D orchard, product-specific robot or empirical sensor calibration experiment |
+| 3 | Time-expanded A* with supplied dynamic occupancy; sampled joint-trajectory capsule/sphere collision screening; guarded retreat interpretation | Utilities and focused tests implemented; no integrated 3D orchard dynamics or continuous collision proof |
+
+The English manuscripts are located at:
+- [Volume 1 full text](manuscripts/VOLUME_1_MANUSCRIPT_EN.md)
+- [Volume 2 full text](manuscripts/VOLUME_2_MANUSCRIPT_EN.md)
+- [Volume 3 full text](manuscripts/VOLUME_3_MANUSCRIPT_EN.md)
+
+The Thai companions remain Draft A and must be harmonized after the English scientific content is frozen. These manuscripts are complete working narratives, not submission-ready papers. Author declarations, journal-specific formatting, final citation verification, complete figures/tables, raw experiment bundles, novelty review and independent reproduction remain open.
+
+## 11. Updated software-test evidence and boundary
+
+Commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b` passed the automatically triggered Coconut Research CI on both push and pull-request events: 24 existing tool tests plus 71 three-volume tests, 95/95 per run. This validates the tests executed at that commit, not the scientific hypotheses or manuscript claims. Commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3` subsequently corrected a root README integrity link; its complete repository-wide CI result must be checked independently.
+
+**Publication decision remains NO-GO for all three volumes.** Do not submit these Draft B texts as if their smoke-test results were full benchmark studies.

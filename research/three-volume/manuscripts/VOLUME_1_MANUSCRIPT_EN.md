@@ -1,7 +1,7 @@
 # Volume 1 — Full Manuscript Working Draft (English)
 
 **Title:** Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation  
-**Document status:** Manuscript Draft A — design/methods drafted and a preliminary 2D synthetic smoke experiment executed; full experiments and novelty verification remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft B — complete narrative working text with executed 2D pipeline-smoke evidence and an expanded, regression-tested evaluation toolkit. The scientifically decisive high-fidelity benchmark, independent reproduction, and novelty verification remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
 
@@ -86,9 +86,9 @@ The final manuscript must state all feature definitions, preprocessing, hyperpar
 
 Records with simulator appearance code `unknown` are excluded from four-class supervised accuracy and retained as a separate unknown/out-of-domain evaluation set. A model prediction may be withheld when its confidence is below a threshold fixed using validation data only. Coverage is the proportion of eligible samples receiving a class prediction. Selective risk is the error rate among covered samples. The threshold, calibration procedure, and handling of ties must be predeclared.
 
-### 2.7 Evaluation metrics
+### 2.7 Evaluation metrics and uncertainty
 
-Report per-class precision, recall, and F1; macro-F1; confusion matrix; balanced accuracy; coverage; selective risk; abstention rate; class support; stress-slice metrics by illumination, range, occlusion, and viewpoint; CPU inference time; peak memory; and model size. Confidence intervals or repeated-seed variability must be computed using a method appropriate to the sampling unit (scene family). Do not treat correlated images from one family as independent replicates.
+Report per-class precision, recall, and F1; macro-F1; confusion matrix; balanced accuracy; coverage; selective risk; abstention rate; class support; stress-slice metrics by illumination, range, occlusion, and viewpoint; CPU inference time; peak memory; and model size. The implemented calibration utility additionally computes multiclass Brier score, fixed-bin expected calibration error (ECE), reliability-bin counts, and risk–coverage points for explicitly supplied confidence thresholds. Calibration bins and thresholds must be declared before test evaluation; thresholds are selected on validation data only. Calibration is specific to the synthetic distribution and must not be interpreted as biological or field calibration. Confidence intervals or repeated-seed variability must use scene family as the resampling unit; correlated images from one family are not independent replicates.
 
 ### 2.8 Statistical and reproducibility protocol
 
@@ -100,19 +100,23 @@ Every run must record commit SHA, environment, dependency versions, seed, split-
 
 These results are intentionally reported as a pipeline smoke test only. Perfect performance on a small, low-fidelity palette distribution is a warning that the task is too easy; it does not establish biological-stage validity, visual realism, robustness, sim-to-real transfer, or orchard performance. The 74 known test records are not a journal-grade benchmark. A submission still requires a defensible coconut appearance model, substantially broader scene/lighting/occlusion stress tests, uncertainty intervals, stronger baselines, and a verified novelty contribution. Retain the run artifact and its SHA-256 linkage.
 
-## 4. Discussion — Questions to resolve after experiments
+## 4. Discussion
 
-The discussion must determine whether the benchmark adds methodological value beyond existing agricultural synthetic-data pipelines. It must compare the actual generator and evaluation protocol with prior work, explain which nuisance factors were represented and which were omitted, assess the consequences of the 2D renderer if it remains in use, and distinguish deterministic label correctness from visual realism. If results are limited to a simple palette-coded renderer, the paper must be reframed as a software/data-contract validation note rather than a high-impact agricultural vision contribution.
+The pilot demonstrates that the repository can generate a fixed number of low-resolution synthetic records, preserve simulator-native labels, and pass a manifest-integrity audit. It does not demonstrate that the image distribution is representative of coconut orchards. The perfect known-class score is therefore evidence of an under-challenging classification problem, not evidence of a highly capable classifier. In particular, a palette-coded renderer can make the class label nearly identical to a colour threshold; such a result cannot support claims about learned visual understanding.
 
-A positive synthetic test score would show only that a model learned the declared synthetic distribution. It would not establish that the four categories correspond to biological stages or that the model performs in a real orchard. Any real-image assessment would require separately approved rights and a carefully specified evaluation protocol; the current project rule prohibits human annotations as ground truth.
+The methodological value that remains worth testing is the combination of a versioned appearance-label contract, family-isolated data splits, explicit unknown handling, calibration reporting, and controlled nuisance-factor evaluation. This contribution must be compared with prior agricultural synthetic-data pipelines, including recent multi-task synthetic benchmarks. A novelty claim should be limited to the exact benchmark design and evidence actually established. The addition of Brier score, ECE, and risk–coverage metrics improves evaluation completeness but is not, by itself, a novel scientific contribution.
+
+The 800-scene pilot has only 74 held-out known-class examples and 16 unknown examples. It is too small and too simple to support narrow confidence intervals or meaningful robustness conclusions. The 13/16 unknown rejection count also leaves three unknown examples accepted by the classifier; those errors require inspection and must not be hidden by reporting known-class accuracy alone. The test set must remain frozen while a materially richer renderer and baselines are developed.
+
+Most importantly, the four labels are operational visual appearance codes. They are not independently validated botanical maturity classes. Without a permitted independent biological reference, the paper must not infer physiological maturity, internal quality, harvest readiness, yield, or real-orchard accuracy. Under the project's synthetic-only and no-human-annotation constraints, the defensible claim is limited to reproducibility and predictive behaviour within a declared simulator domain.
 
 ## 5. Limitations
 
-The present implementation has a low-fidelity 2D renderer, no validated coconut morphology distribution, no empirical calibration of appearance parameters, no field dataset, no independent biological reference, and no completed model evaluation. The metadata generator's deterministic behavior and the audit utilities still require executed test evidence. These limitations currently block a results-complete journal submission.
+The renderer is a 64×64 2D orthographic proxy with simplified palettes and frond-like lines. It does not provide realistic 3D coconut morphology, physically based materials, calibrated camera geometry, realistic foliage occlusion, or sensor noise. No empirical coconut appearance distribution or independent biological reference has been established. The pilot test set is small, and the perfect known-class score indicates that the current task is too easy. The new calibration evaluator is unit-tested but has not yet been used to report calibration metrics from a full held-out prediction set. No complete baseline comparison, scene-family bootstrap interval, stress-slice analysis, or independent clean-checkout reproduction of the full scientific experiment is available. These gaps prevent a results-complete journal submission.
 
 ## 6. Conclusion
 
-This manuscript defines a reproducible protocol for simulator-native coconut appearance classification. Its contribution remains provisional until a sufficiently expressive generator, robust renderer, leakage-controlled dataset, model baselines, statistical evaluation, and independent reproduction are completed. The work is strictly about synthetic visual appearance and must not be represented as biological maturity classification or field-validated performance.
+The current evidence supports a reproducible software pilot for simulator-native coconut appearance coding, not a validated agricultural vision benchmark. A stronger contribution requires a substantially richer coconut-specific scene model, family-held-out stress evaluation, transparent baselines, uncertainty analysis, and independent reproduction. Until those experiments are complete, all conclusions remain within the low-fidelity synthetic domain and must not be interpreted as biological maturity classification or field performance.
 
 ## Declarations
 
@@ -131,3 +135,8 @@ This manuscript defines a reproducible protocol for simulator-native coconut app
 4. Moonen, S., Jansen, W., Liao, W., Rahmani, M. H., Ahar, A., Bey-Temsamani, A., Steckel, J., & Michiels, N. (2026). Synthetic Data for Data-Efficient Agricultural Computer Vision: Three Datasets and a Multi-Task Benchmark Across Real and Simulated Domains. *AgriEngineering, 8*(10), 414. https://doi.org/10.3390/agriengineering8100414
 
 **Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
+
+
+## Revision B — additional implementation and evidence boundary
+
+This revision incorporates the CPU-first tools added to the research branch: scene-family cluster bootstrap and calibration metrics (Volume 1); sampled joint-grid workspace estimation and first-order pose covariance propagation (Volume 2); time-expanded dynamic-occupancy A* and sampled joint-trajectory collision screening (Volume 3). The focused regression tests are included in the repository's three-volume suite. On commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b`, the automatically triggered Coconut Research CI passed 95/95 tests (24 existing tool tests plus 71 three-volume tests) on both push and pull-request events. A subsequent README-only correction is present at commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3`; its repository-wide workflow rerun must be checked separately. Passing software tests verifies tested code paths and invariants, not the scientific hypotheses or the validity of the simulator as a model of real orchards.

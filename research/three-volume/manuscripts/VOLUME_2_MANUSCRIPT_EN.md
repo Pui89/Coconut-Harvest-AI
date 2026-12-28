@@ -1,7 +1,7 @@
 # Volume 2 — Full Manuscript Working Draft (English)
 
 **Title:** Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment  
-**Document status:** Manuscript Draft A — research framing and methods drafted; preliminary pinhole/oracle-mask and generic kinematics smoke fixtures executed; full 3D scene/robot experiments and novelty verification remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft B — complete narrative working text with deterministic camera/kinematics smoke evidence and expanded, regression-tested pose-uncertainty/workspace tools. Full 3D orchard experiments, robot-specific validation, and novelty verification remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
 
@@ -76,12 +76,7 @@ A calibrated virtual RGB-D model must specify projection, intrinsics/extrinsics,
 
 ### 2.5 Localization methods
 
-At minimum, evaluate:
-1. An ideal-depth geometric reference baseline.
-2. A depth-based centroid or surface estimator with declared masking.
-3. A point-cloud or geometric fitting method if computationally feasible.
-
-All methods must output coordinates in the same declared frame. If an estimate cannot be produced, it must abstain with a reason code. The evaluation must retain raw per-target estimates and error vectors.
+At minimum, evaluate: (i) an ideal-depth geometric reference baseline; (ii) a depth-based centroid or surface estimator with declared masking; and (iii) a point-cloud or geometric fitting method if computationally feasible. Oracle-mask and non-oracle estimates must be reported separately; oracle masks are diagnostic upper-bound fixtures, not deployable perception. All methods must output coordinates in the same declared frame. If an estimate cannot be produced, it must abstain with a reason code. Retain raw per-target estimates and error vectors.
 
 ### 2.6 Robot-specific reachability
 
@@ -94,13 +89,11 @@ Labels are:
 
 An unknown result must never be counted as reachable. The false-safe rate is the fraction of truly unreachable or unknown cases that the system incorrectly declares reachable; report the two components separately.
 
-### 2.7 Metrics and analysis
+### 2.7 Metrics, uncertainty, and reachability analysis
 
-Localization metrics: 3D Euclidean error, signed axis-wise error, median, 95th percentile, valid-depth coverage, abstention rate, and error by range/occlusion/calibration condition.
+Localization metrics include 3D Euclidean error, signed axis-wise error, median and 95th-percentile error, valid-depth coverage, abstention rate, and error by range, occlusion, and calibration condition. The implemented first-order pose-uncertainty utility propagates declared variances in pixel coordinates, depth, and camera intrinsics through the pinhole-projection Jacobian to a 3×3 position covariance; an optional camera-to-world rotation transforms that covariance into the world frame. Its current assumptions are independent input errors and local linearity. It does not model correlated calibration errors, lens distortion, segmentation uncertainty, or non-Gaussian tails.
 
-Reachability metrics: confusion matrix over reachable/unreachable/unknown, precision and recall for reachable targets, false-safe rate, false-unreachable rate, unknown rate, minimum clearance, workspace margin, solver runtime, and failure reasons.
-
-Confidence intervals must resample at the scene-family level. Calibration perturbations and noise settings must be declared before test evaluation.
+Reachability metrics include the confusion matrix over reachable/unreachable/unknown, precision and recall for reachable targets, false-safe rate, false-unreachable rate, unknown rate, minimum clearance, workspace margin, solver runtime, and failure reasons. The sampled workspace utility estimates voxel occupancy from a finite joint-grid sample and must be labelled an approximation, not a continuous workspace proof. Confidence intervals must resample at scene-family level. Calibration perturbations and noise settings must be declared before test evaluation.
 
 ### 2.8 Baselines and ablations
 
@@ -117,19 +110,23 @@ Confidence intervals must resample at the scene-family level. Calibration pertur
 
 These exact-fixture results validate only code paths and known-answer geometry. They do not measure a learned or non-oracle localization system, real camera accuracy, coconut bunch geometry, product-robot reachability, swept-volume clearance, or field performance. Required research evidence remains: a 3D orchard scene graph, non-oracle target segmentation/localization, perturbed-depth and calibration experiments, a fully specified robot model, robot-specific collision/swept-volume analysis, family-held-out evaluation, and uncertainty/statistical analysis.
 
-## 4. Discussion — Required analysis after execution
+## 4. Discussion
 
-The final discussion must compare the proposed benchmark with existing geometry-aware grasp estimation and reachability/inverse-reachability approaches. It must demonstrate that the work contributes more than applying known methods to coconut imagery. The key question is whether deterministic simulator truth, explicit invalid-data handling, and auditable false-safe evaluation form a useful reproducible benchmark beyond existing orchard simulation studies.
+The camera and manipulator fixtures demonstrate that the repository contains executable mathematical paths for pinhole projection, depth-derived localization under an oracle mask, and inverse-kinematics solving for a generic two-link arm. Their exact or near-exact answers are expected because the fixtures use known geometry and, for localization, a symmetric noise-free target with simulator point-ID masking. They are software checks, not estimates of performance on unknown coconut bunches.
 
-The discussion must also separate exact simulator coordinates from sensor-estimated coordinates and distinguish mathematical reachability from physical feasibility under compliance, vibration, wind, base stability, and unmodelled effects. Any stated reach envelope must be derived from the validated robot model, not from a nominal tree-height requirement.
+The added covariance propagation makes uncertainty assumptions explicit and can support sensitivity studies, but first-order covariance is only as credible as its input variances and independence assumptions. It does not automatically account for segmentation errors, correlated camera calibration, depth discontinuities, or non-Gaussian outliers. A covariance matrix computed from assumed variances must not be described as empirically calibrated uncertainty.
+
+The sampled workspace and generic DH collision utilities are useful scaffolding for reproducible geometry experiments. They do not yet represent a named coconut-harvesting robot, its complete links/tool/base/stabilizers, structural deflection, payload, or dynamic constraints. A finite joint grid may miss narrow feasible regions; likewise, collision-free samples do not prove that the continuous path between samples is collision-free. The new sampled swept-trajectory checker must therefore be treated as a conservative screening utility only after its geometric assumptions and sampling resolution are reported.
+
+The central scientific question remains open: whether a deterministic scene-graph and coordinate-frame contract, combined with uncertainty-aware localization and independently auditable robot reachability, adds value beyond existing orchard RGB-D and reachability methods. The current fixtures do not answer that question. A full study requires a 3D orchard scene graph, non-oracle target localization, controlled sensor perturbations, a fully specified robot model, family-held-out tests, and a false-safe analysis in which unknown cases are never counted as reachable.
 
 ## 5. Limitations
 
-The repository now has a simple pinhole depth model, oracle-mask depth localization utility and generic DH kinematics/collision fixtures, but still lacks a full 3D orchard renderer/scene graph, non-oracle point-cloud estimator, calibrated sensor validation, product-specific robot geometry, swept-volume collision solver and executed scientific benchmark. The existing 2D renderer cannot support 3D localization or physical reachability claims. Simulation geometry may also omit real foliage flexibility, fruit motion, wind, calibration drift, and mechanical compliance.
+The repository's current camera model is a mathematical pinhole fixture, not a validated sensor model. The depth-localization demonstration uses an oracle mask and symmetric noise-free geometry. A full 3D orchard scene graph, non-oracle segmentation/localization, calibrated sensor-noise study, product-specific robot geometry, complete tool/base/stabilizer collision model, and independent robot validation remain absent. The two-link DH arm is generic. Sampled workspace voxels are approximate, and the swept-trajectory checker samples intermediate joint configurations using simplified capsule/sphere geometry; neither proves continuous reachability or continuous swept-volume clearance. Structural compliance, wind, vibration, crop motion, base stability, payload, and dynamic feasibility are not modelled. The current work therefore cannot support physical reach claims, including a specific maximum reach distance.
 
 ## 6. Conclusion
 
-This draft establishes a research protocol for evaluating coconut-bunch localization and robot-specific reachability as separate tasks. Its scientific contribution remains unproven until the 3D sensor and robot models are implemented, tested, and evaluated on frozen held-out scenes. No 30 m physical reach claim is made.
+The present work provides a protocol and tested software fixtures for separating simulator-derived 3D truth, sensor-estimated target position, and robot-specific reachability. It does not yet establish a validated 3D coconut benchmark or product-robot reachability result. The decisive next evidence is a reproducible 3D scene generator, non-oracle localization, empirically declared sensor perturbations, a complete robot model, and independent held-out evaluation. No physical reach-distance claim is made.
 
 ## Declarations
 
@@ -143,3 +140,8 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 4. Han, J.-W., Cho, J.-H., & Kim, Y.-T. (2025). Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map. *AgriEngineering, 7*(12), 417. https://doi.org/10.3390/agriengineering7120417
 
 **Reference verification:** Author lists, titles, publication years, volume/article numbers, and DOI identifiers were checked against publisher/index records during this revision. Recheck the journal's citation style before submission.
+
+
+## Revision B — additional implementation and evidence boundary
+
+This revision incorporates the CPU-first tools added to the research branch: scene-family cluster bootstrap and calibration metrics (Volume 1); sampled joint-grid workspace estimation and first-order pose covariance propagation (Volume 2); time-expanded dynamic-occupancy A* and sampled joint-trajectory collision screening (Volume 3). The focused regression tests are included in the repository's three-volume suite. On commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b`, the automatically triggered Coconut Research CI passed 95/95 tests (24 existing tool tests plus 71 three-volume tests) on both push and pull-request events. A subsequent README-only correction is present at commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3`; its repository-wide workflow rerun must be checked separately. Passing software tests verifies tested code paths and invariants, not the scientific hypotheses or the validity of the simulator as a model of real orchards.

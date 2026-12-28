@@ -236,3 +236,20 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | TEST-24 | Intermediate-configuration collision and uncertainty-margin regression tests | Vol. 3 | `tests/test_swept_volume_verifier.py`; clean-checkout run pending | IMPLEMENTED_NOT_TESTED |
 
 **Evidence boundary:** Volume 1 calibration metrics apply only to supplied held-out synthetic predictions. Volume 2 covariance is a first-order approximation assuming independent input errors and does not include calibration correlations, segmentation uncertainty or non-Gaussian effects. Volume 3 checks sampled joint configurations with capsule/sphere approximations; a sampled-clear result is not a continuous collision proof and does not establish physical safety.
+
+
+## Manuscript Draft B and publication evidence audit — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status / blocker |
+|---|---|---|---|---|
+| PUB-10 | Three English full-text narratives with abstract, introduction, methods, results, discussion, limitations, conclusion, declarations and references | All | `manuscripts/VOLUME_1_MANUSCRIPT_EN.md`, `VOLUME_2_MANUSCRIPT_EN.md`, `VOLUME_3_MANUSCRIPT_EN.md` | IMPLEMENTED; still working drafts, not submission-ready |
+| PUB-11 | Thai companion texts scientifically harmonized with English Draft B | All | Three `*_MANUSCRIPT_TH.md` files | IN_PROGRESS; still Draft A |
+| PUB-12 | Results section maps every numeric statement to retained run evidence | All | CI artifact/run references and experiment records | PARTIAL; pilot/smoke evidence only, full benchmarks absent |
+| PUB-13 | Discussion states actual interpretation and does not leave editorial prompts | All | English Draft B discussions | IMPLEMENTED; requires independent scientific review |
+| PUB-14 | Volume 1 calibration metrics applied to frozen held-out predictions | Vol. 1 | Brier/ECE/reliability/risk-coverage report | BLOCKED; full prediction bundle not generated |
+| PUB-15 | Volume 2 3D orchard and robot-specific reachability benchmark | Vol. 2 | Scene graph, non-oracle localization, product robot model and held-out results | BLOCKED |
+| PUB-16 | Volume 3 integrated 3D dynamic-hazard and recovery benchmark | Vol. 3 | 3D scenarios, independent retreat verification, dynamic/compound fault logs | BLOCKED |
+| PUB-17 | Independent clean-checkout reproduction of Draft B evidence | All | Pinned commit, environment and raw logs | NOT_STARTED |
+| PUB-18 | Final references, declarations, author approvals and journal formatting | All | Journal-specific submission checklist | NOT_STARTED |
+
+**Current decision: NO-GO FOR SUBMISSION.** Draft B is a complete narrative revision, not proof that the experiments or novelty gates are complete.

@@ -1,7 +1,7 @@
 # Volume 3 — Full Manuscript Working Draft (English)
 
 **Title:** Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments  
-**Document status:** Manuscript Draft A — safety case framing and protocol drafted; preliminary 2D grid/fault smoke campaigns executed; integrated 3D orchard experiments and independent review remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft B — complete narrative working text with executed 2D fault/grid smoke campaigns and newly regression-tested time-expanded planning and sampled trajectory-screening tools. Integrated 3D orchard evaluation and independent review remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
 
@@ -90,7 +90,7 @@ Any safety input that is missing, invalid, stale, contradictory, non-finite, or 
 
 ### 2.4 Planner and safety supervisor
 
-The experiment must compare a nominal planner with a safety-supervised planner. Safety constraints must be evaluated independently of task-cost optimization. At minimum, constraints include exclusion zones, collision geometry, minimum clearance, base stability envelope, operating-zone boundaries, and sensor validity. The planner must not override a STOP state to improve task completion.
+The experiment compares a nominal planner with a safety-supervised planner. Safety constraints are evaluated independently of task-cost optimization. At minimum, constraints include exclusion zones, collision geometry, minimum clearance, base-stability envelope, operating-zone boundaries, and sensor validity. The planner must not override a STOP state to improve task completion. The current repository includes a 2D grid A* baseline and a time-expanded A* utility that plans over a supplied future dynamic-occupancy schedule, includes a wait action, and enforces a finite planning horizon. The latter assumes that the obstacle schedule is already known; it does not perceive or predict moving hazards.
 
 ### 2.5 Fault injection
 
@@ -109,9 +109,9 @@ Recovery stages are:
 
 The implementation must distinguish a successful safe stop from successful recovery. Remaining stopped is the correct outcome when retreat cannot be proven safe.
 
-### 2.7 Metrics
+### 2.7 Metrics and trajectory screening
 
-Report collision rate, exclusion-zone violation rate, minimum clearance, constraint-violation count, false-safe rate, fault-detection rate, safe-stop rate, recovery success rate, recovery time, task-completion rate, unnecessary-stop rate, path length, and computation time. False-safe outputs are critical failures and must be reported separately rather than hidden in a composite score.
+Report collision rate, exclusion-zone violation rate, minimum clearance, constraint-violation count, false-safe rate, fault-detection rate, safe-stop rate, recovery success rate, recovery time, task-completion rate, unnecessary-stop rate, path length, and computation time. False-safe outputs are critical failures and must be reported separately rather than hidden in a composite score. The new joint-trajectory checker interpolates between supplied DH joint waypoints, models links as capsules and obstacles as spheres, and inflates obstacle radii by a declared uncertainty margin. It reports the first sampled collision and checked-configuration count. A sampled-clear outcome is not a continuous swept-volume proof, dynamic-feasibility result, or physical safety validation.
 
 ### 2.8 Reproducibility and statistics
 
@@ -123,19 +123,23 @@ Retain scenario seed, hazard configuration, planner configuration, all state tra
 
 These are deterministic software/simulation smoke metrics only. They are conditional on the scenario generator and event definitions; they are not accident rates, risk-reduction estimates, physical collision tests, or safety certification. The 2D grid does not model 3D swept volumes, human/animal dynamics, real stopping distances, or orchard physics.
 
-## 4. Discussion — Required analysis after execution
+## 4. Discussion
 
-The discussion must distinguish the benefits of conservative software supervision in a simulator from evidence of machine safety. It must compare the architecture with ISO 12100 risk-reduction principles and relevant parts of ISO 18497:2024 without claiming compliance. It must analyze which fault types are detected, which remain latent, whether the recovery path is genuinely independent, and when remaining in STOP_HOLD is the only acceptable outcome.
+The smoke campaigns show that the current software can execute deterministic fault-injection and 2D grid-path checks under the supplied scenario definitions. The standalone fault campaign detected all 126 injected faults, but only seven of fourteen retreat requests had a verified retreat path. This is not necessarily a system failure: when a retreat cannot be independently verified, remaining in STOP_HOLD is the intended fail-closed outcome. However, the remaining seven cases must be analysed by fault type and scenario family before any recovery-performance claim is made. The overall STOP_HOLD count of 133/140 is a descriptive count, not a measure of safety effectiveness.
 
-A lower simulated collision count does not establish a lower field accident rate. Simulator hazards may omit human behaviour, crop dynamics, structural failure, wind loading, mechanical stopping distance, sensor degradation, and common-cause failures. These limits must be discussed explicitly.
+The separate 2D grid campaign detected 55/55 injected faults and recorded zero grid-path collisions and zero false-safe decisions in 120 scenarios. These zero counts are conditional on the grid geometry, obstacle definitions, event logic, and scenario sample. They do not imply a zero real-world risk or a statistically negligible field failure probability. The minimum clearance of 0.10355 m is tied to the declared 0.25 m cell and one-cell footprint abstraction and should not be interpreted as a mechanical clearance measurement.
+
+The time-expanded A* utility broadens the planning test space by allowing wait actions against a supplied dynamic-occupancy schedule. It does not solve the perception or prediction problem, and the schedule assumption can be optimistic if future obstacle motion is uncertain. The sampled joint-trajectory checker adds intermediate-configuration collision screening, but its capsule/sphere approximation and finite sampling leave possible collisions between samples. Neither tool turns the current 2D grid experiment into an integrated 3D orchard safety benchmark.
+
+The scientifically relevant contribution must therefore be evaluated as a reproducible benchmark for fail-closed hazard handling, independent retreat verification, dynamic occupancy, and false-safe accounting—not as a new state machine or a claim of certified safety. Comparison with nominal planners and controlled permissive-input baselines must be executed on frozen, family-separated scenario sets. ISO 12100 and ISO 18497:2024 provide engineering context, but this software study does not establish compliance with either.
 
 ## 5. Limitations
 
-The current repository contains a 2D grid A* baseline, a timestamp-aware fail-closed supervisor, a standalone seeded fault-campaign generator, and an integrated 2D grid hazard/replanning smoke campaign, but not an integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model, or validated physical recovery route. The software is not a certified safety controller. No hardware interface is in scope. The simulator cannot represent all real orchard hazards or establish functional safety.
+The experiments use deterministic software scenarios, a 2D grid, and simplified event/fault models. They do not include a 3D orchard physics engine, realistic human/animal trajectories, validated sensing latency, real braking distances, actuator dynamics, structural flexibility, wind loading, crop detachment, falling-fruit trajectories, or a physical emergency-stop chain. The time-expanded planner receives future obstacle occupancy as an input and therefore does not validate perception or prediction. The joint-trajectory verifier uses finite joint interpolation and simplified capsule/sphere geometry; it cannot prove continuous collision freedom. No independent safety assessor has reviewed the architecture, no hardware is connected, and no functional-safety certification or field trial has been performed.
 
 ## 6. Conclusion
 
-This draft defines a fail-closed simulation protocol for robotic coconut-harvest planning and recovery. The contribution remains provisional until the planner, hazard model, fault injection, quantitative evaluation, and reproduction evidence are complete. It is not a safety certification or a claim of safe physical harvesting.
+The available evidence supports a deterministic 2D software smoke study of fault detection, STOP_HOLD behaviour, and grid-path screening, together with regression-tested planning utilities. It does not establish risk reduction, physical safety, or orchard readiness. A defensible full paper requires a 3D orchard hazard model, independently verified recovery paths, robust dynamic-obstacle uncertainty, continuous or conservatively bounded collision analysis, baseline comparisons, family-held-out evaluation, and independent safety review. No certification or field-safety claim is made.
 
 ## Declarations
 
@@ -153,3 +157,8 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 8. Song, L., Bai, Z., Ma, W., Yang, S. X., Hong, S., & Su, L. (2026). Risk-aware Neural Lazy-Theta* path planning for orchard picking robots in complex terrains. *Computers and Electronics in Agriculture, 251*, 112015. https://doi.org/10.1016/j.compag.2026.112015
 
 **Reference verification note:** confirm standard editions/status and complete article metadata immediately before submission.
+
+
+## Revision B — additional implementation and evidence boundary
+
+This revision incorporates the CPU-first tools added to the research branch: scene-family cluster bootstrap and calibration metrics (Volume 1); sampled joint-grid workspace estimation and first-order pose covariance propagation (Volume 2); time-expanded dynamic-occupancy A* and sampled joint-trajectory collision screening (Volume 3). The focused regression tests are included in the repository's three-volume suite. On commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b`, the automatically triggered Coconut Research CI passed 95/95 tests (24 existing tool tests plus 71 three-volume tests) on both push and pull-request events. A subsequent README-only correction is present at commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3`; its repository-wide workflow rerun must be checked separately. Passing software tests verifies tested code paths and invariants, not the scientific hypotheses or the validity of the simulator as a model of real orchards.
