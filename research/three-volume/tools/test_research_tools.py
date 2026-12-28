@@ -7,6 +7,8 @@ from audit_dataset_splits import audit
 from evaluate_classification import evaluate
 from safety_supervisor import assess, recovery_transition, REQUIRED
 from synthetic_truth import normalize_record
+from evaluate_3d_reachability import evaluate_localization, evaluate_reachability
+from evaluate_safety_runs import evaluate as evaluate_safety
 
 class ResearchToolsTests(unittest.TestCase):
     def test_generator_is_deterministic(self):
@@ -29,6 +31,18 @@ class ResearchToolsTests(unittest.TestCase):
         self.assertEqual(result["evaluated"], 1)
         self.assertEqual(result["abstained"], 1)
         self.assertAlmostEqual(result["coverage"], 0.5)
+
+    def test_3d_localization_metrics(self):
+        result = evaluate_localization([{"truth_xyz_m":[0,0,0],"prediction_xyz_m":[3,4,0]}])
+        self.assertAlmostEqual(result["mean_euclidean_error_m"], 5.0)
+
+    def test_reachability_false_safe_is_counted(self):
+        result = evaluate_reachability([{"truth":"unknown","prediction":"reachable"}])
+        self.assertEqual(result["false_safe_count"], 1)
+
+    def test_safety_false_safe_is_counted(self):
+        result = evaluate_safety([{"hazard_present":True,"decision":"REVIEW_REQUIRED"}])
+        self.assertEqual(result["false_safe_count"], 1)
 
     def test_missing_safety_input_fails_closed(self):
         result = assess({})
