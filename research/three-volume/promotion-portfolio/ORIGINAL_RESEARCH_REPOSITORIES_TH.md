@@ -27,10 +27,10 @@
 ## หลักฐาน implementation ที่เพิ่มในงานที่ 3
 
 - โมดูลกฎสนับสนุนการตัดสินใจ: `src/decision_support.py`, Git blob SHA `249d96d55d0019a030c5e8278b69ed3f510dc946`
-- ชุดทดสอบ: `tests/test_decision_support.py`, Git blob SHA `9b926fb16102c350a4ad69547f73e5405a4b7a3c`
+- ชุดทดสอบ: `tests/test_decision_support.py`, Git blob SHA `99bea3243fa18004552d807f9d0846c25991a991`
 - Schema: `schemas/decision_observation.schema.json`, Git blob SHA `f2a743ca2715fea807de24977f13e77f0833bfa6`
-- รายงานการทดสอบ: `reports/decision_support_test_run_2026-12-28.md`, Git blob SHA `2b499771249718ae3c277e820b2fb544fe97a9f1`
-- ผลทดสอบ 17/17 ผ่าน; ยังไม่ใช่ผลประเมิน usability หรือภาคสนาม
+- รายงานการทดสอบ: `reports/decision_support_test_run_2026-12-28.md`, Git blob SHA `97c132e02d5fcccd3009f8619b98e526f660003e`
+- ผลทดสอบ 22/22 ผ่าน; ยังไม่ใช่ผลประเมิน usability หรือภาคสนาม
 
 ## สิ่งที่ยังต้องตรวจ
 
