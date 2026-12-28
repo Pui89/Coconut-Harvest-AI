@@ -1,17 +1,17 @@
-input_id,domain,required_input,unit_or_format,source_required,acceptance_or_closure_rule,status,owner,dependency,evidence_reference,notes
-COC-CAD-001,Mission,Orchard type and authorised operating scenario,approved mission brief,Field evidence and user requirements,One bounded mission and ODD approved,HOLD,Founder,Site/mission,,Ground-based only
-COC-CAD-002,Geometry,Tree height and bunch height distribution,m/range,Measured field survey,Defined percentile/coverage and uncertainty,HOLD,Agricultural engineering,001,,Visual 0–30m research strata are not mechanical reach
-COC-CAD-003,Geometry,Tree spacing and canopy clearance,m,Field measurements,Representative orchard layout model,HOLD,Agricultural engineering,001,,Multi-tree claim needs measured spacing
-COC-CAD-004,Reach,15m vs 20m mechanical reach trade study,m,Reach envelope and hazard analysis,Compare stability/deflection/wind/mass/transport/cost,HOLD,Mechanical engineering,001;002;003,,20m is an investigation target only
-COC-CAD-005,Payload,Bunch mass and centre-of-gravity envelope,kg/mm,Representative field measurements,Design percentile and safety factor approved,HOLD,Mechanical engineering,001;002,,Unknown bunch mass is a critical input
-COC-CAD-006,Boom,Boom section lengths/overlap/locking,mm/interfaces,Selected telescopic/articulated concept,Structural and kinematic review,HOLD,Mechanical engineering,004;005,,TBD
-COC-CAD-007,Boom,Deflection/buckling/fatigue load cases,N/Nm/mm,Structural calculations,Margins and test methods reviewed,HOLD,Structural engineering,005;006,,TBD
-COC-CAD-008,Stability,Chassis footprint and stabiliser/outrigger reactions,mm/N,Soil bearing and overturning analysis,Stability margins across reach/azimuth/load/wind,HOLD,Mechanical engineering,004;005;007,,Do not model base size without loads
-COC-CAD-009,Environment,Wind and operating limits,m/s/degrees,Site risk assessment,Safe operating envelope and stop threshold,HOLD,Safety engineering,001;004;008,,Wind strongly affects extended boom
-COC-CAD-010,End effector,Cutter geometry/force and guarding,N/mm,Stem/peduncle measurements and tests,Controlled cutting and no hazardous release,HOLD,Mechanical engineering,005,,TBD
-COC-CAD-011,Retention,Bunch support/lowering/transfer path,kg/mm,Handling risk analysis,No uncontrolled drop; validated retention/release,HOLD,Mechanical engineering,005;010,,Whole bunch handling objective
-COC-CAD-012,Carrier,Drive/wheel/steering/brake envelope,mm/Nm,Orchard terrain survey and datasheets,Traction, gradeability and safe stop validated,HOLD,Vehicle engineering,001;008,,No climbing
-COC-CAD-013,Power,Power source/hydraulics/electrical architecture,W/V/A/flow/pressure,Load and duty-cycle calculations,Continuous/peak and thermal budget closed,HOLD,Electrical/mechanical engineering,006;007;010,,TBD
-COC-CAD-014,Sensors,Perception/position/boom-angle sensing,mm/deg/rate,Datasheets and calibration plan,Reachability uncertainty and sensor faults tested,HOLD,Controls engineering,001;004,,Visual detection separate from reach
-COC-CAD-015,Safety,Exclusion zone/E-stop/manual recovery,requirements,Hazard analysis,Independent stop and recovery review,HOLD,Safety engineering,008;009;010;011,,No autonomous cutting release
-COC-CAD-016,Manufacturing,Materials/process/GD&T/inspection,drawings,DFMA and supplier data,Approved drawings and inspection plan,HOLD,Manufacturing engineering,006-015,,No production CAD yet
+"input_id","domain","required_input","unit_or_format","source_required","status","notes"
+"COC-CAD-001","Mission","Orchard type and authorised operating scenario","approved mission brief","Field evidence and user requirements","HOLD","Ground-based only"
+"COC-CAD-002","Geometry","Tree height and bunch height distribution","m and range","Measured field survey","HOLD","0–30 m visual strata are not mechanical reach"
+"COC-CAD-003","Geometry","Tree spacing and canopy clearance","m","Field measurements","HOLD","Multi-tree claim needs measured spacing"
+"COC-CAD-004","Reach","15 m vs 20 m mechanical reach trade study","m","Reach envelope and hazard analysis","HOLD","20 m is investigation target only"
+"COC-CAD-005","Payload","Bunch mass and centre of gravity envelope","kg and mm","Representative field measurements","HOLD","Critical design input"
+"COC-CAD-006","Boom","Boom section lengths overlap and locking","mm and interfaces","Selected telescopic/articulated concept","HOLD","TBD"
+"COC-CAD-007","Boom","Deflection buckling and fatigue load cases","N Nm mm","Structural calculations","HOLD","TBD"
+"COC-CAD-008","Stability","Chassis footprint and stabiliser reactions","mm and N","Soil bearing and overturning analysis","HOLD","No base geometry before load cases"
+"COC-CAD-009","Environment","Wind and operating limits","m/s and degrees","Site risk assessment","HOLD","Extended boom wind sensitivity"
+"COC-CAD-010","End effector","Cutter geometry force and guarding","N and mm","Stem/peduncle measurements and tests","HOLD","TBD"
+"COC-CAD-011","Retention","Bunch support lowering and transfer path","kg and mm","Handling risk analysis","HOLD","No uncontrolled drop"
+"COC-CAD-012","Carrier","Drive wheel steering and brake envelope","mm and Nm","Orchard terrain survey and datasheets","HOLD","No climbing"
+"COC-CAD-013","Power","Power source hydraulics and electrical architecture","W V A flow pressure","Load and duty-cycle calculations","HOLD","TBD"
+"COC-CAD-014","Sensors","Perception position and boom-angle sensing","mm degrees rate","Datasheets and calibration plan","HOLD","Visual detection separate from reach"
+"COC-CAD-015","Safety","Exclusion zone E-stop and manual recovery","requirements","Hazard analysis","HOLD","No autonomous cutting release"
+"COC-CAD-016","Manufacturing","Materials process GD&T and inspection","drawings","DFMA and supplier data","HOLD","No production CAD yet"
