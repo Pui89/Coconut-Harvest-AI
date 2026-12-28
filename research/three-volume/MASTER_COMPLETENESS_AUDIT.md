@@ -138,7 +138,7 @@ The active two-paper scope and cancelled real-image set are governed by `ACTIVE_
 |---|---|---|---|---|
 | SCOPE-01 | Preserve exactly two active AI Coconut Q1-target manuscript IDs: C01 and C02 | 12-topic programme | ACTIVE_12_TOPIC_COCONUT_Q1_ALIGNMENT.md; Volume 1 and Volume 2 protocols | RECORDED |
 | SCOPE-02 | C01 remains synthetic-only appearance-group classification | C01 | Simulator appearance/material code, deterministic label rule and versioned synthetic render manifest | IMPLEMENTED_PARTIAL; dataset/training/evaluation not verified |
-| SCOPE-03 | C02 remains synthetic-only occlusion-aware 3D coconut localization/geometric reconstruction | C02 | Scene-graph coordinates, virtual sensor/calibration records, robot model and held-out evaluation | PROTOCOL_DEFINED; end-to-end implementation not verified |
+| SCOPE-03 | C02 remains synthetic-only occlusion-aware 3D coconut localization/geometric reconstruction | C02 | Scene-graph coordinates, virtual sensor/calibration records, 3D reconstruction outputs and held-out evaluation | PROTOCOL_DEFINED; end-to-end implementation not verified |
 | SCOPE-04 | Exclude the cancelled real-image maturity-classification topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
 | SCOPE-05 | Exclude the cancelled real-image fruit detection/localization topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
 | SCOPE-06 | Exclude the cancelled real-image robotic harvest planning/integration topic | Cancelled set | Explicit cancellation record; no active manuscript, data pipeline or Q1 mapping | CANCELLED |
