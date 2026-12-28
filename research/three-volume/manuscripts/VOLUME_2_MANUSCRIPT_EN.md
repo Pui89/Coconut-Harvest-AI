@@ -113,16 +113,9 @@ Confidence intervals must resample at the scene-family level. Calibration pertur
 
 ## 3. Results
 
-**Pending.** The following must be implemented and retained before results can be written:
-- A true 3D scene generator and scene-graph export.
-- Calibrated virtual RGB-D camera model and depth-validity masks.
-- Point-cloud/localization implementation and known-answer tests.
-- A named, provenance-documented robot kinematic/collision model.
-- Inverse-kinematics and collision/clearance solver with test fixtures.
-- Frozen family-level splits, raw estimates, per-target logs, and clean reproduction.
-- Statistical analysis and false-safe audit.
+**Preliminary mathematical smoke evidence (CI run 52333080689; not a benchmark result).** A 9×9 pinhole depth-camera fixture produced five valid target pixels. Using simulator point-ID oracle masking and a symmetric, noise-free target fixture, the median 3D estimate was [0, 0, 2] m against the same declared truth (0.000 m fixture error; 1.0 valid-depth coverage). A generic two-link DH fixture converged to a separate [1, 1, 0] m target with 0.0000311 m position error and passed its non-interacting sphere-obstacle check.
 
-No localization error, robot reach distance, reachability accuracy, or clearance result is available to report at this stage.
+These exact-fixture results validate only code paths and known-answer geometry. They do not measure a learned or non-oracle localization system, real camera accuracy, coconut bunch geometry, product-robot reachability, swept-volume clearance, or field performance. Required research evidence remains: a 3D orchard scene graph, non-oracle target segmentation/localization, perturbed-depth and calibration experiments, a fully specified robot model, robot-specific collision/swept-volume analysis, family-held-out evaluation, and uncertainty/statistical analysis.
 
 ## 4. Discussion — Required analysis after execution
 
