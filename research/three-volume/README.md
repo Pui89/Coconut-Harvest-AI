@@ -96,3 +96,14 @@ A no-fee journal without verified Q1–Q3 status is only a fallback venue, not a
 ## Completion definition
 
 A volume is **submission-ready** only after the manuscript, novelty and citation audit, complete methods, executable code, data/provenance manifests, frozen splits, executed tests, raw run logs, independent rerun, limitations, figures/tables, journal formatting and final checklist are all present and reviewed. It is **submitted** only with a submission receipt; **accepted** only with the editor's decision; **published** only with the final article/DOI evidence.
+
+
+## Bilingual academic book and promotion portfolio
+
+- [Integrated Thai-English three-study book draft](promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md)
+- [Journal manuscript 1 — appearance classification](promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md)
+- [Journal manuscript 2 — 3D localization and reachability](promotion-portfolio/MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md)
+- [Journal manuscript 3 — safety-aware planning and recovery](promotion-portfolio/MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md)
+- [Special-professional promotion evidence register](promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
+
+These are structured bilingual drafts, not completed experimental papers or proof of promotion eligibility. See the promotion register for official-evidence requirements and separation of Department duties from independent PUI89 work.
