@@ -15,7 +15,7 @@ This study is designed to evaluate a fail-closed planning and recovery superviso
 A simulator-only architecture separates task objectives from safety constraints. The proposed state machine validates safety inputs before planning, rejects invalid or stale states, checks exclusion zones and obstacle clearance, and permits retreat only when the retreat path is independently verified. Fault injection covers sensor dropout, stale timestamps, localization jumps, blocked paths, communication loss, and modelled actuator faults. The planner and supervisor are evaluated using raw transition logs and predeclared safety metrics.
 
 ### Results
-**Pending implementation and execution.** The current repository contains an initial fail-closed supervisor utility, but no verified orchard path planner, dynamic hazard simulator, collision-checked swept-volume model, or executed fault-injection campaign. No safety improvement or real-world risk reduction is claimed.
+**Partial software implementation; integrated safety experiment pending.** The repository now contains a deterministic 2D A* grid planner with footprint inflation, timestamp-aware fail-closed supervision, a seeded simulation fault/retreat campaign generator, and safety/recovery log metrics. These components are not yet integrated into a dynamic 3D orchard simulator, do not implement swept-volume collision checking or human/animal dynamics, and are not a safety controller. No safety improvement or real-world risk reduction is claimed.
 
 ### Conclusions
 The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
@@ -138,7 +138,7 @@ A lower simulated collision count does not establish a lower field accident rate
 
 ## 5. Limitations
 
-The current repository does not yet contain an integrated path planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model, or executed fault-injection campaign. The initial safety supervisor utility is not a certified safety controller. No hardware interface is in scope. The simulator cannot represent all real orchard hazards or establish functional safety.
+The current repository contains a 2D grid A* baseline, a timestamp-aware fail-closed supervisor, and a standalone seeded fault-campaign generator, but not an integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model, or validated recovery route. The software is not a certified safety controller. No hardware interface is in scope. The simulator cannot represent all real orchard hazards or establish functional safety.
 
 ## 6. Conclusion
 
