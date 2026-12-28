@@ -15,7 +15,7 @@
 กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และประเมินหุ่นยนต์รุ่นที่ระบุชัดด้วย joint limits, inverse kinematics, collision geometry, workspace constraints และ clearance margins ป้ายกำกับ reachability จำกัดเป็น reachable, unreachable หรือ unknown
 
 ### ผลการศึกษา
-**รอการพัฒนาและการทดลอง** ปัจจุบัน repository ยังไม่มีแบบจำลองกล้องสามมิติและ point-cloud localization ที่ผ่านการตรวจสอบ ไม่มี robot kinematics solver และไม่มีการทดลอง reachability ที่ตรวจ collision แล้ว จึงยังไม่กล่าวอ้างค่าความคลาดเคลื่อนสามมิติหรือสมรรถนะ reachability
+**พัฒนา software บางส่วนแล้ว แต่การทดลองทางวิทยาศาสตร์ยังรออยู่** repository มีแบบจำลองกล้อง depth แบบ pinhole ที่กำหนดแน่นอน, oracle-mask depth localization จาก simulator point IDs, DH forward kinematics/position-only inverse kinematics แบบกำหนดพารามิเตอร์ และ sphere-link collision utilities พร้อม smoke fixture เชิงคณิตศาสตร์ขนาดเล็ก เครื่องมือเหล่านี้ยังไม่ใช่เซนเซอร์จริงที่สอบเทียบแล้ว, RGB point-cloud estimator ที่สมบูรณ์, แบบจำลองหุ่นยนต์ผลิตภัณฑ์ที่เลือกแล้ว หรือการทดลองในสวนที่ตรวจ collision ครบถ้วน จึงยังไม่กล่าวอ้างความแม่นยำ localization หรือสมรรถนะ reachability ของหุ่นยนต์ผลิตภัณฑ์
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -97,7 +97,7 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 3. ผลการศึกษา
 
-**รอการทดลอง** ก่อนรายงานผลต้องพัฒนา 3D scene generator และ scene-graph export, calibrated virtual RGB-D camera และ depth-validity masks, point-cloud/localization implementation พร้อม known-answer tests, robot kinematic/collision model ที่มี provenance, inverse-kinematics และ collision/clearance solver พร้อม fixtures, frozen family-level splits, raw estimates/logs, statistical analysis และ clean reproduction
+**รอการทดลอง** ก่อนรายงานผลต้องพัฒนา full 3D orchard scene generator และ scene-graph export พร้อม target/obstacle geometry ที่กำหนดแน่นอน, virtual RGB-D camera ที่ตรวจสอบ calibration และ depth validity ในหลายเงื่อนไข, target segmentation/localization estimator ที่ไม่ใช้ oracle mask พร้อม held-out tests, แบบจำลองหุ่นยนต์ผลิตภัณฑ์ที่มี provenance และ geometry ครบ, robot-specific IK และ swept-volume collision/clearance solver พร้อม adversarial fixtures, frozen family-level splits, raw estimates/logs, statistical analysis และ clean reproduction
 
 ขณะนี้ยังไม่มี localization error, ระยะเอื้อมหุ่นยนต์, reachability accuracy หรือ clearance result ที่นำมารายงานได้
 
@@ -109,7 +109,7 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 5. ข้อจำกัด
 
-repository ปัจจุบันยังไม่มี 3D renderer/sensor model, point-cloud estimator, robot kinematic model, collision solver และ benchmark ที่รันจริง renderer 2 มิติไม่สามารถรองรับการกล่าวอ้าง 3D localization หรือ physical reachability ได้ เรขาคณิตจำลองยังอาจไม่ครอบคลุมความยืดหยุ่นของใบไม้ การเคลื่อนที่ของผล ลม calibration drift และ mechanical compliance
+repository มี pinhole depth model, oracle-mask depth localization utility และ generic DH kinematics/collision fixtures แล้ว แต่ยังไม่มี full 3D orchard renderer/scene graph, non-oracle point-cloud estimator, calibrated sensor validation, product-specific robot geometry, swept-volume collision solver และ scientific benchmark ที่รันจริง renderer 2 มิติไม่สามารถรองรับการกล่าวอ้าง 3D localization หรือ physical reachability ได้ เรขาคณิตจำลองยังอาจไม่ครอบคลุมความยืดหยุ่นของใบไม้ การเคลื่อนที่ของผล ลม calibration drift และ mechanical compliance
 
 ## 6. สรุป
 
