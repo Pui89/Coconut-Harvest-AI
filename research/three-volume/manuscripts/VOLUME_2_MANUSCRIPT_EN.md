@@ -15,7 +15,7 @@ This study proposes a reproducible synthetic benchmark that derives exact target
 The planned pipeline defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. A named robot model is then evaluated using joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
 
 ### Results
-**Pending implementation and execution.** The current repository does not yet contain a verified 3D camera model, point-cloud localization pipeline, robot kinematics solver, or collision-checked reachability experiment. No 3D error or reachability performance is claimed.
+**Partial software implementation; scientific experiment pending.** The repository now contains a deterministic pinhole depth-camera model, oracle-mask depth localization from simulator point IDs, parameterized DH forward kinematics/position-only inverse kinematics, and sphere-link collision utilities, with a small mathematical smoke fixture. These utilities are not a calibrated physical sensor, complete RGB point-cloud estimator, selected product-robot model, or full collision-checked orchard experiment. No localization accuracy or product-specific reachability performance is claimed.
 
 ### Conclusions
 The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
@@ -132,7 +132,7 @@ The discussion must also separate exact simulator coordinates from sensor-estima
 
 ## 5. Limitations
 
-The repository currently lacks a verified 3D renderer/sensor model, point-cloud estimator, robot kinematic model, collision solver, and executed benchmark. The existing 2D renderer cannot support 3D localization or physical reachability claims. Simulation geometry may also omit real foliage flexibility, fruit motion, wind, calibration drift, and mechanical compliance.
+The repository now has a simple pinhole depth model, oracle-mask depth localization utility and generic DH kinematics/collision fixtures, but still lacks a full 3D orchard renderer/scene graph, non-oracle point-cloud estimator, calibrated sensor validation, product-specific robot geometry, swept-volume collision solver and executed scientific benchmark. The existing 2D renderer cannot support 3D localization or physical reachability claims. Simulation geometry may also omit real foliage flexibility, fruit motion, wind, calibration drift, and mechanical compliance.
 
 ## 6. Conclusion
 
