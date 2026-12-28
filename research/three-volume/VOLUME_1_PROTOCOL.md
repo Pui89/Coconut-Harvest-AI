@@ -1,6 +1,10 @@
 # Volume 1 Protocol
 
-## Proposed title
+## Proposed title (English)
+****Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation****
+
+## ชื่อเรื่องภาษาไทย
+**การจำแนกระยะลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ**
 **Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation**
 
 ## Research question and bounded contribution
