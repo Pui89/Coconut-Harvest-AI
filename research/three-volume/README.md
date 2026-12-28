@@ -46,3 +46,11 @@
 ## สถานะการตีพิมพ์
 
 บทความทั้งสามเรื่องเป็นเป้าหมายการพัฒนา ไม่ใช่สถานะตีพิมพ์ ต้องตรวจ Q1/Q2/Q3 ตามฐานข้อมูล สาขาวิชา และปีที่จัดอันดับ รวมทั้งค่าใช้จ่ายทุกประเภทก่อนส่ง ไม่มีการรับประกันการตอบรับหรือการตีพิมพ์ฟรี
+
+## CPU-only implementation modules / โมดูลทดลอง
+
+- Volume 1: [2D procedural renderer](tools/render_procedural_scenes.py), [synthetic appearance training/evaluation](tools/train_synthetic_appearance.py), [classification metrics](tools/evaluate_classification.py).
+- Volume 2: [pinhole RGB-D camera model](tools/rgbd_camera_model.py), [DH kinematics/IK/collision fixture](tools/robot_kinematics.py), [localization/reachability metrics](tools/evaluate_localization_reachability.py).
+- Volume 3: [A* grid hazard planner](tools/grid_hazard_planner.py), [fault campaign](tools/fault_campaign.py), [safety/recovery metrics](tools/evaluate_safety_recovery.py).
+
+All tools are CPU-first and simulation-only. The 2D renderer is not calibrated RGB-D; the DH arm is a generic fixture, not a selected product robot; the A* planner is a 2D grid prototype, not an orchard physics or certified safety system.
