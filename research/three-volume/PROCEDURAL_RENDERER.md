@@ -32,3 +32,13 @@ The renderer is useful for testing deterministic file generation, manifests, ima
 - No cultivar-grounded visual variability or real-world validation.
 - Before upgrading to Blender/FreeCAD-based rendering, audit exact software version, licence, asset provenance, dependency origin/control (ZCOR-6), and CPU/RAM runtime.
 - Keep train/validation/test family splits frozen and render each split without moving scene families.
+
+## Render-output audit
+
+After rendering, validate the complete bundle and retain the JSON report:
+
+```bash
+python audit_render_manifest.py ../data/rendered/render_manifest.json --report ../data/rendered/render_audit.json
+```
+
+The auditor checks local-only paths, unique scene IDs, required RGB/depth/mask triplets, SHA-256 integrity, PPM/PGM headers and pixel counts, 64×64 dimensions, legal value ranges, non-empty target masks, and depth/mask foreground agreement. Passing this audit verifies file integrity and internal consistency only; it does not validate physical sensor accuracy or realism.
