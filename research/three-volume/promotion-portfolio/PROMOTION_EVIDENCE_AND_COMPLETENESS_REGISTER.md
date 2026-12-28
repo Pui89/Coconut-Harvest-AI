@@ -28,7 +28,7 @@ The DOA position standard describes the special-professional knowledge level as 
 | PR-01 | Confirm current DOA promotion form and criteria for นักวิชาการเกษตรชำนาญการพิเศษ | HR confirmation / current official PDF | OPEN |
 | PR-02 | Confirm number and type of works, time window and publication rules | HR written guidance | OPEN |
 | PR-03 | Confirm work group/category (วิจัย/บริการวิชาการ/พัฒนา/อื่น) | Official role/assignment mapping | OPEN |
-| PR-04 | Retrieve the user's three previously created works and original repository paths | Verified source files and commit history | PARTIAL: only coconut research workstream is visible in this repository; two earlier private works not identified here |
+| PR-04 | Retrieve the user's three previously created works and original repository paths | Verified source files and commit history | PARTIAL: all three private repository names and README titles identified; full source-history and authorship review pending |
 | PR-05 | Separate official-duty work from independent PUI89 work | Authorization, project records, funding/resource declarations | OPEN |
 | PR-06 | Author contribution statement and percentage | Signed co-author contribution statement | OPEN |
 | PR-07 | Complete three-study bilingual book | Full methods, actual results, figures, references, appendices and editorial review | IN PROGRESS |
@@ -48,7 +48,7 @@ The DOA position standard describes the special-professional knowledge level as 
 7. Three manuscripts must have distinct research questions and independent evidence; do not salami-slice one experiment.
 
 ## Three previously created works — retrieval warning
-Earlier conversation context records that the user asked to retrieve three existing works from private GitHub repositories, not invent replacements. Prior retrieval only established details of the Coconut Harvest AI workstream; it did not identify the other two repositories or exact work titles. This branch contains three current Coconut Harvest AI research volumes, but they must not be represented as the same three earlier private works unless repository history confirms that identity. Retrieval remains open.
+The three original private repositories and their README research titles have now been identified and their README files translated into Thai: (1) Pui89/coconut-maturity-classification-research — Development of an Artificial Intelligence Model for Coconut Fruit Maturity Classification Using Image Analysis; (2) Pui89/coconut-fruit-detection-counting-research — Development of an Artificial Intelligence Model for Coconut Fruit Detection and Counting Using Image Analysis; and (3) Pui89/coconut-harvest-decision-support-research — Development of an AI-Based Decision Support System for Coconut Harvesting Using Fruit Maturity Information. This portfolio branch now follows these three original scopes. Full source-file/commit-history review and authorship evidence remain to be completed.
 
 ## Final submission checklist
 - [ ] Current official criteria and forms obtained
