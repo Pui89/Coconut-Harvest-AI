@@ -48,3 +48,14 @@ A target journal must satisfy all of the following:
 ## Priority
 
 Rank fit and scientific quality first; zero cost is a hard constraint; speed is an optimization only after both are satisfied. Prefer a suitable Q1 no-fee route, then Q2, then Q3. If no qualifying venue is verified, hold submission rather than misrepresenting ranking or fees.
+
+
+## Preliminary journal screen — 2026-12-28 (not an approval)
+
+| Journal | Current evidence | Portfolio fit | Decision |
+|---|---|---|---|
+| Computers and Electronics in Agriculture | SCImago reports SJR 2025 Q1 in Animal Science and Zoology; Elsevier describes scope covering agricultural AI, machine vision and software. Publisher's journal page emphasizes investigator-developed novelty and says applying existing technology to a crop for the first time is insufficient; previously published datasets are preliminary and rigorous author-collected datasets are expected. https://www.scimagojr.com/journalsearch.php?q=30441&tip=sid ; https://shop.elsevier.com/journals/computers-and-electronics-in-agriculture/0168-1699 | Possible lead for Study 1 or 2 only if substantial new method, controlled/authorized data and rigorous validation are produced. | Q1 lead only; zero-fee subscription route and all mandatory charges still require official confirmation. Novelty/data gate currently BLOCKED. |
+| Biosystems Engineering | SCImago reports SJR 2025 Q1 in several relevant categories including Agronomy and Crop Science and Control and Systems Engineering; scope covers engineering advances for agricultural biological systems. https://www.scimagojr.com/journalsearch.php?q=61490&tip=sid | Possible lead for a genuinely novel agricultural decision-support engineering contribution, not a routine software workflow. | Q1 lead only; scope and zero-fee route need paper-specific and publisher-policy verification. |
+| Information Processing in Agriculture | SCImago reports SJR 2025 Q1; ScienceDirect currently lists an APC of USD 2,000 while SCImago labels it diamond OA/no APC; publisher is China Agricultural University. https://www.scimagojr.com/journalsearch.php?q=21100804573&tip=sid ; https://www.sciencedirect.com/journal/information-processing-in-agriculture | Scope fits agricultural AI and decision support. | HOLD/EXCLUDE under current zero-cost and strict origin-policy screen until the conflicting fee information is resolved; do not select now. |
+
+**Important:** SJR 2025 Q1 is a dated lead, not a 2026/2027 ranking guarantee. Confirm Scopus Sources/JCR status, exact category/year, coverage, publisher fee policy and subscription route immediately before submission. The current research repositories remain planning-stage for real data/model results; no journal is submission-ready on this evidence alone.
