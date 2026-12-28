@@ -60,3 +60,9 @@ All tools are CPU-first and simulation-only. The 2D renderer is not calibrated R
 - [Full CPU-only three-volume CI run — 59 tests passed](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010)
 - [Machine-readable experiment artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592)
 - Artifact ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`
+
+## Dependency security
+
+- Core `requirements.txt` raises Transformers to `>=5.25.0` and excludes Pillow pending an upstream fix for CVE-2026-137940.
+- Legacy image utilities that import PIL are blocked from the core install until a patched Pillow release passes the security audit.
+- See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md).
