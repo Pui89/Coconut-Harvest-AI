@@ -97,9 +97,9 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 3. ผลการศึกษา
 
-**รอการทดลอง** ก่อนรายงานผลต้องพัฒนา full 3D orchard scene generator และ scene-graph export พร้อม target/obstacle geometry ที่กำหนดแน่นอน, virtual RGB-D camera ที่ตรวจสอบ calibration และ depth validity ในหลายเงื่อนไข, target segmentation/localization estimator ที่ไม่ใช้ oracle mask พร้อม held-out tests, แบบจำลองหุ่นยนต์ผลิตภัณฑ์ที่มี provenance และ geometry ครบ, robot-specific IK และ swept-volume collision/clearance solver พร้อม adversarial fixtures, frozen family-level splits, raw estimates/logs, statistical analysis และ clean reproduction
+**หลักฐาน smoke test เชิงคณิตศาสตร์เบื้องต้น (CI run 52333080689; ไม่ใช่ benchmark result)** fixture กล้อง depth แบบ pinhole ขนาด 9×9 ให้ target pixels ที่มี depth ใช้ได้ 5 pixels เมื่อใช้ simulator point-ID oracle mask กับ target fixture แบบสมมาตรและไม่มี noise ค่า median 3D estimate ได้ [0, 0, 2] เมตร ตรงกับ ground truth ที่กำหนดไว้ (fixture error 0.000 เมตร; valid-depth coverage 1.0) DH fixture แขนกลสองข้อแบบ generic อีกชุดหนึ่งลู่เข้าเป้าหมาย [1, 1, 0] เมตร โดยมี position error 0.0000311 เมตร และผ่านการตรวจ sphere obstacle ที่ไม่ตัดกับแขน
 
-ขณะนี้ยังไม่มี localization error, ระยะเอื้อมหุ่นยนต์, reachability accuracy หรือ clearance result ที่นำมารายงานได้
+ผลจาก fixture ที่กำหนดแน่นอนนี้ยืนยันเฉพาะ code paths และ known-answer geometry ไม่ได้วัดระบบ localization ที่เรียนรู้หรือไม่ใช้ oracle, ความแม่นยำกล้องจริง, เรขาคณิตทะลายมะพร้าว, reachability ของหุ่นยนต์ผลิตภัณฑ์, swept-volume clearance หรือสมรรถนะภาคสนาม หลักฐานวิจัยที่ยังต้องทำ ได้แก่ 3D orchard scene graph, target segmentation/localization ที่ไม่ใช้ oracle, การทดลอง perturbed-depth และ calibration, แบบจำลองหุ่นยนต์ที่ระบุครบ, robot-specific collision/swept-volume analysis, family-held-out evaluation และ uncertainty/statistical analysis
 
 ## 4. อภิปรายผล — ประเด็นที่ต้องวิเคราะห์หลังทดลอง
 
