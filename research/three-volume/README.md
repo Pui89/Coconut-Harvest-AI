@@ -50,7 +50,7 @@
 ## CPU-only implementation modules / โมดูลทดลอง
 
 - Volume 1: [2D procedural renderer](tools/render_procedural_scenes.py), [synthetic appearance training/evaluation](tools/train_synthetic_appearance.py), [classification metrics](tools/evaluate_classification.py).
-- Volume 2: [pinhole RGB-D camera model](tools/rgbd_camera_model.py), [DH kinematics/IK/collision fixture](tools/robot_kinematics.py), [localization/reachability metrics](tools/evaluate_localization_reachability.py).
-- Volume 3: [A* grid hazard planner](tools/grid_hazard_planner.py), [fault campaign](tools/fault_campaign.py), [safety/recovery metrics](tools/evaluate_safety_recovery.py).
+- Volume 2: [pinhole RGB-D camera model](tools/rgbd_camera_model.py), [oracle-mask depth localization](tools/depth_mask_localization.py), [DH kinematics/IK/collision fixture](tools/robot_kinematics.py), [localization/reachability metrics](tools/evaluate_localization_reachability.py).
+- Volume 3: [A* grid hazard planner](tools/grid_hazard_planner.py), [integrated grid hazard/fault campaign](tools/run_grid_safety_campaign.py), [fault campaign](tools/fault_campaign.py), [safety/recovery metrics](tools/evaluate_safety_recovery.py).
 
 All tools are CPU-first and simulation-only. The 2D renderer is not calibrated RGB-D; the DH arm is a generic fixture, not a selected product robot; the A* planner is a 2D grid prototype, not an orchard physics or certified safety system.
