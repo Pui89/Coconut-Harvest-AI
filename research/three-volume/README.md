@@ -51,7 +51,7 @@ These are not proof that all experiments have run. The C01 model document explic
 - [Implementation status and blockers](IMPLEMENTATION_STATUS_2026-12-28.md)
 - [Shared synthetic-data contract](common/SYNTHETIC_DATA_CONTRACT.md)
 - [Dataset manifest JSON Schema](common/dataset_manifest.schema.json)
-- [Deterministic scene metadata generator](tools/generate_scene_records.py)
+- [Deterministic scene metadata generator](tools/generate_scene_records.py)\n- [Procedural RGB/depth/instance-mask toy renderer](tools/render_procedural_scenes.py)\n- [Renderer scope and limitations](PROCEDURAL_RENDERER.md)
 - [Dataset split / integrity auditor](tools/audit_dataset_splits.py)
 - [Classification metrics evaluator](tools/evaluate_classification.py)
 - [3D localization and reachability evaluator](tools/evaluate_3d_reachability.py)
@@ -63,12 +63,12 @@ These are not proof that all experiments have run. The C01 model document explic
 Run from `research/three-volume/tools` with local Python (standard library only):
 
 ```bash
-python -m unittest -v test_research_tools.py
+python -m unittest -v test_research_tools.py test_synthetic_truth.py test_procedural_renderer.py
 python generate_scene_records.py --count 1000 --seed 20261228 --output ../data/scene_records.jsonl
 python audit_dataset_splits.py ../data/scene_records.jsonl --report ../data/split_audit.json
 ```
 
-The generator creates metadata records only, not rendered images or model training data. The tests are authored but have not yet been run in a clean checkout.
+The metadata generator creates scene records; the separate toy renderer creates low-resolution 2D proxy RGB, depth and fruit masks. These are not calibrated RGB-D data, physically based scenes, or evidence of model performance. The 22 tests are authored but have not yet been run in a clean checkout.
 
 ## Workstreams (parallel)
 
