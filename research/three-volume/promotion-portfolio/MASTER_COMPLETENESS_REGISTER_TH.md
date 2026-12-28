@@ -131,6 +131,8 @@
 
 ## E. วารสารนานาชาติ Q1–Q3 และค่าใช้จ่าย
 
+**ผลคัดกรองเบื้องต้น 28 ธ.ค. 2026:** พบ Computers and Electronics in Agriculture และ Biosystems Engineering เป็น lead ที่ SJR 2025 แสดง Q1 ในหมวดที่เกี่ยวข้อง แต่ยังไม่ผ่านการยืนยันเส้นทางตีพิมพ์ฟรี/ค่าธรรมเนียมทั้งหมดและความเหมาะสมกับ novelty ของแต่ละบทความ; Computers and Electronics in Agriculture ระบุข้อกำหนด novelty และข้อมูลทดลองที่เข้มงวด จึงยังไม่พร้อมส่ง ส่วน Information Processing in Agriculture มีข้อมูล APC ขัดแย้งกันระหว่างผู้จัดพิมพ์กับ SCImago และผู้จัดพิมพ์เป็น China Agricultural University จึงพัก/ไม่เลือกในตอนนี้ รายละเอียดและลิงก์อยู่ใน `../JOURNAL_SCREENING_ZERO_COST_POLICY.md`
+
 ทำซ้ำรายการนี้แยกสำหรับวารสารที่เลือกแต่ละบทความ
 
 | ID | รายการ | เกณฑ์ผ่าน/หลักฐาน | สถานะ |
