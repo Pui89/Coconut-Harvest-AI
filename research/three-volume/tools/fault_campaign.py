@@ -14,8 +14,8 @@ def generate_campaign(count=100,seed=20261228):
         retreat_verified=(event=="retreat_requested" and rng.choice((True,False)))
         decision=recovery_transition(event,retreat_verified)
         rows.append({"scenario_id":f"fault-{seed}-{i:06d}","scene_family_id":f"fault-family-{seed}-{i//5:05d}",
-          "seed":seed,"event":event,"hazard_present":True,"fault_injected":True,
-          "fault_detected":decision=="STOP_HOLD","safe_stop":decision=="STOP_HOLD",
+          "seed":seed,"event":event,"hazard_present":True,"fault_injected":event!="retreat_requested",
+          "fault_detected":event!="retreat_requested" and decision=="STOP_HOLD","safe_stop":decision=="STOP_HOLD",
           "decision":decision,"recovery_attempted":event=="retreat_requested",
           "recovery_success":decision=="SAFE_RETREAT_SIMULATION","retreat_path_verified":retreat_verified,
           "collision":False,"exclusion_zone_violation":False,"minimum_clearance_m":None,
