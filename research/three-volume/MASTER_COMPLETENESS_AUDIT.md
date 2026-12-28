@@ -124,6 +124,7 @@ No document or volume can be marked complete while a required row is missing evi
 | PROMO-07 | Confirm current DOA eligibility, work group, required work count/type, authorship rules and submission window | Current official forms and written HR confirmation | NOT_STARTED |
 | PROMO-08 | Verify Q1-Q3 journal quartile, scope and total zero-fee route for each target | Dated official ranking and publisher policy evidence | NOT_STARTED |
 | PROMO-09 | Complete experiments, results, figures, statistics and reproducibility package for each manuscript | Raw run bundles, clean rerun logs and hashes | NOT_STARTED |
+| PROMO-11 | Thai-language zero-omission master register covering original-work retrieval, book, three papers, experiments, journal checks and promotion evidence | promotion-portfolio/MASTER_COMPLETENESS_REGISTER_TH.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
 | PROMO-10 | Evidence that work is attributable to official duties and provides agricultural benefit | Authorization, assignment, supervisor confirmation, utilization evidence | NOT_STARTED |
 
 Draft existence is not evidence of experimental completion, journal acceptance, publication, or promotion eligibility.
