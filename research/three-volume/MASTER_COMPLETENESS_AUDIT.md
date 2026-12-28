@@ -253,3 +253,18 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | PUB-18 | Final references, declarations, author approvals and journal formatting | All | Journal-specific submission checklist | NOT_STARTED |
 
 **Current decision: NO-GO FOR SUBMISSION.** Draft B is a complete narrative revision, not proof that the experiments or novelty gates are complete.
+
+
+## Manuscript and protocol harmonization — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status / blocker |
+|---|---|---|---|---|
+| PUB-19 | Three Thai full-text manuscripts harmonized to English Draft B | All | Three `manuscripts/VOLUME_*_MANUSCRIPT_TH.md` files; commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2` | IMPLEMENTED; editorial terminology/reference check remains |
+| PUB-20 | Prospective experiment preregistration and per-volume evaluation matrix | All | `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md`; commit `1d1c70bd97058bf7033fa84fa103e37227663850` | IMPLEMENTED; protocol is prospective, confirmatory runs not executed |
+| PUB-21 | Bilingual manuscript claim-to-evidence consistency audit | All | English/Thai paired review against retained smoke artifacts and protocol | IN_PROGRESS; independent reviewer required |
+| PUB-22 | Novelty and reference verification against current peer-reviewed work | All | Dated search log, DOI/publisher verification, inclusion/exclusion and comparison matrix | NOT_STARTED / BLOCKING |
+| PUB-23 | Complete figures/tables generated from raw confirmatory outputs | All | Machine-generated source data and figure scripts | BLOCKED; full confirmatory outputs absent |
+
+The Thai manuscripts were revised to replace future-tense editorial prompts with evidence-bounded discussion, incorporate the relevant calibration/uncertainty/planning tools, and explicitly state their limitations. This is harmonization, not certified translation or new experimental evidence.
+
+The new experiment preregistration defines shared run identity, family-level splits, statistical handling, raw artifact retention, per-volume factors/baselines/metrics/negative controls and stop/go gates. It is prospective and must not be described as an executed experiment.

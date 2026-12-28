@@ -1,17 +1,17 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
 **Review date:** 2026-12-29  
-**Status:** Three English full-text manuscripts revised to Draft B; three Thai companion manuscripts remain Draft A pending terminology and evidence harmonization. This is not a submission approval. The available results are pilot/smoke evidence only.
+**Status:** All six English/Thai full-text working manuscripts are Draft B and have been harmonized for methods, discussion and evidence boundaries. This is not a submission approval. Available numeric findings remain pilot/smoke evidence only.
 
 ## 1. Manuscript inventory
 
 | Volume | English manuscript | Thai manuscript | Current manuscript status |
 |---|---|---|---|
-| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; pilot only; submission NO-GO |
-| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; fixture evidence only; submission NO-GO |
-| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English Draft B full text; Thai Draft A companion; 2D smoke evidence only; submission NO-GO |
+| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft B full text; pilot only; submission NO-GO |
+| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft B full text; fixture evidence only; submission NO-GO |
+| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft B full text; 2D smoke evidence only; submission NO-GO |
 
-The Thai and English drafts are parallel working texts, not certified translations. Scientific terms and final journal style must be harmonized during the next revision.
+The Thai and English drafts are parallel working texts, not certified translations. Their methods, discussion and evidence boundaries have been harmonized; terminology, references and journal style still require final editorial review.
 
 ## 2. Publication-readiness decision
 
@@ -144,7 +144,7 @@ The English manuscripts are located at:
 - [Volume 2 full text](manuscripts/VOLUME_2_MANUSCRIPT_EN.md)
 - [Volume 3 full text](manuscripts/VOLUME_3_MANUSCRIPT_EN.md)
 
-The Thai companions remain Draft A and must be harmonized after the English scientific content is frozen. These manuscripts are complete working narratives, not submission-ready papers. Author declarations, journal-specific formatting, final citation verification, complete figures/tables, raw experiment bundles, novelty review and independent reproduction remain open.
+The Thai companions were harmonized to Draft B in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. These manuscripts are complete working narratives, not submission-ready papers. Author declarations, journal-specific formatting, final citation verification, complete figures/tables, raw experiment bundles, novelty review and independent reproduction remain open.
 
 ## 11. Updated software-test evidence and boundary
 

@@ -36,7 +36,7 @@
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
 
-ต้นฉบับภาษาอังกฤษทั้งสามเล่มปรับเป็น Full-text Working Draft B แล้ว ส่วนต้นฉบับภาษาไทยเป็น Draft A ที่รอปรับให้สอดคล้องกัน ทั้งหมดยังไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองเต็มรูปแบบ หลักฐานความใหม่ และการทำซ้ำโดยอิสระยังไม่ครบ
+ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft B และ harmonize วิธีวิจัย/อภิปรายผล/ข้อจำกัดแล้ว ทั้งหมดยังไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองเต็มรูปแบบ หลักฐานความใหม่ และการทำซ้ำโดยอิสระยังไม่ครบ
 
 ## เอกสารควบคุม
 
@@ -71,6 +71,9 @@ Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tool
 
 ## Manuscript revision status — 2026-12-29
 
-The three English full-text manuscripts now contain expanded methods and evidence-bounded discussions covering the newly implemented calibration, pose-uncertainty, dynamic-planning and sampled-trajectory tools. Their quantitative results remain limited to the explicitly identified pilot/smoke campaigns. The three Thai companion manuscripts require terminology and evidence harmonization against English Draft B before they can be treated as parallel final texts.
+- [Experiment preregistration and evaluation matrix](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
+- Thai Draft B harmonization commit: `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`
+
+The three English and three Thai full-text working manuscripts are Draft B. Thai manuscripts were harmonized in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`; methods and discussions now reflect the calibration, pose-uncertainty, dynamic-planning and sampled-trajectory tools and their limitations. Quantitative results remain limited to explicitly identified pilot/smoke campaigns. Final terminology, reference verification and journal styling remain open.
 
 **Submission status: NO-GO.** The repository test suite is not a substitute for scientific benchmark results, novelty validation, complete figures/tables, independent reproduction or author approval.
