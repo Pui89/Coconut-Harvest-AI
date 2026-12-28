@@ -22,7 +22,7 @@ The generator produces **procedural scene metadata records only**. It does not r
 
 ## Verification status
 - The schema, auditor and regression-test updates were committed to this branch and their GitHub file contents were fetched back for inspection.
-- **14 unit tests are authored but have not been executed.** No passing test suite, clean-checkout run or CI result is claimed.
+- **20 unit tests across two suites are authored (14 research-tool tests + 6 simulator-truth tests) but have not been executed.** No passing test suite, clean-checkout run or CI result is claimed.
 - The schema contract test checks that every generated record key is declared and every required schema key is generated; full JSON Schema Draft 2020-12 validation still requires an available validator or a dedicated dependency-free validator.
 - No rendered dataset, trained model, benchmark result, manuscript result, journal submission, acceptance or publication is claimed.
 - GitHub Actions execution is not assumed available; use local CPU execution and preserve logs. Do not spend unavailable Actions minutes.
