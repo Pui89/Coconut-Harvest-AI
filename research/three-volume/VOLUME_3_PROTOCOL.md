@@ -1,11 +1,8 @@
 # Volume 3 Protocol
 
-## Proposed title (English)
-****Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments****
+## Proposed title
 
-## ชื่อเรื่องภาษาไทย
-**การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง**
-**Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments**
+*Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments*
 
 ## Research question and bounded contribution
 Can a fail-closed planning and recovery architecture reject unsafe or infeasible harvest proposals and recover to a verified safe state across a reproducible set of synthetic orchard hazards and injected faults?
