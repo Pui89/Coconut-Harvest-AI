@@ -109,3 +109,21 @@ Statuses above distinguish implementation from test verification. `IMPLEMENTED_N
 ## Final release gate
 
 No document or volume can be marked complete while a required row is missing evidence. Any unresolved rights, origin, dependency, leakage, safety, novelty, journal fee or indexing issue blocks the affected item. If evidence cannot be generated within free/local constraints, document the limitation rather than inventing it.
+
+
+## Manuscript and publication additions — 2026-12-28
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| MS-01 | English full-manuscript working draft | Vol. 1 | `manuscripts/VOLUME_1_MANUSCRIPT_EN.md` | IN_PROGRESS — results pending |
+| MS-02 | Thai full-manuscript working draft | Vol. 1 | `manuscripts/VOLUME_1_MANUSCRIPT_TH.md` | IN_PROGRESS — results pending |
+| MS-03 | English full-manuscript working draft | Vol. 2 | `manuscripts/VOLUME_2_MANUSCRIPT_EN.md` | IN_PROGRESS — 3D implementation/results pending |
+| MS-04 | Thai full-manuscript working draft | Vol. 2 | `manuscripts/VOLUME_2_MANUSCRIPT_TH.md` | IN_PROGRESS — 3D implementation/results pending |
+| MS-05 | English full-manuscript working draft | Vol. 3 | `manuscripts/VOLUME_3_MANUSCRIPT_EN.md` | IN_PROGRESS — planner/fault simulation/results pending |
+| MS-06 | Thai full-manuscript working draft | Vol. 3 | `manuscripts/VOLUME_3_MANUSCRIPT_TH.md` | IN_PROGRESS — planner/fault simulation/results pending |
+| PUB-10 | Cross-volume overlap and novelty assessment | All | `PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md` | IN_PROGRESS — novelty not established |
+| PUB-11 | Journal-specific zero-fee route approval | Each | Dated official publisher fee and ranking evidence | NOT_STARTED |
+| PUB-12 | Submission-ready manuscript | Each | Complete executed results, figures, verified references, declarations, journal compliance | BLOCKED |
+| PUB-13 | Claim-to-evidence traceability | Each | Every claim linked to retained raw experiment outputs | NOT_STARTED |
+
+**Important:** Creating a manuscript draft does not satisfy the final release gate. All three volumes remain NO-GO for journal submission until results, novelty, reproducibility, provenance, and journal checks are complete.
