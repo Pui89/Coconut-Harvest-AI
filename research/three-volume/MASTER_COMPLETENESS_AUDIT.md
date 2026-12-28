@@ -30,7 +30,7 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | EXP-06 | Independent clean-checkout rerun | All | Reproduction log from pinned commit | NOT_STARTED |
 | EXP-07 | Synthetic-vs-real claim boundary | All | Explicit limitations and evidence classification | PLANNED |
 | CODE-01 | Environment, dependency and licence lock | All | Reproducible environment manifest | NOT_STARTED |
-| CODE-02 | Automated unit/integration tests | All | Passing logs and test coverage map | NOT_STARTED |
+| CODE-02 | Automated unit/integration tests | All | Passing logs and test coverage map | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 | CODE-03 | Static checks, input validation and numerical stability | All | Tool versions and reports | NOT_STARTED |
 | CODE-04 | README, run commands, expected outputs and troubleshooting | All | Tested instructions | NOT_STARTED |
 | PUB-01 | Related work, verified citations and reference metadata | All | DOI/URL and bibliographic audit | NOT_STARTED |
@@ -52,23 +52,23 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 
 | INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_TESTED |
 | INFRA-02 | JSON Schema for scene metadata; generator/schema required-field alignment corrected | All | Schema contract regression test; full Draft 2020-12 validation still pending | IMPLEMENTED_NOT_TESTED |
-| INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_NOT_TESTED |
-| INFRA-04 | Family-level split leakage auditor with hash, numeric and deterministic split checks | All | Adversarial fixtures authored; execution log pending | IMPLEMENTED_NOT_TESTED |
-| INFRA-05 | Classification metrics evaluator with abstention | Vol. 1 | Hand-calculated fixture comparison | IMPLEMENTED_NOT_TESTED |
-| INFRA-06 | Fail-closed simulation safety supervisor | Vol. 3 | Missing/invalid/fault and safe-retreat tests | IMPLEMENTED_NOT_TESTED |
+| INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-04 | Family-level split leakage auditor with hash, numeric and deterministic split checks | All | Adversarial fixtures authored; execution log pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-05 | Classification metrics evaluator with abstention | Vol. 1 | Hand-calculated fixture comparison | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-06 | Fail-closed simulation safety supervisor | Vol. 3 | Missing/invalid/fault and safe-retreat tests | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 | INFRA-07 | Integrated experiment execution plan | All | Workstream-to-artifact acceptance review | IMPLEMENTED |
-| INFRA-08 | Dependency-free toy renderer producing RGB/depth/instance-mask proxies | All | Deterministic PPM/PGM outputs and SHA-256 manifest; not calibrated RGB-D or physical simulation | IMPLEMENTED_NOT_TESTED |
+| INFRA-08 | Dependency-free toy renderer producing RGB/depth/instance-mask proxies | All | Deterministic PPM/PGM outputs and SHA-256 manifest; not calibrated RGB-D or physical simulation | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 | INFRA-09 | Robot kinematics/collision/reachability implementation | Vol. 2 | Validated robot model, solver and test suite | NOT_STARTED |
 | INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
-| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py`; known-answer and invalid-input fixtures authored | IMPLEMENTED_NOT_TESTED |
-| INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_NOT_TESTED |
-| INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
-| INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
-| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 59 authored unit tests (24 tool-suite tests + 35 three-volume regression tests); all passed in CI run 52333402010 | IMPLEMENTED_NOT_TESTED |
+| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py`; known-answer and invalid-input fixtures authored | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py`; hazard, false-safe, clearance and recovery fixtures authored | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 59 authored unit tests (24 tool-suite tests + 35 three-volume regression tests); all passed in CI run 52333402010 | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 | TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
-| TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
-| TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
+| TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.
 
@@ -132,12 +132,12 @@ No document or volume can be marked complete while a required row is missing evi
 
 | ID | Required item | Applies to | Completion evidence | Current status |
 |---|---|---|---|---|
-| INFRA-16 | Timestamp-aware fail-closed safety gate | Vol. 3 | `tools/safety_supervisor.py::assess_timestamped`; freshness and invalid-time checks | IMPLEMENTED_NOT_TESTED |
-| INFRA-17 | Localization and reachability log evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py` | IMPLEMENTED_NOT_TESTED |
-| INFRA-18 | Safety/fault/recovery log evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-05 | Localization/reachability evaluator regression tests | Vol. 2 | `tests/test_localization_reachability_metrics.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-06 | Safety/recovery evaluator regression tests | Vol. 3 | `tests/test_safety_recovery_metrics.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-07 | Timestamp freshness and fail-closed regression tests | Vol. 3 | `tests/test_timestamped_safety_supervisor.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-16 | Timestamp-aware fail-closed safety gate | Vol. 3 | `tools/safety_supervisor.py::assess_timestamped`; freshness and invalid-time checks | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-17 | Localization and reachability log evaluator | Vol. 2 | `tools/evaluate_localization_reachability.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-18 | Safety/fault/recovery log evaluator | Vol. 3 | `tools/evaluate_safety_recovery.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-05 | Localization/reachability evaluator regression tests | Vol. 2 | `tests/test_localization_reachability_metrics.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-06 | Safety/recovery evaluator regression tests | Vol. 3 | `tests/test_safety_recovery_metrics.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-07 | Timestamp freshness and fail-closed regression tests | Vol. 3 | `tests/test_timestamped_safety_supervisor.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 These new evaluators summarize supplied logs only. They do not implement RGB-D calibration, 3D reconstruction, robot kinematics, collision planning, orchard hazard simulation, or physical safety validation. Tests have been authored but no execution log is yet available.
 
@@ -145,24 +145,24 @@ These new evaluators summarize supplied logs only. They do not implement RGB-D c
 
 | ID | Required item | Applies to | Completion evidence | Current status |
 |---|---|---|---|---|
-| INFRA-19 | PPM feature extraction and synthetic appearance model training/evaluation | Vol. 1 | `tools/train_synthetic_appearance.py`; simulator-only 2D render input; held-out family split | IMPLEMENTED_NOT_TESTED |
-| INFRA-20 | Deterministic pinhole depth-camera projection, z-buffer, noise/dropout and unprojection | Vol. 2 | `tools/rgbd_camera_model.py` | IMPLEMENTED_NOT_TESTED |
-| INFRA-21 | Parameterized DH forward kinematics, position-only damped least-squares IK and sphere-link collision checks | Vol. 2 | `tools/robot_kinematics.py`; illustrative fixture only | IMPLEMENTED_NOT_TESTED |
-| INFRA-22 | Deterministic A* grid planner with footprint inflation and diagonal corner protection | Vol. 3 | `tools/grid_hazard_planner.py` | IMPLEMENTED_NOT_TESTED |
-| INFRA-23 | Seeded simulation fault-campaign generator | Vol. 3 | `tools/fault_campaign.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-08 | Synthetic appearance feature/model regression tests | Vol. 1 | `tests/test_appearance_proxy_experiment.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-09 | RGB-D camera projection/unprojection tests | Vol. 2 | `tests/test_rgbd_camera_model.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-10 | DH FK/IK and collision regression tests | Vol. 2 | `tests/test_robot_kinematics.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-11 | A* path and footprint-inflation tests | Vol. 3 | `tests/test_grid_hazard_planner.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-12 | Deterministic fault campaign tests | Vol. 3 | `tests/test_fault_campaign.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-13 | End-to-end PPM render → synthetic training → held-out evaluation test | Vol. 1 | `tests/test_synthetic_appearance_pipeline.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-19 | PPM feature extraction and synthetic appearance model training/evaluation | Vol. 1 | `tools/train_synthetic_appearance.py`; simulator-only 2D render input; held-out family split | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-20 | Deterministic pinhole depth-camera projection, z-buffer, noise/dropout and unprojection | Vol. 2 | `tools/rgbd_camera_model.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-21 | Parameterized DH forward kinematics, position-only damped least-squares IK and sphere-link collision checks | Vol. 2 | `tools/robot_kinematics.py`; illustrative fixture only | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-22 | Deterministic A* grid planner with footprint inflation and diagonal corner protection | Vol. 3 | `tools/grid_hazard_planner.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-23 | Seeded simulation fault-campaign generator | Vol. 3 | `tools/fault_campaign.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-08 | Synthetic appearance feature/model regression tests | Vol. 1 | `tests/test_appearance_proxy_experiment.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-09 | RGB-D camera projection/unprojection tests | Vol. 2 | `tests/test_rgbd_camera_model.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-10 | DH FK/IK and collision regression tests | Vol. 2 | `tests/test_robot_kinematics.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-11 | A* path and footprint-inflation tests | Vol. 3 | `tests/test_grid_hazard_planner.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-12 | Deterministic fault campaign tests | Vol. 3 | `tests/test_fault_campaign.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-13 | End-to-end PPM render → synthetic training → held-out evaluation test | Vol. 1 | `tests/test_synthetic_appearance_pipeline.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 **Evidence boundary:** Volume 1 uses the repository's toy 2D orthographic renderer and simulator-native palette labels. Volume 2 uses pinhole math and a generic two-link fixture, not a selected product robot or calibrated physical sensor. Volume 3 uses a 2D occupancy grid and deterministic event fixtures, not a full orchard physics/safety simulator. Comprehensive CI is pending.
 
-| INFRA-24 | Oracle-mask RGB-D target localization with simulator point IDs and abstention | Vol. 2 | `tools/depth_mask_localization.py` | IMPLEMENTED_NOT_TESTED |
-| INFRA-25 | Integrated 2D grid hazard replan and fault campaign | Vol. 3 | `tools/run_grid_safety_campaign.py`; no actuator interface | IMPLEMENTED_NOT_TESTED |
-| TEST-14 | RGB-D depth-mask localization and transform tests | Vol. 2 | `tests/test_depth_mask_localization.py` | IMPLEMENTED_NOT_TESTED |
-| TEST-15 | Integrated grid hazard/replan/fault campaign tests | Vol. 3 | `tests/test_grid_safety_campaign.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-24 | Oracle-mask RGB-D target localization with simulator point IDs and abstention | Vol. 2 | `tools/depth_mask_localization.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| INFRA-25 | Integrated 2D grid hazard replan and fault campaign | Vol. 3 | `tools/run_grid_safety_campaign.py`; no actuator interface | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-14 | RGB-D depth-mask localization and transform tests | Vol. 2 | `tests/test_depth_mask_localization.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
+| TEST-15 | Integrated grid hazard/replan/fault campaign tests | Vol. 3 | `tests/test_grid_safety_campaign.py` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
 
 | TEST-16 | Hazard-conditioned safe-stop-rate denominator regression | Vol. 3 | `tests/test_safety_recovery_metrics.py::test_safe_stop_rate_uses_only_hazard_scenarios` | PASSED — CI 52333402010 |
 
@@ -178,3 +178,5 @@ These new evaluators summarize supplied logs only. They do not implement RGB-D c
 - Artifact ZIP SHA-256: `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`
 
 The corrected evaluator now counts only hazard-conditioned safe stops in the numerator and denominator. All 59 tests passed after the correction. This does not complete the full scientific benchmark or journal submission gates.
+
+| TEST-16 | Hazard-conditioned safe-stop-rate denominator regression | Vol. 3 | `tests/test_safety_recovery_metrics.py::test_safe_stop_rate_uses_only_hazard_scenarios` | IMPLEMENTED_TESTED_NOT_REPRODUCED |
