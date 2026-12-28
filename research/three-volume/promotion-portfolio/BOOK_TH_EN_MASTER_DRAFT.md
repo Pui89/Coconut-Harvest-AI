@@ -77,7 +77,7 @@ The proposed contribution is a reproducible and auditable research method for pr
 1. Caladcad, J. A., et al. (2020). Determining Philippine coconut maturity level using machine learning algorithms based on acoustic signal. *Computers and Electronics in Agriculture*, 105327. https://doi.org/10.1016/j.compag.2020.105327
 2. Detection of maturity stages of coconuts in complex background using Faster R-CNN model. (2021). *Biosystems Engineering*, 202, 119–132. https://doi.org/10.1016/j.biosystemseng.2020.12.002
 3. Mandava, R. K., Mittal, H., & Hemalatha, N. (2024). Identifying the maturity level of coconuts using deep learning algorithms. *Materials Today: Proceedings*, 103, 410–414. https://doi.org/10.1016/j.matpr.2023.09.071
-4. Hou, G., Chen, H., Jiang, M., & Niu, R. (2023). An overview of the application of machine vision in recognition and localization of fruit and vegetable harvesting robots. *Agriculture*, 13(9), 1814. https://doi.org/10.3390/agriculture13091814
+4. Hou, G., Chen, H., Jiang, M., & Niu, R. (2023). An overview of the application of machine vision in recognition and localization of fruit and vegetable harvesting robots. *Agriculture, 13*(9), 1814. https://doi.org/10.3390/agriculture13091814
 5. Zhang, K., & Lammers, K. (2023). An automated apple harvesting robot—From system design to field evaluation. *Journal of Field Robotics*, 41(7), 2384–2400. https://doi.org/10.1002/rob.22268
 6. Department of Agriculture, Thailand. Official HR criteria and forms: https://www.doa.go.th/human/?page_id=28646
 7. Office of the Civil Service Commission. Circular ว 25/2564: https://www.ocsc.go.th/?p=42871&post_type=laws
