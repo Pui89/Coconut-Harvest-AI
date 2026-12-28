@@ -45,6 +45,10 @@ class DepthComponentLocalizationTests(unittest.TestCase):
         r=localize_depth_components(d,self.k,min_component_pixels=3)
         self.assertEqual(r["reason"],"no_qualifying_depth_component")
 
+    def test_empty_frame_still_validates_camera_intrinsics(self):
+        with self.assertRaises(ValueError):
+            localize_depth_components([[0.0]], {"width":1,"height":1,"fx":0.0,"fy":1.0,"cx":0.0,"cy":0.0})
+
     def test_invalid_values_and_settings_rejected(self):
         d=[[0.0]*9 for _ in range(7)]
         d[2][2]=float("inf")
