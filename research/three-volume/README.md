@@ -1,109 +1,87 @@
-# Coconut Harvest AI — Three-Volume Research Programme
+# โครงการวิจัย Coconut Harvest AI — งานวิจัย 3 เรื่องและหนังสือรวม 1 เล่ม
 
-**Status:** programme architecture and protocols; not completed manuscripts, experimental results, journal submissions, or accepted publications.  
-**Branch:** `research/three-volume-parallel-plan-20261228`  
-**Research mode:** CPU-first, local-first, free-only, simulation-first, synthetic data with deterministic simulator ground truth.
+**สถานะ:** กรอบโครงการ ระเบียบวิธี และต้นฉบับร่าง ยังไม่ใช่บทความที่มีผลทดลองสมบูรณ์ ไม่ใช่หลักฐานการส่งวารสาร การตอบรับ หรือตีพิมพ์  
+**เป้าหมายการใช้ผลงาน:** ประกอบการจัดทำผลงานเพื่อประเมินตำแหน่งนักวิชาการเกษตรชำนาญการพิเศษ (ระดับความรู้ความสามารถ 3) โดยต้องตรวจหลักเกณฑ์และแบบประเมินฉบับปัจจุบันกับหน่วยงานบุคคลก่อน  
+**แนวทางวิจัย:** ใช้เครื่องมือฟรี ทำงานบนเครื่องเป็นหลัก ใช้ CPU ก่อน ใช้ข้อมูลสังเคราะห์และค่าความจริงจากแบบจำลองที่สร้างอย่างกำหนดแน่นอน
 
-## Three independent research volumes
+## ชื่อหนังสือรวม 3 เรื่อง
 
-| Volume | Proposed English title | Core research question | Primary evidence |
-|---|---|---|---|
-| 1 | **Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation** | Can controlled synthetic visual scenes support reproducible appearance-stage classification, uncertainty handling, and robustness analysis? | Scene parameters, render metadata, masks/boxes, deterministic visual labels, held-out scene/source tests |
-| 2 | **Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment** | Can a reproducible synthetic orchard benchmark quantify 3D localization error and distinguish target visibility from mechanically feasible reachability? | Camera/depth calibration, 3D coordinates, uncertainty, robot workspace, collision and reachability truth |
-| 3 | **Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments** | Can fail-closed planning and recovery policies reject unsafe or infeasible harvest proposals and recover safely in simulation? | Hazard scenarios, collision/clearance truth, state transitions, fault injection, recovery outcomes and logs |
+**ชื่อภาษาไทย:** การประยุกต์ใช้ปัญญาประดิษฐ์เพื่อการประเมินลักษณะมะพร้าว การระบุตำแหน่งสามมิติ และการวางแผนเก็บเกี่ยวอย่างปลอดภัยด้วยข้อมูลสังเคราะห์
 
-The volumes share a simulator, schema, provenance and test infrastructure, but each has separate hypotheses, splits, baselines, metrics, figures and conclusions. Do not recycle the same headline result as three contributions. Cross-volume shared infrastructure must be cited and described transparently.
+**ชื่อภาษาอังกฤษ:** *Application of Artificial Intelligence for Coconut Appearance Assessment, 3D Localization, and Safety-Aware Harvest Planning Using Synthetic Data*
 
-## Non-negotiable research rules
+หนังสือหนึ่งเล่มประกอบด้วยงานวิจัยสามเรื่อง บทนำและกรอบแนวคิดร่วม ระเบียบวิธีและระบบข้อมูลร่วม ผลการทดลองที่เกิดขึ้นจริง อภิปรายผล สรุป ข้อจำกัด ข้อเสนอแนะ ภาคผนวก และเอกสารอ้างอิง ทั้งสามเรื่องต้องมีคำถามวิจัย วิธีทดลอง ผลลัพธ์ และข้อสรุปเฉพาะของตนเอง
 
-1. **No fabricated results.** Planned, generated, executed, evaluated, independently verified and externally validated are different states.
-2. **Synthetic truth is simulator truth only.** It can establish exact scene geometry and simulator state, not biological maturity, real-orchard generalization, crop quality, or physical harvesting performance.
-3. **Automated labels only.** Generate labels deterministically from known simulator parameters and geometry. No human image annotation, manual correction, expert-assigned image labels, or pseudo-labels presented as ground truth.
-4. **Abstain safely.** Unknown, ambiguous, invalid, out-of-distribution or low-evidence cases remain `UNKNOWN` / `NOT_EVALUABLE`; never force a class.
-5. **Rights and provenance gate.** Synthetic assets, software, fonts, textures, code, model weights and all external data must have documented origin, licence, permitted commercial/derivative use and SHA-256. Unclear or incompatible rights block use.
-6. **Zero-China-origin / zero-China-control (ZCOR-6).** Exclude China-origin or China-controlled models, weights, software services, compute, cloud, hardware, sensors, parts, materials, suppliers, factories and critical dependencies. Any unresolved origin/control is a rejection, not a pending candidate.
-7. **Free-only.** No paid API, cloud, GPU, dataset, software, service, subscription, journal fast-track or publication service. Use local CPU-first tools and only genuinely free journal routes.
-8. **No Kaggle.** No Kaggle datasets, notebooks or compute.
-9. **No unsafe actuation.** This research programme is simulation and decision-support only. No direct actuator commands, harvest authorization or claim of a certified safety controller.
-10. **No premature publication claim.** Q1/Q2/Q3 status, indexing, fees and journal scope must be rechecked against official sources at the time of submission.
+## งานวิจัย 3 เรื่อง
 
-## Repository starting point
+| ลำดับ | ชื่อภาษาไทย | ชื่อภาษาอังกฤษ |
+|---|---|---|
+| 1 | การจำแนกลักษณะปรากฏภายนอกของผลมะพร้าวด้วยภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ | **Synthetic-Image-Based Classification of Coconut External Appearance with Deterministic Simulator-Grounded Labels** |
+| 2 | การสร้างข้อมูลอ้างอิงสามมิติสำหรับการระบุตำแหน่งทะลายมะพร้าวและการประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว | **Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment** |
+| 3 | การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสวนมะพร้าวจำลอง | **Safety-Aware Robotic Coconut Harvest Planning and Fault Recovery in Synthetic Orchard Environments** |
 
-This programme extends rather than replaces existing material:
-- `docs/PUI89_COCONUT_MATURITY_MODEL_V0.2.md` — appearance-only C01 boundary and existing baseline.
-- `docs/COCONUT_MATURITY_LOCATION_HARVEST_REQUIREMENTS.md` — detection/location/reachability decision requirements.
-- `docs/RESEARCH_EVIDENCE_MATRIX.md` and `docs/RESEARCH_EVIDENCE_CHECKLIST.md` — evidence/claim controls.
-- `docs/COCONUT_STAGE_ROADMAP.md`, `docs/PUI89_BENCHMARK.md` and engineering docs — existing engineering groundwork.
+## ขอบเขตและคำถามวิจัย
 
-These are not proof that all experiments have run. The C01 model document explicitly says real-image training is not run and real-image accuracy is not measured.
+### เรื่องที่ 1 — ลักษณะปรากฏภายนอก
+ศึกษาการจำแนกลักษณะที่มองเห็นจากภาพสังเคราะห์ เช่น สีและพื้นผิว โดยกำหนดป้ายกำกับจากพารามิเตอร์ของฉากจำลองอย่างทำซ้ำได้ ใช้กลุ่ม young green, mature green, yellow, brown-aging และ UNKNOWN/NOT_EVALUABLE ตามนิยามเชิงปฏิบัติการของโครงการเท่านั้น ไม่ใช่การยืนยันความแก่ทางชีววิทยา คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว
 
-## Control documents
+### เรื่องที่ 2 — ตำแหน่งสามมิติและการเข้าถึง
+ศึกษาการสร้างค่าความจริงสามมิติจากเรขาคณิตและสถานะภายในแบบจำลอง กำหนดกรอบพิกัด กล้อง ความลึก จุดสามมิติ และความไม่แน่นอน แยกการมองเห็นเป้าหมาย การระบุตำแหน่ง และความสามารถในการเข้าถึงเชิงกลออกจากกัน การอ้างความสามารถในการเข้าถึงต้องมีแบบจำลองหุ่นยนต์ ข้อจำกัดข้อต่อ และการตรวจการชนที่ทดสอบได้
 
-- [Master Completeness & Evidence Audit](MASTER_COMPLETENESS_AUDIT.md) — item-by-item audit for governance, data, experiments, code, publication and final release.
-- [Journal Screening & Zero-Cost Publication Policy](JOURNAL_SCREENING_ZERO_COST_POLICY.md) — exact ranking, indexing, fee and review-speed verification gates.
-- [Volume 1 Protocol](VOLUME_1_PROTOCOL.md)
-- [Volume 2 Protocol](VOLUME_2_PROTOCOL.md)
-- [Volume 3 Protocol](VOLUME_3_PROTOCOL.md)
-- [Research Evidence Checklist](../../docs/RESEARCH_EVIDENCE_CHECKLIST.md) — aligned to deterministic simulator truth; no human image annotation or manual label correction.
+### เรื่องที่ 3 — การวางแผนและความปลอดภัย
+ศึกษาการวางแผนภายใต้สิ่งกีดขวางและเหตุขัดข้อง ใช้การตัดสินใจแบบ fail-closed เมื่อข้อมูลไม่ครบ ล้าสมัย ขัดแย้ง หรือไม่ผ่านข้อกำหนด ประเมินการหยุดอย่างปลอดภัย การตรวจเส้นทางถอย และการฟื้นคืนในแบบจำลองเท่านั้น ไม่ใช่การรับรองความปลอดภัยของเครื่องจักรจริง
 
-## Current implementation and run instructions
+## กฎวิจัยที่ห้ามละเมิด
 
-- [Implementation status and blockers](IMPLEMENTATION_STATUS_2026-12-28.md)
-- [Shared synthetic-data contract](common/SYNTHETIC_DATA_CONTRACT.md)
-- [Dataset manifest JSON Schema](common/dataset_manifest.schema.json)
-- [Deterministic scene metadata generator](tools/generate_scene_records.py)\n- [Procedural RGB/depth/instance-mask toy renderer](tools/render_procedural_scenes.py)\n- [Rendered bundle integrity auditor](tools/audit_render_manifest.py)\n- [Renderer scope and limitations](PROCEDURAL_RENDERER.md)
-- [Dataset split / integrity auditor](tools/audit_dataset_splits.py)
-- [Classification metrics evaluator](tools/evaluate_classification.py)
-- [3D localization and reachability evaluator](tools/evaluate_3d_reachability.py)
-- [Safety and recovery run evaluator](tools/evaluate_safety_runs.py)
-- [Fail-closed simulation safety supervisor](tools/safety_supervisor.py)
-- [Research utility tests](tools/test_research_tools.py)
-- [Integrated experiment execution plan](EXPERIMENT_EXECUTION_PLAN.md)
+1. ห้ามสร้างผลทดลอง ตัวเลข ความแม่นยำ ประโยชน์ หรือข้อสรุปที่ไม่มีหลักฐานจากการรันจริง
+2. ค่าความจริงจากแบบจำลองยืนยันได้เฉพาะสถานะและเรขาคณิตภายในแบบจำลอง ไม่ใช่ความจริงทางชีววิทยาหรือผลในสวนจริง
+3. สร้างป้ายกำกับอัตโนมัติจากค่าภายในแบบจำลองเท่านั้น ห้ามใช้การติดป้ายโดยมนุษย์ การแก้ป้ายด้วยมือ หรือ pseudo-label เป็น ground truth
+4. กรณีไม่ชัดเจน ข้อมูลไม่ครบ หรืออยู่นอกขอบเขต ต้องคงสถานะ UNKNOWN/NOT_EVALUABLE ห้ามบังคับจำแนก
+5. ทุกข้อมูล ซอฟต์แวร์ โมเดล ภาพ พื้นผิว และองค์ประกอบภายนอกต้องมีแหล่งที่มา ใบอนุญาต สิทธิ์ใช้งานเชิงพาณิชย์/ดัดแปลง และค่า SHA-256 ตรวจสอบได้
+6. ใช้กฎ ZCOR-6: ไม่ใช้สิ่งที่มีแหล่งกำเนิดหรือการควบคุมจากจีนในโมเดล น้ำหนัก ซอฟต์แวร์ บริการ คลาวด์ ฮาร์ดแวร์ เซนเซอร์ ชิ้นส่วน วัสดุ ผู้ผลิต หรือการพึ่งพาสำคัญ หากตรวจสอบไม่ได้ให้ตัดออก
+7. ใช้เครื่องมือและเส้นทางตีพิมพ์ที่ไม่มีค่าใช้จ่ายจริง ไม่ใช้ API คลาวด์ GPU ชุดข้อมูล ซอฟต์แวร์ หรือบริการแบบชำระเงิน และไม่ใช้ Kaggle
+8. งานวิจัยนี้เป็นการจำลองและสนับสนุนการตัดสินใจ ไม่ส่งคำสั่งไปยังอุปกรณ์ขับเคลื่อนและไม่อ้างว่าเป็นระบบที่ผ่านการรับรอง
+9. ห้ามอ้างสถานะวารสาร Q1/Q2/Q3 จนกว่าจะตรวจฐานข้อมูล สาขาวิชา ปีที่จัดอันดับ และช่วงเวลาการครอบคลุมจากแหล่งทางการ
+10. ต้องแยกสถานะ วางแผนแล้ว / สร้างข้อมูลแล้ว / รันทดลองแล้ว / ประเมินแล้ว / ทำซ้ำโดยอิสระแล้ว / ส่งบทความแล้ว / ตอบรับแล้ว / ตีพิมพ์แล้ว
 
-Run from `research/three-volume/tools` with local Python (standard library only):
+## เอกสารควบคุมและลิงก์ไฟล์
 
-```bash
-python -m unittest -v test_research_tools.py test_synthetic_truth.py test_procedural_renderer.py test_render_manifest_audit.py
-python generate_scene_records.py --count 1000 --seed 20261228 --output ../data/scene_records.jsonl
-python audit_dataset_splits.py ../data/scene_records.jsonl --report ../data/split_audit.json\npython render_procedural_scenes.py ../data/scene_records.jsonl --output-dir ../data/rendered\npython audit_render_manifest.py ../data/rendered/render_manifest.json --report ../data/rendered/render_audit.json
-```
+- [ทะเบียนควบคุมความครบถ้วนและหลักฐาน](MASTER_COMPLETENESS_AUDIT.md)
+- [นโยบายตรวจวารสารและการตีพิมพ์โดยไม่มีค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
+- [ระเบียบวิธีวิจัยเรื่องที่ 1](VOLUME_1_PROTOCOL.md)
+- [ระเบียบวิธีวิจัยเรื่องที่ 2](VOLUME_2_PROTOCOL.md)
+- [ระเบียบวิธีวิจัยเรื่องที่ 3](VOLUME_3_PROTOCOL.md)
+- [สถานะการดำเนินงานและข้อจำกัด](IMPLEMENTATION_STATUS_2026-12-28.md)
+- [สัญญาข้อมูลสังเคราะห์ร่วม](common/SYNTHETIC_DATA_CONTRACT.md)
+- [โครงสร้างข้อมูล JSON Schema](common/dataset_manifest.schema.json)
+- [แผนการทดลองและการดำเนินงาน](EXPERIMENT_EXECUTION_PLAN.md)
+- [ต้นฉบับหนังสือรวมสามเรื่อง ภาษาไทย–อังกฤษ](promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md)
+- [ทะเบียนหลักฐานประกอบการประเมินตำแหน่ง](promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
+- [โฟลเดอร์ต้นฉบับบทความวิจัยทั้งสามเรื่อง](promotion-portfolio/)
 
-The metadata generator creates scene records; the separate toy renderer creates low-resolution 2D proxy RGB, depth and fruit masks. These are not calibrated RGB-D data, physically based scenes, or evidence of model performance. The 24 tests are authored but have not yet been run in a clean checkout.
+## เครื่องมือและวิธีดำเนินงาน
 
-## Workstreams (parallel)
+เครื่องมือหลักที่กำหนดไว้เป็น Python มาตรฐานและเครื่องมือฟรีที่ตรวจสอบสิทธิ์แล้ว โครงการมีตัวสร้างข้อมูลฉากจำลอง ผู้ตรวจสอบชุดข้อมูล ตัวประเมินการจำแนก ตัวประเมินตำแหน่งสามมิติ ตัวประเมินความปลอดภัย และชุดทดสอบ อย่างไรก็ตาม การมีซอร์สโค้ดหรือชุดทดสอบไม่ได้หมายความว่าทดลองผ่านแล้ว ต้องเก็บคำสั่งที่ใช้ รุ่นซอฟต์แวร์ seed ไฟล์ผลลัพธ์ บันทึกการรัน และค่าแฮชทุกครั้ง
 
-- **WS-A — Common infrastructure:** scene schema, deterministic seed policy, provenance, manifest, split/leakage audit, run registry, reproducibility.
-- **WS-B — Volume 1:** visual appearance classes, renderer domain randomization, deterministic visual labels, classification/abstention benchmark.
-- **WS-C — Volume 2:** coordinate frames, camera calibration, depth/point-cloud truth, 3D localization, kinematics/workspace, reachability and collision benchmark.
-- **WS-D — Volume 3:** hazard taxonomy, fail-closed decision logic, path planning, collision margins, fault injection, safe recovery state machine.
-- **WS-E — Publication:** novelty map, related-work review, journal scope/index/fee audit, manuscript templates, ethics and reporting checklists.
-- **WS-F — QA:** tests, code/data audit, reproducibility rerun, claims audit and final completeness gate.
+## แผนการประเมินผล
 
-Parallel work may share schemas and code only through versioned interfaces. Freeze common interfaces before comparing final results.
+- **เรื่องที่ 1:** precision, recall, F1 รายชั้น, macro-F1, balanced accuracy, confusion matrix, การงดทำนาย, ความทนทานต่อแสง/มุมมอง/การบดบัง และเวลา/หน่วยความจำ CPU
+- **เรื่องที่ 2:** ความคลาดเคลื่อนพิกัดสามมิติรายแกนและระยะรวม ค่ามัธยฐาน/P95 ความครอบคลุมข้อมูลความลึก เมทริกซ์การประเมิน reachability และ false-safe rate
+- **เรื่องที่ 3:** การชนและการละเมิดข้อจำกัด false-safe rate ความสามารถในการตรวจพบเหตุขัดข้อง อัตราการหยุดอย่างปลอดภัย ความสำเร็จในการฟื้นคืน และเวลาในการฟื้นคืน
+- ทุกผลต้องระบุจำนวนตัวอย่าง วิธีแบ่งชุดข้อมูล seed การตั้งค่าการทดลอง บันทึกดิบ ช่วงความเชื่อมั่นหรือความแปรปรวนจากการทำซ้ำ และกรณีล้มเหลว
 
-## Publication strategy
+## การใช้ประกอบการประเมินตำแหน่ง
 
-Aim first for a genuinely suitable Q1 journal with a verified no-fee subscription/traditional route; consider Q2 then Q3 if fit is better or review strategy requires it. Do not equate “free to publish” with “Q1 indexed.” Do not choose a journal solely because it advertises rapid decisions. Recheck the exact subject category, ranking year, Scopus Sources / SCImago or JCR status, publisher fee policy, optional OA charges, page/colour charges, licence and scope immediately before submission.
+เป้าหมายคือการจัดทำผลงานเพื่อประกอบการประเมินตำแหน่ง **นักวิชาการเกษตรชำนาญการพิเศษ (ระดับความรู้ความสามารถ 3)** เท่านั้น ต้องแสดงการเชื่อมโยงองค์ความรู้ การแก้ปัญหา การให้คำปรึกษาหรือถ่ายทอดความรู้ และผลต่อภารกิจการเกษตร โดยตรวจแบบประเมิน จำนวน/ประเภทผลงาน ช่วงเวลาผลงาน และหลักเกณฑ์ปัจจุบันกับหน่วยงานบุคคลก่อน
 
-Candidate routes to investigate (not confirmed target selections):
-- SAGE subscription journals such as *The International Journal of Robotics Research* (official author instructions state no fee to submit or publish; extremely high novelty/scope bar): https://journals.sagepub.com/author-instructions/ijr
-- *Outlook on Agriculture* (SAGE author guidance states no fee to submit or publish; assess subject fit and current quartile): https://journals.sagepub.com/
-- *SALAGA Journal* advertises no submission fee/APC and a 4–6 week estimated first decision, but its Q1/Q2/Q3 indexing/rank must be independently verified before it can satisfy the ranking requirement: https://agritech.unhas.ac.id/ojs/index.php/salaga/
-- *Digital Agriculture* states no publication fee for 2026; this does not establish a free route for 2027 or any Q ranking: https://www.pivotscipub.com/da/about
+ต้องแยกงานในหน้าที่ราชการออกจากงานอิสระ PUI89 และมีหลักฐานการอนุมัติ สิทธิ์ข้อมูล สัดส่วนการมีส่วนร่วม และการใช้ประโยชน์จริง งานวิจัยสามเรื่องหรือบทความ Q1–Q3 ไม่ได้ทำให้มีสิทธิ์เลื่อนตำแหน่งโดยอัตโนมัติ และไม่รับประกันผลการประเมิน
 
-A no-fee journal without verified Q1–Q3 status is only a fallback venue, not a qualifying ranked target. A ranked journal with mandatory charges is excluded under the user's zero-cost constraint. No acceptance or review-speed guarantee is possible.
+## แนวทางตีพิมพ์วารสารนานาชาติ
 
-## Completion definition
+วางเป้าหมายบทความแยกสามเรื่อง แต่ละเรื่องต้องมี novelty คำถามวิจัย วิธีทดลอง ผลและข้อสรุปที่เป็นอิสระ ไม่แบ่งผลเดียวเป็นหลายบทความ ต้องตรวจวารสารแต่ละแห่งจากแหล่งทางการ ได้แก่ ขอบเขตวารสาร ฐานข้อมูลและ quartile ตามสาขา/ปี ค่าธรรมเนียมทุกประเภท สิทธิ์การตีพิมพ์ และกระบวนการ peer review ก่อนส่ง
 
-A volume is **submission-ready** only after the manuscript, novelty and citation audit, complete methods, executable code, data/provenance manifests, frozen splits, executed tests, raw run logs, independent rerun, limitations, figures/tables, journal formatting and final checklist are all present and reviewed. It is **submitted** only with a submission receipt; **accepted** only with the editor's decision; **published** only with the final article/DOI evidence.
+**สถานะปัจจุบัน:** ยังไม่ยืนยันว่าบทความใดผ่านการทดลองครบ พร้อมส่ง ได้รับการตอบรับ หรือตีพิมพ์ใน Q1–Q3 และยังไม่มีการรับประกันการตีพิมพ์ฟรีหรือความเร็วในการพิจารณา
 
+## เกณฑ์ความสมบูรณ์
 
-## Bilingual academic book and promotion portfolio
-
-- [Integrated Thai-English three-study book draft](promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md)
-- [Journal manuscript 1 — appearance classification](promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md)
-- [Journal manuscript 2 — 3D localization and reachability](promotion-portfolio/MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md)
-- [Journal manuscript 3 — safety-aware planning and recovery](promotion-portfolio/MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md)
-- [Special-professional promotion evidence register](promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
-
-These are structured bilingual drafts, not completed experimental papers or proof of promotion eligibility. See the promotion register for official-evidence requirements and separation of Department duties from independent PUI89 work.
+ถือว่าหนังสือหรือบทความพร้อมส่งได้เมื่อมีเนื้อหาครบ ผลทดลองจริงที่ตรวจสอบซ้ำได้ โค้ดและข้อมูลพร้อมหลักฐานสิทธิ์ รายงานทดสอบ การตรวจเอกสารอ้างอิง การตรวจความใหม่และการซ้ำซ้อน รูป/ตาราง ข้อจำกัด การจัดรูปแบบตามวารสาร และการตรวจรายการครบถ้วนขั้นสุดท้ายเท่านั้น
