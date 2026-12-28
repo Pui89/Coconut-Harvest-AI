@@ -144,8 +144,8 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 
 ## References
 
-1. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture*. https://doi.org/10.1016/j.compag.2022.106? **Bibliographic DOI suffix and full metadata must be verified before citation; do not submit this incomplete reference.**
+1. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture, 193*, 106716. https://doi.org/10.1016/j.compag.2022.106716
 2. Zhang, K., Lammers, K., et al. (2023). An automated apple harvesting robot—From system design to field evaluation. *Journal of Field Robotics*. https://doi.org/10.1002/rob.22268
-3. Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map. (2025). *Computers*. https://www.mdpi.com/2624-7402/7/12/417. **Verify full author list and DOI metadata before submission.**
+3. Han, J.-W., Cho, J.-H., & Kim, Y.-T. (2025). Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map. *AgriEngineering, 7*(12), 417. https://doi.org/10.3390/agriengineering7120417
 
 **Reference audit warning:** References 1 and 3 are provisional metadata leads. Resolve complete authors, title, journal, volume/pages/article number, and DOI before any submission.
