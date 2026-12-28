@@ -63,9 +63,12 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
 | INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
-| INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |\n| INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
+| INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
+| INFRA-15 | Rendered RGB/depth/mask bundle integrity auditor | All | Local-path, SHA-256, PPM/PGM dimensions, pixel ranges, non-empty mask and depth-mask consistency checks | IMPLEMENTED_NOT_TESTED |
 | TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 24 authored unit tests across four suites (14 + 6 + 2 + 2); no execution evidence yet | IMPLEMENTED_NOT_TESTED |
-| TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |\n| TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |\n| TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
+| TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
+| TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
+| TEST-04 | Render bundle auditor pass and tamper-detection regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
 
 Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.
 
