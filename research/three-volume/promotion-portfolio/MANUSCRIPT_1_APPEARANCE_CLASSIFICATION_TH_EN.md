@@ -1,6 +1,6 @@
 # Manuscript 1 — Bilingual Draft Framework
 ## ชื่อภาษาไทย
-**การจำแนกลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และค่าความจริงจากแบบจำลองแบบกำหนดแน่นอน**
+**การจำแนกลักษณะปรากฏภายนอกของผลมะพร้าวด้วยภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ**
 
 ## English title
 **Synthetic-Image-Based Classification of External Coconut Appearance with Deterministic Simulator-Grounded Labels**
