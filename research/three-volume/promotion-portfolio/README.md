@@ -35,8 +35,8 @@
 
 - [หนังสือรวมผลงานเดิมสามเรื่อง](BOOK_TH_EN_MASTER_DRAFT.md)
 - [บทความวิจัยเรื่องที่ 1: การจำแนกระดับความแก่](MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md)
-- [บทความวิจัยเรื่องที่ 2: การตรวจจับและนับผล](MANUSCRIPT_2_3D_LOCALIZATION_REACHABILITY_TH_EN.md)
-- [บทความวิจัยเรื่องที่ 3: ระบบสนับสนุนการตัดสินใจ](MANUSCRIPT_3_SAFETY_PLANNING_RECOVERY_TH_EN.md)
+- [บทความวิจัยเรื่องที่ 2: การตรวจจับและนับผล](MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md)
+- [บทความวิจัยเรื่องที่ 3: ระบบสนับสนุนการตัดสินใจ](MANUSCRIPT_3_HARVEST_DECISION_SUPPORT_TH_EN.md)
 - [ทะเบียนควบคุมความครบถ้วนฉบับหลักภาษาไทย](MASTER_COMPLETENESS_REGISTER_TH.md)
 - [ทะเบียนหลักฐานประกอบการประเมินตำแหน่ง](PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
 
