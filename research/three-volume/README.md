@@ -46,6 +46,28 @@ These are not proof that all experiments have run. The C01 model document explic
 - [Volume 3 Protocol](VOLUME_3_PROTOCOL.md)
 - [Research Evidence Checklist](../../docs/RESEARCH_EVIDENCE_CHECKLIST.md) — aligned to deterministic simulator truth; no human image annotation or manual label correction.
 
+## Current implementation and run instructions
+
+- [Implementation status and blockers](IMPLEMENTATION_STATUS_2026-12-28.md)
+- [Shared synthetic-data contract](common/SYNTHETIC_DATA_CONTRACT.md)
+- [Dataset manifest JSON Schema](common/dataset_manifest.schema.json)
+- [Deterministic scene metadata generator](tools/generate_scene_records.py)
+- [Dataset split / integrity auditor](tools/audit_dataset_splits.py)
+- [Classification metrics evaluator](tools/evaluate_classification.py)
+- [Fail-closed simulation safety supervisor](tools/safety_supervisor.py)
+- [Research utility tests](tools/test_research_tools.py)
+- [Integrated experiment execution plan](EXPERIMENT_EXECUTION_PLAN.md)
+
+Run from `research/three-volume/tools` with local Python (standard library only):
+
+```bash
+python -m unittest -v test_research_tools.py
+python generate_scene_records.py --count 1000 --seed 20261228 --output ../data/scene_records.jsonl
+python audit_dataset_splits.py ../data/scene_records.jsonl --report ../data/split_audit.json
+```
+
+The generator creates metadata records only, not rendered images or model training data. The tests are authored but have not yet been run in a clean checkout.
+
 ## Workstreams (parallel)
 
 - **WS-A — Common infrastructure:** scene schema, deterministic seed policy, provenance, manifest, split/leakage audit, run registry, reproducibility.
