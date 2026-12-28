@@ -57,15 +57,15 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-05 | Classification metrics evaluator with abstention | Vol. 1 | Hand-calculated fixture comparison | IMPLEMENTED_NOT_TESTED |
 | INFRA-06 | Fail-closed simulation safety supervisor | Vol. 3 | Missing/invalid/fault and safe-retreat tests | IMPLEMENTED_NOT_TESTED |
 | INFRA-07 | Integrated experiment execution plan | All | Workstream-to-artifact acceptance review | IMPLEMENTED |
-| INFRA-08 | Renderer producing RGB/depth/masks/point clouds | All | Rendered sample set and reproducible logs | NOT_STARTED |
+| INFRA-08 | Dependency-free toy renderer producing RGB/depth/instance-mask proxies | All | Deterministic PPM/PGM outputs and SHA-256 manifest; not calibrated RGB-D or physical simulation | IMPLEMENTED_NOT_TESTED |
 | INFRA-09 | Robot kinematics/collision/reachability implementation | Vol. 2 | Validated robot model, solver and test suite | NOT_STARTED |
 | INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
 | INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
 | INFRA-14 | Deep scene schema/label/range/split auditor | All | Required-field, label, numeric, family-split and SHA-256 checks; tests authored, not run | IMPLEMENTED_NOT_TESTED |
-| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 20 authored unit tests across two suites (14 + 6); no execution evidence yet | IMPLEMENTED_NOT_TESTED |
-| TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |
+| TEST-01 | Regression suite for deterministic generation, schema-key alignment, tampered hashes, numeric edge cases, evaluators and safety gates | All | 22 authored unit tests across three suites (14 + 6 + 2); no execution evidence yet | IMPLEMENTED_NOT_TESTED |
+| TEST-02 | Full JSON Schema Draft 2020-12 validation with valid/invalid records | All | Standards-compliant validator run and retained output | NOT_STARTED |\n| TEST-03 | Procedural renderer output, manifest and byte-determinism regression tests | All | Two authored tests; execution log pending | IMPLEMENTED_NOT_TESTED |
 
 Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.
 
