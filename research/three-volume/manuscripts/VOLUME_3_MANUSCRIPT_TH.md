@@ -15,7 +15,7 @@
 สถาปัตยกรรมจำลองแยกเป้าหมายงานออกจากข้อจำกัดด้านความปลอดภัย state machine ตรวจสอบ safety inputs ก่อนวางแผน ปฏิเสธสถานะที่ไม่ถูกต้องหรือล้าสมัย ตรวจ exclusion zones และ obstacle clearance และอนุญาตให้ถอยเฉพาะเมื่อมีการตรวจสอบเส้นทางถอยอย่างเป็นอิสระ การฉีด fault ครอบคลุม sensor dropout, stale timestamps, localization jumps, เส้นทางถูกปิดกั้น, communication loss และ actuator faults ในแบบจำลอง ประเมิน planner และ supervisor ด้วย raw transition logs และตัวชี้วัดความปลอดภัยที่กำหนดไว้ล่วงหน้า
 
 ### ผลการศึกษา
-**รอการพัฒนาและทดลอง** repository ปัจจุบันมี utility เบื้องต้นของ fail-closed supervisor แต่ยังไม่มี orchard path planner ที่ผ่านการตรวจสอบ dynamic hazard simulator, collision-checked swept-volume model หรือ fault-injection campaign ที่รันจริง จึงยังไม่กล่าวอ้างการเพิ่มความปลอดภัยหรือการลดความเสี่ยงในโลกจริง
+**พัฒนา software บางส่วนแล้ว แต่การทดลอง safety แบบบูรณาการยังรออยู่** repository มี 2D A* grid planner ที่เพิ่ม footprint inflation, timestamp-aware fail-closed supervisor, ตัวสร้าง fault/retreat campaign แบบ seeded และ safety/recovery log metrics แล้ว อย่างไรก็ตาม ส่วนประกอบเหล่านี้ยังไม่ได้รวมเป็น dynamic 3D orchard simulator ไม่มี swept-volume collision checking หรือ human/animal dynamics และไม่ใช่ safety controller จึงยังไม่กล่าวอ้างการเพิ่มความปลอดภัยหรือการลดความเสี่ยงในโลกจริง
 
 ### สรุป
 ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
@@ -109,7 +109,7 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 ## 5. ข้อจำกัด
 
-repository ปัจจุบันยังไม่มี path planner ที่บูรณาการแล้ว collision/swept-volume simulation ที่สมจริง dynamic human/animal hazard model หรือ fault-injection campaign ที่รันจริง supervisor utility เบื้องต้นไม่ใช่ safety controller ที่ผ่านการรับรอง ไม่มี hardware interface และ simulator ไม่สามารถแทนอันตรายจริงในสวนได้ทั้งหมดหรือยืนยัน functional safety
+repository มี 2D grid A* baseline, timestamp-aware fail-closed supervisor และ seeded fault-campaign generator แบบแยกส่วนแล้ว แต่ยังไม่มี integrated 3D orchard planner, realistic collision/swept-volume simulation, dynamic human/animal hazard model หรือ recovery route ที่ผ่านการตรวจสอบ software นี้ไม่ใช่ safety controller ที่ผ่านการรับรอง ไม่มี hardware interface และ simulator ไม่สามารถแทนอันตรายจริงในสวนได้ทั้งหมดหรือยืนยัน functional safety
 
 ## 6. สรุป
 
