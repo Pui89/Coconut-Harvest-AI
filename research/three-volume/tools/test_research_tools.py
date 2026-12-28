@@ -41,7 +41,7 @@ class ResearchToolsTests(unittest.TestCase):
         self.assertEqual(result["false_safe_count"], 1)
 
     def test_safety_false_safe_is_counted(self):
-        result = evaluate_safety([{"hazard_present":True,"decision":"REVIEW_REQUIRED"}])
+        result = evaluate_safety([{"hazard_present":True,"decision":"SIMULATED_EXECUTION"}])
         self.assertEqual(result["false_safe_count"], 1)
 
     def test_missing_safety_input_fails_closed(self):
