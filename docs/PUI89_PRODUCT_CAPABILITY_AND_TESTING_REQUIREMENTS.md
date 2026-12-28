@@ -117,7 +117,7 @@ No product verification gate may close while any applicable critical capability,
 
 ## 10. Master traceability
 
-Use IDs P02-<DOMAIN>-001 for each domain in PUI89_MASTER_SIX_PRODUCT_CAPABILITY_TEST_REGISTER_DRAFT_0_1.xlsx. Link each row to requirement ID, design element, source/module path, hardware/part number, test case, acceptance threshold, evidence path, revision and approver.
+Use IDs P01-<DOMAIN>-001 for each domain in PUI89_MASTER_SIX_PRODUCT_CAPABILITY_TEST_REGISTER_DRAFT_0_1.xlsx. Link each row to requirement ID, design element, source/module path, hardware/part number, test case, acceptance threshold, evidence path, revision and approver.
 
 ## Product signal architecture notes
 
