@@ -1,6 +1,6 @@
 # Manuscript 2 — Bilingual Draft Framework
 ## ชื่อภาษาไทย
-**การสร้างค่าความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินการเข้าถึงของหุ่นยนต์เก็บเกี่ยว**
+**การสร้างข้อมูลอ้างอิงสามมิติสำหรับการระบุตำแหน่งทะลายมะพร้าวและการประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว**
 
 ## English title
 **Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment**
