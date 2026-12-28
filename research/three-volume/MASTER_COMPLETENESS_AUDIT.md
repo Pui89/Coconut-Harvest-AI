@@ -60,7 +60,11 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
 | INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
 
-Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.\n\n## Volume-specific audit
+Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.\n\n| INFRA-12 | 3D localization and reachability metrics evaluator | Vol. 2 | Known-answer vector and false-safe fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-13 | Safety and recovery metrics evaluator | Vol. 3 | Hazard, collision, clearance and recovery fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-14 | Deep scene schema/label/range/split auditor | All | Valid, tampered, malformed and leakage fixtures | IMPLEMENTED_NOT_TESTED |
+
+## Volume-specific audit
 
 ### Volume 1 — Appearance-stage classification
 - [ ] Visual class semantics are explicitly appearance-only: `young_green`, `mature_green`, `yellow`, `brown_aging`.
