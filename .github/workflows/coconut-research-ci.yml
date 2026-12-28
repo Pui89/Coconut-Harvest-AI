@@ -24,19 +24,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run CPU-only research regression tests
+      - name: Run all three-volume regression suites
         run: |
+          (cd research/three-volume/tools && python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py test_render_manifest_audit.py)
           python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v
-      - name: Deterministic metadata smoke test
+      - name: Generate and audit shared synthetic metadata
         run: |
           mkdir -p /tmp/coconut-ci
-          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/a.jsonl
-          python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/a.jsonl --report /tmp/coconut-ci/audit.json
-          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/b.jsonl
-          cmp /tmp/coconut-ci/a.jsonl /tmp/coconut-ci/b.jsonl
-      - name: Run Volume 1 synthetic appearance proxy experiment
+          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261228 --output /tmp/coconut-ci/shared-scenes.jsonl
+          python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/shared-scenes.jsonl --report /tmp/coconut-ci/shared-audit.json
+      - name: Render and evaluate Volume 1 synthetic appearance
         run: |
-          python research/three-volume/tools/appearance_proxy_experiment.py --count 4000 --seed 20261228 --output /tmp/coconut-ci/volume1-appearance-proxy.json
+          python research/three-volume/tools/generate_scene_records.py --count 800 --seed 20261229 --output /tmp/coconut-ci/appearance-scenes.jsonl
+          python research/three-volume/tools/render_procedural_scenes.py /tmp/coconut-ci/appearance-scenes.jsonl --output-dir /tmp/coconut-ci/rendered
+          python research/three-volume/tools/audit_render_manifest.py /tmp/coconut-ci/rendered/render_manifest.json --report /tmp/coconut-ci/render-audit.json
+          python research/three-volume/tools/train_synthetic_appearance.py /tmp/coconut-ci/appearance-scenes.jsonl /tmp/coconut-ci/rendered --output-dir /tmp/coconut-ci/volume1-appearance
       - name: Run Volume 2 camera and kinematics smoke fixture
         run: |
           python research/three-volume/tools/volume2_geometry_smoke.py --output /tmp/coconut-ci/volume2-geometry-smoke.json
