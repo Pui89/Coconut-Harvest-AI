@@ -109,22 +109,3 @@ Statuses above distinguish implementation from test verification. `IMPLEMENTED_N
 ## Final release gate
 
 No document or volume can be marked complete while a required row is missing evidence. Any unresolved rights, origin, dependency, leakage, safety, novelty, journal fee or indexing issue blocks the affected item. If evidence cannot be generated within free/local constraints, document the limitation rather than inventing it.
-
-
-## Promotion portfolio deliverables (added 2026-12-28)
-
-| ID | Required item | Evidence | Status |
-|---|---|---|---|
-| PROMO-01 | Integrated Thai-English three-study book draft | promotion-portfolio/BOOK_TH_EN_MASTER_DRAFT.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-02 | Independent manuscript 1: appearance classification | promotion-portfolio/MANUSCRIPT_1_APPEARANCE_CLASSIFICATION_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-03 | Independent manuscript 2: coconut fruit detection/counting | promotion-portfolio/MANUSCRIPT_2_DETECTION_COUNTING_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-04 | Independent manuscript 3: coconut harvest decision support | promotion-portfolio/MANUSCRIPT_3_HARVEST_DECISION_SUPPORT_TH_EN.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-05 | Official promotion evidence and no-omission register | promotion-portfolio/PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-06 | Retrieve the three previously created private-repository works | Exact original repository/file/commit evidence | BLOCKED: only Coconut Harvest AI is identified in this branch; two earlier private works remain unidentified |
-| PROMO-07 | Confirm current DOA eligibility, work group, required work count/type, authorship rules and submission window | Current official forms and written HR confirmation | NOT_STARTED |
-| PROMO-08 | Verify Q1-Q3 journal quartile, scope and total zero-fee route for each target | Dated official ranking and publisher policy evidence | NOT_STARTED |
-| PROMO-09 | Complete experiments, results, figures, statistics and reproducibility package for each manuscript | Raw run bundles, clean rerun logs and hashes | NOT_STARTED |
-| PROMO-11 | Thai-language zero-omission master register covering original-work retrieval, book, three papers, experiments, journal checks and promotion evidence | promotion-portfolio/MASTER_COMPLETENESS_REGISTER_TH.md | IMPLEMENTED_DRAFT_NOT_COMPLETE |
-| PROMO-10 | Evidence that work is attributable to official duties and provides agricultural benefit | Authorization, assignment, supervisor confirmation, utilization evidence | NOT_STARTED |
-
-Draft existence is not evidence of experimental completion, journal acceptance, publication, or promotion eligibility.
