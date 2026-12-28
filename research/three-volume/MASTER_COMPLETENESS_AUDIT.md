@@ -200,3 +200,9 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | TEST-17 | Depth-only localization, ambiguity abstention, depth-prior, noise filtering and invalid-input regression tests | Vol. 2 | `tests/test_depth_component_localization.py`; 6 local CPU tests passed in the authoring environment; clean-checkout reproduction pending | EXECUTED_NOT_REPRODUCED |
 
 **Evidence boundary:** this is a simple depth-discontinuity connected-component baseline, not a trained RGB segmentation model, calibrated physical RGB-D system, coconut detector, or field-validated localization system. It is deliberately conservative: if more than one qualifying component remains after an optional depth prior, it abstains.
+
+
+| INFRA-27 | Scene-family cluster bootstrap for held-out appearance metrics | Vol. 1 | `tools/cluster_bootstrap_metrics.py`; deterministic percentile intervals resample complete scene families | IMPLEMENTED |
+| TEST-18 | Cluster bootstrap determinism, family mapping, minimum-cluster and abstention tests | Vol. 1 | `tests/test_cluster_bootstrap_metrics.py`; 4 local CPU tests passed in the authoring environment | EXECUTED_NOT_REPRODUCED |
+
+**Evidence boundary:** bootstrap intervals describe only the supplied synthetic scene-family population. They do not establish orchard, cultivar, sensor, site, seasonal or biological generalization. The evaluator requires at least two scene families and never treats individual images as independent bootstrap units.
