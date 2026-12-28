@@ -98,6 +98,10 @@
 
 **ความคืบหน้าการ implement งานที่ 3:** มีโมดูลกฎสนับสนุนการตัดสินใจแบบ fail-closed ใน `Pui89/coconut-harvest-decision-support-research/src/decision_support.py` และชุดทดสอบ 22 รายการรันผ่าน 22/22 ใน Python 3.13.5 โดยตรวจสอบ Git blob SHA ของ source/test ตรงกับไฟล์ใน repository แล้ว หลักฐาน: `reports/decision_support_test_run_2026-12-28.md` ใน repository งานที่ 3 ทั้งนี้ priority policy ใน test เป็น fixture เท่านั้น ไม่ใช่เกณฑ์เกษตรที่อนุมัติ และยังไม่มี usability/field validation.
 
+**ความคืบหน้าการ implement ที่ 1:** มีตัวคำนวณ classification metrics รองรับ per-class precision/recall/F1, macro-F1, confusion matrix, coverage, selective accuracy/risk และ abstention พร้อมชุดทดสอบ 9/9 ผ่าน; หลักฐานอยู่ใน `Pui89/coconut-maturity-classification-research` และ Git blob SHA ตรวจสอบตรงกับไฟล์ที่รันใน local container แล้ว อย่างไรก็ตาม ยังไม่มี classifier model หรือผลทดลองกับภาพมะพร้าวจริง
+
+**ความคืบหน้าการ implement ที่ 2:** มีตัวคำนวณ IoU, greedy one-to-one detection matching, precision/recall/F1, count MAE และ count bias พร้อมชุดทดสอบ 9/9 ผ่าน; หลักฐานอยู่ใน `Pui89/coconut-fruit-detection-counting-research` และ Git blob SHA ตรวจสอบตรงกับไฟล์ที่รันใน local container แล้ว อย่างไรก็ตาม ยังไม่มี detector model หรือผลนับในสวนจริง
+
 ## D. การทดลอง ข้อมูล โค้ด และการทำซ้ำ
 
 | ID | รายการ | เกณฑ์ผ่าน/หลักฐาน | สถานะ |
