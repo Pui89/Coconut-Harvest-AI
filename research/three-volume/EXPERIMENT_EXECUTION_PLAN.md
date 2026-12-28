@@ -32,7 +32,8 @@
 2. Implement fail-closed supervisor and simulation-only planner interface.
 3. Add collision/swept-volume checks, exclusion zones and clearance margins.
 4. Inject sensor dropout, stale timestamps, localization jumps, obstacle appearance, blocked retreat, communications loss and emergency stop.
-5. Log every state, decision, transition, constraint and seed.
+5. Add a time-expanded grid baseline for a supplied future dynamic-occupancy schedule using `tools/time_expanded_hazard_planner.py`; compare with static A* and explicit wait/no-wait baselines.
+6. Log every state, decision, transition, constraint and seed.
 6. Use `tools/evaluate_safety_recovery.py` to summarize retained scenario logs; implement and execute planner/hazard/fault simulation before claiming performance.
 
 ### WS-E — Scientific publication

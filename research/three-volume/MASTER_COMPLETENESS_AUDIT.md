@@ -212,3 +212,12 @@ The corrected evaluator now counts only hazard-conditioned safe stops in the num
 | TEST-19 | Compound-fault determinism, fail-closed response, review-only nominal state and configuration validation | Vol. 3 | `tests/test_compound_fault_campaign.py`; 3 local CPU tests passed in the authoring environment | EXECUTED_NOT_REPRODUCED |
 
 **Evidence boundary:** this campaign tests only the software supervisor's decision logic with synthetic state records. A nominal state yields `REVIEW_REQUIRED`, never authorization. It does not model physical sensors, actuator dynamics, orchard hazards, or certified safety.
+
+
+| INFRA-29 | Deterministic joint-grid forward-kinematics workspace voxelization with sphere-obstacle collision filtering | Vol. 2 | `tools/sample_workspace.py`; explicit sample budget and limitations | IMPLEMENTED |
+| TEST-20 | Workspace determinism, obstacle filtering and configuration-budget tests | Vol. 2 | `tests/test_sample_workspace.py`; included in PR validation run; see failure note below | IMPLEMENTED_TESTS_ADDED |
+
+| INFRA-30 | Time-expanded A* for supplied dynamic occupancy schedules with wait action and finite horizon | Vol. 3 | `tools/time_expanded_hazard_planner.py`; simulation-only known-future schedule | IMPLEMENTED |
+| TEST-21 | Dynamic blocker waiting, static obstacle, finite horizon, no-wait and blocked-state tests | Vol. 3 | `tests/test_time_expanded_hazard_planner.py`; two test expectation defects corrected in follow-up commit | CORRECTED_PENDING_RECHECK |
+
+**Evidence boundary:** Volume 2 workspace voxels are a finite sampled approximation of a supplied generic DH model; they omit orientation, dynamics, payload and continuous swept collision. Volume 3's time-expanded planner assumes the future occupancy schedule is already known; it does not perceive or predict hazards and is not a physical motion planner.

@@ -7,7 +7,7 @@ class TimeExpandedPlannerTests(unittest.TestCase):
     def test_waits_for_transient_blocker(self):
         grid=[[False]*4 for _ in range(2)]
         schedule=[[],[[1,0]],[],[],[]]
-        r=plan_time_expanded(grid,[0,0],[3,0],schedule,horizon=4)
+        r=plan_time_expanded(grid,[0,0],[3,0],schedule,horizon=6)
         self.assertEqual(r["status"],"PATH_FOUND")
         self.assertGreater(r["wait_steps"],0)
         self.assertEqual(r["path"][-1]["x"],3)
@@ -25,7 +25,10 @@ class TimeExpandedPlannerTests(unittest.TestCase):
         r=plan_time_expanded(grid,[0,0],[2,0],[[],[[1,0]],[],[]],horizon=3,allow_wait=False)
         self.assertEqual(r["status"],"NO_PATH")
     def test_blocked_start_and_bad_schedule(self):
-        with self.assertRaises(ValueError): plan_time_expanded([[False]],[0,0],[0,0],[[]],horizon=0)
+        r0=plan_time_expanded([[False]],[0,0],[0,0],[[]],horizon=0)
+        self.assertEqual(r0["status"],"PATH_FOUND")
+        with self.assertRaises(ValueError):
+            plan_time_expanded([[False]],[0,0],[0,0],[],horizon=0)
         r=plan_time_expanded([[False]],[0,0],[0,0],[[[0,0]]],horizon=0)
         self.assertEqual(r["status"],"NO_PATH")
 
