@@ -44,6 +44,12 @@
 - [ทะเบียนควบคุมความครบถ้วนฉบับหลักภาษาไทย](MASTER_COMPLETENESS_REGISTER_TH.md)
 - [ทะเบียนหลักฐานประกอบการประเมินตำแหน่ง](PROMOTION_EVIDENCE_AND_COMPLETENESS_REGISTER.md)
 
+## การ implement ที่ยืนยันแล้วในงานที่ 3
+
+- [โมดูลกฎสนับสนุนการตัดสินใจ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/src/decision_support.py)
+- [ชุดทดสอบ 17 รายการ](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/tests/test_decision_support.py)
+- [บันทึกผลทดสอบ: 17 ผ่าน, 0 ล้มเหลว](https://github.com/Pui89/coconut-harvest-decision-support-research/blob/main/reports/decision_support_test_run_2026-12-28.md)
+
 ## ข้อกำหนดก่อนยื่น
 
 - ยืนยันต้นฉบับเดิม ประวัติ commit ผู้จัดทำ สิทธิ์ข้อมูล และสัดส่วนการมีส่วนร่วม
