@@ -47,7 +47,20 @@ Status vocabulary: `NOT_STARTED`, `PLANNED`, `IN_PROGRESS`, `GENERATED_NOT_CHECK
 | FINAL-03 | Claim-to-evidence traceability matrix | Each | Every quantitative claim maps to run ID | NOT_STARTED |
 | FINAL-04 | Final cross-volume consistency and completeness audit | All | Signed audit report | NOT_STARTED |
 
-## Volume-specific audit
+## Implementation additions (2026-12-28)\n\n
+| INFRA-01 | Shared synthetic-data contract | All | Versioned contract and review | IMPLEMENTED_NOT_TESTED |
+| INFRA-02 | JSON Schema for scene metadata | All | Schema validation against valid/invalid fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-03 | Deterministic CPU scene metadata generator | All | Fixed-seed byte-identical output and sample manifest | IMPLEMENTED_NOT_TESTED |
+| INFRA-04 | Family-level split leakage auditor | All | Positive and adversarial leakage fixtures | IMPLEMENTED_NOT_TESTED |
+| INFRA-05 | Classification metrics evaluator with abstention | Vol. 1 | Hand-calculated fixture comparison | IMPLEMENTED_NOT_TESTED |
+| INFRA-06 | Fail-closed simulation safety supervisor | Vol. 3 | Missing/invalid/fault and safe-retreat tests | IMPLEMENTED_NOT_TESTED |
+| INFRA-07 | Integrated experiment execution plan | All | Workstream-to-artifact acceptance review | IMPLEMENTED |
+| INFRA-08 | Renderer producing RGB/depth/masks/point clouds | All | Rendered sample set and reproducible logs | NOT_STARTED |
+| INFRA-09 | Robot kinematics/collision/reachability implementation | Vol. 2 | Validated robot model, solver and test suite | NOT_STARTED |
+| INFRA-10 | Path planner and fault-injection simulator | Vol. 3 | Deterministic scenario logs and safety metrics | NOT_STARTED |
+| INFRA-11 | End-to-end clean-checkout execution | All | Independent run log from pinned commit | NOT_STARTED |
+
+Statuses above distinguish implementation from test verification. `IMPLEMENTED_NOT_TESTED` is not a passing test and cannot satisfy a release gate.\n\n## Volume-specific audit
 
 ### Volume 1 — Appearance-stage classification
 - [ ] Visual class semantics are explicitly appearance-only: `young_green`, `mature_green`, `yellow`, `brown_aging`.
