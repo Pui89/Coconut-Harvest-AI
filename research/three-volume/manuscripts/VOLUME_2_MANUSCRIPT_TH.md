@@ -1,7 +1,7 @@
 # Volume 2 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว  
-**สถานะเอกสาร:** ร่างบทความ A — จัดทำกรอบวิจัยและวิธีการแล้ว และรัน smoke fixtures ของ pinhole/oracle-mask กับ generic kinematics แต่ full 3D scene/robot experiments และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ B — ปรับอภิปรายผลและระบุข้อจำกัดของ pose-covariance propagation, sampled workspace และ sampled trajectory screening ให้ตรงกับ implementation แล้ว แต่ยังไม่มีการทดลอง orchard 3D แบบเต็มและแบบจำลองหุ่นยนต์เก็บเกี่ยวที่ระบุรุ่น/ขนาดครบถ้วน **ยังไม่อนุมัติให้ส่งวารสาร**nhole/oracle-mask กับ generic kinematics แต่ full 3D scene/robot experiments และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -95,21 +95,32 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 เปรียบเทียบ ideal depth กับ noisy/dropout depth; RGB-only กับ RGB-D; calibration ปกติกับค่าที่ถูกรบกวน; point estimate กับ uncertainty-aware conservative decision; workspace-only กับ workspace ที่รวม collision/clearance checks; และ reachability แบบไม่มี unknown กับแบบมี unknown
 
+### 2.7 การประมาณความไม่แน่นอนและการประเมิน workspace
+
+เครื่องมือ pose-uncertainty ใช้ Jacobian ของ pinhole projection/unprojection เพื่อแพร่กระจายความแปรปรวนที่กำหนดให้ของ pixel, depth และ intrinsic parameters ไปยัง covariance ของตำแหน่งสามมิติ โดยอาจหมุน covariance จาก camera frame ไปยัง world frame ได้ ผลดังกล่าวเป็น first-order approximation และตั้งอยู่บนสมมติฐานความแปรปรวนขาเข้าที่กำหนด รวมถึงความเป็นอิสระของ error ตาม implementation ไม่ได้ครอบคลุม segmentation uncertainty, calibration correlations หรือ outliers ที่ไม่เป็น Gaussian โดยอัตโนมัติ จึงห้ามเรียกว่า empirically calibrated uncertainty
+
+เครื่องมือ sampled workspace ทำ voxelization จากการสุ่ม/ไล่ค่าข้อต่อของ DH model และกรองตัวอย่างที่ชน sphere obstacles เป็นการประมาณแบบ finite sample ไม่ใช่ขอบเขต workspace ที่สมบูรณ์ และอาจพลาดบริเวณ feasible ที่แคบ ส่วน trajectory verifier ตรวจ configuration ระหว่างจุดตัวอย่างโดยประมาณ link เป็น capsule และ obstacle เป็น sphere พร้อม inflation margin ที่ประกาศไว้ ผล sampled-clear ไม่ใช่หลักฐานว่าทุกจุดบน continuous trajectory ปลอดการชน ต้องรายงาน sampling resolution และสมมติฐาน geometry ทุกครั้ง
+
 ## 3. ผลการศึกษา
 
 **หลักฐาน smoke test เชิงคณิตศาสตร์เบื้องต้น (CI run 52333402010; ไม่ใช่ benchmark result)** fixture กล้อง depth แบบ pinhole ขนาด 9×9 ให้ target pixels ที่มี depth ใช้ได้ 5 pixels เมื่อใช้ simulator point-ID oracle mask กับ target fixture แบบสมมาตรและไม่มี noise ค่า median 3D estimate ได้ [0, 0, 2] เมตร ตรงกับ ground truth ที่กำหนดไว้ (fixture error 0.000 เมตร; valid-depth coverage 1.0) DH fixture แขนกลสองข้อแบบ generic อีกชุดหนึ่งลู่เข้าเป้าหมาย [1, 1, 0] เมตร โดยมี position error 0.0000311 เมตร และผ่านการตรวจ sphere obstacle ที่ไม่ตัดกับแขน
 
 ผลจาก fixture ที่กำหนดแน่นอนนี้ยืนยันเฉพาะ code paths และ known-answer geometry ไม่ได้วัดระบบ localization ที่เรียนรู้หรือไม่ใช้ oracle, ความแม่นยำกล้องจริง, เรขาคณิตทะลายมะพร้าว, reachability ของหุ่นยนต์ผลิตภัณฑ์, swept-volume clearance หรือสมรรถนะภาคสนาม หลักฐานวิจัยที่ยังต้องทำ ได้แก่ 3D orchard scene graph, target segmentation/localization ที่ไม่ใช้ oracle, การทดลอง perturbed-depth และ calibration, แบบจำลองหุ่นยนต์ที่ระบุครบ, robot-specific collision/swept-volume analysis, family-held-out evaluation และ uncertainty/statistical analysis
+## 4. อภิปรายผล
 
-## 4. อภิปรายผล — ประเด็นที่ต้องวิเคราะห์หลังทดลอง
+กล้องและ manipulator fixtures แสดงว่า repository มีเส้นทางคำนวณที่รันได้สำหรับ pinhole projection, depth-derived localization ภายใต้ oracle mask และ inverse kinematics ของแขนสองข้อแบบ generic คำตอบที่ตรงหรือเกือบตรงเป็นผลที่คาดได้ เพราะ fixture ใช้เรขาคณิตที่ทราบอยู่แล้ว และกรณี localization ใช้เป้าหมายสมมาตร ไม่มี noise พร้อม mask ที่อาศัย simulator point ID สิ่งเหล่านี้เป็น software checks ไม่ใช่การวัดสมรรถนะกับทะลายมะพร้าวที่ไม่ทราบตำแหน่ง
 
-ต้องเปรียบเทียบ benchmark กับงาน geometry-aware grasp estimation และ reachability/inverse-reachability ที่มีอยู่ และแสดง contribution ที่มากกว่าการนำวิธีเดิมไปใช้กับภาพมะพร้าว ประเด็นสำคัญคือ deterministic simulator truth, การจัดการข้อมูลผิดปกติอย่างชัดเจน และ false-safe evaluation ที่ตรวจสอบได้ เพิ่มคุณค่าเหนือการศึกษาจำลองสวนผลไม้เดิมหรือไม่
+การเพิ่ม covariance propagation ทำให้สมมติฐานความไม่แน่นอนชัดเจนขึ้นและรองรับ sensitivity studies ได้ แต่ first-order covariance น่าเชื่อถือได้เท่ากับ input variances และสมมติฐาน independence เท่านั้น ไม่ได้รวม segmentation errors, camera calibration ที่มี correlation, depth discontinuities หรือ non-Gaussian outliers โดยอัตโนมัติ covariance ที่คำนวณจาก variance ที่ตั้งสมมติฐานไว้ห้ามเรียกว่า empirically calibrated uncertainty
 
-ต้องแยกพิกัด simulator ที่แน่นอนออกจากพิกัดที่เซนเซอร์ประมาณได้ และแยก mathematical reachability ออกจากความเป็นไปได้ทางกายภาพที่ได้รับผลจาก compliance, vibration, wind, base stability และผลที่แบบจำลองไม่ได้ครอบคลุม ขอบเขตการเอื้อมต้องมาจากแบบจำลองหุ่นยนต์ที่ผ่านการตรวจสอบ ไม่ใช่ความสูงต้นไม้ตามข้อกำหนดเบื้องต้น
+เครื่องมือ sampled workspace และ generic DH collision เป็นโครงสร้างพื้นฐานสำหรับการทดลองเรขาคณิตที่ทำซ้ำได้ แต่ยังไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวรุ่นที่เลือกจริง และยังไม่รวม links/tool/base/stabilizers ครบถ้วน การโก่งตัว โครงสร้างรับน้ำหนัก payload หรือข้อจำกัดพลวัต joint grid ที่มีจำนวนตัวอย่างจำกัดอาจพลาด feasible regions ที่แคบ เช่นเดียวกับการตรวจ collision ผ่านเฉพาะ sample ไม่ได้พิสูจน์ว่าเส้นทางต่อเนื่องระหว่าง sample ปลอดการชน trajectory checker ที่เพิ่มเข้ามาจึงเป็นเพียงเครื่องมือ screening แบบ sampled และต้องรายงานสมมติฐาน geometry กับ sampling resolution
+
+คำถามวิจัยหลักยังไม่มีคำตอบว่า scene-graph และ coordinate-frame contract แบบ deterministic เมื่อรวมกับ uncertainty-aware localization และ robot reachability ที่ตรวจสอบได้โดยอิสระ เพิ่มคุณค่าเหนือวิธี orchard RGB-D และ reachability ที่มีอยู่หรือไม่ fixtures ปัจจุบันตอบคำถามนี้ไม่ได้ การศึกษาฉบับเต็มต้องมี 3D orchard scene graph, non-oracle target localization, sensor perturbations แบบควบคุม, robot model ที่ระบุครบ, family-held-out tests และ false-safe analysis ที่ไม่นับกรณี unknown เป็น reachable
+
 
 ## 5. ข้อจำกัด
 
-repository มี pinhole depth model, oracle-mask depth localization utility และ generic DH kinematics/collision fixtures แล้ว แต่ยังไม่มี full 3D orchard renderer/scene graph, non-oracle point-cloud estimator, calibrated sensor validation, product-specific robot geometry, swept-volume collision solver และ scientific benchmark ที่รันจริง renderer 2 มิติไม่สามารถรองรับการกล่าวอ้าง 3D localization หรือ physical reachability ได้ เรขาคณิตจำลองยังอาจไม่ครอบคลุมความยืดหยุ่นของใบไม้ การเคลื่อนที่ของผล ลม calibration drift และ mechanical compliance
+camera model ปัจจุบันเป็น mathematical pinhole fixture ไม่ใช่ sensor model ที่ผ่านการตรวจสอบ การสาธิต depth localization ใช้ oracle mask และ geometry สมมาตรที่ไม่มี noise ยังไม่มี 3D orchard scene graph, non-oracle segmentation/localization, calibrated sensor-noise study, product-specific robot geometry, collision model ของ tool/base/stabilizers ที่ครบ และ independent robot validation แขน DH สองข้อเป็น generic fixture sampled workspace เป็นเพียงค่าประมาณ และ trajectory checker ใช้การสุ่มตรวจ configuration ระหว่างทางด้วย capsule/sphere geometry อย่างง่าย จึงไม่พิสูจน์ continuous reachability หรือ continuous swept-volume clearance ยังไม่จำลอง structural compliance, wind, vibration, crop motion, base stability, payload หรือ dynamic feasibility งานปัจจุบันจึงไม่รองรับข้อกล่าวอ้างระยะเอื้อมทางกายภาพหรือระยะสูงสุดเฉพาะใด ๆ
+
 
 ## 6. สรุป
 
@@ -127,3 +138,10 @@ repository มี pinhole depth model, oracle-mask depth localization utility �
 4. Han, J.-W., Cho, J.-H., & Kim, Y.-T. (2025). Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map. *AgriEngineering, 7*(12), 417. https://doi.org/10.3390/agriengineering7120417
 
 **หมายเหตุการตรวจอ้างอิง:** ตรวจสอบชื่อผู้เขียน ชื่อเรื่อง ปี วารสาร เล่ม/เลขบทความ และ DOI จากหน้าผู้จัดพิมพ์/ฐานข้อมูลแล้ว ให้ปรับรูปแบบตามวารสารเป้าหมายก่อนส่ง
+
+
+## ภาคผนวกการปรับปรุง Draft B — 2026-12-29
+
+ต้นฉบับภาษาไทยฉบับนี้ปรับให้สอดคล้องกับ English Draft B และเอกสาร `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` โดยเพิ่มข้อกำหนด/ข้อจำกัดของเครื่องมือที่พัฒนาแล้ว และเขียนอภิปรายผลจากหลักฐานที่มีจริง ไม่ได้เพิ่มผลการทดลองใหม่หรืออ้างว่าทำ confirmatory benchmark แล้ว การผ่าน unit tests/CI เป็นหลักฐานการตรวจสอบซอฟต์แวร์ ไม่ใช่ผลพิสูจน์สมมติฐานทางวิทยาศาสตร์
+
+**สถานะการส่งวารสาร: NO-GO** จนกว่าจะมีผล benchmark ที่ทำซ้ำได้ การตรวจสอบ novelty, provenance/licence/origin, independent reproduction, figures/tables ที่สร้างจาก raw outputs, references ที่ตรวจสอบครบ และ declarations/journal compliance ที่ผู้เขียนยืนยันตามจริง
