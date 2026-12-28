@@ -1,7 +1,7 @@
 # Volume 1 — Full Manuscript Working Draft (English)
 
 **Title:** Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation  
-**Document status:** Manuscript Draft A — research design and methods drafted; experiments, results, and final novelty verification remain open. **Not for journal submission.**
+**Document status:** Manuscript Draft A — design/methods drafted and a preliminary 2D synthetic smoke experiment executed; full experiments and novelty verification remain open. **Not for journal submission.**
 
 ## Abstract
 
@@ -15,7 +15,7 @@ This study is designed to establish a reproducible benchmark for classifying fou
 A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models are to be evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
 
 ### Results
-**Pending execution.** No model training, held-out evaluation, uncertainty analysis, or clean-checkout reproduction result is asserted in this draft. The existing renderer is a 64×64 orthographic 2D proxy and is not evidence of realistic orchard imagery or sensor fidelity.
+**Preliminary smoke test only.** On 800 scenes from the 64×64 orthographic 2D palette renderer, 530 known-class samples were used for training and 74 known-class samples for held-out testing; known accuracy and macro-F1 were 1.00, and 13/16 unknown samples were rejected. The perfect score reflects a simple simulator palette, not biological validity, real-image generalization, or orchard performance. This is not a journal-grade benchmark.
 
 ### Conclusions
 The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
