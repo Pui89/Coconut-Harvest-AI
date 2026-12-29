@@ -168,7 +168,328 @@ The four proposed visual classes are:
 - [Software MVP product specification](docs/COCONUT_SOFTWARE_MVP_PRODUCT_SPEC.md)
 - [Real-image validation execution gates](docs/COCONUT_REAL_IMAGE_VALIDATION_EXECUTION_GATES.md)
 - [Four-class and 0–30 m validation roadmap](docs/FOUR_CLASS_0_30M_VALIDATION_ROADMAP.md)
-- [Coconut maturity, location and harvest requirements](docs/COCONUT_MATURITY_LOCATION_AND_HARVEST_REQUIREMENTS.md)
+- [Coconut maturity, location and harvest requirements](docs/COCONUT_MATURITY_LOCATION_HARVEST_REQUIREMENTS.md)
+
+## Shared PUI89 engineering
+
+Cross-product architecture, evidence contracts, safety, privacy, security, recovery, device interaction and localization requirements are maintained centrally in the [PUI89 Shared AI Core](https://github.com/Pui89/PUI89-Shared-AI-Core). This repository defines Coconut-specific tasks and validation; shared requirements are linked, not duplicated.
+
+Current maturity labels and portfolio scope follow the [PUI89 Portfolio Alignment Register](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_PORTFOLIO_ALIGNMENT_REGISTER_2026-11-18.md) and [Evidence-Based Development Maturity Standard](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_DEVELOPMENT_STAGE_STANDARD.md).
+
+**PUI89 has six active products.** Shared AI Core is infrastructure, not an additional product.
+
+## AI Model & Intelligence profile
+
+**Candidate capability profile:** Object Detection and Image Segmentation for coconut/scene localisation; Object Tracking only where temporal continuity is useful; VLM for supervised visual review; Predictive Models for maturity/harvest trends only after representative, rights-cleared dataset validation. SLAM and Sensor Fusion are not assumed requirements for the current software-first milestone.
+
+All nine shared capability families and their definitions, evaluation requirements, provenance/uncertainty rules and safety boundaries are maintained in the [PUI89 Shared AI Core Model Intelligence Framework](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/architecture/PUI89_MODEL_INTELLIGENCE_FRAMEWORK_V1.0.md). This product profile is a **candidate engineering allocation**, not evidence of model installation, runtime integration, benchmark results, field validation or certified performance. Select and enable each capability only after product-specific requirements, approved data, compute/energy budgets and verification gates are satisfied.
+
+## Robot Capabilities & Functional Capacity
+
+**Scope boundary:** The current milestone is software-based coconut image assessment and harvest decision support. A physical harvesting robot is a later research direction. The capacities below are requirements to define and validate, not claims of a built machine.
+
+### 1. Physical capacity
+- Define the future platform envelope, complete mass, payload, stability, tool mass and fruit-handling limits after the harvesting mission and mechanical concept are selected.
+- Define gripper/cutter interface, fruit-contact limits, bunch handling and safe release requirements before hardware selection.
+- **Current values:** robot dimensions, mass, payload, tool reach and fruit-handling capacity: **TBD**; no physical robot is established.
+
+### 2. Mobility capacity
+- Define orchard ground conditions, slope, soil bearing, wheel/track choice, turning envelope, ground clearance and access around palm trees.
+- Treat tree climbing, aerial access and operation on unstable ground as out of scope unless separately engineered and validated.
+- **Current values:** speed, slope, clearance, terrain envelope and endurance: **TBD**.
+
+### 3. Perception capacity
+- Assess image quality, lighting, shadows, wind-driven motion, occlusion and camera viewpoint.
+- Detect and count visible coconuts; classify visible appearance into young green, mature green, yellow and brown classes.
+- Distinguish visual colour class from biological maturity and harvest suitability; retain uncertainty and human review.
+- Estimate fruit/bunch location and 3D reachability only when suitable calibrated depth/geometry evidence exists. The 0–30 m range remains a research challenge, not a validated range.
+- **Current validated accuracy and detection range:** not established.
+
+### 4. Computing capacity
+- Prefer local CPU-first assessment and reproducible open-source workflows; evaluate accelerator use only when justified by measured workload.
+- Record model/version, input size, runtime, peak RAM, confidence calibration and failure cases when measured.
+- No cloud GPU, metered API or remote image transfer is required by this specification.
+- **Compute hardware and measured performance:** TBD.
+
+### 5. Power capacity
+- Define battery chemistry, usable energy, peak/continuous power, runtime, charging, protection and thermal limits only when a physical platform is designed.
+- **Battery capacity, runtime and charging time:** TBD; no physical power system is established.
+
+### 6. Communication capacity
+- The software assessment workflow should support local/offline image review and export of approved, traceable results.
+- Any future robot-to-operator link must define range, protocol, loss-of-link behaviour and data permissions.
+- **Radio range and robot connectivity:** TBD; no integrated robot link is established.
+
+### 7. Safety capacity
+- Require operator-supervised harvesting decisions, safe tool states, guarded moving parts, emergency stop and a defined recovery procedure before physical trials.
+- Stop or request human review when fruit position, maturity, reachability, people proximity or sensor health is uncertain.
+- No autonomous cutting, tree climbing or safe harvesting performance is currently claimed.
+
+### 8. Maintenance capacity
+- Define camera/depth-sensor cleaning, calibration checks, tool inspection, wear parts, battery service and diagnostic logs in the future hardware plan.
+- Preserve dataset/model provenance and versioned evaluation records for software maintenance.
+- **Service intervals and replacement procedures:** TBD.
+
+### 9. Operating limits
+- Current scope: software-first image assessment and decision-support foundations.
+- No physical harvesting robot, field mobility, 0–30 m detection/reach, autonomous cutting, crop-yield guarantee or validated field accuracy is established.
+- Unknown, occluded or out-of-distribution cases must be marked uncertain and referred for human review.
+
+**Capacity evidence status:** Software requirements documented; physical capacities **TBD / not built / not validated**. Only measured results with reproducible test records may be labelled *Tested* or *Verified*.
+
+
+## Physical & Multimodal Sensor Privacy
+
+PUI89 adopts the [Physical & Multimodal Sensor Privacy Standard v1.0](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/privacy/PUI89_PHYSICAL_MULTIMODAL_SENSOR_PRIVACY_STANDARD_V1.0.md) as a shared engineering requirement. Any future RGB, depth or thermal imaging camera must have a manual physical cover. The current software-first image-review workflow does not imply a physical camera system exists. User-supplied orchard images remain local unless transfer is explicitly authorised.
+
+**Evidence status:** requirements/specification only. No product-level hardware implementation or verification is claimed by this README section.
+
+
+## Long-Life Battery & Energy Intelligence
+
+PUI89 adopts the [Long-Life Battery & Energy Intelligence Standard v1.0](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/energy/PUI89_LONG_LIFE_BATTERY_ENERGY_INTELLIGENCE_STANDARD_V1.0.md) as a shared engineering requirement. For software-first or operator-device configurations, optimise local inference and display energy. Any future field unit or mobile platform requires a measured energy budget; no battery-powered harvesting robot or runtime is claimed.
+
+Battery runtime, chemistry, capacity, cycle life, charging performance and safety compliance remain **TBD until designed and evidenced**. No unverified runtime or battery-life claim is made. The design must include an energy budget, independent BMS protections, thermal/electrical safety, service strategy and representative runtime validation.
+
+
+## Offline Independence & Connectivity Resilience
+
+**The product must work without the app. Safety must work without connectivity.** Basic supported local operation, local status and safety controls must not require a smartphone, app, Wi-Fi, internet or cloud. The complete printed User Manual and printed Quick Start & Safety Guide are supplied inside the product box in the destination-market language. Both are readable without a smartphone, QR scan, account, app, Wi-Fi or internet. QR and short URL are optional supplements. QR and short URL are optional supplements. On link loss, remote commands are disabled and the product follows its own hazard-based safe state. See the [PUI89 Offline Independence & Connectivity Resilience Standard v1.0](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_OFFLINE_INDEPENDENCE_CONNECTIVITY_RESILIENCE_STANDARD_V1.0.md) and the [product manual/Remote Companion specification](docs/PRODUCT_MANUAL_AND_REMOTE_COMPANION_STANDARD_V1.md).
+
+**Product-specific offline baseline:** Local image import/capture where supported; image-quality checks; on-device maturity assessment only when the approved model, sensors and compute are installed; human review; local result display and storage. If AI resources are unavailable, preserve manual review/recording and mark automated assessment unavailable. Remote loss must not erase local work. No remote cutting, harvesting or actuator commands.
+
+These are development requirements, not claims of implemented, tested or validated capability.
+
+
+## Latest engineering progress — 22 November 2026
+
+**Maturity:** Implemented — software and evaluation-preparation foundation. **Evidence status:** PARTIAL. This describes software/documentation only; no physical harvesting capability is established.
+
+**Recent verified repository progress:**
+- Merged multilingual user-manual and remote-companion specification (PR #326).
+- Added offline-first requirements, local-operation boundaries and verification status to the README and engineering documentation.
+- Shared AI Core has added a Coconut multi-view image-intake/ZIP-validation workflow and annotation-quality diagnostics; these are evidence-intake controls, not detector-performance results.
+
+**Not established:** an approved rights-cleared orchard dataset, held-out detector accuracy, field harvesting, a built harvesting robot, or validated 0–30 m perception/reach.
+
+**Next evidence gate:** complete source-rights/provenance review, human annotation and QA, leakage-safe dataset splitting, then execute a reproducible CPU evaluation reporting per-class precision, recall, F1, confusion counts, sample sizes, failure cases, runtime and RAM. Record the exact dataset, code commit, environment and results before making performance claims.
+
+**Last reviewed:** 22 November 2026. See [multilingual manual/remote companion PR #326](https://github.com/Pui89/Coconut-Harvest-AI/pull/326) and [Shared AI Core](https://github.com/Pui89/PUI89-Shared-AI-Core).
+
+## Global manufacturing engineering
+
+The product-specific [PUI89 Global Manufacturing Design Brief v1.0](docs/PUI89_GLOBAL_MANUFACTURING_DESIGN_BRIEF_V1.0.md) defines the preliminary product envelope, candidate material families, component architecture, global human-factors requirements, extreme-environment design strategy, manufacturing transfer package, quality gates and unresolved specifications. It distinguishes proposed targets from tested or verified performance. Candidate materials and component types are not an approved BOM; exact grades, models, dimensions and tolerances remain open until engineering analysis and validation.
+
+## Global engineering and manufacturing control
+
+For international engineering, factory and worker handoff, use the controlled PUI89 documents:
+- [PUI89 Global Engineering & Manufacturing Portal](https://pui89.github.io/global-engineering.html)
+- [PUI89 Global Manufacturing Handoff System v1.0](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_GLOBAL_MANUFACTURING_HANDOFF_SYSTEM_V1.0.md)
+
+**Production rule:** Build, buy, substitute, inspect or release only against the exact approved product configuration, revision, drawing, BOM and work instruction. Missing or conflicting values are **STOP — DO NOT GUESS**; raise a Technical Query (TQ). The shared blank manufacturing templates are being reviewed in [PUI89 website PR #639](https://github.com/Pui89/Pui89.github.io/pull/639) and are not yet production authority.
+
+## Future-Ready Technology Policy
+
+This product follows the portfolio-wide [PUI89 Future-Ready Technology Policy v1.0](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/architecture/PUI89_FUTURE_READY_TECHNOLOGY_POLICY_V1.0.md). The policy requires upgradeable interfaces, evidence-based technology selection, provenance/licence review, local-first resource discipline, compatibility testing, safe fallback and controlled release scope. Technology candidates are reviewed monthly and architecture decisions quarterly. This link records policy adoption intent; it does **not** claim that model switching, hardware abstraction, sensor adapters, automated monitoring or product-level validation are already implemented.
+
+## Product-Specific Technology Upgrade Plan
+
+**Gartner 2026 alignment:** Physical AI, Domain-Specific Language Models, hybrid/AI supercomputing and Digital Provenance. See the [canonical portfolio policy](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/architecture/PUI89_FUTURE_READY_TECHNOLOGY_POLICY_V1.0.md).
+
+| Upgrade area | Planned sequence (not yet a capability claim) |
+|---|---|
+| Vision & multimodal AI | Establish licensed image provenance and a reproducible RGB baseline; benchmark detection, classification and segmentation; evaluate multimodal fusion only when it improves crop decisions. |
+| Orchard 3D / multi-view mapping | Define mapping use cases and coordinate/data contracts; evaluate multi-view/depth mapping after the RGB baseline; retain 3D only when measured value justifies its compute and sensor cost. |
+| Edge AI | Benchmark CPU-first inference, memory, latency, power and thermal behaviour; keep model/runtime replaceable and define a fallback. |
+| Domain knowledge assistant | Consider a bounded crop-domain assistant with cited sources and human review; no unsupported agronomic recommendations. |
+
+**First gate:** data rights/provenance, human-verified labels, reproducible metrics and resource baseline. **Status:** Planned roadmap only.
+
+
+## Long-Term Technology Evolution & Anti-Obsolescence Strategy (2027–2030+)
+
+This forward-looking roadmap extends the current P1–P4 development sequence beyond the 2026 trend baseline. It identifies evaluation horizons, not guaranteed future capabilities or fixed adoption dates. Each technology remains conditional on verified user value, provenance and licensing, target-hardware fit, safety, maintainability and reproducible evidence.
+
+| Horizon | Product evolution focus |
+|---|---|
+| 2027 | Establish replaceable vision/model interfaces, licensed dataset provenance, reproducible RGB baselines and CPU-first edge benchmarks. |
+| 2028 | Evaluate multimodal and multi-view perception, depth/3D orchard mapping and crop-specific small/domain models only where measured field value justifies added sensors and compute. |
+| 2029 | Explore spatial/temporal orchard intelligence, crop-state tracking and evidence-grounded decision support with agronomist review. |
+| 2030+ | Maintain model, sensor and edge-hardware portability; evolve toward precision-orchard workflows without depending on one model vendor or sensor generation. |
+
+**Continuous anti-obsolescence rule:** review technology signals monthly, architecture quarterly and the full roadmap annually; trigger an out-of-cycle review when a critical dependency is unsupported, a security issue emerges, or measured performance/resource limits are breached. Keep a verified baseline, migration and rollback path, compatibility/regression tests and a documented decision for every upgrade. Do not adopt a trend solely because it is new. **Status:** Planned roadmap; no future capability is claimed as implemented or validated.
+
+
+---
+
+## Academic Research Direction — Q1-Targeted Study (Proposed)
+
+**Research topic:** Multimodal Vision AI for Coconut Maturity and Harvest Readiness  
+**Working manuscript title:** *Temporal, Occlusion-Aware Multimodal Vision for Uncertainty-Calibrated Coconut Maturity Assessment under Orchard Conditions*
+
+**Status:** Proposed academic study for lecturer review. The research gap, novelty, protocol, dataset permissions and hypotheses must be verified before the study is approved. No research result or Q1 publication is claimed.
+
+### 1. Problem and motivation
+
+A single RGB image may not provide enough evidence to distinguish coconut maturity reliably. Fruit overlap, partial visibility, changing illumination, camera distance, cultivar, orchard conditions and differences between visible colour and biological maturity can lead to incorrect decisions. The study will investigate whether multiple observations and complementary visual/geometric information can improve maturity assessment while explicitly identifying uncertain cases.
+
+The four product assessment classes remain **young green, mature green, yellow and brown**. Visible colour must not automatically be treated as biological maturity or harvest suitability; the ground-truth protocol must be defined with an agricultural expert.
+
+### 2. Research gap to verify
+
+- Limited evaluation of maturity classification across independent trees, capture sessions and orchards.
+- Performance degradation from occlusion, mixed-maturity bunches, lighting and viewpoint changes.
+- Insufficient calibration and abstention: models may output a confident class when evidence is weak.
+- Limited evidence connecting image observations with expert-confirmed maturity and harvest suitability.
+
+These are candidate gaps, not established claims of being the first or only study.
+
+### 3. Research questions and hypotheses
+
+- **RQ1:** How does temporal or multi-view evidence affect four-class coconut maturity assessment compared with a single RGB frame?
+- **RQ2:** Does adding available depth/geometric information improve performance under occlusion and variable distance?
+- **RQ3:** Can calibrated uncertainty and selective human review reduce consequential classification errors?
+- **H1:** Temporal/multi-view evidence will improve class-wise performance on held-out trees or orchards compared with a matched single-frame baseline.
+- **H2:** An uncertainty-aware model will improve the risk–coverage trade-off by abstaining on ambiguous or heavily occluded fruit.
+
+Hypotheses must be revised after the literature review and power/precision analysis.
+
+### 4. Proposed hybrid-AI method and workflow
+
+1. **Data quality:** verify image rights, provenance, capture metadata and annotation instructions.
+2. **Fruit localisation:** compare a lightweight specialist detector/instance-segmentation model with a strong contemporary vision baseline.
+3. **Visual representation:** evaluate a conventional CNN or vision transformer; assess a suitable vision foundation model only if its origin, licence and resource fit are verified.
+4. **Temporal/multi-view fusion:** associate observations of the same fruit or bunch where identity can be established; compare single-frame, feature-level and decision-level fusion.
+5. **Optional geometry:** incorporate depth or size/shape cues only where calibrated depth data are genuinely available.
+6. **Decision reliability:** evaluate probability calibration, uncertainty estimation and abstention/human-review thresholds.
+7. **Decision support:** produce per-fruit and per-bunch class counts with provenance and review status. The AI must not autonomously trigger cutting or harvesting.
+
+### 5. Candidate datasets and data collection
+
+- **Essential original data:** permissioned coconut orchard images/video, with tree, bunch, fruit, orchard, date/session, camera, lighting, viewpoint and occlusion metadata.
+- Obtain expert-reviewed labels for the four classes and document how borderline cases are adjudicated. Where biological maturity is claimed, collect an appropriate independent ground-truth measure rather than relying on colour alone.
+- RGB-D fruit datasets such as **AmodalAppleSize RGB-D** may be considered for methodological transfer or geometry experiments; they are not coconut maturity ground truth.
+- Public coconut image sources remain candidates until archive accessibility, licence, provenance and image-level suitability are independently verified. Do not treat a dataset webpage as proof that its files are approved for training.
+
+### 6. Experimental design
+
+- **Baselines:** class-prior/majority baseline; colour/texture features where justified; compact CNN; specialist detector/classifier; contemporary transformer or foundation-feature baseline with matched evaluation conditions.
+- **E1:** single-frame versus temporal/multi-view input.
+- **E2:** RGB-only versus RGB plus calibrated depth/geometric features.
+- **E3:** stratified occlusion, overlap, distance, illumination and mixed-maturity bunch tests.
+- **E4:** calibration and selective prediction; plot risk versus coverage and review workload.
+- **E5:** grouped generalisation to held-out trees, sessions and preferably a separate orchard.
+- **E6:** CPU-first latency, throughput, peak RAM and model-size measurements.
+
+**Primary outcomes:** pre-register macro-F1 or balanced accuracy as the primary endpoint, with per-class precision/recall and confusion matrix.  
+**Secondary outcomes:** instance-count error, calibration (Brier score/reliability diagram and carefully specified ECE), selective risk/coverage, latency, RAM and model size.
+
+### 7. Expected scientific contribution
+
+A reproducible, orchard-aware evaluation protocol and a temporal/occlusion-aware, uncertainty-calibrated coconut maturity method, including explicit human-review behaviour and evidence about when additional modalities help or do not help.
+
+### 8. Validation, ethics and publication gates
+
+Use leakage-resistant splits grouped by tree, bunch, capture session and orchard; keep near-duplicates together and seal the test set. Report annotator agreement, sample counts, confidence intervals, failure cases and negative results. Confirm landowner/worker permissions and image privacy. A Q1 submission requires verified novelty against current literature and independent evidence; Q1 status or acceptance is not guaranteed.
+
+## 360° Intelligence
+
+The [360° Intelligence Profile v1.0](docs/PUI89_360_DEGREE_INTELLIGENCE_PROFILE_V1.0.md) defines multi-view orchard/tree/bunch perception, cross-view fruit association, duplicate-count prevention and human review. **Status: Proposed**; no 360° camera system or field result is established.
+\n\n## Hybrid End-to-End Multimodal AI\n[PUI89 Hybrid End-to-End AI Product Adapter v1.0](docs/architecture/PUI89_HYBRID_END_TO_END_AI_ADAPTER_V1.0.md) — proposed architecture and project-specific adoption plan. E2E benefits require comparative evidence; product boundaries, independent safety and evidence gates remain mandatory.\n
+
+## Environmental, Material & Safety Qualification
+
+This product follows the [PUI89 Six-Product Environmental, Material & Safety Qualification Framework](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/standards/PUI89_SIX_PRODUCT_ENVIRONMENTAL_MATERIAL_SAFETY_QUALIFICATION_V1.0.md). Coconut-specific candidate requirements cover orchard rain/dust, humidity, UV, defined agricultural chemicals, corrosion, optical-window protection, guarded mechanisms and electrical/battery safety. All ratings and material choices are proposed only; no product-level IP rating, fire classification or field durability is claimed.
+
+
+## Vibration Detection & Console Classification
+
+**Status: Proposed / Not implemented / Not tested.** Vibration monitoring requires physical sensing hardware plus embedded acquisition and software/AI analysis; it is not AI-only. Candidate hardware: a 3-axis accelerometer/IMU on the frame and, subject to mechanical review, the harvesting head/tool mount or motor/gearbox housing. Analyse imbalance, looseness, wear and impacts; correlate motor current/RPM only if available.
+
+The product console must separately show: **Hardware** (sensor present/type/location/connection/calibration); **Embedded & Signal Processing** (acquisition, RMS/peak/FFT and data quality); **AI/Analytics** (anomaly/trend model and confidence); **Integration** (module mapping and maintenance workflow); and **Overall capability** (Hardware required / AI-Software only / Hardware + AI / Not available). Use explicit Not installed, No live data, Not tested and TBD states. Never fabricate live vibration values or show healthy status without sensor data. Sensor model, range, bandwidth, sampling, mounting, calibration, baseline, thresholds, false alarms and detection latency require evidence. AI diagnosis is advisory; independent safety controls retain stop authority. See the shared [six-product vibration and console framework](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/feature/vibration-detection-console-v1/docs/standards/PUI89_SIX_PRODUCT_ENVIRONMENTAL_MATERIAL_SAFETY_QUALIFICATION_V1.0.md).
+
+
+## Local Product Console — Proposed
+
+**Status: Proposed / Not implemented / Not tested.** No physical harvesting-machine console, selected display hardware or live console integration is established.
+
+The intended local console is for orchard/session setup, local image or camera-input status, image-quality and provenance checks, four-class maturity-review workflow, uncertainty and human-review queues, and diagnostics when supported hardware exists. The first software milestone may run on a local computer; it does not imply a built harvesting machine.
+
+- Operate locally without requiring a phone application, remote control, cloud account or internet for essential functions.
+- Show measured input status separately from AI estimates, missing/stale data and human-approved decisions.
+- AI remains advisory. It cannot authorize cutting or command a harvesting actuator.
+- Any future mobile/actuated harvesting machine requires independently engineered physical emergency stop, guarding, interlocks and safe-state behaviour. A screen shutdown control is not an emergency stop.
+- Use the common POWER OFF → POWER ON/SELF-CHECK → NOT READY/READY → OPERATING → STOPPING → SHUTDOWN lifecycle, with FAULT/RECOVERY handling.
+
+See the [PUI89 Universal Local Console Architecture v1.0 — Draft PR](https://github.com/Pui89/PUI89-Shared-AI-Core/pull/210) for the shared bilingual requirements. This is a proposed design, not evidence of a functioning console.
+
+
+## Simple Local Intelligence for Offline and Uncertain Conditions
+
+**Design requirement — not implemented or field-validated.** Keep essential functions on-device; no mandatory cloud, internet, phone app or remote control. Use energy conservatively: warn at a validated low-power threshold, shed nonessential workloads first, and preserve energy for a safe stop. Do not assume self-charging or unlimited runtime.
+
+Coconut workflow: perform supported image assessment and review locally; retain original images and decision history. LOW POWER should preserve essential records and allow safe manual stop. No autonomous cutting.
+
+When inputs are missing, stale, conflicting or unreliable, show the reason and abstain from the affected action. Use only verified local data and capabilities. If safety, route confidence or energy reserve is insufficient, enter SAFE STOP / NEED HELP rather than guessing. “Offline capable” does not mean guaranteed operation in every remote, wild, underground or deep-field environment.
+
+<!-- PUI89_DAILY_PROGRESS:START -->
+## PUI89 project intelligence dashboard
+
+**🟡 50% — Developing evidence stage** · **Evidence score:** 50/100  
+**Evidence coverage:** 88% of readiness gates have non-zero credits · **Coverage-derived confidence:** High  
+**Review:** 08 December 2026 12:23 (Asia/Bangkok) · **Cycle:** Daily  
+**Progress:** 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 50%
+
+This is an evidence-weighted readiness estimate, not code completion, product certification, field validation or commercial performance. Scores do not increase with time. Credits change only after human review of traceable evidence.
+
+| Readiness gate | Evidence credit | Visual score |
+|---|---:|---|
+| Purpose & requirements | 10/10 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Architecture & engineering | 9/10 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
+| Working software baseline | 11/15 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ |
+| Reproducible tests & evaluation | 13/15 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
+| Integrated product prototype | 0/15 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Safety & real-world validation | 2/15 | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Licensing & regulatory readiness | 3/10 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ |
+| Release package & support | 2/10 | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ |
+| **Total** | **50/100** | **🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜** |
+
+### Monthly history (latest snapshot per month)
+| Month | Score | Graph |
+|---|---:|---|
+| 2026-11 | 50% | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| 2026-12 | 50% | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+
+### Shared AI Core integration
+**100% verified** (6/6 integration controls). Only controls marked verified with a supporting evidence_ref count. See docs/shared-ai-core-integration.json.
+
+### Security and repository health
+🟢 No high-confidence private-key, GitHub-token or AWS-access-key patterns detected by this limited scan.
+
+- Licence file: present
+- Security policy: present
+- Dependency manifests: 3 detected
+- Workflow files: 27 detected
+- Review details: docs/project-health-latest.json
+
+**Next milestone:** Add traceable, reproducible evidence for: Integrated product prototype.
+
+**Limitations:** This automated check is a first-line repository review, not a complete security audit, licence opinion, dependency vulnerability scan, branch-ruleset verification or physical safety validation. Software tests and simulations do not establish a built, certified or field-tested robot.
+
+<!-- PUI89_DAILY_PROGRESS:END -->
+
+
+## Portfolio alignment update — 28 November 2026
+
+Coconut Harvest AI is one of the six active PUI89 products. The current first research milestone is a rights-cleared, human-reviewed RGB vision study of four distinct coconut maturity classes: **young green, mature green, yellow and brown**. The 0–30 m range is a design challenge/target only; it is not a validated detection range. No harvesting robot, field performance or model accuracy is claimed without linked test evidence.
+
+Prototype BOM and verified cost are **TBD** until the camera/lens/lighting configuration, compute reuse, exact part numbers, origin evidence and dated supplier quotations are documented. See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+
+## Canonical coconut maturity taxonomy — 28 November 2026
+
+The four project-operational visual labels are **young_green, mature_green, yellow and brown_aging**. Uncertain/needs-review is a separate abstention state, not a fifth maturity class. The CPU-first appearance baseline is version 0.2.0; the previous v0.1 label format is superseded. No approved real-image training dataset or validated accuracy is established. See [Model v0.2](docs/PUI89_COCONUT_MATURITY_MODEL_V0.2.md) and [Four-Class Annotation Policy](docs/FOUR_CLASS_ANNOTATION_POLICY.md).
+
 
 ## Core engineering references
 
@@ -239,6 +560,7 @@ Engineering priorities: fruit/bunch detection and four-stage maturity assessment
 5. Keep the ground-based crane/robotic-arm concept non-climbing. Cutting, basket collection, reach and field safety remain proposed until a physical prototype is tested under controlled conditions.
 
 **Next deliverable:** a small auditable dataset manifest, label guide, baseline evaluation report and explicit failure/unknown cases. Mark hardware and field performance NOT YET VERIFIED.
+
 
 ## Wave 35 — Multi-model perception & real-media integration
 
