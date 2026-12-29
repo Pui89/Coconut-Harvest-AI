@@ -6,7 +6,7 @@
 - Synthetic Auto-GT: [generator](tools/coconut_auto_gt.py); 320 C01 synthetic crops and 120 C02 geometric scenes were generated locally. C01 metrics are synthetic-only and are not real-orchard accuracy.
 - Dataset rights: [audit tool](tools/coconut_rights_audit.py) and [five-candidate audit](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json); all five remain HOLD, zero training-approved.
 - 20 m reach: [first-order screening](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) failed for the illustrative mobile cantilever assumptions; no rated reach or payload.
-- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad) and [2D elevation](cad/coconut_harvester_concept_elevation.svg); concept only, not fabrication geometry.
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad) and [2D elevation SVG](cad/coconut_harvester_concept_elevation.svg) and [editable DXF](cad/coconut_harvester_concept_elevation.dxf); concept only, not fabrication geometry.
 - [Non-China BOM register](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) contains 25 HOLD lines with no verified manufacturer/origin/price.
 - [Prototype release package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) is HOLD, not manufacturing authorisation.
 - Motion planning/IK are intentionally fail-closed until exact-geometry collision checking and FK/IK are validated. The legacy URDF cutter joint was removed.
