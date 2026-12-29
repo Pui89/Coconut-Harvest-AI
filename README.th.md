@@ -479,3 +479,5 @@ BOM และต้นทุนต้นแบบที่ตรวจสอบ�
 **ขอบเขตหลักฐาน:** เพิ่มไฟล์ทดสอบแล้วแต่ยังไม่ได้รัน ไม่มีการกล่าวอ้างว่าฝึกภาพจริงแล้ว มี benchmark แล้ว calibrate กล้องจริงแล้ว ผ่านการคำนวณโครงสร้าง มี STEP/แบบผลิต BOM Non-China ที่ตรวจสอบครบ สร้างต้นแบบ หรือส่ง RFQ แล้ว
 
 - [ระบบนำเข้าภาพจริงจากไฟล์ในเครื่อง](docs/engineering/COCONUT_REAL_IMAGE_INGESTION_V1.0.md): `tools/coconut_image_ingest.py` เก็บ original bytes, SHA-256, แหล่งที่มา/ใบอนุญาต/ผู้สร้าง/ขนาดภาพ และตั้งค่าเริ่มต้นเป็น PENDING โดยไม่ดาวน์โหลดหรืออนุมัติสิทธิ์ให้อัตโนมัติ
+
+- [แผนทดสอบต้นแบบแบบไม่ตัด](docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md) และ [หลักฐาน BOM/ประเทศกำเนิดที่ไม่ใช่จีน](docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md) ระบุเงื่อนไขตรวจสอบก่อนส่งโรงงาน โดยทุกข้อยัง HOLD จนกว่าจะมีหลักฐานจริง
