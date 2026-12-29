@@ -77,7 +77,13 @@
     "localisation_tool": "tools/coconut_c02_localisation.py",
     "autogt_tool": "tools/coconut_c02_synthetic_localisation.py",
     "hardware_calibration": false,
-    "physical_validation": false
+    "physical_validation": false,
+    "calibration_input_guards": [
+      "finite values",
+      "homogeneous matrix form",
+      "orthonormal rotation",
+      "non-negative uncertainty"
+    ]
   },
   "mechanical": {
     "status": "CONCEPT_ONLY_HOLD",
@@ -90,8 +96,9 @@
     "factory_scope": "fabrication, assembly and agreed physical tests only after engineering release"
   },
   "tests": {
-    "new_tests_committed": true,
-    "executed": false
+    "new_test_cases_added": 21,
+    "executed": false,
+    "execution_environment": "No local repository runtime available in this work session; GitHub Actions intentionally not used"
   },
   "data_ingestion": {
     "status": "IMPLEMENTED_LOCAL_ONLY_NOT_RUN",
