@@ -139,7 +139,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),
       "unknown_policy":"unknown is never forced into a known class; threshold fixed from validation known nearest-neighbour distances",
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
-      "renderer":"coconut_3d_scene + render_nuisance","ablations":results,
+      "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
         "class appearance codes remain simulator-defined, not botanical labels",
         "oracle instance-mask ROI is an upper bound, not a deployed detector",

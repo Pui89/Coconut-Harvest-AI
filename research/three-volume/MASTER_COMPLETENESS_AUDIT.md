@@ -12,3 +12,11 @@
 | V3-EXP-02 | Dynamic 3D DH-arm verifier and fault campaign | Existing `run_dynamic_retreat_campaign.py` and `compound_fault_campaign.py` | IMPLEMENTED; full paired confirmatory run NOT_RUN |
 
 **Important:** the new runners and tests are source additions only until CI confirms regression and retained experiment outputs are produced. The commands above are reproducibility entry points, not evidence that those experiments have executed.
+
+
+## Integrated runner evidence retention follow-up — 2026-12-29
+
+- V1 benchmark report now retains per-scene predictions for each feature ablation, in addition to aggregate metrics and family-cluster intervals.
+- V2 depth stress report retains test-family scenario rows and marginal axis-wise 95% coverage diagnostics from the declared first-order pinhole covariance model. These are assumed-error-model diagnostics, not calibrated joint 3D coverage.
+- V3 paired planner runner retains each paired scenario decision and dynamic collision outcome.
+- Regression assertions cover V2 uncertainty fields. Current runner outputs remain **NOT RUN** until the updated CI benchmark step completes and uploads an artifact.

@@ -8,6 +8,8 @@ class V2DepthStressTests(unittest.TestCase):
   b=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
   self.assertEqual(a,b); self.assertGreater(a["heldout_test_families"],0)
   self.assertIn("precision",a["test_metrics"])
+  self.assertIn("marginal_95pct_axis_coverage_xyz",a["test_metrics"])
+  self.assertGreaterEqual(a["test_metrics"]["uncertainty_matched_targets"],0)
  def test_stronger_noise_is_recorded(self):
   r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
   self.assertEqual(r["sensor_model"]["dropout_probability"],.25)
