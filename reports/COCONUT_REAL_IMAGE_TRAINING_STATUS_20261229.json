@@ -110,5 +110,19 @@
     "automatic_download": false,
     "automatic_rights_approval": false,
     "default_rights_decision": "PENDING"
+  },
+  "prototype_test_plan": {
+    "status": "DRAFT_NOT_RUN",
+    "document": "docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md",
+    "stages": 15,
+    "physical_tests_run": false
+  },
+  "non_china_bom": {
+    "status": "HOLD",
+    "current_lines": 25,
+    "verified_mpn_count": 0,
+    "verified_origin_count": 0,
+    "verified_quotes": 0,
+    "evidence_rules": "docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md"
   }
 }
