@@ -93,3 +93,12 @@ Focused ChatGPT-side regression: 11/11 tests passed for these two modules. This 
 ### Dynamic 3D retreat pilot — 2026-12-29
 
 The new DH-arm dynamic-hazard verifier has eight focused GPT-side regression tests (8/8 passed in the local Python prototype). A 500-scenario pilot with seed 901 produced 166 dense-reference collision scenarios, 248 sampled-verified retreats, 252 STOP_HOLD decisions, zero false-safe decisions against a 50-subdivision-per-interval dense temporal sampler, and 86 conservative stops. This uses a generic two-link fixture, not the product robot. It is pilot evidence only; clean-checkout reproduction, current-head CI, non-oracle hazard prediction, product robot geometry and physical validation remain outstanding.
+
+
+## Integrated experiment runners
+- Volume 1 3D nuisance-integrated appearance benchmark: [run_v1_3d_benchmark.py](tools/run_v1_3d_benchmark.py)
+- Volume 2 depth-only multi-target noise/dropout benchmark: [run_v2_depth_stress.py](tools/run_v2_depth_stress.py)
+- Volume 3 paired dynamic planner comparison: [run_v3_planner_comparison.py](tools/run_v3_planner_comparison.py)
+- Execution commands, limits and evidence gates: [EXPERIMENT_EXECUTION_PLAN.md](EXPERIMENT_EXECUTION_PLAN.md)
+
+These runners are implemented but not yet executed as confirmatory experiments. No product robot geometry is available; Volume 2 reachability remains UNKNOWN.

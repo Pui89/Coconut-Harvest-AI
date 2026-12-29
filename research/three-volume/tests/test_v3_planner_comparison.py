@@ -1,0 +1,12 @@
+import sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
+from run_v3_planner_comparison import run
+class V3PlannerComparisonTests(unittest.TestCase):
+ def test_paired_planner_campaign_replays(self):
+  a=run(30,seed=91); b=run(30,seed=91)
+  self.assertEqual(a,b); self.assertEqual(a["scenarios"],30)
+  self.assertIn("static_astar",a); self.assertIn("time_expanded_astar_wait",a)
+ def test_invalid_scenario_count(self):
+  with self.assertRaises(ValueError): run(5)
+if __name__=="__main__": unittest.main()

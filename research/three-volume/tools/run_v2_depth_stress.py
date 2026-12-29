@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Depth-only multi-target stress benchmark with sensor noise/dropout.
+
+All proposals come from depth connected components; simulator instance masks
+are used only after inference for scoring. This is a proposal benchmark, not a
+robot reachability claim.
+"""
+from __future__ import annotations
+import argparse,hashlib,json,math,random,statistics
+from pathlib import Path
+try:
+ from .coconut_3d_scene import render_scene
+ from .render_nuisance import apply_nuisance
+ from .depth_component_localization import localize_depth_components
+except ImportError:
+ from coconut_3d_scene import render_scene
+ from render_nuisance import apply_nuisance
+ from depth_component_localization import localize_depth_components
+
+def _split(fid):
+ b=int(hashlib.sha256(fid.encode()).hexdigest()[:8],16)%100
+ return "train" if b<70 else ("validation" if b<85 else "test")
+def _match(candidates,truth,tolerance):
+ remaining=list(range(len(truth))); errors=[]; fp=0
+ for c in sorted(candidates,key=lambda x:-x["pixel_count"]):
+  if not remaining: fp+=1; continue
+  j=min(remaining,key=lambda i:math.dist(c["estimate_camera_xyz_m"],truth[i]))
+  d=math.dist(c["estimate_camera_xyz_m"],truth[j])
+  if d<=tolerance: errors.append(d); remaining.remove(j)
+  else: fp+=1
+ return len(errors),fp,len(remaining),errors
+def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
+ if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
+ if not math.isfinite(depth_sigma_m) or depth_sigma_m<0 or not 0<=dropout<1: raise ValueError("invalid sensor stress parameters")
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; axis_n=0
+ width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
+ for i in range(families):
+  family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
+  fruits=[]
+  for j in range(count):
+   fruits.append({"object_id":f"fruit-{j}","center_m":[-.45+j*.45+rng.uniform(-.05,.05),rng.uniform(-.12,.12),rng.uniform(3.3,4.5)],
+    "radii_m":[rng.uniform(.15,.23),rng.uniform(.19,.28),rng.uniform(.14,.22)],
+    "appearance_class":("young_green","mature_green","yellow","brown_aging")[(i+j)%4]})
+  scene=render_scene({"scene_id":f"v2-{seed}-{i:06d}","scene_family_id":family,"seed":seed+i,
+    "width":width,"height":height,"intrinsics":intr,"trunk_z_m":5.2,"fruits":fruits})
+  scene=apply_nuisance(scene,illumination_level=.75,occlusion_fraction=rng.uniform(0,.12),texture_strength=.05,seed=seed+i)
+  depth=[]
+  for row in scene["depth_m"]:
+   out=[]
+   for z in row:
+    if z>0 and rng.random()<dropout: out.append(0.0)
+    elif z>0: out.append(max(.05,z+rng.gauss(0,depth_sigma_m)))
+    else: out.append(0.0)
+   depth.append(out)
+  result=localize_depth_components(depth,intr,depth_jump_abs_m=max(.025,depth_sigma_m*4),
+    depth_jump_rel=.02,min_component_pixels=6,max_component_pixels=1200,expected_depth_range_m=[2.5,5.5])
+  candidates=[c for c in result["candidates"] if 8<=c["pixel_count"]<=900]
+  truth=[o["center_camera_xyz_m"] for o in scene["ground_truth"]["objects"]]
+  tp,fp,fn,errs=_match(candidates,truth,.35)
+  if split=="test":
+   totals["tp"]+=tp; totals["fp"]+=fp; totals["fn"]+=fn; errors.extend(errs)
+   rows.append({"scene_family_id":family,"targets":len(truth),"candidate_count":len(candidates),
+     "tp":tp,"fp":fp,"fn":fn,"matched_errors_m":errs,"localizer_status":result["status"]})
+  else:
+   rows.append({"scene_family_id":family,"split":split,"targets":len(truth),"candidate_count":len(candidates),
+     "tp":tp,"fp":fp,"fn":fn})
+ precision=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0
+ recall=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0
+ return {"experiment":"V2_depth_only_multi_target_noise_dropout","seed":seed,"families":families,
+  "heldout_test_families":sum(1 for r in rows if "split" not in r),
+  "sensor_model":{"depth_sigma_m":depth_sigma_m,"dropout_probability":dropout},
+  "test_metrics":{"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
+    "precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0,
+    "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
+    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None},
+  "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
+  "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
+   "no semantic target association or real sensor calibration","no product robot geometry; reachability must remain UNKNOWN"]}
+def main():
+ p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=180); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--depth-sigma-m",type=float,default=.005); p.add_argument("--dropout",type=float,default=.05); p.add_argument("--output",type=Path,required=True)
+ a=p.parse_args(); r=run(a.families,a.seed,depth_sigma_m=a.depth_sigma_m,dropout=a.dropout); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps(r,indent=2,sort_keys=True))
+if __name__=="__main__": main()

@@ -1,0 +1,17 @@
+import sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
+from run_v2_depth_stress import run
+class V2DepthStressTests(unittest.TestCase):
+ def test_multiple_target_stress_is_family_disjoint_and_replayable(self):
+  a=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
+  b=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
+  self.assertEqual(a,b); self.assertGreater(a["heldout_test_families"],0)
+  self.assertIn("precision",a["test_metrics"])
+ def test_stronger_noise_is_recorded(self):
+  r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
+  self.assertEqual(r["sensor_model"]["dropout_probability"],.25)
+ def test_invalid_inputs(self):
+  with self.assertRaises(ValueError): run(10)
+  with self.assertRaises(ValueError): run(30,dropout=1)
+if __name__=="__main__": unittest.main()
