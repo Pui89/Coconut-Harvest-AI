@@ -27,7 +27,7 @@ The first physical article, if later approved, is a non-cutting instrumented ben
 | R5 Structure/stability | stress, buckling, deflection, fatigue, wind, dynamic and soil analyses | HOLD — first screen FAIL |
 | R6 Electrical/safety | schematics, power budget, independent safety controller, E-stop, brakes, watchdog | NOT STARTED |
 | R7 BOM/origin | exact MPN, manufacturing country, origin evidence, datasheet, price, lifecycle | HOLD — all 25 lines TBD |
-| R8 Simulation | ROS 2/Gazebo, automatic GT, fault injection and logs | NOT RUN — runtime unavailable |
+| R8 Simulation | Gazebo SDF scene/GT source, then ROS 2/Gazebo runtime, fault injection and logs | SDF SOURCE PREPARED + XML PARSE PASS; runtime NOT RUN — unavailable |
 | R9 Bench article | non-cutting instrumented build, load surrogate and recovery tests | NOT STARTED |
 | R10 Field trial | approved risk assessment, site permission, trained operator and test protocol | NOT STARTED |
 | R11 Release review | complete evidence, controlled revisions and acceptance | NOT STARTED |
