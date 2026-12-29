@@ -119,9 +119,10 @@ The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](
 ## Pilot figures
 - [Figure 1 — V1 macro-F1 with family-cluster intervals](figures/v1_macro_f1_ci.svg)
 - [Figure 2 — V2 localization precision/recall/F1 under stress](figures/v2_localization_precision_recall.svg)
-- [Figure 3 — V3 paired planner collision rates](figures/v3_planner_collision_rate.svg)
-- [Figure 4 — V3 dynamic retreat outcomes](figures/v3_dynamic_retreat_outcomes.svg)
-- [Figure 5 — V3 compound-fault outcomes](figures/v3_compound_fault_outcomes.svg)
+- [Figure 3 — V2 marginal uncertainty coverage before/after validation correction](figures/v2_uncertainty_coverage.svg)
+- [Figure 4 — V3 paired planner collision rates](figures/v3_planner_collision_rate.svg)
+- [Figure 5 — V3 dynamic retreat outcomes](figures/v3_dynamic_retreat_outcomes.svg)
+- [Figure 6 — V3 compound-fault outcomes](figures/v3_compound_fault_outcomes.svg)
 
 Figures are generated from the recorded exploratory CI artifact and are not independent experimental evidence.
 
