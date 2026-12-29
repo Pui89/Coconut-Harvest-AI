@@ -60,3 +60,15 @@ The three English full-text working manuscripts are present in `research/three-v
 
 **Publication decision: NO-GO for submission at this stage.** These are structured international-journal working manuscripts, not accepted/publishable final papers. Before submission, close: (1) non-oracle V1 detection and stronger OOD/illumination robustness; (2) V2 candidate association, false-positive reduction, calibrated sensor model and frozen product-specific robot geometry; (3) V3 non-oracle hazard perception/prediction, product-specific 3D robot geometry and stronger continuous-time collision verification; plus clean-checkout independent reproduction, complete provenance/licence/origin audit, systematic literature screening and DOI validation, final figures/tables, journal scope/format/fees, and author declarations. No field performance, physical safety, conformity, or certification claim is authorized.
 
+
+
+## Documentation closeout and latest PR-head verification — 2026-12-29
+
+**Source/documentation baseline:** `3ef88522eac78d930a4249b40dbca12c0812e819`  
+**Latest Research CI:** [run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811) — success.  
+**Artifact:** [coconut-research-ci-evidence / 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513)  
+**Artifact SHA-256:** `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+
+The exact PR-head run completed 24/24 standard-library tool tests and 110/110 three-volume regression tests (134/134 total), shared synthetic metadata generation/audit, the 800-scene rendering audit, V1/V2/V3 benchmark steps, dynamic-retreat and compound-fault campaigns, and artifact upload. All 12 automatically triggered PR workflows for this source/documentation commit completed successfully. The run confirms the documented software/simulator evidence; it does not establish independent reproduction, field validity, physical safety or journal acceptance.
+
+**GPT documentation closeout:** the six EN/TH manuscripts and central research documentation are synchronized to this evidence snapshot. See [DOCUMENTATION_COMPLETION_REGISTER.md](DOCUMENTATION_COMPLETION_REGISTER.md). No current-evidence-only prose/status synchronization remains open. Scientific and author/journal gates remain open, so publication status stays **NO-GO**.

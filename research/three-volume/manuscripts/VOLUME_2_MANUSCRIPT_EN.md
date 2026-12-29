@@ -1,7 +1,7 @@
 # Volume 2 — Full Manuscript Working Draft (English)
 
 **Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
-**Document status:** Manuscript Draft B — now includes a depth-only multi-target noise/dropout pilot and validation-only marginal uncertainty calibration. Precision remains low, calibration samples are small, and no product-specific robot geometry exists; full 3D orchard and robot validation remain incomplete. **Not approved for journal submission.**
+**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
 
 ## Abstract
 
@@ -12,7 +12,7 @@ Robotic harvesting requires more than detecting a fruit in an image. Image-space
 This study proposes a reproducible synthetic benchmark that derives exact target geometry from a simulator scene graph and evaluates 3D localization separately from robot reachability.
 
 ### Methods
-The planned pipeline defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. A named robot model is then evaluated using joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
+The synthetic evaluation protocol defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. Reachability is evaluated only when a named, complete robot model is available; otherwise the result is UNKNOWN. Any future model must include joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
 
 ### Results
 
@@ -191,3 +191,15 @@ This revision incorporates the CPU-first tools added to the research branch: sce
 The repository now includes the prospective [Three-Volume Experiment Preregistration and Evaluation Matrix](../EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md). It specifies family-level split isolation, deterministic run identity, cluster-aware uncertainty analysis, raw evidence retention, volume-specific factors/baselines/metrics, negative controls and stop/go gates. It is a protocol document; no new confirmatory experiment is claimed.
 
 The Thai companion manuscripts were harmonized to this Draft B evidence boundary in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. All six manuscripts are working drafts. Full scientific benchmark execution, novelty validation, independent reproduction and journal approval remain open. **Submission status: NO-GO.**
+
+
+## Documentation closeout — 2026-12-29
+
+**GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
+
+- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
+- Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
+- Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
+
+**Submission remains NO-GO.** Remaining gates require new scientific evidence or author/journal decisions: volume-specific experiments, independent clean-checkout reproduction, complete provenance/licence/origin review, systematic literature screening, final reference audit, target-journal scope/ranking/fee/template checks, and author-confirmed declarations. Do not invent affiliations, funding, ethics approvals, ORCIDs or conflicts.

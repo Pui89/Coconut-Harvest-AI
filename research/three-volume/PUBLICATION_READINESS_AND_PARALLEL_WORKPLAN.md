@@ -1,15 +1,15 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
 **Review date:** 2026-12-29  
-**Status:** All six English/Thai full-text working manuscripts are Draft B and have been harmonized for methods, discussion and evidence boundaries. This is not a submission approval. Available numeric findings remain pilot/smoke evidence only.
+**Status:** All six English/Thai full-text working manuscripts are Draft C and have been harmonized to the current integrated synthetic benchmark evidence. GPT-side documentation pass is complete for the current evidence baseline. This is not a submission approval; all three remain NO-GO for submission.
 
 ## 1. Manuscript inventory
 
 | Volume | English manuscript | Thai manuscript | Current manuscript status |
 |---|---|---|---|
-| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft B full text; pilot only; submission NO-GO |
-| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft B full text; fixture evidence only; submission NO-GO |
-| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft B full text; 2D smoke evidence only; submission NO-GO |
+| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft C full text; 300-family synthetic pilot; submission NO-GO |
+| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft C full text; depth-only stress pilot; reachability UNKNOWN; submission NO-GO |
+| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft C full text; planner/retreat/fault simulation campaigns; submission NO-GO |
 
 The Thai and English drafts are parallel working texts, not certified translations. Their methods, discussion and evidence boundaries have been harmonized; terminology, references and journal style still require final editorial review.
 
@@ -163,3 +163,12 @@ GPT-side CPU-only diagnostics were also executed in parallel:
 - V3: the 500-scenario generic two-link dynamic-retreat pilot and eight fail-closed tests are documented above; no product robot or physical validation is present.
 
 These are diagnostic pilots, not confirmatory manuscript results. Do not promote them into final Results sections until the exact experiment runners, raw outputs and hashes are committed and a clean-checkout reproduction is completed. The literature review remains focused rather than systematic; Scopus/Web of Science/IEEE Xplore/CAB Abstracts searches and inclusion/exclusion records remain required.
+
+
+## Final documentation closeout — 2026-12-29
+
+The GPT-authored documentation pass for the current evidence baseline is complete. The six full-text manuscripts, three volume protocols (EN/TH), experiment preregistration/evaluation matrix, shared synthetic-data contract, renderer documentation, literature/novelty register, journal zero-cost screening policy, figures, research README and master audit are linked in the [Documentation Completion Register](DOCUMENTATION_COMPLETION_REGISTER.md).
+
+Latest current-head evidence: [Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`; 134/134 research regression tests passed and integrated evidence-generation steps completed. The full PR workflow set also passed.
+
+**No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, all three papers remain **NO-GO for submission**.

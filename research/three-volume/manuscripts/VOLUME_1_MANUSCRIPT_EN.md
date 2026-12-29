@@ -1,7 +1,7 @@
 # Volume 1 — Full Manuscript Working Draft (English)
 
 **Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
-**Document status:** Manuscript Draft B — now includes a 3D nuisance-integrated exploratory pilot, family-cluster intervals, and regression-tested renderer/baseline tooling. The pilot is small, uses oracle ROIs and low-fidelity synthetic rendering; confirmatory benchmark, independent reproduction, and novelty verification remain incomplete. **Not approved for journal submission.**
+**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
 
 ## Abstract
 
@@ -12,7 +12,7 @@ Agricultural vision systems are constrained by the cost and inconsistency of col
 This study is designed to establish a reproducible benchmark for classifying four operational coconut-fruit appearance categories from procedurally generated images, with simulator-derived labels, explicit unknown handling, family-level data splits, and robustness evaluation.
 
 ### Methods
-A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models are to be evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
+A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models were evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
 
 ### Results
 
@@ -180,3 +180,15 @@ This revision incorporates the CPU-first tools added to the research branch: sce
 The repository now includes the prospective [Three-Volume Experiment Preregistration and Evaluation Matrix](../EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md). It specifies family-level split isolation, deterministic run identity, cluster-aware uncertainty analysis, raw evidence retention, volume-specific factors/baselines/metrics, negative controls and stop/go gates. It is a protocol document; no new confirmatory experiment is claimed.
 
 The Thai companion manuscripts were harmonized to this Draft B evidence boundary in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. All six manuscripts are working drafts. Full scientific benchmark execution, novelty validation, independent reproduction and journal approval remain open. **Submission status: NO-GO.**
+
+
+## Documentation closeout — 2026-12-29
+
+**GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
+
+- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
+- Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
+- Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
+
+**Submission remains NO-GO.** Remaining gates require new scientific evidence or author/journal decisions: volume-specific experiments, independent clean-checkout reproduction, complete provenance/licence/origin review, systematic literature screening, final reference audit, target-journal scope/ranking/fee/template checks, and author-confirmed declarations. Do not invent affiliations, funding, ethics approvals, ORCIDs or conflicts.

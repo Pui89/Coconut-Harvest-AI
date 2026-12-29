@@ -8,15 +8,15 @@
 
 1. **Volume 1**
    - ไทย: การจำแนกระยะลักษณะปรากฏภายนอกของผลมะพร้าวด้วยข้อมูลภาพสังเคราะห์และการสร้างข้อมูลอ้างอิงความจริงจากแบบจำลองอย่างเป็นระบบ
-   - English: *Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation*
+   - English: *Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention*
    - [Protocol ภาษาไทย](VOLUME_1_PROTOCOL_TH.md) · [English protocol](VOLUME_1_PROTOCOL.md)
 2. **Volume 2**
    - ไทย: การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว
-   - English: *Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment*
+   - English: *Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes*
    - [Protocol ภาษาไทย](VOLUME_2_PROTOCOL_TH.md) · [English protocol](VOLUME_2_PROTOCOL.md)
 3. **Volume 3**
    - ไทย: การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง
-   - English: *Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments*
+   - English: *Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments*
    - [Protocol ภาษาไทย](VOLUME_3_PROTOCOL_TH.md) · [English protocol](VOLUME_3_PROTOCOL.md)
 
 ## ข้อจำกัดและความถูกต้อง
@@ -36,9 +36,9 @@
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
 
-ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft B และ harmonize วิธีวิจัย/อภิปรายผล/ข้อจำกัดแล้ว ทั้งหมดยังไม่ใช่ฉบับพร้อมส่งวารสาร เนื่องจากผลทดลองเต็มรูปแบบ หลักฐานความใหม่ และการทำซ้ำโดยอิสระยังไม่ครบ
+ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft C ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
 
-## เอกสารควบคุม
+- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
 
 - [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
 - [นโยบายตรวจสอบวารสารและค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
@@ -136,3 +136,8 @@ Figures are generated from the recorded exploratory CI artifact and are not inde
 - V2: family-disjoint stress evaluation of depth-only coconut-bunch localization and pinhole uncertainty.
 - V3: scenario-based fail-closed dynamic-hazard verification and recovery planning.
 See [Literature and Novelty Gap Register](LITERATURE_NOVELTY_GAP_REGISTER.md). These titles and contributions are deliberately narrower than state-of-the-art or certification claims.
+
+
+## Current-head evidence lock — 2026-12-29
+
+The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), with [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. The research job passed 24/24 tool tests and 110/110 three-volume tests and completed the integrated evidence-generation steps. All 12 PR checks for the source/documentation commit completed successfully. This is not physical validation or submission approval.
