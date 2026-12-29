@@ -9,19 +9,29 @@ import argparse, json, math, random
 from pathlib import Path
 try:
     from .dynamic_robot_retreat import verify_dynamic_joint_retreat
-    from .robot_kinematics import forward_kinematics
 except ImportError:
     from dynamic_robot_retreat import verify_dynamic_joint_retreat
-    from robot_kinematics import forward_kinematics
+
+def _independent_planar_origins(joints,q):
+    """Independent closed-form FK for the declared two-link planar DH reference fixture."""
+    if len(joints)!=2 or len(q)!=2:
+        raise ValueError("independent reference supports exactly two joints")
+    if any(j["type"]!="revolute" or abs(j["alpha"])>1e-12 or abs(j["d"])>1e-12 for j in joints):
+        raise ValueError("independent reference requires planar revolute DH joints with zero alpha and d")
+    t1=q[0]+joints[0]["theta_offset"]
+    t2=t1+q[1]+joints[1]["theta_offset"]
+    x1=joints[0]["a"]*math.cos(t1); y1=joints[0]["a"]*math.sin(t1)
+    x2=x1+joints[1]["a"]*math.cos(t2); y2=y1+joints[1]["a"]*math.sin(t2)
+    return [[0.0,0.0,0.0],[x1,y1,0.0],[x2,y2,0.0]]
 
 def _dense_reference_collision(joints, waypoints, hazards, horizon, subdivisions=50):
-    """High-density reference sampler, separate from the verifier's inflated midpoint checks."""
+    """Independent closed-form planar FK plus dense temporal collision sampler; not a continuous proof."""
     for segment in range(horizon):
         for substep in range(subdivisions):
             alpha = (substep + 0.5) / subdivisions
             q = [waypoints[segment][j] + (waypoints[segment+1][j]-waypoints[segment][j])*alpha
                  for j in range(len(joints))]
-            origins = forward_kinematics(joints, q)["joint_origins"]
+            origins = _independent_planar_origins(joints, q)
             for hazard in hazards:
                 s0, s1 = hazard["samples"][segment], hazard["samples"][segment+1]
                 if not (s0["active"] or s1["active"]):

@@ -3,6 +3,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from dynamic_robot_retreat import verify_dynamic_joint_retreat
+from robot_kinematics import forward_kinematics
+from run_dynamic_retreat_campaign import _independent_planar_origins
 
 class DynamicRobotRetreatTests(unittest.TestCase):
     def setUp(self):
@@ -17,6 +19,15 @@ class DynamicRobotRetreatTests(unittest.TestCase):
             a = i
             samples.append({"active": True, "center_world_xyz_m": [c0[j] + (c1[j]-c0[j])*a for j in range(3)], "radius_m": .10})
         return {"coordinate_frame": "world_xyz_m", "horizon_steps": 1, "hazards": [{"hazard_id": "H1", "samples": samples}]}
+    def test_independent_planar_reference_matches_DH_forward_kinematics(self):
+        for q in ([0.0,0.0],[0.7,-1.1],[-2.0,1.8],[2.3,0.4]):
+            ref=_independent_planar_origins(self.joints,q)
+            dh=forward_kinematics(self.joints,q)["joint_origins"]
+            for a,b in zip(ref,dh):
+                for x,y in zip(a,b): self.assertAlmostEqual(x,y,places=10)
+    def test_independent_reference_rejects_nonplanar_model(self):
+        bad=[dict(j) for j in self.joints]; bad[0]["alpha"]=0.2
+        with self.assertRaises(ValueError): _independent_planar_origins(bad,[0.0,0.0])
     def test_static_clear_path_is_sampled_verified(self):
         result = verify_dynamic_joint_retreat(self.joints, self.path, self.schedule())
         self.assertEqual(result["decision"], "RETREAT_VERIFIED_SAMPLED")
