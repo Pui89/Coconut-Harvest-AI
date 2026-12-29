@@ -2,6 +2,8 @@
 >
 ## GPT execution evidence — 29 December 2026
 
+- Real-image learning: [rights-gated self-supervised pipeline](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V1.0.md) and [training implementation](tools/coconut_real_image_ssl.py). This is representation pretraining only; the current five candidates remain HOLD (0 approved), so no real-image training run or maturity accuracy is claimed.
+
 - C01/C02 research specifications: [research spec v1.0](docs/C01_C02_RESEARCH_SPECIFICATIONS_V1.0.md).
 - Synthetic Auto-GT: [generator](tools/coconut_auto_gt.py); 320 C01 synthetic crops and 120 C02 geometric scenes were generated locally. C01 metrics are synthetic-only and are not real-orchard accuracy.
 - Dataset rights: [audit tool](tools/coconut_rights_audit.py) and [five-candidate audit](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json); all five remain HOLD, zero training-approved.
@@ -122,7 +124,7 @@ The local operator panel has exactly five selection commands for the four visual
 
 ### Current work
 1. **Dataset evidence:** identify candidate coconut image sources and verify file-level provenance, licence/permission and permitted use before accepting images.
-2. **Human-reviewed labels:** define and review the four visible classes — young green, mature green, yellow and brown — while separating visible appearance from biological maturity and harvest suitability.
+2. **Label-free representation learning:** after rights approval, run self-supervised contrastive pretraining on real images without human class annotation, pseudo-label supervision, or pretrained weights. This does not establish maturity classes or accuracy.
 3. **Dataset quality:** check annotation geometry, duplicates and leakage-safe splits grouped by orchard/tree/capture session.
 4. **First reproducible AI baseline:** after the data gate passes, evaluate a suitable open-source vision model locally on CPU; publish per-class precision, recall, F1, confusion counts, sample sizes, failure cases, runtime and RAM. Until then, model metrics remain NOT MEASURED.
 5. **Harvest decision support:** keep target-stage selection, uncertainty handling, safety checks and human approval as advisory software. No actuator command or automatic cut is enabled.
@@ -135,7 +137,7 @@ A mixed-maturity bunch must be assessed fruit by fruit. The five operator comman
 ### Robotics research direction
 The longer-term concept is a mobile orchard vehicle with perception sensors, navigation, a robotic arm and a guarded cutting/retention mechanism. The **0–30 m** palm-height range is a long-term research challenge: seeing a bunch, reaching it mechanically and safely harvesting it are separate problems requiring separate evidence. No height range, autonomous cutting, basket handling or field operation is currently validated.
 
-**Immediate next gate:** complete image-rights/provenance review and human annotation QA, freeze leakage-safe dataset splits, then run and publish the first reproducible CPU vision benchmark. Do not advance to physical harvesting trials until a separate mission definition, engineering design, hazard analysis and supervised test plan are approved.
+**Immediate next gate:** obtain rights-cleared real image bytes, verify SHA-256 and grouped train/validation/test splits, then run the self-supervised pipeline. A supervised maturity benchmark remains blocked unless independent biological ground truth is separately authorized and established. Do not advance to physical harvesting trials until a separate mission definition, engineering design, hazard analysis and supervised test plan are approved.
 
 ## Latest verified progress — 24 November 2026
 
