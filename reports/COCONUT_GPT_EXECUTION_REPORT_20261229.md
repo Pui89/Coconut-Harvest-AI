@@ -4,10 +4,10 @@
 **Branch:** `gpt/coconut-harvest-ai-engineering-improvements`
 
 ## Executed locally
-- Committed GPT implementation tests: **9 passed**; combined local validation workspace: **20 passed** (includes 11 additional local checks).
+- Committed GPT implementation tests: **10 passed**; combined local validation workspace: **21 passed** (includes 11 additional local checks).
 - C01 synthetic crops: 320 (80/class), seed 8901; 64 held-out synthetic test scenes.
 - C01 synthetic metrics: accuracy 0.7500 (UNKNOWN counted as error); macro P/R/F1 0.890476/0.750000/0.786729; micro P/R/F1 0.872727/0.750000/0.806723; UNKNOWN 9/64 = 14.0625%.
-- C02 synthetic geometry Auto-GT: 120 scenes, seed 8902; 104 nominal, 7 depth-dropout, 5 stale-timestamp, 4 calibration-missing. Fault cases withhold estimated XYZ. No robot reachability labels generated.
+- C02 synthetic geometry Auto-GT: 120 scenes, seed 8902; 104 nominal, 7 depth-dropout, 5 stale-timestamp, 4 calibration-missing. Fault cases withhold estimated XYZ. A Gazebo SDF orchard/camera scene and static model-pose GT manifest were added and XML-parsed; no robot reachability labels generated.
 - Rights audit: 5 candidate records, 0 metadata-gate passes, 0 training-approved; all HOLD.
 - Mechanical sensitivity sweep: 9 scenarios (10/15/20 m x three assumed square hollow sections).
 - OpenSCAD 2021.01: conceptual STL exported locally; 2D DXF exported locally and a schematic editable DXF committed. The local OpenSCAD DXF parsed with 70 entities. STL: 1,332 faces, bounds ~8.09 x 4.20 x 20.78 m, non-watertight; concept only.
