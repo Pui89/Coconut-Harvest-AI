@@ -640,3 +640,15 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 ## Engineering CAD Standard
 
 The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
+
+## Extended GPT engineering work — 29 December 2026
+
+- [Dataset provenance and duplicate/leakage forensics](docs/engineering/COCONUT_DATASET_FORENSICS_AND_PROVENANCE_V1.0.md): `tools/coconut_dataset_forensics.py` checks rights metadata, local bytes, SHA-256, decoding, exact duplicates, perceptual near-duplicates and split-group leakage. Implemented; not yet executed on approved image bytes.
+- [Resumable real-image SSL v2](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V2.0.md): `tools/coconut_real_image_ssl_v2.py` adds epoch checkpoints, resume guards and encoder-only PyTorch/optional ONNX export. Not run; 0/5 candidates approved.
+- [CPU/edge benchmark](docs/engineering/COCONUT_CPU_EDGE_BENCHMARK_V1.0.md): `tools/coconut_edge_benchmark.py` measures host CPU latency, process RSS and model size. No checkpoint exists; no measurements claimed.
+- [C02 3D localisation and uncertainty](docs/engineering/COCONUT_C02_3D_LOCALISATION_UNCERTAINTY_V1.0.md): calibrated RGB-D projection, world transform, covariance propagation and fail-closed UNKNOWN states; [synthetic C02 Auto-GT](tools/coconut_c02_synthetic_localisation.py) adds deterministic camera projection and sensor fault cases. Source and tests added; not executed on hardware.
+- [20 m architecture trade study](docs/engineering/COCONUT_20M_ARCHITECTURE_TRADE_STUDY_V0.1.md): mobile cantilever is not released; guyed/anchored, staged-support, fixed infrastructure and shorter-reach workflows remain research concepts.
+- [Non-cutting test stand CAD](cad/coconut_noncutting_test_stand_v0.1.scad) and [design limitations](docs/engineering/COCONUT_NONCUTTING_TEST_STAND_CAD_V0.1.md): visual envelope only, not structural/fabrication approval.
+- [Factory handover responsibility package draft](docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md): GPT/PUI89 retains engineering ownership; one prime contractor is limited to released fabrication, assembly and physical tests. Package remains HOLD.
+
+**Evidence boundary:** new tests have been committed but not run. No real-image training, CPU benchmark, physical calibration, structural validation, released STEP drawings, verified Non-China BOM, prototype build, factory RFQ or field test is claimed.
