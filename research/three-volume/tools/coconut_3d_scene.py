@@ -56,8 +56,8 @@ def _fibonacci_sphere(n):
         y=1-(i/max(1,n-1))*2; radius=math.sqrt(max(0,1-y*y)); theta=golden*i
         yield (math.cos(theta)*radius,y,math.sin(theta)*radius)
 
-def _coconut_points(center,radii,angles,n,rng,appearance):
-    base_h=CLASS_HUE.get(appearance,CLASS_HUE["unknown"])
+def _coconut_points(center,radii,angles,n,rng,appearance,hue_center=None):
+    base_h=CLASS_HUE.get(appearance,CLASS_HUE["unknown"]) if hue_center is None else float(hue_center)
     hue_shift=rng.uniform(-0.035,0.035); sat=rng.uniform(0.38,0.78); val=rng.uniform(0.42,0.82)
     for i,(sx,sy,sz) in enumerate(_fibonacci_sphere(n)):
         taper=1.0-0.12*sy
@@ -133,15 +133,18 @@ def render_scene(config):
         if any(x<=0 or x>1 for x in radii): raise ValueError("coconut radii must be in (0,1] m")
         appearance=spec.get("appearance_class","unknown")
         if appearance not in CLASSES: raise ValueError("unsupported appearance_class")
+        hue_center=spec.get("appearance_hue_center")
+        if hue_center is not None and (not _finite(hue_center) or not 0.0<=float(hue_center)<=1.0):
+            raise ValueError("appearance_hue_center must be finite and in [0,1]")
         oid_num=idx; projected=[]; full=0
-        for p,color in _coconut_points(center,radii,angles,420,rng,appearance):
+        for p,color in _coconut_points(center,radii,angles,420,rng,appearance,hue_center):
             q=_project(p,k)
             if q is None: continue
             u,v,z=q; rad=max(1,min(4,int(round(k["fx"]*max(radii)/z/7))))
             _splat(rgb,depth,instance,u,v,z,color,oid_num,rad)
             if 0<=u<width and 0<=v<height: full+=1
             projected.append((u,v,z))
-        objects.append({"object_id":oid,"instance_id":oid_num,"class":appearance,
+        objects.append({"object_id":oid,"instance_id":oid_num,"class":appearance,"appearance_hue_center":hue_center,
           "center_camera_xyz_m":center,"radii_m":radii,"euler_xyz_rad":angles,
           "projected_surface_samples_in_frame":full,"projected_samples":projected,
           "ground_truth_source":"deterministic_simulator_geometry"})
