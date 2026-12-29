@@ -141,3 +141,6 @@ See [Literature and Novelty Gap Register](LITERATURE_NOVELTY_GAP_REGISTER.md). T
 ## Current-head evidence lock — 2026-12-29
 
 The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), with [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. The research job passed 24/24 tool tests and 110/110 three-volume tests and completed the integrated evidence-generation steps. All 12 PR checks for the source/documentation commit completed successfully. This is not physical validation or submission approval.
+
+
+- [First-Pass Reference Audit](REFERENCE_AUDIT_LOG.md) — 26 unique DOI/title matches checked; final metadata and citation mapping still open.

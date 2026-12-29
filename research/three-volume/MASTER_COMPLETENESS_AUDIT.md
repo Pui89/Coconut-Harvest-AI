@@ -72,3 +72,8 @@ The three English full-text working manuscripts are present in `research/three-v
 The exact PR-head run completed 24/24 standard-library tool tests and 110/110 three-volume regression tests (134/134 total), shared synthetic metadata generation/audit, the 800-scene rendering audit, V1/V2/V3 benchmark steps, dynamic-retreat and compound-fault campaigns, and artifact upload. All 12 automatically triggered PR workflows for this source/documentation commit completed successfully. The run confirms the documented software/simulator evidence; it does not establish independent reproduction, field validity, physical safety or journal acceptance.
 
 **GPT documentation closeout:** the six EN/TH manuscripts and central research documentation are synchronized to this evidence snapshot. See [DOCUMENTATION_COMPLETION_REGISTER.md](DOCUMENTATION_COMPLETION_REGISTER.md). No current-evidence-only prose/status synchronization remains open. Scientific and author/journal gates remain open, so publication status stays **NO-GO**.
+
+
+## Bibliographic audit update
+
+First-pass DOI/title matching: 26 unique records checked; duplicate reference numbering corrected and Thai/English reference lists harmonized. Final metadata, in-text citation mapping, ISO edition/status, and rights checks remain open. See [REFERENCE_AUDIT_LOG.md](REFERENCE_AUDIT_LOG.md).

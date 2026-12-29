@@ -61,3 +61,8 @@ CI validates the tested software paths and the declared synthetic campaigns. It 
 **NO-GO for submission for all three papers.** The documents are prepared as international-journal working manuscripts, but they do not yet meet the scientific, independent-reproduction, literature, author-declaration or journal-compliance gates. No Q1/Q2/Q3 claim, zero-fee guarantee, acceptance prediction, field performance, physical safety, conformity or certification claim is made.
 
 A new manuscript revision is warranted only when new verified evidence, an independently completed audit, or an actual target-journal requirement changes the content. Until then, the current documentation pass is closed.
+
+
+## Reference audit update — 2026-12-29
+
+A first-pass audit checked 26 unique DOI/title pairings against publisher/index search records. Bibliography numbering was corrected and Thai lists harmonized for the current draft set. See [REFERENCE_AUDIT_LOG.md](REFERENCE_AUDIT_LOG.md). Complete author lists, final issue/article metadata, in-text citation mapping, ISO edition checks, and reuse-rights review remain open; this does not constitute final bibliographic sign-off.
