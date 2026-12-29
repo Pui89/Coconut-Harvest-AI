@@ -44,3 +44,14 @@ The first physical article, if later approved, is a non-cutting instrumented ben
 No verified prototype total exists. All 25 mechanical/electrical BOM lines remain TBD/HOLD. Do not treat unknown prices as zero or combine the vision-bench planning allowance with the mechanical BOM.
 
 This document is an engineering handoff draft only—not an RFQ release, purchase order, manufacturing authorisation, safe-working envelope, conformity declaration or field-operating approval.
+
+## Extended GPT workstreams and current evidence (29 Dec 2026)
+
+- Dataset forensic audit: `tools/coconut_dataset_forensics.py` and `docs/engineering/COCONUT_DATASET_FORENSICS_AND_PROVENANCE_V1.0.md` — source added; not run on approved image bytes.
+- Resumable real-image training and encoder export: `tools/coconut_real_image_ssl_v2.py` and `docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V2.0.md` — source added; training/export not run.
+- CPU benchmark: `tools/coconut_edge_benchmark.py` — source added; no checkpoint or measurements.
+- C02 3D localisation and uncertainty: `tools/coconut_c02_localisation.py`; synthetic camera Auto-GT: `tools/coconut_c02_synthetic_localisation.py` — source/tests added; not run and no hardware calibration.
+- 20 m architecture study: `docs/engineering/COCONUT_20M_ARCHITECTURE_TRADE_STUDY_V0.1.md`; non-cutting test stand concept: `cad/coconut_noncutting_test_stand_v0.1.scad` — concept only, not structurally verified or fabrication-ready.
+- Factory role boundary: `docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md` — factory restricted to fabrication, assembly and agreed physical tests after formal engineering release.
+
+All new tests remain unexecuted. The 0/5 image rights gate, 25-line BOM HOLD, failed 20 m cantilever screen, missing physical calibration, missing electrical safety design and no-prototype status remain unchanged. This package is not an RFQ or manufacturing release.
