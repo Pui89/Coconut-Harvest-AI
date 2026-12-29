@@ -18,11 +18,11 @@ Held-out set: 45 test families; 180 known-class scenes plus 45 unknown scenes.
 
 | Ablation | Macro-F1 | 95% family-cluster interval | Known coverage | Accepted-known accuracy | Unknown rejection | Unknown false acceptance |
 |---|---:|---:|---:|---:|---:|---:|
-| RGB histogram | 0.606 | 0.551–0.655 | 0.889 | 0.644 | 0.556 | 0.444 |
+| RGB histogram | 0.606 | 0.551–0.654 | 0.889 | 0.644 | 0.556 | 0.444 |
 | RGB moments | 0.569 | 0.486–0.647 | 0.956 | 0.581 | 0.556 | 0.444 |
 | Combined | 0.562 | 0.493–0.626 | 0.894 | 0.596 | 0.556 | 0.444 |
 
-Histogram illumination slices: low 70 scenes, macro-F1 0.748 (0.603–0.859); mid 77 scenes, 0.572 (0.463–0.669); high 78 scenes, 0.497 (0.388–0.584). Low occlusion: 70 scenes, 0.616 (0.473–0.736); higher occlusion: 155 scenes, 0.597 (0.524–0.664).
+Histogram illumination slices: low 70 scenes, macro-F1 0.748 (0.602–0.861); mid 77 scenes, 0.572 (0.462–0.668); high 78 scenes, 0.497 (0.385–0.584). Low occlusion: 70 scenes, 0.616 (0.473–0.736); higher occlusion: 155 scenes, 0.597 (0.526–0.663).
 
 Tightening the validation-derived OOD threshold to 70% of its original value changed known coverage to 0.806, macro-F1 to 0.579 and unknown rejection to 0.644 (false acceptance 0.356). This is a post-hoc trade-off; the stored predictions do not retain raw labels for already-abstained known cases, so the sweep is one-way conservative tightening.
 

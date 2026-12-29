@@ -74,3 +74,6 @@ A first-pass audit checked 26 unique DOI/title pairings against publisher/index 
 - Corrected Volume 1 synthetic tomato-harvesting reference volume and Volume 3 in-press fault-recovery reference metadata.
 - Added a structured systematic-review protocol/evidence map, journal target matrix and author-confirmation checklist.
 - The post-hoc statistical analysis does not close new confirmatory experiments, independent reproduction, PRISMA screening or author declarations.
+
+
+The reproducible post-hoc script is stored at [tools/posthoc_artifact_analysis.py](tools/posthoc_artifact_analysis.py) and was executed locally against the extracted retained CI artifact with 10,000 resamples. This analysis is post-hoc and not an independent reproduction.
