@@ -328,3 +328,15 @@ The V1 pilot is an oracle-mask classification upper bound and does not validate 
 5. Complete systematic literature search, reference/DOI audit, provenance/licence/origin audit, independent clean-checkout reproduction, figures/tables and journal/author/fee checks before changing any paper from NO-GO.
 
 **Current decision:** all three manuscripts remain working drafts / **NO-GO for submission**. Passing CI and source-code presence are not substitutes for the blocked scientific experiments above.
+
+
+## Additional implementation — 2026-12-29
+
+| ID | Required item | Applies to | Completion evidence | Current status |
+|---|---|---|---|---|
+| INFRA-24 | Deterministic image-formation nuisance transform: illumination gradient, vignette, texture, and foreground occluder that updates depth/instance buffers and visible-object metadata | Vol. 1 | `tools/render_nuisance.py`; deterministic replay and nuisance regression tests authored | IMPLEMENTED_NOT_TESTED |
+| TEST-14 | Nuisance-factor regression tests: illumination changes RGB; occlusion changes depth/mask visibility; geometry remains unchanged; invalid controls rejected | Vol. 1 | `tests/test_render_nuisance.py` | IMPLEMENTED_NOT_TESTED |
+| INFRA-25 | Seeded Monte Carlo consistency evaluator comparing empirical pinhole XYZ covariance to first-order analytic propagation under explicit independent Gaussian input assumptions | Vol. 2 | `tools/validate_pose_uncertainty.py` | IMPLEMENTED_NOT_TESTED |
+| TEST-15 | Deterministic Monte Carlo replay and invalid sample-budget tests | Vol. 2 | `tests/test_pose_uncertainty_monte_carlo.py` | IMPLEMENTED_NOT_TESTED |
+
+**Execution status:** These additions were committed to the existing research branch, but have not been executed in this session. They must not be described as passing tests or experimental results. The nuisance renderer is a controllable synthetic image-formation proxy, not a physically calibrated renderer. The Monte Carlo tool validates numerical consistency only under its declared independent Gaussian input model.
