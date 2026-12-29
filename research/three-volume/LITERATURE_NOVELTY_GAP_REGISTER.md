@@ -76,3 +76,17 @@ This is a focused update, not a completed systematic review. It does not claim e
 2. Volume 2: define full orchard coordinate truth; implement non-oracle depth-only localization and noise/correlation stress; obtain the actual robot model; keep UNKNOWN on missing geometry.
 3. Volume 3: add deterministic 3D dynamic hazards; compare static and time-aware baselines; verify retreat independently; assess collision checking conservatism.
 4. All volumes: produce content-addressed raw bundles, family-cluster intervals, leakage audit, clean-checkout reproduction and machine-generated figures/tables.
+
+
+## Publisher-record DOI verification update — 2026-12-29
+
+The following records were checked against publisher-hosted article pages during this review update. These checks confirm the bibliographic identity/DOI and relevance; they do not constitute an exhaustive systematic review.
+
+| Volume | Publisher-record citation | DOI and publisher metadata verified | Consequence for novelty |
+|---|---|---|---|
+| 2 | Fu et al. (2026), “Multi-target recognition and picking point location for intelligent coconut picking,” *Computers and Electronics in Agriculture*, 243, article 111429; published 1 March 2026. | https://doi.org/10.1016/j.compag.2026.111429 | Direct coconut canopy multi-target segmentation and picking-point location already exist. This project must not claim first coconut multi-target recognition or picking-point localization. |
+| 2 / cross-volume | Gao et al. (2026), “From visual perception to actionable information for autonomous harvesting robots: A review,” *Computers and Electronics in Agriculture*, article 112552; available online 23 October 2026. | https://doi.org/10.1016/j.compag.2026.112552 | Detection, 3D localization, pose, scene reconstruction and actionability/uncertainty/recovery gates are already synthesized in recent literature. The proposed contribution must be narrower and experimentally comparative. |
+| 3 | Ge et al. (2026), “Morphology-aware model predictive path integral control for agricultural robot navigation,” *Frontiers in Robotics and AI*, 13, published 14 December 2026. | https://doi.org/10.3389/frobt.2026.2033499 | Dynamic occupied geometry, inter-sample clearance bounds, planner comparisons and physical agricultural-platform demonstration already exist. A generic dynamic-hazard planner or sampled collision checker is not a defensible novelty claim. |
+| 3 | Sun et al. (2026), “Vision-based early fault diagnosis and self-recovery for strawberry harvesting robots,” *Artificial Intelligence in Agriculture*, available online 2 June 2026. | https://doi.org/10.1016/j.aiia.2026.05.009 | Harvesting-robot fault diagnosis and self-recovery are established. Novelty must lie in a precise, reproducible fail-closed benchmark and independently checked recovery outcome, not generic recovery logic. |
+
+**Search provenance:** targeted DOI/title checks against ScienceDirect and Frontiers publisher records on 2026-12-29. Search was not exhaustive; author metadata, issue pagination, corrections and final citation style still require a full submission-time Crossref/publisher audit.
