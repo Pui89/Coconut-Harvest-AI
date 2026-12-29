@@ -1,3 +1,5 @@
+> **Engineering update — 29 December 2026:** A GPT-prepared improvement package is being developed on branch `gpt/coconut-harvest-ai-engineering-improvements`. See [Engineering Improvement Package](docs/engineering/PUI89_COCONUT_HARVEST_AI_GPT_ENGINEERING_IMPROVEMENT_PACKAGE_20261229.md) and [12-workstream tracker](docs/engineering/COCONUT_HARVEST_AI_GPT_WORKSTREAM_TRACKER_20261229.csv). This is a proposed implementation baseline, not evidence of tests run, AI accuracy, a built robot or manufacturing readiness. The 20 m reach objective is a feasibility target only; 0–30 m image strata do not imply machine reach. C01 remains appearance-only with automatic labels/pseudo-labels and `UNKNOWN`; human review is for rights/safety governance, not class annotation or correction.
+>
 # Coconut Harvest AI
 
 ## 360° Engineering — Seven Mandatory Gates
