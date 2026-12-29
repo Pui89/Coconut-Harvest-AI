@@ -17,3 +17,8 @@ All steps completed successfully: repository regression suite, 5,000-record shar
 | V3 — compound faults | 500 scenarios; 1,426 injected fault events; 500/500 fail-closed STOP_HOLD; 0 false-safe; no actuator commands. | Synthetic state-vector supervisor only, not physical fault response. |
 
 All six English/Thai working drafts now include these bounded results. They remain Draft B / **NOT APPROVED FOR SUBMISSION** pending larger frozen confirmatory experiments, independent reproduction, literature/novelty closure, final figures/tables and journal-specific checks.
+
+
+## Manuscript figure package — 2026-12-29
+
+Five data-derived SVG figures were added under `figures/` and referenced in all three English and Thai manuscripts. The figures visualize the same exploratory CI artifact cited above; they do not add new observations or change the scientific status of the pilot.

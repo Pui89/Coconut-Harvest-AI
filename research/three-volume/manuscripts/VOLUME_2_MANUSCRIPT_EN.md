@@ -116,6 +116,10 @@ The depth-only multi-target stress pilot used 60 synthetic scene families, with 
 | Nominal | 0.005 m | 5% | 0.320 | 0.939 | 0.477 | 0.146 m | 0.187 m |
 | Stress | 0.020 m | 25% | 0.163 | 0.879 | 0.275 | 0.162 m | 0.228 m |
 
+![Figure 2. V2 localization precision, recall and F1 under nominal and stress depth conditions](../figures/v2_localization_precision_recall.svg)
+
+*Figure 2. Depth-only multi-target proposal metrics. Precision degrades markedly under increased depth noise and dropout.*
+
 The high recall is accompanied by many false proposals (66 nominal and 149 stress), so the F1 and precision remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.871, 0.968, 0.000] on x/y/z for nominal data and [0.655, 0.828, 0.000] for stress data. This exposed a large systematic depth-axis bias rather than validating the original uncertainty model.
 
 A bias and scale correction was then fit using validation families only. Nominal validation contained 8 matched targets per axis and produced bias [0.020, −0.008, −0.130] m with scale factors [3.84, 1.38, 5.29]; held-out marginal coverage was [1.000, 0.968, 1.000]. Stress validation contained 11 matched targets per axis and produced bias [0.000, −0.003, −0.145] m with scale factors [3.82, 2.17, 1.38]; held-out coverage was [0.862, 1.000, 0.897]. These are marginal axis-wise intervals, not joint 3D coverage. Calibration sample sizes are small and the large bias/scale factors are evidence of a weak estimator and assumed covariance model, not proof of calibration quality.
@@ -140,7 +144,7 @@ The repository's current camera model is a mathematical pinhole fixture, not a v
 
 ## 6. Conclusion
 
-The present work provides a protocol and tested software fixtures for separating simulator-derived 3D truth, sensor-estimated target position, and robot-specific reachability. It does not yet establish a validated 3D coconut benchmark or product-robot reachability result. The decisive next evidence is a reproducible 3D scene generator, non-oracle localization, empirically declared sensor perturbations, a complete robot model, and independent held-out evaluation. No physical reach-distance claim is made.
+The current work provides a protocol and tested software fixtures for separating simulator-derived 3D truth, sensor-estimated target position, and robot-specific reachability. The depth-only pilot demonstrates high recall but poor precision (F1 0.477 nominal and 0.275 under stress), and raw depth-axis uncertainty coverage was zero before small-sample validation correction. The current estimator is not adequate for harvesting decisions. A stronger contribution requires improved multi-target segmentation/association, larger independent validation for uncertainty, empirically declared sensor perturbations, a complete product robot model, and independent held-out evaluation. Product reachability remains UNKNOWN.
 
 ## Declarations
 

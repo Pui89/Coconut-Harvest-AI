@@ -107,6 +107,10 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 | RGB histogram | 0.917 | 0.545 | 0.517 | 0.382–0.653 | 0.583 |
 | Combined | 0.917 | 0.500 | 0.468 | 0.312–0.614 | 0.583 |
 
+![Figure 1. Macro-F1 และช่วง bootstrap ระดับ family ของ Paper 1](../figures/v1_macro_f1_ci.svg)
+
+*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster bootstrap; test มีเพียง 12 independent families*
+
 baseline class-prior มี accuracy 0.25 บนคลาส known ที่สมดุลกันในชุดฝึก แต่มี test อิสระเพียง 12 families ช่วงความเชื่อมั่นจึงยังมีความไม่แน่นอนสูง โมเดล moments ที่มี macro-F1 สูงสุดยังยอมรับ unknown 4 จาก 12 ตัวอย่าง และการใช้ oracle ROI ตัดปัญหาการตรวจจับวัตถุออกจากการทดลอง จึงเป็นเพียงผล upper bound ของการจำแนกลักษณะปรากฏ
 
 renderer 3D ปรับให้สุ่ม hue centre รายวัตถุ โดยสีของ known classes มีการกระจายและซ้อนทับกัน ส่วน unknown สุ่ม hue ทั่วช่วง 0–1 พร้อมปัจจัยแสง texture และ foreground occlusion อย่างไรก็ตาม image formation ยังเป็นแบบจำลองสังเคราะห์ความละเอียดต่ำ ป้ายกำกับเป็นรหัสลักษณะปรากฏใน simulator ไม่ใช่ระยะความแก่ทางพฤกษศาสตร์
@@ -131,7 +135,7 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 ## 6. สรุป
 
-บทความนี้กำหนด protocol สำหรับการจำแนกลักษณะปรากฏของมะพร้าวจาก simulator ที่ทำซ้ำได้ แต่ contribution ยังเป็นข้อเสนอจนกว่าจะพัฒนา generator และ renderer ที่เพียงพอ สร้างชุดข้อมูลที่ป้องกัน leakage ทดลอง baseline วิเคราะห์สถิติ และทำซ้ำโดยอิสระ งานนี้จำกัดเฉพาะลักษณะปรากฏสังเคราะห์ ไม่ใช่การจำแนกความแก่ทางชีววิทยาหรือผลการทดสอบภาคสนาม
+หลักฐานปัจจุบันสนับสนุนได้เพียง software pilot ที่ทำซ้ำได้สำหรับรหัสลักษณะปรากฏของมะพร้าวใน simulator ไม่ใช่ benchmark คอมพิวเตอร์วิทัศน์ทางการเกษตรที่ผ่านการยืนยัน ผลนำร่อง 3D ที่สุ่ม hue ซ้อนทับกันให้ macro-F1 สูงสุด 0.560 จาก test เพียง 12 families และใช้ oracle instance-mask ROI กับ renderer ความละเอียดต่ำ ผลนี้มีประโยชน์ต่อการพัฒนา benchmark มากกว่าคะแนนสมบูรณ์แบบจาก 2D palette แต่ยังไม่รองรับข้อกล่าวอ้างด้านความแก่ทางชีววิทยา สมรรถนะภาคสนาม หรือ sim-to-real ต้องพัฒนา scene model มะพร้าวให้สมจริงขึ้น เพิ่ม independent families หลายร้อยชุด เพิ่ม non-oracle detection baseline และทำ independent reproduction
 
 ## คำประกาศ
 

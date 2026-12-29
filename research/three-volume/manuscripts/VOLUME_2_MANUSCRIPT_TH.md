@@ -113,6 +113,10 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 | Nominal | 0.005 ม. | 5% | 0.320 | 0.939 | 0.477 | 0.146 ม. | 0.187 ม. |
 | Stress | 0.020 ม. | 25% | 0.163 | 0.879 | 0.275 | 0.162 ม. | 0.228 ม. |
 
+![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../figures/v2_localization_precision_recall.svg)
+
+*ภาพที่ 2. ตัวชี้วัด depth-only multi-target proposal; precision ลดลงชัดเจนเมื่อ noise และ dropout เพิ่มขึ้น*
+
 แม้ recall สูง แต่มี false proposals จำนวนมาก (66 nominal และ 149 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.871, 0.968, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.655, 0.828, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
 
 จากนั้นปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 8 ตัวอย่างต่อแกน ให้ bias [0.020, −0.008, −0.130] ม. และ scale [3.84, 1.38, 5.29] ทำให้ held-out marginal coverage เป็น [1.000, 0.968, 1.000] ส่วน stress validation มี matched targets 11 ตัวอย่างต่อแกน ให้ bias [0.000, −0.003, −0.145] ม. และ scale [3.82, 2.17, 1.38] ทำให้ held-out coverage เป็น [0.862, 1.000, 0.897] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage จำนวน validation ยังน้อย และ scale/bias ที่สูงสะท้อนข้อจำกัดของ estimator และ covariance model ไม่ใช่หลักฐานว่าการสอบเทียบสมบูรณ์
@@ -139,7 +143,7 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 ## 6. สรุป
 
-ร่างนี้กำหนด protocol เพื่อประเมิน coconut-bunch localization และ robot-specific reachability เป็นคนละภารกิจ contribution ทางวิทยาศาสตร์ยังไม่พิสูจน์จนกว่าจะพัฒนาแบบจำลอง 3D sensor และ robot ทดสอบ และประเมินกับฉาก held-out ที่ตรึงไว้ ไม่มีการกล่าวอ้างระยะเอื้อมทางกายภาพ 30 เมตร
+งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator-derived 3D truth, sensor-estimated target position และ robot-specific reachability ออกจากกัน ผล depth-only มี recall สูงแต่ precision ต่ำ (F1 0.477 ใน nominal และ 0.275 ใน stress) และ raw uncertainty coverage บนแกน depth เท่ากับศูนย์ก่อนการปรับจาก validation ขนาดเล็ก estimator ปัจจุบันยังไม่เหมาะกับการตัดสินใจเก็บเกี่ยว งานที่จะส่งวารสารต้องปรับ multi-target segmentation/association เพิ่ม validation อิสระสำหรับ uncertainty ระบุ sensor perturbations ตามหลักฐาน มี robot model ของผลิตภัณฑ์ครบถ้วน และประเมินแบบ held-out โดยอิสระ สถานะ reachability ของผลิตภัณฑ์ยังเป็น UNKNOWN
 
 ## คำประกาศ
 

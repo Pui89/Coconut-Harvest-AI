@@ -120,6 +120,14 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 | Dynamic retreat verifier | 500 | verified 248; STOP_HOLD 252; false-safe 0 เทียบ dense sampler; conservative stops 86 | Generic DH arm; sampled reference |
 | Compound-fault supervisor | 500 | 1,426 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
 
+![Figure 3. อัตรา collision ของ dynamic-grid planner ใน Paper 3](../figures/v3_planner_collision_rate.svg)
+
+![Figure 4. ผลลัพธ์ dynamic retreat verifier](../figures/v3_dynamic_retreat_outcomes.svg)
+
+![Figure 5. ผลลัพธ์ compound-fault supervisor](../figures/v3_compound_fault_outcomes.svg)
+
+*ภาพที่ 3–5. ผลทั้งหมดขึ้นกับสถานการณ์สังเคราะห์, oracle occupancy, generic DH model และ sampled verification*
+
 ผลเหล่านี้ยืนยันได้เฉพาะพฤติกรรมของซอฟต์แวร์ภายใต้สถานการณ์สังเคราะห์ที่กำหนดไว้ ไม่ได้พิสูจน์ continuous collision guarantee การลดความเสี่ยงจริง ความปลอดภัยของหุ่นยนต์จริง หรือการปฏิบัติตาม ISO 18497
 
 ## 4. อภิปรายผล
@@ -142,7 +150,7 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 
 ## 6. สรุป
 
-ร่างนี้กำหนด protocol simulation แบบ fail-closed สำหรับการวางแผนและ recovery ของหุ่นยนต์เก็บเกี่ยวมะพร้าว contribution ยังเป็นข้อเสนอจนกว่าจะพัฒนา planner, hazard model, fault injection, การประเมินเชิงปริมาณ และหลักฐานการทำซ้ำครบถ้วน ไม่ใช่การรับรองความปลอดภัยหรือคำกล่าวอ้างว่าการเก็บเกี่ยวจริงปลอดภัย
+หลักฐานปัจจุบันรองรับได้เฉพาะ simulation ที่มีขอบเขตชัดเจนสำหรับ dynamic-grid planning, sampled DH-arm retreat verification และ fail-closed compound-fault supervision campaign ทั้งหมดไม่พบ false-safe ภายใต้กฎอ้างอิงสังเคราะห์ที่กำหนด แต่ time-expanded planner ได้รับ future occupancy แบบ oracle และ retreat reference เป็น sampling ไม่ใช่ continuous proof แขนกล generic two-link ไม่ใช่แบบจำลองผลิตภัณฑ์เก็บมะพร้าว บทความฉบับสมบูรณ์ต้องเปรียบเทียบ planner/verifier ภายใต้ข้อมูล occupancy เดียวกัน เพิ่ม hazard prediction uncertainty ใช้ independent verifier เพิ่ม geometry 3D ของผลิตภัณฑ์ และทำ collision analysis แบบ continuous หรือ conservative bound พร้อม independent safety review ไม่มีข้อกล่าวอ้างด้านความปลอดภัยทางกายภาพหรือการรับรองมาตรฐาน
 
 ## คำประกาศ
 

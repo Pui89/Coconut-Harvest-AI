@@ -107,6 +107,10 @@ The exploratory 3D pilot used 80 scene families and 400 scenes (270 train, 70 va
 | RGB histogram | 0.917 | 0.545 | 0.517 | 0.382–0.653 | 0.583 |
 | Combined | 0.917 | 0.500 | 0.468 | 0.312–0.614 | 0.583 |
 
+![Figure 1. V1 macro-F1 and family-cluster 95% intervals](../figures/v1_macro_f1_ci.svg)
+
+*Figure 1. Macro-F1 with abstention penalty and family-cluster bootstrap intervals; only 12 independent test families.*
+
 The class-prior reference achieved 0.25 accuracy on the balanced known training classes. Only 12 test families were available, so the intervals are exploratory and family-level uncertainty remains large. Four of twelve unknown test cases were still accepted as known by the best macro-F1 ablation. The oracle ROI removes object detection from the task and therefore gives an upper-bound appearance-classification result.
 
 The 3D renderer now samples overlapping per-object hue centres for known classes and a broad uniform hue for unknown cases, in addition to controlled illumination, texture and foreground occlusion. This reduces the fixed-palette shortcut but remains a low-fidelity synthetic image-formation model. Labels are simulator-defined appearance codes, not botanical maturity labels.
@@ -129,7 +133,7 @@ The renderer is a 64×64 2D orthographic proxy with simplified palettes and fron
 
 ## 6. Conclusion
 
-The current evidence supports a reproducible software pilot for simulator-native coconut appearance coding, not a validated agricultural vision benchmark. A stronger contribution requires a substantially richer coconut-specific scene model, family-held-out stress evaluation, transparent baselines, uncertainty analysis, and independent reproduction. Until those experiments are complete, all conclusions remain within the low-fidelity synthetic domain and must not be interpreted as biological maturity classification or field performance.
+The current evidence supports a reproducible software pilot for simulator-native coconut appearance coding, not a validated agricultural vision benchmark. The 3D pilot with overlapping per-object hue distributions achieved a best macro-F1 of 0.560 across only 12 held-out test families, with an oracle instance-mask ROI and low-fidelity rendering. This is a more informative development result than the earlier perfect 2D palette score, but it remains insufficient for scientific claims about biological maturity, field performance, or transfer. A stronger contribution requires a richer coconut-specific scene model, at least several hundred independent families, non-oracle detection baselines, frozen stress evaluation, uncertainty analysis, and independent reproduction.
 
 ## Declarations
 

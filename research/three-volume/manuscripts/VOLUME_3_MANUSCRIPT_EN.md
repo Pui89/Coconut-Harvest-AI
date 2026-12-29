@@ -136,6 +136,14 @@ Three complementary exploratory campaigns were executed from the same source rev
 | Dynamic retreat verifier | 500 | 248 verified; 252 STOP_HOLD; 0 false-safe vs dense sampler; 86 conservative stops | Generic DH arm; sampled reference |
 | Compound-fault supervisor | 500 | 1,426 injected events; 500/500 STOP_HOLD; 0 false-safe | Synthetic state vector; no actuator output |
 
+![Figure 3. V3 dynamic-grid planner collision rates](../figures/v3_planner_collision_rate.svg)
+
+![Figure 4. V3 dynamic retreat verifier outcomes](../figures/v3_dynamic_retreat_outcomes.svg)
+
+![Figure 5. V3 compound-fault supervisor outcomes](../figures/v3_compound_fault_outcomes.svg)
+
+*Figures 3–5. All results are conditional on declared synthetic scenarios, oracle occupancy, a generic DH model, and sampled verification.*
+
 These results support only bounded software behaviour under declared synthetic scenarios. They do not establish a continuous collision guarantee, real-world risk reduction, physical robot safety, or compliance with ISO 18497.
 
 ## 4. Discussion
@@ -156,7 +164,7 @@ The experiments use deterministic software scenarios, a 2D grid, and simplified 
 
 ## 6. Conclusion
 
-The available evidence supports a deterministic 2D software smoke study of fault detection, STOP_HOLD behaviour, and grid-path screening, together with regression-tested planning utilities. It does not establish risk reduction, physical safety, or orchard readiness. A defensible full paper requires a 3D orchard hazard model, independently verified recovery paths, robust dynamic-obstacle uncertainty, continuous or conservatively bounded collision analysis, baseline comparisons, family-held-out evaluation, and independent safety review. No certification or field-safety claim is made.
+The current evidence supports bounded simulation studies of dynamic-grid planning, sampled DH-arm retreat verification, and fail-closed compound-fault supervision. The campaigns recorded zero false-safe decisions under their declared synthetic reference rules, but time-expanded planning used oracle future occupancy and the retreat reference was sampled rather than a continuous proof. The generic two-link arm is not a coconut-harvester product model. A defensible full paper requires matched-information planner comparisons, uncertainty-aware hazard prediction, independently implemented verification, product-specific 3D geometry, continuous or conservatively bounded collision analysis, and independent safety review. No physical safety or certification claim is made.
 
 ## Declarations
 
