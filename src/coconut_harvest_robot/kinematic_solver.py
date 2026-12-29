@@ -32,63 +32,21 @@ class TrajectoryPlanner(nn.Module):
         Returns:
             dict with trajectory waypoints and success flag
         """
-        trajectory = self._rrt_star(
-            start_pose, target_pose, obstacle_map
-        )
+        trajectory = self._rrt_star(start_pose, target_pose, obstacle_map)
+        goal_reached = bool(trajectory) and torch.norm(trajectory[-1] - target_pose).item() <= 0.1
         return {
-            "waypoints": trajectory,
-            "success": len(trajectory) > 0,
-            "num_waypoints": len(trajectory),
+            "waypoints": trajectory if goal_reached else [],
+            "success": goal_reached,
+            "num_waypoints": len(trajectory) if goal_reached else 0,
+            "actuation_authorized": False,
+            "status": "BLOCKED_NO_VALIDATED_COLLISION_MODEL" if not goal_reached else "RESEARCH_PATH_ONLY",
         }
 
     def _rrt_star(
         self, start: torch.Tensor, goal: torch.Tensor, obstacles: torch.Tensor
     ) -> list[torch.Tensor]:
-        """RRT* algorithm implementation."""
-        tree = {0: start}
-        parents = {0: None}
-        costs = {0: 0.0}
-
-        for iteration in range(self.max_iterations):
-            # Sample random configuration or goal
-            if torch.rand(1).item() < self.goal_bias:
-                sample = goal.clone()
-            else:
-                sample = torch.randn_like(start) * 0.5
-
-            # Find nearest node
-            nearest_idx = self._nearest_node(tree, sample)
-            nearest = tree[nearest_idx]
-
-            # Steer towards sample
-            new_config = self._steer(nearest, sample)
-
-            # Check collision
-            if self._collision_free(nearest, new_config, obstacles):
-                new_idx = len(tree)
-                tree[new_idx] = new_config
-
-                # Connect to nearest with lower cost
-                best_cost = costs[nearest_idx] + torch.norm(new_config - nearest).item()
-                best_parent = nearest_idx
-
-                for idx, node in tree.items():
-                    if idx != new_idx:
-                        dist = torch.norm(new_config - node).item()
-                        cost = costs[idx] + dist
-                        if cost < best_cost and self._collision_free(node, new_config, obstacles):
-                            best_cost = cost
-                            best_parent = idx
-
-                parents[new_idx] = best_parent
-                costs[new_idx] = best_cost
-
-                # Check goal reached
-                if torch.norm(new_config - goal).item() < 0.1:
-                    return self._extract_path(tree, parents, new_idx)
-
-        # Return best path if goal not reached
-        return self._extract_path(tree, parents, max(costs, key=costs.get))
+        """Fail closed until a tested geometry-aware collision checker exists."""
+        return []
 
     def _nearest_node(self, tree: dict, sample: torch.Tensor) -> int:
         """Find nearest node to sample."""
@@ -112,8 +70,8 @@ class TrajectoryPlanner(nn.Module):
     def _collision_free(
         self, start: torch.Tensor, end: torch.Tensor, obstacles: torch.Tensor
     ) -> bool:
-        """Check if path is collision-free."""
-        return True  # Simplified for demo
+        """No verified collision model exists; never assert collision-free."""
+        return False
 
     def _extract_path(
         self, tree: dict, parents: dict, goal_idx: int
@@ -159,18 +117,9 @@ class KinematicSolver(nn.Module):
         }
 
     def _analytical_ik(self, target: torch.Tensor) -> list[torch.Tensor]:
-        """Analytical IK for UR10e-like arm."""
-        solutions = []
-        # Simplified 6-DOF IK using geometric approach
-        for _ in range(self.num_solutions):
-            q = torch.randn(self.dof) * 0.5
-            solutions.append(q)
-        return solutions
+        """Fail closed until FK/IK is derived from the controlled robot geometry."""
+        return []
 
     def forward_kinematics(self, joint_angles: torch.Tensor) -> torch.Tensor:
-        """Compute end-effector pose from joint angles."""
-        # Simplified FK
-        x = torch.sum(self.link_lengths[:3] * torch.cos(joint_angles[:3]))
-        y = torch.sum(self.link_lengths[:3] * torch.sin(joint_angles[:3]))
-        z = self.link_lengths[2]
-        return torch.stack([x, y, z])
+        """Forward kinematics is unavailable until a verified joint model is supplied."""
+        raise RuntimeError("Forward kinematics is not validated; motion planning is disabled.")
