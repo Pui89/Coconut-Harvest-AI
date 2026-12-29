@@ -124,3 +124,7 @@ The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](
 - [Figure 5 — V3 compound-fault outcomes](figures/v3_compound_fault_outcomes.svg)
 
 Figures are generated from the recorded exploratory CI artifact and are not independent experimental evidence.
+
+
+## Latest expanded integrated pilot
+[Coconut Research CI run 52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852) passed all steps. Artifact ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`. The run covers 300 V1 families, 180 V2 families per condition, 200 paired V3 planner scenarios, 500 dynamic-retreat and 500 compound-fault scenarios. Full results and caveats are in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md).

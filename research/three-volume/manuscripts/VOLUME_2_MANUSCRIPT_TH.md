@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลนำร่อง stress test จาก depth-only (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 60 scene families และใช้ 15 families เป็น test แบบ held-out ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบเสนอ candidate จาก depth components โดยไม่ใช้ instance mask ระหว่าง inference ได้ precision 0.320, recall 0.939, F1 0.477 และ mean matched-centre error 0.146 ม. (p95 0.187 ม.) เมื่อเพิ่ม stress เป็น σ=20 มม. และ dropout 25% precision ลดเป็น 0.163, recall 0.879, F1 0.275 และ mean error เพิ่มเป็น 0.162 ม. (p95 0.228 ม.) covariance แบบ raw มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ทั้งสองเงื่อนไข การปรับ bias/scale จาก validation-only เพิ่ม coverage บน test ได้ แต่ใช้ matched validation เพียง 8 และ 11 targets ต่อแกนตามลำดับ จึงยังไม่ใช่ joint 3D uncertainty ที่สอบเทียบจากเซนเซอร์จริง และยังไม่มี robot geometry ของผลิตภัณฑ์
+**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.803–0.967), F1 0.427 (0.373–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.156) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.138–0.182), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302) และ mean error 0.159 ม. (0.150–0.169) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มี preliminary base-envelope study เชื่อมแล้ว แต่ boom, tool, load-bearing stabilizer, mass, COG และ payload geometry ยังขาด จึงคง reachability เป็น UNKNOWN
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -106,26 +106,28 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 3. ผลการศึกษา
 
-การทดลอง depth-only multi-target ใช้ 60 synthetic scene families และ 15 held-out test families ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. โดยยังมี clutter จาก trunk/frond ใน candidate space
+การทดลอง depth-only multi-target ใช้ 180 synthetic scene families และ 29 held-out test families ต่อเงื่อนไข ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. ทำ family-cluster bootstrap 500 รอบจาก 29 test families
 
-| เงื่อนไข | Depth noise σ | Dropout | Precision | Recall | F1 | Mean centre error | p95 centre error |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Nominal | 0.005 ม. | 5% | 0.320 | 0.939 | 0.477 | 0.146 ม. | 0.187 ม. |
-| Stress | 0.020 ม. | 25% | 0.163 | 0.879 | 0.275 | 0.162 ม. | 0.228 ม. |
+| เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
+|---|---:|---:|---:|---:|---:|
+| Nominal, σ=5 มม., dropout 5% | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 ม. (0.141–0.156) | 0.194 ม. |
+| Stress, σ=20 มม., dropout 25% | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 ม. (0.150–0.169) | 0.236 ม. |
+
+แม้ recall สูง แต่มี false proposals จำนวนมาก (139 nominal และ 279 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.833, 0.981, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.679, 0.849, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
+
+ปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 37 ตัวอย่างต่อแกน ให้ bias [0.010, −0.005, −0.133] ม. และ scale [5.53, 1.00, 7.90] ทำให้ held-out marginal coverage เป็น [1.000, 0.981, 1.000] ส่วน stress validation มี matched targets 44 ตัวอย่างต่อแกน ให้ bias [−0.003, −0.001, −0.132] ม. และ scale [4.99, 2.20, 1.21] ทำให้ held-out coverage เป็น [0.981, 0.981, 0.906] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage และ bias/scale ที่สูงแสดงว่า covariance model เดิมยังไม่ calibrated
+
+เชื่อม preliminary base-envelope geometry reference จาก PUI89 coconut-crawler study แล้ว ได้แก่ stowed length 2.4–2.8 ม., width 1.35–1.60 ม., height 1.65–1.95 ม., deployed stabilizer width 2.8–3.6 ม. และ ground clearance 0.35–0.50 ม. อย่างไรก็ตาม boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model ยังขาด แหล่งข้อมูลยังเป็น preliminary และไม่ frozen for manufacture จึงปิดการคำนวณ reachability และคงสถานะ UNKNOWN
 
 ![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../figures/v2_localization_precision_recall.svg)
 
-*ภาพที่ 2. ตัวชี้วัด depth-only multi-target proposal; precision ลดลงชัดเจนเมื่อ noise และ dropout เพิ่มขึ้น*
+![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-แม้ recall สูง แต่มี false proposals จำนวนมาก (66 nominal และ 149 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.871, 0.968, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.655, 0.828, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
-
-จากนั้นปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 8 ตัวอย่างต่อแกน ให้ bias [0.020, −0.008, −0.130] ม. และ scale [3.84, 1.38, 5.29] ทำให้ held-out marginal coverage เป็น [1.000, 0.968, 1.000] ส่วน stress validation มี matched targets 11 ตัวอย่างต่อแกน ให้ bias [0.000, −0.003, −0.145] ม. และ scale [3.82, 2.17, 1.38] ทำให้ held-out coverage เป็น [0.862, 1.000, 0.897] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage จำนวน validation ยังน้อย และ scale/bias ที่สูงสะท้อนข้อจำกัดของ estimator และ covariance model ไม่ใช่หลักฐานว่าการสอบเทียบสมบูรณ์
-
-การทดลองยังเป็น synthetic depth point-splat ใช้ component proposals แบบง่าย ไม่มี semantic association ไม่มี calibration ของกล้องจริง และไม่มี robot geometry ของผลิตภัณฑ์ จึงต้องคง reachability เป็น UNKNOWN
+*ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
 
 ## 4. อภิปรายผล
 
-ผล depth-only แสดงข้อจำกัดสำคัญ ได้แก่ precision ต่ำและ raw uncertainty coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only ช่วยเพิ่ม marginal coverage แต่ใช้ matched validation เพียง 8–11 targets ต่อแกน และยังไม่ใช่ joint 3D calibration ต้องปรับปรุงการแยก depth component และการประมาณ centre ก่อนการทดลองยืนยันผล
+ผลนำร่อง V2 ขยายเป็น 29 held-out families ต่อเงื่อนไข แต่ precision ยังต่ำ (0.280 nominal; 0.160 stress) และ raw depth-axis coverage ยังเป็นศูนย์ การปรับ validation-only ใช้ 37–44 matched targets ต่อแกน แต่ depth bias และ scale ยังสูง อีกทั้ง preliminary base envelope ยังไม่เพียงพอสำหรับคำนวณ reachability
 
 กล้องและ manipulator fixtures แสดงว่า repository มีเส้นทางคำนวณที่รันได้สำหรับ pinhole projection, depth-derived localization ภายใต้ oracle mask และ inverse kinematics ของแขนสองข้อแบบ generic คำตอบที่ตรงหรือเกือบตรงเป็นผลที่คาดได้ เพราะ fixture ใช้เรขาคณิตที่ทราบอยู่แล้ว และกรณี localization ใช้เป้าหมายสมมาตร ไม่มี noise พร้อม mask ที่อาศัย simulator point ID สิ่งเหล่านี้เป็น software checks ไม่ใช่การวัดสมรรถนะกับทะลายมะพร้าวที่ไม่ทราบตำแหน่ง
 
@@ -143,7 +145,7 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 ## 6. สรุป
 
-งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator-derived 3D truth, sensor-estimated target position และ robot-specific reachability ออกจากกัน ผล depth-only มี recall สูงแต่ precision ต่ำ (F1 0.477 ใน nominal และ 0.275 ใน stress) และ raw uncertainty coverage บนแกน depth เท่ากับศูนย์ก่อนการปรับจาก validation ขนาดเล็ก estimator ปัจจุบันยังไม่เหมาะกับการตัดสินใจเก็บเกี่ยว งานที่จะส่งวารสารต้องปรับ multi-target segmentation/association เพิ่ม validation อิสระสำหรับ uncertainty ระบุ sensor perturbations ตามหลักฐาน มี robot model ของผลิตภัณฑ์ครบถ้วน และประเมินแบบ held-out โดยอิสระ สถานะ reachability ของผลิตภัณฑ์ยังเป็น UNKNOWN
+งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ให้ F1 0.427 nominal และ 0.270 stress พร้อม false proposals จำนวนมากและ raw depth-axis coverage เป็นศูนย์ การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
 
 ## คำประกาศ
 

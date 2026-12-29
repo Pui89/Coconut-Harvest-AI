@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลนำร่องภาพสังเคราะห์สามมิติ (ยังไม่ใช่การทดลองยืนยันผล).** สร้างฉาก 3D แบบ point-splat จำนวน 400 ฉากจาก 80 scene families แบ่ง train/validation/test แบบไม่ให้ family รั่วไหลเป็น 270/70/60 ฉาก โดยมี test อิสระ 12 families จากการทดลอง ablation ตัวจำแนก 7-nearest-neighbour แบบ RGB moments ให้ macro-F1 สูงสุด 0.560 (ช่วง bootstrap ระดับ family 95% เท่ากับ 0.437–0.685), known-class coverage 0.938 และ unknown rejection 0.667 ส่วน histogram และ combined ให้ macro-F1 เท่ากับ 0.517 และ 0.468 ตามลำดับ baseline แบบ class-prior มี accuracy 0.25 การประเมินใช้ instance mask จาก simulator เป็น oracle ROI จึงไม่ใช่การตรวจจับวัตถุแบบ end-to-end ผลนี้แสดงว่าการสุ่ม hue ที่ซ้อนทับกันทำให้โจทย์สังเคราะห์ยากขึ้น แต่ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง หรือการถ่ายโอนสู่ภาพจริง
+**ผลนำร่อง 3D สังเคราะห์ (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 300 scene families รวม 1,500 ฉาก 3D แบบ point-splat แบ่ง train/validation/test แบบแยก family เป็น 1,060/215/225 ฉาก และมี test อิสระ 45 families ตัวจำแนก 7-nearest-neighbour แบบ RGB histogram ให้ macro-F1 สูงสุด 0.606 (ช่วง family-cluster bootstrap 95% เท่ากับ 0.554–0.647), known-class coverage 0.889 และ accepted-known accuracy 0.644 แต่ unknown rejection มีเพียง 0.556 (false acceptance 0.444) ส่วน RGB moments และ combined ได้ macro-F1 0.569 และ 0.562 ตามลำดับ baseline class-prior มี accuracy 0.25 ผลแยกตามแสงแสดงความไวชัดเจน (histogram macro-F1 0.748 ในแสงต่ำ เทียบกับ 0.497 ในแสงสูง) การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label จาก simulator จึงไม่ยืนยันระยะความแก่ทางพฤกษศาสตร์ สมรรถนะภาคสนาม หรือ sim-to-real
 
 ### สรุป
 งานนี้อาจพัฒนาเป็น benchmark ลักษณะปรากฏภายใน simulator ที่ทำซ้ำได้ หากพัฒนา generator, renderer, การป้องกันข้อมูลรั่วไหล, baseline, การทดสอบ และการทำซ้ำได้ครบถ้วน ไม่สามารถใช้ยืนยันความแก่ทางพฤกษสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว หรือความแม่นยำในสวนจริงได้
@@ -99,25 +99,25 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 
 ## 3. ผลการศึกษา
 
-การทดลองนำร่อง 3D ใช้ 80 scene families รวม 400 ฉาก (train 270, validation 70, test 60; test อิสระ 12 families) แต่ละ test family มีรหัสลักษณะปรากฏที่รู้จัก 4 กลุ่มและ unknown 1 กลุ่ม ทุก ablation ใช้ family split เดียวกัน ตัวจำแนก 7-nearest-neighbour ที่ปรับมาตรฐานจาก train เท่านั้น และ threshold สำหรับ OOD ที่เลือกจาก validation เท่านั้น ใช้ simulator instance mask กำหนด ROI แบบ oracle และทำ family-cluster bootstrap 500 รอบ
+การทดลองนำร่อง 3D สร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic family split ได้ train 1,060, validation 215 และ test 225 ฉาก โดยมี test อิสระ 45 families (known 180 records และ unknown 45 records) ตัวจำแนก 7-nearest-neighbour ใช้การปรับมาตรฐานจาก train เท่านั้น และเลือก open-set threshold จากระยะ nearest-neighbour ของ validation-known เท่านั้น ใช้ simulator instance mask เป็น oracle ROI จึงแยกการทดลองเฉพาะ feature ของ appearance ไม่ใช่ end-to-end detection ทำ family-cluster bootstrap 500 รอบ
 
-| Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง bootstrap 95% ของ macro-F1 | Unknown rejection |
+| Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
-| RGB moments | 0.938 | 0.578 | 0.560 | 0.437–0.685 | 0.667 |
-| RGB histogram | 0.917 | 0.545 | 0.517 | 0.382–0.653 | 0.583 |
-| Combined | 0.917 | 0.500 | 0.468 | 0.312–0.614 | 0.583 |
+| RGB histogram | 0.889 | 0.644 | 0.606 | 0.554–0.647 | 0.556 |
+| RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
+| Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
 
-![Figure 1. Macro-F1 และช่วง bootstrap ระดับ family ของ Paper 1](../figures/v1_macro_f1_ci.svg)
+baseline class-prior มี accuracy 0.25 สำหรับ feature histogram ที่มี macro-F1 สูงสุด ยังมี unknown 20 จาก 45 records ที่ถูกยอมรับผิดเป็น known (false-acceptance rate 0.444) จึงยังมีข้อจำกัดด้าน open-set rejection แม้จะดีกว่า baseline class-prior สำหรับ known appearance codes
 
-*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster bootstrap; test มีเพียง 12 independent families*
+การวิเคราะห์ nuisance slices พบความไวต่อแสง สำหรับ RGB histogram ค่า macro-F1 เท่ากับ 0.748 ในแสงต่ำ, 0.572 ในแสงกลาง และ 0.497 ในแสงสูง ส่วน high-occlusion และ low-occlusion ได้ 0.597 และ 0.616 ตามลำดับ เป็น descriptive slices ของ test set เดียวกัน ไม่ใช่ independent test cohorts renderer ใช้ hue centre รายวัตถุที่ซ้อนทับกัน สุ่มแสง multiplicative texture และ foreground-bar occluder ซึ่งยังไม่ใช่แบบจำลองภาพสวนธรรมชาติที่สอบเทียบแล้ว
 
-baseline class-prior มี accuracy 0.25 บนคลาส known ที่สมดุลกันในชุดฝึก แต่มี test อิสระเพียง 12 families ช่วงความเชื่อมั่นจึงยังมีความไม่แน่นอนสูง โมเดล moments ที่มี macro-F1 สูงสุดยังยอมรับ unknown 4 จาก 12 ตัวอย่าง และการใช้ oracle ROI ตัดปัญหาการตรวจจับวัตถุออกจากการทดลอง จึงเป็นเพียงผล upper bound ของการจำแนกลักษณะปรากฏ
+![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
 
-renderer 3D ปรับให้สุ่ม hue centre รายวัตถุ โดยสีของ known classes มีการกระจายและซ้อนทับกัน ส่วน unknown สุ่ม hue ทั่วช่วง 0–1 พร้อมปัจจัยแสง texture และ foreground occlusion อย่างไรก็ตาม image formation ยังเป็นแบบจำลองสังเคราะห์ความละเอียดต่ำ ป้ายกำกับเป็นรหัสลักษณะปรากฏใน simulator ไม่ใช่ระยะความแก่ทางพฤกษศาสตร์
+*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 45 families*
 
 ## 4. อภิปรายผล
 
-ผลนำร่อง 3D มีความยากกว่าการทดลอง 2D แบบ fixed palette โดยเมื่อสุ่ม hue ของแต่ละวัตถุให้กระจายและซ้อนทับกัน macro-F1 สูงสุดจาก feature moments อยู่ที่ 0.560 อย่างไรก็ตาม test มีเพียง 12 independent families และใช้ oracle mask จาก simulator จึงเป็นเพียงเครื่องมือวินิจฉัยการพัฒนา benchmark ไม่ใช่ตัวจำแนกที่ผ่านการยืนยันแล้ว
+ผลนำร่อง 3D ขยายเป็น test 45 families แล้ว โดย histogram macro-F1 เท่ากับ 0.606 แต่ unknown false acceptance ยังสูง 0.444 และผลในแสงสูงลดลงเหลือ 0.497 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
 
 ผลนำร่องแสดงว่า repository สามารถสร้างระเบียนสังเคราะห์จำนวนคงที่ รักษาป้ายกำกับจาก simulator และผ่านการตรวจความสมบูรณ์ของ manifest ได้ แต่ยังไม่แสดงว่าการกระจายภาพเป็นตัวแทนสวนมะพร้าวจริง คะแนน known-class ที่สมบูรณ์แบบจึงเป็นสัญญาณว่าโจทย์จำแนกง่ายเกินไป มากกว่าจะเป็นหลักฐานว่า classifier มีสมรรถนะสูง โดยเฉพาะ renderer ที่กำหนดสีตามคลาสอาจทำให้ label แทบเท่ากับการ threshold สี จึงไม่รองรับข้อกล่าวอ้างเรื่อง visual understanding
 
@@ -135,7 +135,7 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 ## 6. สรุป
 
-หลักฐานปัจจุบันสนับสนุนได้เพียง software pilot ที่ทำซ้ำได้สำหรับรหัสลักษณะปรากฏของมะพร้าวใน simulator ไม่ใช่ benchmark คอมพิวเตอร์วิทัศน์ทางการเกษตรที่ผ่านการยืนยัน ผลนำร่อง 3D ที่สุ่ม hue ซ้อนทับกันให้ macro-F1 สูงสุด 0.560 จาก test เพียง 12 families และใช้ oracle instance-mask ROI กับ renderer ความละเอียดต่ำ ผลนี้มีประโยชน์ต่อการพัฒนา benchmark มากกว่าคะแนนสมบูรณ์แบบจาก 2D palette แต่ยังไม่รองรับข้อกล่าวอ้างด้านความแก่ทางชีววิทยา สมรรถนะภาคสนาม หรือ sim-to-real ต้องพัฒนา scene model มะพร้าวให้สมจริงขึ้น เพิ่ม independent families หลายร้อยชุด เพิ่ม non-oracle detection baseline และทำ independent reproduction
+หลักฐานปัจจุบันรองรับได้เพียง synthetic benchmark prototype ที่ทำซ้ำได้ ไม่ใช่ benchmark วิสัยทัศน์ทางการเกษตรที่ผ่านการยืนยัน จาก 45 held-out families histogram macro-F1 สูงสุด 0.606 แต่ unknown false acceptance ยัง 0.444 และแสงสูงทำให้ประสิทธิภาพลดลง การใช้ oracle ROI และ renderer ความละเอียดต่ำไม่รองรับข้อกล่าวอ้าง end-to-end หรือภาคสนาม งานต่อไปต้องเพิ่ม non-oracle detection baseline ความหลากหลายด้าน morphology/texture/background ปรับ open-set rejection และทำ independent reproduction
 
 ## คำประกาศ
 

@@ -16,7 +16,7 @@ The planned pipeline defines world, tree, base, camera, and tool coordinate fram
 
 ### Results
 
-**Exploratory depth-only stress pilot (not confirmatory).** Sixty scene families were generated with 15 held-out test families. Under nominal depth noise (σ=5 mm; 5% dropout), the non-oracle depth-component proposal pipeline achieved precision 0.320, recall 0.939, F1 0.477, and mean matched-centre error 0.146 m (p95 0.187 m). Under stress (σ=20 mm; 25% dropout), precision fell to 0.163, recall to 0.879, F1 to 0.275, and mean error rose to 0.162 m (p95 0.228 m). Raw first-order covariance gave zero marginal 95% coverage on the depth axis in both conditions. Validation-only axis-bias/scale calibration raised held-out marginal coverage, but used only 8 nominal and 11 stress validation matches per axis and is not calibrated joint 3D uncertainty. No product robot geometry was available; reachability remains UNKNOWN.
+**Exploratory depth-only stress pilot (not confirmatory).** One hundred eighty scene families were evaluated with 29 held-out test families per condition. Under nominal depth noise (σ=5 mm; 5% dropout), the depth-component proposal pipeline achieved precision 0.280 (95% family-cluster interval 0.238–0.323), recall 0.900 (0.803–0.967), F1 0.427 (0.373–0.481), and mean matched-centre error 0.148 m (0.141–0.156). Under stress (σ=20 mm; 25% dropout), precision was 0.160 (0.138–0.182), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302), and mean error 0.159 m (0.150–0.169). Raw first-order covariance had zero marginal 95% coverage on the depth axis. Validation-only bias/scale correction improved held-out marginal coverage but required 37 nominal and 44 stress matched validation targets per axis, with large depth-axis bias. A preliminary base-envelope study is now linked, but boom, tool, load-bearing stabilizer, mass, centre-of-gravity and payload geometry remain missing; reachability stays UNKNOWN.
 
 ### Conclusions
 The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
@@ -109,26 +109,28 @@ Reachability metrics include the confusion matrix over reachable/unreachable/unk
 
 ## 3. Results
 
-The depth-only multi-target stress pilot used 60 synthetic scene families, with 15 held-out test families. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space.
+The depth-only multi-target pilot used 180 synthetic scene families, with 29 held-out test families per condition. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space. Family-cluster bootstrap intervals used 500 resamples of the 29 test families.
 
-| Condition | Depth noise σ | Dropout | Precision | Recall | F1 | Mean centre error | p95 centre error |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Nominal | 0.005 m | 5% | 0.320 | 0.939 | 0.477 | 0.146 m | 0.187 m |
-| Stress | 0.020 m | 25% | 0.163 | 0.879 | 0.275 | 0.162 m | 0.228 m |
+| Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
+|---|---:|---:|---:|---:|---:|
+| Nominal, σ=5 mm, 5% dropout | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 m (0.141–0.156) | 0.194 m |
+| Stress, σ=20 mm, 25% dropout | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 m (0.150–0.169) | 0.236 m |
+
+High recall is accompanied by many false proposals (139 nominal and 279 stress), so precision and F1 remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.833, 0.981, 0.000] on x/y/z for nominal data and [0.679, 0.849, 0.000] for stress data. This exposes a large systematic depth-axis bias.
+
+A bias and scale correction was fit using validation families only. Nominal validation contained 37 matched targets per axis and produced bias [0.010, −0.005, −0.133] m with scale factors [5.53, 1.00, 7.90]; held-out marginal coverage was [1.000, 0.981, 1.000]. Stress validation contained 44 matched targets per axis and produced bias [−0.003, −0.001, −0.132] m with scale factors [4.99, 2.20, 1.21]; held-out coverage was [0.981, 0.981, 0.906]. These are marginal axis-wise intervals, not joint 3D coverage. The large depth-axis bias and scale factors show that the original covariance model is not calibrated.
+
+A preliminary base-envelope geometry reference has been connected from the PUI89 coconut-crawler study: stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m, and ground clearance 0.35–0.50 m. However, boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are missing. The source is preliminary and not frozen for manufacture. Reachability computation is explicitly disabled and product reachability remains UNKNOWN.
 
 ![Figure 2. V2 localization precision, recall and F1 under nominal and stress depth conditions](../figures/v2_localization_precision_recall.svg)
 
-*Figure 2. Depth-only multi-target proposal metrics. Precision degrades markedly under increased depth noise and dropout.*
+![Figure 3. V2 marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-The high recall is accompanied by many false proposals (66 nominal and 149 stress), so the F1 and precision remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.871, 0.968, 0.000] on x/y/z for nominal data and [0.655, 0.828, 0.000] for stress data. This exposed a large systematic depth-axis bias rather than validating the original uncertainty model.
-
-A bias and scale correction was then fit using validation families only. Nominal validation contained 8 matched targets per axis and produced bias [0.020, −0.008, −0.130] m with scale factors [3.84, 1.38, 5.29]; held-out marginal coverage was [1.000, 0.968, 1.000]. Stress validation contained 11 matched targets per axis and produced bias [0.000, −0.003, −0.145] m with scale factors [3.82, 2.17, 1.38]; held-out coverage was [0.862, 1.000, 0.897]. These are marginal axis-wise intervals, not joint 3D coverage. Calibration sample sizes are small and the large bias/scale factors are evidence of a weak estimator and assumed covariance model, not proof of calibration quality.
-
-The pilot remains synthetic and uses a simple depth-component proposal method. It does not include semantic target association, real camera calibration, real sensor error distributions, or a dimensioned product robot. Product-specific reachability must remain UNKNOWN.
+*Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
 
 ## 4. Discussion
 
-The depth-only pilot reveals a material weakness: proposal precision is low and raw depth-axis uncertainty coverage is zero. Validation-only bias/scale correction improves marginal test coverage, but the calibration uses only 8–11 matched validation targets per axis and does not establish joint uncertainty calibration. The large depth-axis bias must be addressed with better depth segmentation/centroid estimation and a larger frozen validation set before confirmatory evaluation.
+The expanded V2 pilot now uses 29 held-out families per condition. Precision remains low (0.280 nominal; 0.160 stress), and raw depth-axis coverage remains zero. Validation-only correction improves marginal coverage using 37–44 matched validation targets per axis, but the large bias/scale and non-joint intervals remain a major limitation. The preliminary base envelope is insufficient for robot-specific reachability.
 
 The camera and manipulator fixtures demonstrate that the repository contains executable mathematical paths for pinhole projection, depth-derived localization under an oracle mask, and inverse-kinematics solving for a generic two-link arm. Their exact or near-exact answers are expected because the fixtures use known geometry and, for localization, a symmetric noise-free target with simulator point-ID masking. They are software checks, not estimates of performance on unknown coconut bunches.
 
@@ -144,7 +146,7 @@ The repository's current camera model is a mathematical pinhole fixture, not a v
 
 ## 6. Conclusion
 
-The current work provides a protocol and tested software fixtures for separating simulator-derived 3D truth, sensor-estimated target position, and robot-specific reachability. The depth-only pilot demonstrates high recall but poor precision (F1 0.477 nominal and 0.275 under stress), and raw depth-axis uncertainty coverage was zero before small-sample validation correction. The current estimator is not adequate for harvesting decisions. A stronger contribution requires improved multi-target segmentation/association, larger independent validation for uncertainty, empirically declared sensor perturbations, a complete product robot model, and independent held-out evaluation. Product reachability remains UNKNOWN.
+The current work provides a protocol and tested fixtures separating simulator truth, sensor-estimated position and robot reachability. With 29 held-out families, depth-only localization achieved F1 0.427 nominal and 0.270 under stress, with many false proposals and zero raw depth-axis coverage. Validation-only marginal correction improves coverage but does not make the estimator suitable for harvesting decisions. A stronger contribution requires better segmentation/association, realistic depth-error models, a complete product robot model and independent evaluation. Reachability remains UNKNOWN.
 
 ## Declarations
 

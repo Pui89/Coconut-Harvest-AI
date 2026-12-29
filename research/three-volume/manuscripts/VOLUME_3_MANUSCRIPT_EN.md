@@ -16,7 +16,7 @@ A simulator-only architecture separates task objectives from safety constraints.
 
 ### Results
 
-**Exploratory simulation campaigns (not physical safety evidence).** In 100 paired grid scenarios, static A* produced dynamic-occupancy collisions in 38/100 paths, while time-expanded A* with and without waiting produced 0/100 collisions when supplied the known future occupancy schedule. In a separate 500-scenario generic two-link DH retreat campaign, the dense sampled reference identified 166 collision scenarios; the verifier accepted 248 retreats, entered STOP_HOLD in 252, and recorded zero false-safe decisions against that sampled reference, with 86 conservative stops. A 500-scenario compound-fault campaign injected 1,426 fault events and entered STOP_HOLD in all 500 scenarios, with zero false-safe decisions and no actuator commands. The future-occupancy schedule is an oracle, the dense reference is sampled rather than a continuous proof, and the robot is not a coconut-harvester product model.
+**Exploratory simulation campaigns (not physical safety evidence).** In 200 paired grid scenarios grouped into 50 hazard families, static A* produced 77/200 dynamic-occupancy collisions (0.385; family-cluster 95% interval 0.35–0.42), while time-expanded A* with and without waiting produced 0/200 collisions (family-cluster interval 0–0) when supplied the known future occupancy schedule. In a separate 500-scenario generic two-link DH retreat campaign, an independent closed-form planar-kinematics reference with 50 temporal subdivisions identified 166 collision scenarios; the verifier accepted 248 retreats, entered STOP_HOLD in 252, and recorded zero false-safe decisions against that sampled reference (Wilson upper 95% bound 0.0076), with 86 conservative stops. A 500-scenario compound-fault campaign injected 1,426 fault events and entered STOP_HOLD in all 500 scenarios, with zero false-safe decisions (Wilson upper 95% bound 0.0076) and no actuator commands. The future-occupancy schedule is an oracle, the dense reference is sampled rather than a continuous proof, and the robot is not a coconut-harvester product model.
 
 ### Conclusions
 The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
@@ -124,31 +124,29 @@ Retain scenario seed, hazard configuration, planner configuration, all state tra
 
 Three complementary exploratory campaigns were executed from the same source revision.
 
-**Paired dynamic-grid planner comparison.** One hundred scenarios were evaluated with identical maps and dynamic occupancy schedules. Static A* found 100 paths and 38 collided with the time-indexed hazards (collision rate 0.38). Time-expanded A* found 100 paths with no recorded dynamic collisions, both with waiting enabled and with waiting disabled. The time-expanded planners received the exact future occupancy schedule; this is an oracle-information comparison, not a perception/prediction comparison.
+**Paired dynamic-grid planner comparison.** Two hundred scenarios were grouped into 50 hazard families, with four variants per family. Static A* found 200 paths and 77 collided with time-indexed hazards (rate 0.385; Wilson 95% interval 0.320–0.454; family-cluster bootstrap interval 0.35–0.42). Time-expanded A* found 200 paths with zero recorded dynamic collisions, both with waiting enabled and disabled (Wilson upper 95% bound 0.0188; family-cluster bootstrap interval 0–0). The time-expanded planners received the exact future occupancy schedule; this is an oracle-information comparison, not a perception/prediction comparison.
 
-**Dynamic retreat verifier.** Five hundred generic two-revolute-joint DH scenarios were evaluated against a dense temporal reference using 50 subdivisions per interval (500 reference samples per scenario). The reference flagged 166 collision scenarios. The verifier accepted 248 retreats (verified fraction 0.496), entered STOP_HOLD in 252 scenarios, and recorded zero false-safe decisions against the sampled reference. It also produced 86 conservative stops where the dense reference found no collision. The campaign checked 22,723 hazard pairs. The dense reference is a high-resolution sampler, not a formal continuous-time proof.
+**Dynamic retreat verifier.** Five hundred generic two-revolute-joint DH scenarios were evaluated against a dense temporal reference using an independently implemented closed-form planar forward-kinematics calculation and 50 subdivisions per interval (500 reference samples per scenario). The reference flagged 166 collision scenarios (rate 0.332; Wilson 95% interval 0.292–0.374). The verifier accepted 248 retreats (verified fraction 0.496; Wilson 95% interval 0.452–0.540), entered STOP_HOLD in 252 scenarios, and recorded zero false-safe decisions against the sampled reference (Wilson upper 95% bound 0.0076). It also produced 86 conservative stops where the dense reference found no collision. The campaign checked 22,723 hazard pairs. The independent planar FK is cross-checked against the DH implementation in regression tests; the temporal reference is still a high-resolution sampler, not a formal continuous-time proof.
 
-**Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD, yielding zero false-safe decisions in this campaign. No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
+**Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD (Wilson 95% interval 0.992–1.000), yielding zero false-safe decisions (Wilson upper 95% bound 0.0076). No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
 
 | Campaign | Scenarios | Main result | Boundary |
 |---|---:|---|---|
-| Static vs time-expanded A* | 100 | 38 static-path collisions; 0 for time-expanded variants | Exact future occupancy supplied; discrete grid |
-| Dynamic retreat verifier | 500 | 248 verified; 252 STOP_HOLD; 0 false-safe vs dense sampler; 86 conservative stops | Generic DH arm; sampled reference |
+| Static vs time-expanded A* | 200 / 50 families | 77/200 static collisions (0.385; family CI 0.35–0.42); 0/200 time-expanded | Exact future occupancy supplied; discrete grid |
+| Dynamic retreat verifier | 500 | 248 verified; 252 STOP_HOLD; 0 false-safe vs sampled reference; 86 conservative stops | Generic DH arm; independent planar FK + sampled temporal reference |
 | Compound-fault supervisor | 500 | 1,426 injected events; 500/500 STOP_HOLD; 0 false-safe | Synthetic state vector; no actuator output |
 
-![Figure 3. V3 dynamic-grid planner collision rates](../figures/v3_planner_collision_rate.svg)
+![Figure 4. V3 paired dynamic-grid planner collision rates](../figures/v3_planner_collision_rate.svg)
 
-![Figure 4. V3 dynamic retreat verifier outcomes](../figures/v3_dynamic_retreat_outcomes.svg)
+![Figure 5. V3 dynamic retreat verifier outcomes](../figures/v3_dynamic_retreat_outcomes.svg)
 
-![Figure 5. V3 compound-fault supervisor outcomes](../figures/v3_compound_fault_outcomes.svg)
+![Figure 6. V3 compound-fault supervisor outcomes](../figures/v3_compound_fault_outcomes.svg)
 
-*Figures 3–5. All results are conditional on declared synthetic scenarios, oracle occupancy, a generic DH model, and sampled verification.*
-
-These results support only bounded software behaviour under declared synthetic scenarios. They do not establish a continuous collision guarantee, real-world risk reduction, physical robot safety, or compliance with ISO 18497.
+*Figures 4–6. Results are conditional on declared synthetic scenarios, oracle occupancy and generic arm geometry.*
 
 ## 4. Discussion
 
-The new campaigns broaden the evidence beyond the earlier 2D fault/grid smoke tests. The zero false-safe counts are conditional on the supplied oracle occupancy, generic two-link model, and sampled reference; they are not continuous-time guarantees or evidence of physical safety. The planner comparison gives time-expanded methods perfect future occupancy, so it isolates schedule-aware planning rather than perception or prediction.
+The expanded planner campaign now contains 200 scenarios grouped into 50 families, and the retreat verifier uses a separately implemented planar FK reference. These improve statistical and implementation independence, but the planner still receives oracle future occupancy and the temporal reference remains sampled. The zero false-safe counts are not continuous-time or physical safety guarantees.
 
 The smoke campaigns show that the current software can execute deterministic fault-injection and 2D grid-path checks under the supplied scenario definitions. The standalone fault campaign detected all 126 injected faults, but only seven of fourteen retreat requests had a verified retreat path. This is not necessarily a system failure: when a retreat cannot be independently verified, remaining in STOP_HOLD is the intended fail-closed outcome. However, the remaining seven cases must be analysed by fault type and scenario family before any recovery-performance claim is made. The overall STOP_HOLD count of 133/140 is a descriptive count, not a measure of safety effectiveness.
 
@@ -164,7 +162,7 @@ The experiments use deterministic software scenarios, a 2D grid, and simplified 
 
 ## 6. Conclusion
 
-The current evidence supports bounded simulation studies of dynamic-grid planning, sampled DH-arm retreat verification, and fail-closed compound-fault supervision. The campaigns recorded zero false-safe decisions under their declared synthetic reference rules, but time-expanded planning used oracle future occupancy and the retreat reference was sampled rather than a continuous proof. The generic two-link arm is not a coconut-harvester product model. A defensible full paper requires matched-information planner comparisons, uncertainty-aware hazard prediction, independently implemented verification, product-specific 3D geometry, continuous or conservatively bounded collision analysis, and independent safety review. No physical safety or certification claim is made.
+The current evidence supports bounded simulation studies of dynamic-grid planning, sampled DH-arm retreat verification, and fail-closed compound-fault supervision. The planner comparison uses 50 hazard families and family-cluster intervals; the retreat reference now uses independent closed-form planar FK but remains temporally sampled. Both still use generic geometry and synthetic hazards. A defensible full paper requires matched-information planner comparisons, uncertainty-aware hazard prediction, product-specific 3D geometry, continuous or conservatively bounded collision analysis, and independent safety review. No physical safety or certification claim is made.
 
 ## Declarations
 

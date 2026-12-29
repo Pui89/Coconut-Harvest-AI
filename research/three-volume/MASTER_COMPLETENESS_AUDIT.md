@@ -1,24 +1,26 @@
 
 
-## Integrated pilot execution evidence — 2026-12-29
+## Expanded integrated benchmark evidence — 2026-12-29
 
-**GitHub Actions run:** [Coconut Research CI #52481289334](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52481289334)  
-**Executed source commit:** `ca8fb3fb86aa828d6785fa6173381d625898f360`  
-**Artifact:** `coconut-research-ci-evidence`, ID `18126574193`, SHA-256 `1f93d4c6084ecef2d54eb1af9f1195dff01bae5ea07563b5cce6892fcdcfb446`.
+**Latest successful run:** [Coconut Research CI #276 / run 52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852)  
+**PR source head:** `83884cd7c3b7bdf22d7601d540f86599fbed4da4`  
+**Workflow checkout/merge commit:** `1572c3dc864290438840656313c4a756f2d7651b`  
+**Artifact:** `coconut-research-ci-evidence`, ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`.
 
-All steps completed successfully: repository regression suite, 5,000-record shared metadata generation/audit, existing V1/V2/V3 smoke suites, integrated V1/V2/V3 runners, and artifact upload. This is one clean CI checkout and a bounded exploratory run; it is not independent third-party reproduction or confirmatory evidence.
+All regression, legacy smoke, expanded integrated benchmark, dynamic retreat, compound-fault, source-hash and artifact-upload steps passed. This run includes 300 V1 scene families, 180 V2 families per noise condition, 200 paired V3 planner scenarios across 50 hazard families, 500 dynamic-retreat scenarios and 500 compound-fault scenarios.
 
-| Workstream | Pilot result | Remaining limitation |
+### Expanded results
+
+| Workstream | Expanded pilot result | Interpretation / remaining limitation |
 |---|---|---|
-| V1 — 3D appearance | 80 families / 400 scenes; train/validation/test = 270/70/60; 12 test families. Moments macro-F1 0.560 (95% family-cluster interval 0.437–0.685); histogram 0.517 (0.382–0.653); combined 0.468 (0.312–0.614). Best-ablation known coverage 0.938; unknown rejection 0.667. | Small test-family count; simulator-defined labels; oracle instance-mask ROI; low-fidelity renderer; no biological or field validation. |
-| V2 — depth-only localization | 60 families / 15 test families. Nominal σ=5 mm, dropout 5%: P=0.320, R=0.939, F1=0.477, mean centre error 0.146 m, p95 0.187 m. Stress σ=20 mm, dropout 25%: P=0.163, R=0.879, F1=0.275, mean error 0.162 m, p95 0.228 m. | High recall but many false proposals (66 nominal, 149 stress). Raw depth-axis 95% marginal coverage was 0.0. Validation-only correction (8 nominal / 11 stress matched targets per axis) improved marginal coverage but is not joint 3D sensor calibration. No product robot geometry; reachability UNKNOWN. |
-| V3 — paired dynamic-grid planners | 100 scenarios: static A* 38/100 dynamic collisions; time-expanded A* with/without waiting 0/100. | Time-expanded planners receive exact future occupancy (oracle); discrete grid only. |
-| V3 — dynamic retreat verifier | 500 generic DH-arm scenarios; dense sampled reference flagged 166 collision scenarios; 248 retreats verified; 252 STOP_HOLD; 0 false-safe vs sampled reference; 86 conservative stops; 22,723 hazard pairs checked. | Generic two-link arm and sampled reference, not continuous proof. |
-| V3 — compound faults | 500 scenarios; 1,426 injected fault events; 500/500 fail-closed STOP_HOLD; 0 false-safe; no actuator commands. | Synthetic state-vector supervisor only, not physical fault response. |
+| V1 — 3D appearance | 300 families / 1,500 scenes; split 1,060/215/225; 45 held-out test families. Best histogram macro-F1 0.606 (95% family-cluster interval 0.554–0.647); known coverage 0.889; accepted-known accuracy 0.644; unknown rejection 0.556 and false acceptance 0.444. | High-illumination histogram macro-F1 0.497 vs 0.748 at low illumination. Oracle instance-mask ROI, simulator labels and low-fidelity image formation remain. |
+| V2 — nominal depth localization | 180 families / 29 test families; σ=5 mm, dropout 5%: P=0.280 (95% CI 0.238–0.323), R=0.900 (0.803–0.967), F1=0.427 (0.373–0.481), mean error 0.148 m (0.141–0.156), p95=0.194 m. | 139 false proposals; raw z-axis 95% coverage 0.0. Validation-only correction used 37 matches/axis; calibrated marginal coverage [1.000, 0.981, 1.000]. |
+| V2 — stress depth localization | 180 families / 29 test families; σ=20 mm, dropout 25%: P=0.160 (0.138–0.182), R=0.883 (0.797–0.964), F1=0.270 (0.238–0.302), mean error 0.159 m (0.150–0.169), p95=0.236 m. | 279 false proposals; raw z-axis coverage 0.0. Validation-only correction used 44 matches/axis; calibrated marginal coverage [0.981, 0.981, 0.906]. Not joint 3D calibration. |
+| V2 — robot geometry gate | Preliminary base-envelope study linked: stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, stabilizer width 2.8–3.6 m, clearance 0.35–0.50 m. | Boom/tool/actuator, load-bearing stabilizer, mass/COG/payload and soil-bearing models remain missing. Geometry is preliminary/not frozen; reachability stays UNKNOWN. |
+| V3 — paired dynamic-grid planners | 200 scenarios / 50 families: static A* 77/200 collisions (0.385; family-cluster CI 0.35–0.42); time-expanded wait/no-wait 0/200 (family-cluster CI 0–0). | Time-expanded planners receive exact future occupancy (oracle); discrete grid only. |
+| V3 — dynamic retreat | 500 generic DH-arm scenarios; 166 sampled-reference collision scenarios; 248 verified retreats; 252 STOP_HOLD; 0 false-safe; 86 conservative stops; 22,723 hazard pairs. Independent closed-form planar FK is cross-checked against DH FK. | Temporal reference still uses 50 subdivisions per interval; not continuous proof or product geometry. |
+| V3 — compound faults | 500 scenarios; 1,426 fault events; 500/500 STOP_HOLD; 0 false-safe; no actuator commands. | Synthetic state-vector supervisor only. |
 
-All six English/Thai working drafts now include these bounded results. They remain Draft B / **NOT APPROVED FOR SUBMISSION** pending larger frozen confirmatory experiments, independent reproduction, literature/novelty closure, final figures/tables and journal-specific checks.
+V2 intervals use 500 family-cluster bootstrap replicates; V3 planner intervals use 2,000 family-cluster replicates plus Wilson intervals. These quantify only generated synthetic family/scenario variation and are not field-risk estimates.
 
-
-## Manuscript figure package — 2026-12-29
-
-Five data-derived SVG figures were added under `figures/` and referenced in all three English and Thai manuscripts. The figures visualize the same exploratory CI artifact cited above; they do not add new observations or change the scientific status of the pilot.
+All six manuscripts have been repositioned to evidence-bounded titles and now include the expanded results, tables and six SVG figures. The papers remain Draft B / **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.

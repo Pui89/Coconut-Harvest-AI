@@ -111,3 +111,14 @@ Do not promote the pilot directly into final confirmatory claims. Next:
 2. V2: improve candidate precision before tuning uncertainty; use larger validation families for bias/scale calibration; test depth discontinuity, correlated calibration error, dropout patterns and multi-target overlap. Product reachability remains blocked until a complete dimensioned robot model exists.
 3. V3: compare planner/verifier variants with the same occupancy information, add uncertainty in hazard forecasts, and retain an independent reference. Current oracle schedule and dense sampler are not physical or formal safety proof.
 4. Re-run clean checkout from the exact commit and retain raw logs, scenario JSON, config/source SHA-256, and artifact digest. Do not use the current pilot as the final Results section without clearly labelling it exploratory.
+
+
+## Expanded benchmark result and next gates
+
+The latest successful expanded run is [52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852), artifact `18130110556`. It executed 300 V1 families, 180 V2 families per condition, 200 paired V3 planner scenarios / 50 families, 500 dynamic-retreat scenarios and 500 compound-fault scenarios.
+
+The expanded results and confidence intervals are in `MASTER_COMPLETENESS_AUDIT.md`. Next:
+1. V1: reduce OOD false acceptance (currently 0.444) and illumination sensitivity; add non-oracle detection baseline and broader natural-image-formation variation.
+2. V2: reduce false proposals (139 nominal / 279 stress), improve depth-axis estimation and validate uncertainty with realistic correlated sensor errors. Preliminary base-envelope dimensions are not enough to calculate reachability; missing boom/tool/stabilizer/load/COG/payload/soil data must be completed before enabling that calculation.
+3. V3: remove oracle future occupancy from the planner comparison, add forecast uncertainty, and strengthen temporal collision proof beyond finite sampling. Product-specific 3D geometry and physical tests remain absent.
+4. Freeze protocol/configuration, expand independent families, and perform independent clean-checkout reproduction. Current results are exploratory synthetic evidence, not submission-ready validation.
