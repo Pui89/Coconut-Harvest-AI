@@ -29,5 +29,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["apps"]
-testpaths = ["tests"]
-addopts = "-q"
+testpaths = ["tests", "apps/pui89_app", "tools/tests"]
+addopts = "-q --import-mode=importlib"
