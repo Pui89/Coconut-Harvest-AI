@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" fill="#f7f8fa"/>
+<text x="50" y="52" font-size="28" font-family="Arial" fill="#182230">PUI89 Coconut Harvester — Concept Elevation</text>
+<text x="50" y="86" font-size="17" font-family="Arial" fill="#a33">SCHEMATIC ONLY — NOT TO SCALE / NOT FOR FABRICATION / NO REACH OR LOAD RATING</text>
+<line x1="60" y1="600" x2="1140" y2="600" stroke="#444" stroke-width="3"/>
+<rect x="230" y="520" width="250" height="60" rx="10" fill="#536273"/>
+<circle cx="285" cy="590" r="35" fill="#263442"/><circle cx="425" cy="590" r="35" fill="#263442"/>
+<line x1="355" y1="520" x2="355" y2="485" stroke="#9b7b2d" stroke-width="18"/>
+<line x1="355" y1="485" x2="800" y2="165" stroke="#647d91" stroke-width="30" stroke-linecap="round"/>
+<line x1="355" y1="485" x2="800" y2="165" stroke="#b5c2cc" stroke-width="12" stroke-linecap="round"/>
+<rect x="785" y="135" width="85" height="55" rx="8" fill="#78915b"/>
+<line x1="260" y1="555" x2="150" y2="600" stroke="#8a98a6" stroke-width="12"/>
+<line x1="450" y1="555" x2="560" y2="600" stroke="#8a98a6" stroke-width="12"/>
+<text x="235" y="645" font-size="18" font-family="Arial" fill="#182230">Mobile base + placeholder outriggers</text>
+<text x="620" y="285" font-size="18" font-family="Arial" fill="#182230">Telescopic / articulated architecture study</text>
+<text x="800" y="120" font-size="16" font-family="Arial" fill="#182230">Non-cutting dummy head</text>
+<text x="50" y="685" font-size="15" font-family="Arial" fill="#596579">20 m is a feasibility question only. Stability, boom mass, deflection, buckling, wind and soil bearing are unresolved.</text>
+</svg>
