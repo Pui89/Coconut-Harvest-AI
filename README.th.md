@@ -465,3 +465,15 @@ BOM และต้นทุนต้นแบบที่ตรวจสอบ�
 ## การตรวจสอบหลังติดตั้งแพตช์และการกู้คืนจากการบุกรุก
 
 [การประเมินการบุกรุกคงค้างหลังแพตช์](POST_PATCH_COMPROMISE_ASSESSMENT.md) — ตรวจบัญชีผู้ดูแลและช่องทางคงอยู่ หมุนเวียนข้อมูลลับ ตรวจระบบปลายทาง และยืนยันความถูกต้องก่อนคืนระบบใช้งาน เอกสารนี้เป็น baseline; ยังไม่ใช่หลักฐานการทดสอบจริง
+
+## งานวิศวกรรมเพิ่มเติมโดย GPT — 29 ธันวาคม 2026
+
+- [ระบบตรวจ provenance / duplicate / leakage](docs/engineering/COCONUT_DATASET_FORENSICS_AND_PROVENANCE_V1.0.md): เพิ่มเครื่องมือตรวจสิทธิ์ metadata, ไฟล์จริง, SHA-256, การอ่านภาพ, exact duplicate, near-duplicate และการรั่วไหลระหว่างกลุ่มสวน — เพิ่ม source แล้ว แต่ยังไม่ได้รันกับภาพที่อนุมัติ
+- [Real-image SSL v2 ที่ฝึกต่อได้](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V2.0.md): เพิ่ม checkpoint ราย epoch, resume และ export encoder เป็น PyTorch/ONNX (เมื่อมี dependency) — ยังไม่ได้ฝึกและภาพผ่านสิทธิ์ 0/5
+- [CPU/edge benchmark](docs/engineering/COCONUT_CPU_EDGE_BENCHMARK_V1.0.md): เพิ่มเครื่องมือวัด latency, RAM และขนาดโมเดลบน CPU — ยังไม่มี checkpoint จึงไม่มีตัวเลข benchmark
+- [C02 3D localisation และ uncertainty](docs/engineering/COCONUT_C02_3D_LOCALISATION_UNCERTAINTY_V1.0.md): เพิ่มการแปลงพิกัด RGB-D, world transform, covariance และ fail-closed UNKNOWN พร้อม [synthetic Auto-GT](tools/coconut_c02_synthetic_localisation.py) — ยังไม่มีผล calibration จากกล้องจริง
+- [Trade study ระยะ 20 เมตร](docs/engineering/COCONUT_20M_ARCHITECTURE_TRADE_STUDY_V0.1.md): ไม่ปล่อย mobile cantilever ที่ไม่ผ่าน screening; แนวทาง guyed/anchored, staged support และ workflow ระยะเอื้อมสั้นยังเป็นงานวิจัย
+- [CAD แท่นทดสอบแบบไม่ตัด](cad/coconut_noncutting_test_stand_v0.1.scad) และ [ข้อจำกัดแบบ](docs/engineering/COCONUT_NONCUTTING_TEST_STAND_CAD_V0.1.md): เป็นภาพแนวคิด ยังไม่ผ่านโครงสร้างหรือพร้อมผลิต
+- [ร่างเอกสารส่งโรงงาน](docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md): GPT/PUI89 รับผิดชอบงานวิศวกรรม โรงงาน/prime contractor รับเฉพาะการผลิต ประกอบ และทดสอบทางกายภาพตามแบบที่อนุมัติ — สถานะ HOLD
+
+**ขอบเขตหลักฐาน:** เพิ่มไฟล์ทดสอบแล้วแต่ยังไม่ได้รัน ไม่มีการกล่าวอ้างว่าฝึกภาพจริงแล้ว มี benchmark แล้ว calibrate กล้องจริงแล้ว ผ่านการคำนวณโครงสร้าง มี STEP/แบบผลิต BOM Non-China ที่ตรวจสอบครบ สร้างต้นแบบ หรือส่ง RFQ แล้ว
