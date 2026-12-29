@@ -1,5 +1,5 @@
 {
-  "schema": "pui89-coconut-real-image-training-status-v1",
+  "schema": "pui89-coconut-real-image-engineering-status-v2",
   "date": "2026-12-29",
   "pipeline": "IMPLEMENTED_NOT_RUN",
   "training_executed": false,
@@ -33,11 +33,64 @@
     "coconut maturity classifier trained",
     "biological maturity accuracy",
     "harvest readiness",
-    "field performance"
+    "field performance",
+    "C02 calibrated hardware accuracy",
+    "CPU/edge benchmark results",
+    "structurally validated 20 m reach",
+    "fabrication-ready CAD/STEP",
+    "verified Non-China BOM or factory quotation",
+    "physical prototype test results"
   ],
   "blockers": [
     "No approved real image files",
     "No independent biological maturity ground truth for supervised maturity claims"
   ],
-  "note": "A successful self-supervised run would establish representation pretraining only, not a maturity classifier or product performance."
+  "note": "A successful self-supervised run would establish representation pretraining only, not a maturity classifier or product performance.",
+  "dataset_forensics": {
+    "status": "IMPLEMENTED_NOT_RUN",
+    "tool": "tools/coconut_dataset_forensics.py",
+    "exact_sha256": true,
+    "exact_duplicate_scan": true,
+    "near_duplicate_scan": "64-bit dHash screening; human review required",
+    "split_group_leakage": true,
+    "cross_split_near_duplicate_gate": true
+  },
+  "training_v2": {
+    "status": "IMPLEMENTED_NOT_RUN",
+    "tool": "tools/coconut_real_image_ssl_v2.py",
+    "resume": true,
+    "epoch_checkpoint": true,
+    "encoder_export": [
+      "PyTorch state_dict",
+      "optional ONNX"
+    ],
+    "training_executed": false
+  },
+  "cpu_benchmark": {
+    "status": "IMPLEMENTED_NOT_RUN",
+    "tool": "tools/coconut_edge_benchmark.py",
+    "measurements": null,
+    "reason": "No approved image data and no trained checkpoint"
+  },
+  "c02": {
+    "status": "IMPLEMENTED_SYNTHETIC_SOURCE_NOT_RUN",
+    "localisation_tool": "tools/coconut_c02_localisation.py",
+    "autogt_tool": "tools/coconut_c02_synthetic_localisation.py",
+    "hardware_calibration": false,
+    "physical_validation": false
+  },
+  "mechanical": {
+    "status": "CONCEPT_ONLY_HOLD",
+    "cad": "cad/coconut_noncutting_test_stand_v0.1.scad",
+    "reach_20m": "No architecture released; mobile cantilever screen failed"
+  },
+  "factory_handover": {
+    "status": "HOLD_DRAFT",
+    "document": "docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md",
+    "factory_scope": "fabrication, assembly and agreed physical tests only after engineering release"
+  },
+  "tests": {
+    "new_tests_committed": true,
+    "executed": false
+  }
 }
