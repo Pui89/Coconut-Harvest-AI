@@ -167,8 +167,7 @@ Prior work has already applied deep learning to coconut maturity-level identific
 **Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
 
 
-
-9. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
+8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
 
 ## Revision B — additional implementation and evidence boundary
 
