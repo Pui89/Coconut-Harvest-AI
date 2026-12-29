@@ -9,6 +9,7 @@ class CompoundFaultRunnerTests(unittest.TestCase):
   self.assertEqual(summary["false_safe_scenarios"],0)
   self.assertEqual(summary["fail_closed_rate"],1.0)
   self.assertFalse(summary["actuator_commands_emitted"])
+  self.assertIn("false_safe_rate_wilson_95",summary)
  def test_invalid_count_rejected(self):
   with self.assertRaises(ValueError): run(0)
 if __name__=="__main__": unittest.main()

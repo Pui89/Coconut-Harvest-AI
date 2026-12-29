@@ -14,6 +14,13 @@ except ImportError:
  from grid_hazard_planner import plan as static_plan
  from time_expanded_hazard_planner import plan_time_expanded
 
+def _wilson(successes,total,z=1.96):
+ if total<=0: return None
+ p=successes/total; den=1+z*z/total
+ centre=(p+z*z/(2*total))/den
+ half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/den
+ return [max(0.0,centre-half),min(1.0,centre+half)]
+
 def _scenario(i,seed,horizon=16):
  rng=random.Random(seed+i*7919); grid=[[False]*11 for _ in range(7)]
  # Fixed side walls and a narrow passage; the dynamic hazard crosses the direct route.
@@ -49,7 +56,7 @@ def run(scenarios=200,seed=20261229):
  def summary(status,collision):
   selected=[r for r in rows if r[status]=="PATH_FOUND"]
   return {"scenarios":len(rows),"paths_found":len(selected),"dynamic_collisions":sum(r[collision] for r in selected),
-   "collision_rate_among_found":sum(r[collision] for r in selected)/len(selected) if selected else None}
+   "collision_rate_among_found":sum(r[collision] for r in selected)/len(selected) if selected else None,"collision_rate_wilson_95":_wilson(sum(r[collision] for r in selected),len(selected))}
  return {"experiment":"V3_paired_dynamic_planner_comparison","seed":seed,"scenarios":scenarios,
   "static_astar":summary("static_status","static_dynamic_collision"),
   "time_expanded_astar_wait":summary("time_wait_status","time_wait_collision"),

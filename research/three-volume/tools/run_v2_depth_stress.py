@@ -23,6 +23,28 @@ def _p95(values):
  values=sorted(values)
  return values[max(0,math.ceil(.95*len(values))-1)] if values else 0.0
 
+def _cluster_bootstrap(rows,seed=20261229,replicates=500):
+ test=[r for r in rows if "split" not in r]
+ groups={}
+ for row in test: groups.setdefault(row["scene_family_id"],[]).append(row)
+ families=sorted(groups)
+ if len(families)<2: return {"status":"insufficient_test_families","families":len(families)}
+ rng=random.Random(seed); samples={k:[] for k in ("precision","recall","f1","mean_error_m")}
+ for _ in range(replicates):
+  draw=[families[rng.randrange(len(families))] for _ in families]
+  batch=[r for fid in draw for r in groups[fid]]
+  tp=sum(r["tp"] for r in batch); fp=sum(r["fp"] for r in batch); fn=sum(r["fn"] for r in batch)
+  p=tp/(tp+fp) if tp+fp else 0.0; rec=tp/(tp+fn) if tp+fn else 0.0
+  errs=[e for r in batch for e in r["matched_errors_m"]]
+  samples["precision"].append(p); samples["recall"].append(rec)
+  samples["f1"].append(2*p*rec/(p+rec) if p+rec else 0.0)
+  if errs: samples["mean_error_m"].append(statistics.mean(errs))
+ def q(xs,p):
+  xs=sorted(xs)
+  return xs[min(len(xs)-1,max(0,math.ceil(p*len(xs))-1))] if xs else None
+ return {"method":"scene_family_cluster_bootstrap_percentile","families":len(families),"replicates":replicates,
+  "intervals_95":{k:{"lower":q(v,.025),"upper":q(v,.975)} for k,v in samples.items()}}
+
 def _split(fid):
  b=int(hashlib.sha256(fid.encode()).hexdigest()[:8],16)%100
  return "train" if b<70 else ("validation" if b<85 else "test")
@@ -108,6 +130,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
+  "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
   "uncertainty_note":"Raw and validation-calibrated marginal axis-wise 95% coverage are reported. Calibration uses validation families only; the first-order covariance still assumes independent pixel/depth/intrinsic variances and is not calibrated joint 3D coverage.",
   "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
    "no semantic target association or real sensor calibration","no product robot geometry; reachability must remain UNKNOWN"]}

@@ -7,6 +7,7 @@ class V3PlannerComparisonTests(unittest.TestCase):
   a=run(30,seed=91); b=run(30,seed=91)
   self.assertEqual(a,b); self.assertEqual(a["scenarios"],30)
   self.assertIn("static_astar",a); self.assertIn("time_expanded_astar_wait",a)
+  self.assertIn("collision_rate_wilson_95",a["static_astar"])
  def test_invalid_scenario_count(self):
   with self.assertRaises(ValueError): run(5)
 if __name__=="__main__": unittest.main()

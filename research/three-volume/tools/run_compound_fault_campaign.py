@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Execute and retain a deterministic compound-fault fail-closed campaign."""
 from __future__ import annotations
-import argparse,json
+import argparse,json,math
 from pathlib import Path
 try:
  from .compound_fault_campaign import run_compound_campaign
 except ImportError:
  from compound_fault_campaign import run_compound_campaign
+
+def _wilson(successes,total,z=1.96):
+ if total<=0: return None
+ p=successes/total; den=1+z*z/total
+ centre=(p+z*z/(2*total))/den
+ half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/den
+ return [max(0.0,centre-half),min(1.0,centre+half)]
 
 def run(count=500,seed=20261229,max_faults=4):
  rows=run_compound_campaign(count,seed,max_faults=max_faults)
@@ -14,7 +21,8 @@ def run(count=500,seed=20261229,max_faults=4):
  fail_closed=sum(bool(r["fail_closed"]) for r in rows)
  return rows,{"campaign":"compound_fault_fail_closed_supervisor","seed":seed,"scenarios":len(rows),
   "injected_fault_events":injected,"fail_closed_scenarios":fail_closed,
-  "false_safe_scenarios":len(rows)-fail_closed,"fail_closed_rate":fail_closed/len(rows),
+  "false_safe_scenarios":len(rows)-fail_closed,"fail_closed_rate":fail_closed/len(rows),"fail_closed_rate_wilson_95":_wilson(fail_closed,len(rows)),
+  "false_safe_rate_wilson_95":_wilson(len(rows)-fail_closed,len(rows)),
   "actuator_commands_emitted":any(r["actuator_commands_emitted"] for r in rows),
   "limitations":["synthetic state-vector faults only","supervisor decision logic only",
    "not a physical robot fault response or safety certification"]}

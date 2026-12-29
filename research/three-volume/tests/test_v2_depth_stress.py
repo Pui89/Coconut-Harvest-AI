@@ -11,6 +11,7 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("validation_calibrated_marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("uncertainty_calibration",a["test_metrics"])
+  self.assertIn("family_cluster_bootstrap_95",a)
   self.assertGreaterEqual(a["test_metrics"]["uncertainty_matched_targets"],0)
  def test_stronger_noise_is_recorded(self):
   r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
