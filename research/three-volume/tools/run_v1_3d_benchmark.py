@@ -124,7 +124,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             pred=None if distance>threshold or r["roi_pixels"]==0 else label
             preds.append({"scene_id":r["scene_id"],"scene_family_id":r["scene_family_id"],
               "ground_truth":r["ground_truth"],"prediction":pred,"nearest_distance":distance,
-              "ood_threshold_from_validation":threshold})
+              "nuisance":r["nuisance"],"ood_threshold_from_validation":threshold})
         metrics=_score(preds)
         metrics.update({"feature_mode":mode,"validation_ood_threshold":threshold,
           "train_known":len(train),"validation_known":len(val),"test_scenes":len(test),
@@ -135,6 +135,24 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             bootstrap=family_cluster_bootstrap(preds,records,classes=KNOWN,replicates=500,seed=seed+len(mode))
         except ValueError as exc: bootstrap={"status":"not_available","reason":str(exc)}
         metrics["family_cluster_bootstrap_95"]=bootstrap
+        # Descriptive held-out nuisance slices expose shortcut sensitivity.
+        slices={}
+        for name, keep in (
+            ("illumination_low", lambda n: n["illumination_level"] < 0.45),
+            ("illumination_mid", lambda n: 0.45 <= n["illumination_level"] < 0.75),
+            ("illumination_high", lambda n: n["illumination_level"] >= 0.75),
+            ("occlusion_low", lambda n: n["occlusion_fraction"] < 0.08),
+            ("occlusion_high", lambda n: n["occlusion_fraction"] >= 0.08),
+        ):
+            selected=[row for row in preds if keep(row["nuisance"])]
+            if selected:
+                sm=_score(selected)
+                slices[name]={"scenes":len(selected),"families":len({x["scene_family_id"] for x in selected}),
+                    "known_coverage":sm["known_coverage"],
+                    "accepted_known_accuracy":sm["accepted_known_accuracy"],
+                    "macro_f1_abstention_penalized":sm["macro_f1_abstention_penalized"],
+                    "unknown_rejection_rate":sm["unknown_rejection_rate"]}
+        metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
