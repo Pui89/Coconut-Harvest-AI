@@ -55,3 +55,6 @@ This document is an engineering handoff draft only—not an RFQ release, purchas
 - Factory role boundary: `docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md` — factory restricted to fabrication, assembly and agreed physical tests after formal engineering release.
 
 All new tests remain unexecuted. The 0/5 image rights gate, 25-line BOM HOLD, failed 20 m cantilever screen, missing physical calibration, missing electrical safety design and no-prototype status remain unchanged. This package is not an RFQ or manufacturing release.
+
+- Non-cutting staged prototype test plan: `docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md` (draft; all test stages HOLD).
+- Non-China BOM evidence/COO rules: `docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md` (requirements only; no part origin is verified).
