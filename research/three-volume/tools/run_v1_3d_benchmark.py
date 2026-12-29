@@ -9,11 +9,11 @@ from __future__ import annotations
 import argparse, hashlib, json, math, random, statistics
 from pathlib import Path
 try:
-    from .coconut_3d_scene import CLASSES, render_scene
+    from .coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from .render_nuisance import apply_nuisance
     from .cluster_bootstrap_metrics import family_cluster_bootstrap
 except ImportError:
-    from coconut_3d_scene import CLASSES, render_scene
+    from coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from render_nuisance import apply_nuisance
     from cluster_bootstrap_metrics import family_cluster_bootstrap
 
@@ -89,10 +89,11 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             sid=f"v1-{seed}-{fi:06d}-{ci}"
             scene_seed=seed+fi*17+ci
             radii=[rng.uniform(.18,.29),rng.uniform(.22,.34),rng.uniform(.17,.27)]
+            hue_center=rng.random() if label=="unknown" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
               "intrinsics":kcam,"trunk_z_m":5.0,"fruits":[{"object_id":"fruit","center_m":[rng.uniform(-.22,.22),rng.uniform(-.16,.16),rng.uniform(3.2,4.2)],
               "radii_m":radii,"euler_xyz_rad":[rng.uniform(-.5,.5),rng.uniform(-.5,.5),rng.uniform(-math.pi,math.pi)],
-              "appearance_class":label}]}
+              "appearance_class":label,"appearance_hue_center":hue_center}]}
             base=render_scene(config)
             nuisance={"illumination_level":rng.uniform(.20,1.0),"occlusion_fraction":rng.uniform(0,.24),
               "texture_strength":rng.uniform(.02,.20)}
@@ -136,7 +137,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
         metrics["family_cluster_bootstrap_95"]=bootstrap
         results[mode]=metrics; prediction_bundle[mode]=preds
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
-      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),
+      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
       "unknown_policy":"unknown is never forced into a known class; threshold fixed from validation known nearest-neighbour distances",
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
