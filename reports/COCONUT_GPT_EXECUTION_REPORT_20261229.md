@@ -10,7 +10,7 @@
 - C02 synthetic geometry Auto-GT: 120 scenes, seed 8902; 104 nominal, 7 depth-dropout, 5 stale-timestamp, 4 calibration-missing. Fault cases withhold estimated XYZ. No robot reachability labels generated.
 - Rights audit: 5 candidate records, 0 metadata-gate passes, 0 training-approved; all HOLD.
 - Mechanical sensitivity sweep: 9 scenarios (10/15/20 m x three assumed square hollow sections).
-- OpenSCAD 2021.01: conceptual STL exported; 2D DXF exported and parsed (70 entities). STL: 1,332 faces, bounds ~8.09 x 4.20 x 20.78 m, non-watertight; concept only.
+- OpenSCAD 2021.01: conceptual STL exported locally; 2D DXF exported locally and a schematic editable DXF committed. The local OpenSCAD DXF parsed with 70 entities. STL: 1,332 faces, bounds ~8.09 x 4.20 x 20.78 m, non-watertight; concept only.
 - Planner/IK fail-closed tests: no waypoints or random IK solutions released.
 
 ## C01 synthetic confusion matrix
