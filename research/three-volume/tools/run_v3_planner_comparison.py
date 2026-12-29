@@ -21,6 +21,27 @@ def _wilson(successes,total,z=1.96):
  half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/den
  return [max(0.0,centre-half),min(1.0,centre+half)]
 
+def _family_cluster_collision_bootstrap(rows, status_key, collision_key, *, seed, replicates=2000):
+ """Percentile CI resampling scenario families, not correlated scenarios."""
+ groups={}
+ for row in rows:
+  groups.setdefault(row["scene_family_id"],[]).append(row)
+ families=sorted(groups)
+ if len(families)<2:
+  return {"status":"insufficient_families","families":len(families)}
+ rng=random.Random(seed); rates=[]
+ for _ in range(replicates):
+  draw=[families[rng.randrange(len(families))] for _ in families]
+  sample=[row for family in draw for row in groups[family] if row[status_key]=="PATH_FOUND"]
+  if sample:
+   rates.append(sum(bool(row[collision_key]) for row in sample)/len(sample))
+ rates.sort()
+ def q(p):
+  return rates[min(len(rates)-1,max(0,math.ceil(p*len(rates))-1))] if rates else None
+ return {"method":"scene_family_cluster_percentile_bootstrap","families":len(families),
+  "replicates":replicates,"collision_rate_95_interval":[q(.025),q(.975)],
+  "valid_replicates":len(rates)}
+
 def _scenario(i,seed,horizon=16):
  rng=random.Random(seed+i*7919); grid=[[False]*11 for _ in range(7)]
  # Fixed side walls and a narrow passage; the dynamic hazard crosses the direct route.
@@ -61,6 +82,10 @@ def run(scenarios=200,seed=20261229):
   "static_astar":summary("static_status","static_dynamic_collision"),
   "time_expanded_astar_wait":summary("time_wait_status","time_wait_collision"),
   "time_expanded_astar_no_wait":summary("time_no_wait_status","time_no_wait_collision"),
+  "family_cluster_bootstrap_95":{
+   "static_astar":_family_cluster_collision_bootstrap(rows,"static_status","static_dynamic_collision",seed=seed+11),
+   "time_expanded_astar_wait":_family_cluster_collision_bootstrap(rows,"time_wait_status","time_wait_collision",seed=seed+13),
+   "time_expanded_astar_no_wait":_family_cluster_collision_bootstrap(rows,"time_no_wait_status","time_no_wait_collision",seed=seed+17)},
   "scenario_log":rows,
   "limitations":["known future occupancy is supplied to time-expanded planners","discrete grid only; no robot kinematics or swept-volume proof",
    "not physical safety evidence or an estimate of real-world collision risk"]}
