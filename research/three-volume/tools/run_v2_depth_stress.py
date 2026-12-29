@@ -12,10 +12,12 @@ try:
  from .coconut_3d_scene import render_scene
  from .render_nuisance import apply_nuisance
  from .depth_component_localization import localize_depth_components
+ from .pose_uncertainty import propagate_pixel_depth_covariance
 except ImportError:
  from coconut_3d_scene import render_scene
  from render_nuisance import apply_nuisance
  from depth_component_localization import localize_depth_components
+ from pose_uncertainty import propagate_pixel_depth_covariance
 
 def _split(fid):
  b=int(hashlib.sha256(fid.encode()).hexdigest()[:8],16)%100
@@ -74,6 +76,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
     "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None},
   "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
+  "scenario_log":rows,
+  "uncertainty_note":"The separate Monte Carlo evaluator validates the pinhole covariance implementation under its stated independent Gaussian assumptions; this stress runner does not claim calibrated 3D confidence coverage.",
   "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
    "no semantic target association or real sensor calibration","no product robot geometry; reachability must remain UNKNOWN"]}
 def main():
