@@ -69,3 +69,14 @@ def test_planner_and_ik_fail_closed():
  ik=KinematicSolver()(torch.ones(3))
  assert ik["success"] is False and ik["solutions"]==[]
  with pytest.raises(RuntimeError): KinematicSolver().forward_kinematics(torch.zeros(6))
+
+def test_gazebo_sdf_scene_and_ground_truth_manifest_are_well_formed():
+ import xml.etree.ElementTree as ET
+ root=Path(__file__).resolve().parents[1]
+ sdf=root/"simulation/gazebo/coconut_auto_gt_orchard.sdf"
+ manifest=root/"simulation/gazebo/coconut_auto_gt_scene_manifest.json"
+ ET.parse(sdf)
+ data=json.loads(manifest.read_text())
+ assert data["status"]=="SCENE_SOURCE_PREPARED_NOT_RUN_IN_GAZEBO"
+ assert data["reachability"]=="NOT_EVALUATED_NO_VERIFIED_ROBOT_WORKSPACE"
+ assert len(data["models"])==6
