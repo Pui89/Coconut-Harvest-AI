@@ -22,12 +22,15 @@ def main():
  except Exception:proc=None;rss0=None
  with torch.inference_mode():
   for _ in range(a.warmup):m(x)
-  samples=[]
+  samples=[];peak_rss=rss0
   for _ in range(a.iterations):
    t=time.perf_counter();m(x);samples.append((time.perf_counter()-t)*1000)
+   if proc is not None:
+    try:peak_rss=max(peak_rss,proc.memory_info().rss)
+    except Exception:pass
  try:rss1=proc.memory_info().rss if proc else None
  except Exception:rss1=None
  samples.sort();pct=lambda q:samples[min(len(samples)-1,int((len(samples)-1)*q))]
- r={"schema":"pui89-coconut-edge-benchmark-v1","device":"CPU","torch_version":torch.__version__,"threads":a.threads,"image_size_px":a.image_size,"warmup":a.warmup,"iterations":a.iterations,"latency_ms":{"mean":sum(samples)/len(samples),"p50":pct(.5),"p95":pct(.95),"p99":pct(.99)},"rss_before_bytes":rss0,"rss_after_bytes":rss1,"rss_delta_bytes":None if rss0 is None or rss1 is None else rss1-rss0,"checkpoint_bytes":Path(a.checkpoint).stat().st_size,"encoder_parameter_count":sum(v.numel() for v in m.parameters()),"encoder_fp32_parameter_bytes":sum(v.numel()*v.element_size() for v in m.parameters()),"target_hardware":"Not measured; this is the current host CPU only","status":"MEASURED_ON_CURRENT_HOST"}
+ r={"schema":"pui89-coconut-edge-benchmark-v1","device":"CPU","torch_version":torch.__version__,"threads":a.threads,"image_size_px":a.image_size,"warmup":a.warmup,"iterations":a.iterations,"latency_ms":{"mean":sum(samples)/len(samples),"p50":pct(.5),"p95":pct(.95),"p99":pct(.99)},"rss_before_bytes":rss0,"rss_after_bytes":rss1,"peak_rss_bytes":peak_rss,"rss_delta_bytes":None if rss0 is None or rss1 is None else rss1-rss0,"checkpoint_bytes":Path(a.checkpoint).stat().st_size,"encoder_parameter_count":sum(v.numel() for v in m.parameters()),"encoder_fp32_parameter_bytes":sum(v.numel()*v.element_size() for v in m.parameters()),"target_hardware":"Not measured; this is the current host CPU only","status":"MEASURED_ON_CURRENT_HOST"}
  Path(a.output).write_text(json.dumps(r,indent=2)+"\n",encoding="utf-8");print(json.dumps(r,indent=2));return 0
 if __name__=="__main__":raise SystemExit(main())
