@@ -50,6 +50,15 @@ jobs:
           python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-fault-campaign.jsonl --output /tmp/coconut-ci/volume3-safety-metrics.json
           python research/three-volume/tools/run_grid_safety_campaign.py --count 120 --seed 20261229 --output /tmp/coconut-ci/volume3-grid-campaign.jsonl
           python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-grid-campaign.jsonl --output /tmp/coconut-ci/volume3-grid-metrics.json
+      - name: Run integrated three-volume benchmark smoke campaigns
+        run: |
+          mkdir -p /tmp/coconut-ci/integrated
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 80 --seed 20261229 --output /tmp/coconut-ci/integrated/v1-3d.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 60 --seed 20261229 --depth-sigma-m 0.005 --dropout 0.05 --output /tmp/coconut-ci/integrated/v2-nominal.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 60 --seed 20261229 --depth-sigma-m 0.020 --dropout 0.25 --output /tmp/coconut-ci/integrated/v2-stress.json
+          python research/three-volume/tools/run_v3_planner_comparison.py --scenarios 100 --seed 20261229 --output /tmp/coconut-ci/integrated/v3-planner-comparison.json
+          git rev-parse HEAD > /tmp/coconut-ci/integrated/commit.txt
+          sha256sum research/three-volume/EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md research/three-volume/tools/run_v1_3d_benchmark.py research/three-volume/tools/run_v2_depth_stress.py research/three-volume/tools/run_v3_planner_comparison.py > /tmp/coconut-ci/integrated/source-sha256.txt
       - name: Upload reproducibility evidence
         if: always()
         uses: actions/upload-artifact@v4
