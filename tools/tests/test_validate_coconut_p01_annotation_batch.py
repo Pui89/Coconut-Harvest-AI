@@ -8,4 +8,16 @@ class Tests(unittest.TestCase):
  def test_leak(self): self.assertTrue(any("leakage" in e for e in m.validate([row("x"),row("y","TEST")])))
  def test_duplicate(self): self.assertTrue(any("duplicate" in e for e in m.validate([row("x"),row("x")])))
  def test_confidence(self): self.assertTrue(any("confidence" in e for e in m.validate([row("x",conf="2"),row("y")])))
+ def test_adjudicated_requires_independent_adjudicator_and_final_label(self):
+  a=row("x"); a.update(adjudicator_id_pseudonymous="z",adjudication_status="ADJUDICATED",final_label="MATURE_GREEN")
+  self.assertEqual(m.validate([a,row("y")]),[])
+ def test_unresolved_case_keeps_abstention_label(self):
+  a=row("x"); a.update(adjudicator_id_pseudonymous="z",adjudication_status="UNRESOLVED",final_label="UNSURE")
+  self.assertEqual(m.validate([a,row("y")]),[])
+ def test_pending_case_cannot_claim_final_adjudication(self):
+  a=row("x"); a["final_label"]="MATURE_GREEN"
+  self.assertTrue(any("pending adjudication" in e for e in m.validate([a,row("y")])))
+ def test_adjudicator_must_be_independent(self):
+  a=row("x"); a.update(adjudicator_id_pseudonymous="x",adjudication_status="ADJUDICATED",final_label="MATURE_GREEN")
+  self.assertTrue(any("adjudicator must be independent" in e for e in m.validate([a,row("y")])))
 if __name__=="__main__": unittest.main()
