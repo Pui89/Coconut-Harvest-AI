@@ -1,13 +1,13 @@
 id,workstream,deliverable,exit_criteria,status,blocker_or_note
-WS-01,Requirements and use cases,Requirements baseline and operating envelope,Owner-approved requirements and hazard assumptions,OPEN,No operating envelope freeze
-WS-02,Dataset provenance and rights,File-level manifest and SHA-256 ledger,Every accepted file has compatible commercial AI/ML rights and provenance,OPEN,Training approval must be rechecked
-WS-03,AI appearance baseline,CPU evaluation report,Grouped held-out test with per-class metrics and UNKNOWN analysis,NOT_VERIFIED,No verified current benchmark
-WS-04,Localization and calibration,Camera calibration and 3D uncertainty report,Measured calibration and localization error with timestamps,NOT_VERIFIED,Do not infer mechanical reach from detection
-WS-05,Mechanical trade study,Telescopic/articulated/mast comparison,Workspace and risk comparison completed,OPEN,20 m is feasibility target only
-WS-06,Structural and stability analysis,Load cases and calculation package,Stress buckling deflection fatigue tipping and ground bearing reviewed,NOT_VERIFIED,No rated payload or safe reach
-WS-07,Electrical and deterministic safety,Schematic power budget E-stop and watchdog design,Independent safe-stop and isolation evidence,NOT_VERIFIED,AI cannot command cutter
-WS-08,Non-China BOM,Exact part and origin evidence register,Every critical part has verified origin and official datasheet,OPEN,Unknown origin equals HOLD
-WS-09,Simulation and fault injection,Versioned simulation report and automatic GT,Reproducible scenarios include sensor and actuator faults,NOT_VERIFIED,Simulation is not physical proof
-WS-10,Prototype and field validation,Non-cutting bench prototype then controlled field protocol,Instrumented staged tests and approved risk assessment,NOT_STARTED,No physical harvesting claim
-WS-11,Serviceability and recovery,Maintenance and recovery plan,Inspection intervals wear parts safe recovery and repair plan,OPEN,No validated service life
-WS-12,Cost and productivity,TCO model and field measurement protocol,Cost per bunch and throughput measured with complete lifecycle costs,OPEN,No savings or productivity claim
+WS-01,C01/C02 research specifications,Consolidated research specs,Appearance vs biology and geometric GT boundaries locked,COMPLETE,Spec v1.0 added
+WS-02,Dataset provenance and rights,File-level rights audit and SHA-256 ledger,Original bytes/licence/creator/hash/split verified,EXECUTED_HOLD,5 candidates audited; 0 pass; no files approved
+WS-03,C01 synthetic Auto-GT and CPU baseline,Deterministic crops/manifest/confusion metrics,Reproducible simulator truth and UNKNOWN metrics,EXECUTED_SYNTHETIC_ONLY,320 generated; 64 held out; 75% synthetic accuracy
+WS-04,C01 real-image benchmark,Independent real-image benchmark,Approved real data and valid independent truth,BLOCKED,No approved images or valid independent class truth
+WS-05,C02 geometry Auto-GT,3D scene GT and fault injection,World XYZ/intrinsics/extrinsics/occlusion/fault state generated,EXECUTED_SYNTHETIC_ONLY,120 scenes; no reachability labels
+WS-06,C02 ROS2/Gazebo and calibration,Runtime simulation and sensor calibration,Versioned simulator run and measured calibration,NOT_RUN,ROS2/Gazebo unavailable in current runtime
+WS-07,CAD and kinematics,3D concept and 2D drawing plus verified kinematics,Collision-aware FK/IK and controlled CAD geometry,PARTIAL_HOLD,OpenSCAD SCAD/STL/DXF concept; STL non-watertight; planner disabled
+WS-08,Structural reach stability and payload,Load/stability calculations,Verified stress buckling deflection wind dynamic soil and tipping cases,FAIL_SCREENING_ONLY,20m cantilever assumptions fail; alternative architecture needed
+WS-09,Non-China BOM and cost,25-line evidence register,Exact MPN/manufacturing origin/datasheet/price verified,HOLD,All 25 items TBD; no supplier evidence
+WS-10,Electrical and deterministic safety,Independent safety architecture,E-stop/isolation/braking/watchdog validated,NOT_STARTED,No circuit or physical test
+WS-11,Prototype maintenance and field validation,Non-cutting bench prototype and field protocol,Instrumented load surrogate, safe recovery and controlled trial,NOT_STARTED,No hardware built
+WS-12,Integrated prototype release package,Controlled handoff package and gate review,All evidence reconciled and approved,HOLD_DRAFT,Release package prepared; not fabrication/field authorisation
