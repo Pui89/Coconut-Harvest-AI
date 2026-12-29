@@ -1,7 +1,7 @@
 # Volume 3 — Full Manuscript Working Draft (English)
 
 **Title:** Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments  
-**Document status:** Manuscript Draft B — complete narrative working text with executed 2D fault/grid smoke campaigns and newly regression-tested time-expanded planning and sampled trajectory-screening tools. Integrated 3D orchard evaluation and independent review remain incomplete. **Not approved for journal submission.**
+**Document status:** Manuscript Draft B — now includes paired dynamic-grid planning, a 500-scenario sampled dynamic-retreat campaign, and a 500-scenario compound-fault campaign. These remain synthetic, oracle-schedule/generic-arm experiments; independent safety review and product-specific 3D validation remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
 
@@ -15,7 +15,8 @@ This study is designed to evaluate a fail-closed planning and recovery superviso
 A simulator-only architecture separates task objectives from safety constraints. The proposed state machine validates safety inputs before planning, rejects invalid or stale states, checks exclusion zones and obstacle clearance, and permits retreat only when the retreat path is independently verified. Fault injection covers sensor dropout, stale timestamps, localization jumps, blocked paths, communication loss, and modelled actuator faults. The planner and supervisor are evaluated using raw transition logs and predeclared safety metrics.
 
 ### Results
-**Preliminary simulation smoke tests only.** A 140-scenario fault campaign detected 126/126 injected faults, verified 7/14 retreat requests, and entered STOP_HOLD in 133/140 scenarios. A separate 120-scenario 2D grid campaign detected 55/55 injected faults and recorded no grid-path collision or false-safe decision. These deterministic event/grid results are not physical safety evidence, do not include a 3D orchard or swept-volume model, and do not establish risk reduction.
+
+**Exploratory simulation campaigns (not physical safety evidence).** In 100 paired grid scenarios, static A* produced dynamic-occupancy collisions in 38/100 paths, while time-expanded A* with and without waiting produced 0/100 collisions when supplied the known future occupancy schedule. In a separate 500-scenario generic two-link DH retreat campaign, the dense sampled reference identified 166 collision scenarios; the verifier accepted 248 retreats, entered STOP_HOLD in 252, and recorded zero false-safe decisions against that sampled reference, with 86 conservative stops. A 500-scenario compound-fault campaign injected 1,426 fault events and entered STOP_HOLD in all 500 scenarios, with zero false-safe decisions and no actuator commands. The future-occupancy schedule is an oracle, the dense reference is sampled rather than a continuous proof, and the robot is not a coconut-harvester product model.
 
 ### Conclusions
 The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
@@ -121,11 +122,25 @@ Retain scenario seed, hazard configuration, planner configuration, all state tra
 
 ## 3. Results
 
-**Preliminary simulation smoke evidence (CI run 52333402010; not a physical safety result).** A standalone seeded fault campaign ran 140 scenarios: 126 injected faults were detected (126/126); 14 retreat requests were evaluated, of which 7 had a verified retreat path (7/14); 133/140 scenarios entered STOP_HOLD (0.95). The supplied logs recorded zero collisions, exclusion-zone violations, and false-safe decisions. A separate 2D grid replanning campaign ran 120 scenarios, including 39 dynamic-hazard scenarios and 55 injected faults; all 55 injected faults were detected, 20/39 hazard scenarios entered STOP_HOLD (0.5128), and the grid-path audit recorded zero path collisions and zero false-safe decisions. Minimum grid clearance was 0.10355 m under the declared 0.25 m cell and one-cell footprint model.
+Three complementary exploratory campaigns were executed from the same source revision.
 
-These are deterministic software/simulation smoke metrics only. They are conditional on the scenario generator and event definitions; they are not accident rates, risk-reduction estimates, physical collision tests, or safety certification. The 2D grid does not model 3D swept volumes, human/animal dynamics, real stopping distances, or orchard physics.
+**Paired dynamic-grid planner comparison.** One hundred scenarios were evaluated with identical maps and dynamic occupancy schedules. Static A* found 100 paths and 38 collided with the time-indexed hazards (collision rate 0.38). Time-expanded A* found 100 paths with no recorded dynamic collisions, both with waiting enabled and with waiting disabled. The time-expanded planners received the exact future occupancy schedule; this is an oracle-information comparison, not a perception/prediction comparison.
+
+**Dynamic retreat verifier.** Five hundred generic two-revolute-joint DH scenarios were evaluated against a dense temporal reference using 50 subdivisions per interval (500 reference samples per scenario). The reference flagged 166 collision scenarios. The verifier accepted 248 retreats (verified fraction 0.496), entered STOP_HOLD in 252 scenarios, and recorded zero false-safe decisions against the sampled reference. It also produced 86 conservative stops where the dense reference found no collision. The campaign checked 22,723 hazard pairs. The dense reference is a high-resolution sampler, not a formal continuous-time proof.
+
+**Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD, yielding zero false-safe decisions in this campaign. No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
+
+| Campaign | Scenarios | Main result | Boundary |
+|---|---:|---|---|
+| Static vs time-expanded A* | 100 | 38 static-path collisions; 0 for time-expanded variants | Exact future occupancy supplied; discrete grid |
+| Dynamic retreat verifier | 500 | 248 verified; 252 STOP_HOLD; 0 false-safe vs dense sampler; 86 conservative stops | Generic DH arm; sampled reference |
+| Compound-fault supervisor | 500 | 1,426 injected events; 500/500 STOP_HOLD; 0 false-safe | Synthetic state vector; no actuator output |
+
+These results support only bounded software behaviour under declared synthetic scenarios. They do not establish a continuous collision guarantee, real-world risk reduction, physical robot safety, or compliance with ISO 18497.
 
 ## 4. Discussion
+
+The new campaigns broaden the evidence beyond the earlier 2D fault/grid smoke tests. The zero false-safe counts are conditional on the supplied oracle occupancy, generic two-link model, and sampled reference; they are not continuous-time guarantees or evidence of physical safety. The planner comparison gives time-expanded methods perfect future occupancy, so it isolates schedule-aware planning rather than perception or prediction.
 
 The smoke campaigns show that the current software can execute deterministic fault-injection and 2D grid-path checks under the supplied scenario definitions. The standalone fault campaign detected all 126 injected faults, but only seven of fourteen retreat requests had a verified retreat path. This is not necessarily a system failure: when a retreat cannot be independently verified, remaining in STOP_HOLD is the intended fail-closed outcome. However, the remaining seven cases must be analysed by fault type and scenario family before any recovery-performance claim is made. The overall STOP_HOLD count of 133/140 is a descriptive count, not a measure of safety effectiveness.
 

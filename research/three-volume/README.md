@@ -102,3 +102,9 @@ The new DH-arm dynamic-hazard verifier has eight focused GPT-side regression tes
 - Execution commands, limits and evidence gates: [EXPERIMENT_EXECUTION_PLAN.md](EXPERIMENT_EXECUTION_PLAN.md)
 
 These runners are implemented but not yet executed as confirmatory experiments. No product robot geometry is available; Volume 2 reachability remains UNKNOWN.
+
+
+## Latest integrated pilot
+The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md). Reproducibility artifact: [CI run 52481289334](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52481289334), artifact ID `18126574193`. Current results are exploratory only; no paper is approved for submission.
+- Compound-fault campaign runner: [run_compound_fault_campaign.py](tools/run_compound_fault_campaign.py)
+- Dynamic retreat campaign: [run_dynamic_retreat_campaign.py](tools/run_dynamic_retreat_campaign.py)

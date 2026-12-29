@@ -1,7 +1,7 @@
 # Volume 3 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การวางแผนการเก็บเกี่ยวมะพร้าวด้วยหุ่นยนต์โดยคำนึงถึงความปลอดภัยและการฟื้นคืนการทำงานในสภาพแวดล้อมสวนจำลอง  
-**สถานะเอกสาร:** ร่างบทความ B — ปรับอภิปรายผลให้รวม time-expanded A* และ sampled joint-trajectory screening พร้อมระบุขอบเขต oracle occupancy schedule และข้อจำกัดของ geometric sampling แล้ว แต่ยังไม่มี integrated 3D orchard evaluation และ independent safety review **ยังไม่อนุมัติให้ส่งวารสาร**n แล้ว และรัน 2D grid/fault smoke campaigns เบื้องต้น แต่ integrated 3D orchard experiments และการทบทวนโดยอิสระยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ B — เพิ่ม paired dynamic-grid planner, dynamic retreat 500 scenarios และ compound-fault 500 scenarios แล้ว แต่ยังเป็น simulation ด้วย oracle schedule และ generic arm ไม่มีการยืนยันกับหุ่นยนต์จริงหรือ independent safety review **ยังไม่อนุมัติให้ส่งวารสาร**n แล้ว และรัน 2D grid/fault smoke campaigns เบื้องต้น แต่ integrated 3D orchard experiments และการทบทวนโดยอิสระยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -15,7 +15,8 @@
 สถาปัตยกรรมจำลองแยกเป้าหมายงานออกจากข้อจำกัดด้านความปลอดภัย state machine ตรวจสอบ safety inputs ก่อนวางแผน ปฏิเสธสถานะที่ไม่ถูกต้องหรือล้าสมัย ตรวจ exclusion zones และ obstacle clearance และอนุญาตให้ถอยเฉพาะเมื่อมีการตรวจสอบเส้นทางถอยอย่างเป็นอิสระ การฉีด fault ครอบคลุม sensor dropout, stale timestamps, localization jumps, เส้นทางถูกปิดกั้น, communication loss และ actuator faults ในแบบจำลอง ประเมิน planner และ supervisor ด้วย raw transition logs และตัวชี้วัดความปลอดภัยที่กำหนดไว้ล่วงหน้า
 
 ### ผลการศึกษา
-**มีเพียง smoke tests จาก simulation เบื้องต้น** fault campaign 140 สถานการณ์ตรวจพบ injected faults 126/126 ครั้ง ตรวจสอบ retreat requests ผ่าน 7/14 ครั้ง และเข้าสู่ STOP_HOLD 133/140 สถานการณ์ ส่วน 2D grid campaign 120 สถานการณ์ตรวจพบ injected faults 55/55 ครั้ง และไม่พบ grid-path collision หรือ false-safe decision ผลจาก event/grid แบบ deterministic นี้ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ ไม่มี 3D orchard หรือ swept-volume model และไม่ยืนยันการลดความเสี่ยง
+
+**ผลการทดลองจำลองนำร่อง (ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 100 ฉาก static A* เกิด dynamic-occupancy collision 38/100 เส้นทาง ขณะที่ time-expanded A* ทั้งแบบอนุญาตและไม่อนุญาตให้รอเกิด collision 0/100 เมื่อได้รับ future occupancy schedule ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของแขนกล DH สองข้อต่อแบบ generic dense sampled reference พบฉากชน 166 ฉาก verifier อนุมัติ retreat 248 ฉาก เข้า STOP_HOLD 252 ฉาก และไม่พบ false-safe เมื่อเทียบกับ sampled reference โดยมี conservative stops 86 ฉาก ส่วน compound-fault campaign 500 ฉากฉีด fault 1,426 events และเข้า STOP_HOLD ครบ 500 ฉาก ไม่พบ false-safe และไม่มี actuator commands การใช้ future schedule เป็น oracle และ dense reference เป็น sampling ไม่ใช่ continuous-time proof
 
 ### สรุป
 ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
@@ -105,10 +106,25 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 ## 3. ผลการศึกษา
 
-**หลักฐาน smoke test จาก simulation เบื้องต้น (CI run 52333402010; ไม่ใช่ผลความปลอดภัยทางกายภาพ)** standalone seeded fault campaign รัน 140 สถานการณ์: ตรวจพบ fault ที่ฉีด 126/126 รายการ; ประเมิน retreat requests 14 ครั้ง โดยมี 7 ครั้งที่เส้นทางถอยผ่านการตรวจสอบ (7/14); และ 133/140 สถานการณ์เข้าสู่ STOP_HOLD (0.95) log ที่ป้อนให้ evaluator บันทึก collision, exclusion-zone violation และ false-safe เท่ากับศูนย์ อีก campaign หนึ่งเป็น 2D grid replanning 120 สถานการณ์ มี dynamic hazards 39 สถานการณ์และ injected faults 55 รายการ ตรวจพบ fault 55/55; 20/39 hazard scenarios เข้าสู่ STOP_HOLD (0.5128); grid-path audit ไม่พบ path collision หรือ false-safe และ minimum grid clearance เท่ากับ 0.10355 เมตร ภายใต้ cell size 0.25 เมตรและ footprint หนึ่ง cell
+ดำเนินการทดลองจำลองนำร่อง 3 ชุด โดยใช้ source revision เดียวกัน
 
-ตัวเลขเหล่านี้เป็นเพียง deterministic software/simulation smoke metrics ซึ่งขึ้นกับ scenario generator และนิยาม event ไม่ใช่อัตราอุบัติเหตุ ค่าการลดความเสี่ยง การทดสอบ collision ทางกายภาพ หรือการรับรองความปลอดภัย 2D grid ไม่ได้จำลอง 3D swept volumes, human/animal dynamics, ระยะหยุดจริง หรือฟิสิกส์ของสวน
+**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 100 scenarios ด้วยแผนที่และ dynamic occupancy schedule เดียวกัน static A* พบ collision 38/100 เส้นทาง ส่วน time-expanded A* พบ 0/100 ทั้งแบบ allow-wait และ no-wait ทุกวิธีหาเส้นทางได้ครบ 100 ฉาก อย่างไรก็ตาม time-expanded planners ได้รับ future occupancy schedule ที่ถูกต้องแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่การเปรียบเทียบความสามารถด้าน perception/prediction
+
+**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่แบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ dense reference เป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
+
+**Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก ไม่พบ false-safe และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
+
+| Campaign | จำนวนฉาก | ผลหลัก | ขอบเขต |
+|---|---:|---|---|
+| Static vs time-expanded A* | 100 | Static 38 collisions; time-expanded 0 | ได้รับ future occupancy แบบ oracle; discrete grid |
+| Dynamic retreat verifier | 500 | verified 248; STOP_HOLD 252; false-safe 0 เทียบ dense sampler; conservative stops 86 | Generic DH arm; sampled reference |
+| Compound-fault supervisor | 500 | 1,426 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
+
+ผลเหล่านี้ยืนยันได้เฉพาะพฤติกรรมของซอฟต์แวร์ภายใต้สถานการณ์สังเคราะห์ที่กำหนดไว้ ไม่ได้พิสูจน์ continuous collision guarantee การลดความเสี่ยงจริง ความปลอดภัยของหุ่นยนต์จริง หรือการปฏิบัติตาม ISO 18497
+
 ## 4. อภิปรายผล
+
+campaign ใหม่เพิ่มหลักฐานจากการทดสอบ 2D fault/grid เดิม แต่ผล false-safe เป็นศูนย์ขึ้นอยู่กับ oracle occupancy, generic two-link model และ sampled reference ไม่ใช่ continuous-time guarantee หรือหลักฐานความปลอดภัยทางกายภาพ ส่วน planner comparison ให้ time-expanded methods ทราบ future occupancy ล่วงหน้า จึงทดสอบการวางแผนภายใต้ schedule ที่ทราบ ไม่ใช่ perception หรือ prediction
 
 smoke campaigns แสดงว่า software ปัจจุบันสามารถรัน fault injection แบบ deterministic และตรวจเส้นทางบน 2D grid ภายใต้นิยาม scenario ที่ป้อนให้ได้ standalone fault campaign ตรวจพบ injected faults ทั้ง 126 รายการ แต่มี retreat requests เพียง 7 จาก 14 รายการที่มีเส้นทางถอยผ่านการตรวจสอบ นี่ไม่จำเป็นต้องหมายถึงระบบล้มเหลว เพราะเมื่อไม่สามารถยืนยันความปลอดภัยของ retreat ได้ การคงสถานะ STOP_HOLD คือผลแบบ fail-closed ที่ตั้งใจไว้ อย่างไรก็ตาม อีกเจ็ดกรณีต้องวิเคราะห์แยกตาม fault type และ scenario family ก่อนกล่าวอ้างสมรรถนะ recovery จำนวน STOP_HOLD รวม 133/140 เป็นเพียงสถิติเชิงพรรณนา ไม่ใช่ตัวชี้วัดประสิทธิผลด้านความปลอดภัย
 

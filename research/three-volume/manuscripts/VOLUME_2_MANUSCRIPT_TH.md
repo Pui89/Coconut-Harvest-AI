@@ -1,7 +1,7 @@
 # Volume 2 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนเพื่อระบุตำแหน่งทะลายมะพร้าวและประเมินความสามารถในการเข้าถึงของหุ่นยนต์เก็บเกี่ยว  
-**สถานะเอกสาร:** ร่างบทความ B — ปรับอภิปรายผลและระบุข้อจำกัดของ pose-covariance propagation, sampled workspace และ sampled trajectory screening ให้ตรงกับ implementation แล้ว แต่ยังไม่มีการทดลอง orchard 3D แบบเต็มและแบบจำลองหุ่นยนต์เก็บเกี่ยวที่ระบุรุ่น/ขนาดครบถ้วน **ยังไม่อนุมัติให้ส่งวารสาร**nhole/oracle-mask กับ generic kinematics แต่ full 3D scene/robot experiments และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ B — เพิ่มผลนำร่อง depth-only แบบหลายเป้าหมายภายใต้ noise/dropout และการปรับ uncertainty จาก validation แล้ว แต่ precision ยังต่ำ ตัวอย่าง calibration ยังน้อย และไม่มี geometry ของหุ่นยนต์ผลิตภัณฑ์ที่ยืนยันได้ **ยังไม่อนุมัติให้ส่งวารสาร**nhole/oracle-mask กับ generic kinematics แต่ full 3D scene/robot experiments และการตรวจสอบ novelty ยังไม่เสร็จ **ยังไม่ใช่ฉบับพร้อมส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -15,7 +15,8 @@
 กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และประเมินหุ่นยนต์รุ่นที่ระบุชัดด้วย joint limits, inverse kinematics, collision geometry, workspace constraints และ clearance margins ป้ายกำกับ reachability จำกัดเป็น reachable, unreachable หรือ unknown
 
 ### ผลการศึกษา
-**มีเพียงผล smoke test เชิงคณิตศาสตร์เบื้องต้น** oracle-mask fixture แบบสมมาตรและไม่มี noise ระบุตำแหน่งศูนย์กลางตามที่กำหนดได้ด้วย error 0.000 เมตร และ generic two-link DH fixture เข้าถึงเป้าหมายอีกจุดหนึ่งโดยมี position error 0.0000311 เมตร ผลนี้ตรวจสอบ code paths แบบ known-answer เท่านั้น ไม่ใช่ความแม่นยำเซนเซอร์ที่สอบเทียบแล้ว, non-oracle localization, หุ่นยนต์ผลิตภัณฑ์ที่เลือกแล้ว หรือ product-specific reachability
+
+**ผลนำร่อง stress test จาก depth-only (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 60 scene families และใช้ 15 families เป็น test แบบ held-out ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบเสนอ candidate จาก depth components โดยไม่ใช้ instance mask ระหว่าง inference ได้ precision 0.320, recall 0.939, F1 0.477 และ mean matched-centre error 0.146 ม. (p95 0.187 ม.) เมื่อเพิ่ม stress เป็น σ=20 มม. และ dropout 25% precision ลดเป็น 0.163, recall 0.879, F1 0.275 และ mean error เพิ่มเป็น 0.162 ม. (p95 0.228 ม.) covariance แบบ raw มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ทั้งสองเงื่อนไข การปรับ bias/scale จาก validation-only เพิ่ม coverage บน test ได้ แต่ใช้ matched validation เพียง 8 และ 11 targets ต่อแกนตามลำดับ จึงยังไม่ใช่ joint 3D uncertainty ที่สอบเทียบจากเซนเซอร์จริง และยังไม่มี robot geometry ของผลิตภัณฑ์
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -105,10 +106,22 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 3. ผลการศึกษา
 
-**หลักฐาน smoke test เชิงคณิตศาสตร์เบื้องต้น (CI run 52333402010; ไม่ใช่ benchmark result)** fixture กล้อง depth แบบ pinhole ขนาด 9×9 ให้ target pixels ที่มี depth ใช้ได้ 5 pixels เมื่อใช้ simulator point-ID oracle mask กับ target fixture แบบสมมาตรและไม่มี noise ค่า median 3D estimate ได้ [0, 0, 2] เมตร ตรงกับ ground truth ที่กำหนดไว้ (fixture error 0.000 เมตร; valid-depth coverage 1.0) DH fixture แขนกลสองข้อแบบ generic อีกชุดหนึ่งลู่เข้าเป้าหมาย [1, 1, 0] เมตร โดยมี position error 0.0000311 เมตร และผ่านการตรวจ sphere obstacle ที่ไม่ตัดกับแขน
+การทดลอง depth-only multi-target ใช้ 60 synthetic scene families และ 15 held-out test families ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. โดยยังมี clutter จาก trunk/frond ใน candidate space
 
-ผลจาก fixture ที่กำหนดแน่นอนนี้ยืนยันเฉพาะ code paths และ known-answer geometry ไม่ได้วัดระบบ localization ที่เรียนรู้หรือไม่ใช้ oracle, ความแม่นยำกล้องจริง, เรขาคณิตทะลายมะพร้าว, reachability ของหุ่นยนต์ผลิตภัณฑ์, swept-volume clearance หรือสมรรถนะภาคสนาม หลักฐานวิจัยที่ยังต้องทำ ได้แก่ 3D orchard scene graph, target segmentation/localization ที่ไม่ใช้ oracle, การทดลอง perturbed-depth และ calibration, แบบจำลองหุ่นยนต์ที่ระบุครบ, robot-specific collision/swept-volume analysis, family-held-out evaluation และ uncertainty/statistical analysis
+| เงื่อนไข | Depth noise σ | Dropout | Precision | Recall | F1 | Mean centre error | p95 centre error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nominal | 0.005 ม. | 5% | 0.320 | 0.939 | 0.477 | 0.146 ม. | 0.187 ม. |
+| Stress | 0.020 ม. | 25% | 0.163 | 0.879 | 0.275 | 0.162 ม. | 0.228 ม. |
+
+แม้ recall สูง แต่มี false proposals จำนวนมาก (66 nominal และ 149 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.871, 0.968, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.655, 0.828, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
+
+จากนั้นปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 8 ตัวอย่างต่อแกน ให้ bias [0.020, −0.008, −0.130] ม. และ scale [3.84, 1.38, 5.29] ทำให้ held-out marginal coverage เป็น [1.000, 0.968, 1.000] ส่วน stress validation มี matched targets 11 ตัวอย่างต่อแกน ให้ bias [0.000, −0.003, −0.145] ม. และ scale [3.82, 2.17, 1.38] ทำให้ held-out coverage เป็น [0.862, 1.000, 0.897] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage จำนวน validation ยังน้อย และ scale/bias ที่สูงสะท้อนข้อจำกัดของ estimator และ covariance model ไม่ใช่หลักฐานว่าการสอบเทียบสมบูรณ์
+
+การทดลองยังเป็น synthetic depth point-splat ใช้ component proposals แบบง่าย ไม่มี semantic association ไม่มี calibration ของกล้องจริง และไม่มี robot geometry ของผลิตภัณฑ์ จึงต้องคง reachability เป็น UNKNOWN
+
 ## 4. อภิปรายผล
+
+ผล depth-only แสดงข้อจำกัดสำคัญ ได้แก่ precision ต่ำและ raw uncertainty coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only ช่วยเพิ่ม marginal coverage แต่ใช้ matched validation เพียง 8–11 targets ต่อแกน และยังไม่ใช่ joint 3D calibration ต้องปรับปรุงการแยก depth component และการประมาณ centre ก่อนการทดลองยืนยันผล
 
 กล้องและ manipulator fixtures แสดงว่า repository มีเส้นทางคำนวณที่รันได้สำหรับ pinhole projection, depth-derived localization ภายใต้ oracle mask และ inverse kinematics ของแขนสองข้อแบบ generic คำตอบที่ตรงหรือเกือบตรงเป็นผลที่คาดได้ เพราะ fixture ใช้เรขาคณิตที่ทราบอยู่แล้ว และกรณี localization ใช้เป้าหมายสมมาตร ไม่มี noise พร้อม mask ที่อาศัย simulator point ID สิ่งเหล่านี้เป็น software checks ไม่ใช่การวัดสมรรถนะกับทะลายมะพร้าวที่ไม่ทราบตำแหน่ง
 

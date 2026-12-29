@@ -1,7 +1,7 @@
 # Volume 1 — Full Manuscript Working Draft (English)
 
 **Title:** Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation  
-**Document status:** Manuscript Draft B — complete narrative working text with executed 2D pipeline-smoke evidence and an expanded, regression-tested evaluation toolkit. The scientifically decisive high-fidelity benchmark, independent reproduction, and novelty verification remain incomplete. **Not approved for journal submission.**
+**Document status:** Manuscript Draft B — now includes a 3D nuisance-integrated exploratory pilot, family-cluster intervals, and regression-tested renderer/baseline tooling. The pilot is small, uses oracle ROIs and low-fidelity synthetic rendering; confirmatory benchmark, independent reproduction, and novelty verification remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
 
@@ -15,7 +15,8 @@ This study is designed to establish a reproducible benchmark for classifying fou
 A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models are to be evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
 
 ### Results
-**Preliminary smoke test only.** On 800 scenes from the 64×64 orthographic 2D palette renderer, 530 known-class samples were used for training and 74 known-class samples for held-out testing; known accuracy and macro-F1 were 1.00, and 13/16 unknown samples were rejected. The perfect score reflects a simple simulator palette, not biological validity, real-image generalization, or orchard performance. This is not a journal-grade benchmark.
+
+**Exploratory 3D synthetic pilot (not confirmatory).** Eighty scene families produced 400 3D point-splat scenes with family-disjoint train/validation/test partitions (270/70/60 scenes; 12 independent test families). Across three 7-nearest-neighbour feature ablations, RGB moments achieved the highest macro-F1 (0.560; 95% family-cluster bootstrap interval 0.437–0.685), 0.938 known-class coverage, and 0.667 unknown rejection. Histogram and combined features achieved macro-F1 0.517 and 0.468. The class-prior reference accuracy was 0.25. Evaluation used simulator instance masks as an oracle ROI, so it is not end-to-end detection. These results do not establish biological validity, field performance, or sim-to-real transfer.
 
 ### Conclusions
 The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
@@ -98,11 +99,21 @@ Every run must record commit SHA, environment, dependency versions, seed, split-
 
 ## 3. Results
 
-**Preliminary software smoke evidence (CI run 52333402010; not a scientific validation result).** An 800-scene 2D procedural-rendering pipeline completed, and the render-manifest integrity audit passed. The baseline used 530 known-class training records and was evaluated on 74 held-out known-class records plus 16 held-out unknown records. On this toy distribution, known-class accuracy, coverage, and macro-F1 were each 1.00; 13/16 unknown records were rejected (0.8125). The experiment used a 64×64 orthographic palette renderer and simulator-native labels.
+The exploratory 3D pilot used 80 scene families and 400 scenes (270 train, 70 validation, 60 test; 12 independent test families). Each test family contributed four known appearance codes and one unknown code. All models used the same family split, a train-standardized 7-nearest-neighbour classifier, a validation-only nearest-distance OOD threshold, and simulator instance masks to define an oracle ROI. Five hundred family-cluster bootstrap replicates were used for each ablation.
 
-These results are intentionally reported as a pipeline smoke test only. Perfect performance on a small, low-fidelity palette distribution is a warning that the task is too easy; it does not establish biological-stage validity, visual realism, robustness, sim-to-real transfer, or orchard performance. The 74 known test records are not a journal-grade benchmark. A submission still requires a defensible coconut appearance model, substantially broader scene/lighting/occlusion stress tests, uncertainty intervals, stronger baselines, and a verified novelty contribution. Retain the run artifact and its SHA-256 linkage.
+| Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty | 95% family-cluster interval for macro-F1 | Unknown rejection |
+|---|---:|---:|---:|---:|---:|
+| RGB moments | 0.938 | 0.578 | 0.560 | 0.437–0.685 | 0.667 |
+| RGB histogram | 0.917 | 0.545 | 0.517 | 0.382–0.653 | 0.583 |
+| Combined | 0.917 | 0.500 | 0.468 | 0.312–0.614 | 0.583 |
+
+The class-prior reference achieved 0.25 accuracy on the balanced known training classes. Only 12 test families were available, so the intervals are exploratory and family-level uncertainty remains large. Four of twelve unknown test cases were still accepted as known by the best macro-F1 ablation. The oracle ROI removes object detection from the task and therefore gives an upper-bound appearance-classification result.
+
+The 3D renderer now samples overlapping per-object hue centres for known classes and a broad uniform hue for unknown cases, in addition to controlled illumination, texture and foreground occlusion. This reduces the fixed-palette shortcut but remains a low-fidelity synthetic image-formation model. Labels are simulator-defined appearance codes, not botanical maturity labels.
 
 ## 4. Discussion
+
+The 3D pilot is more challenging than the earlier fixed-palette 2D fixture: after introducing overlapping per-object hue distributions, the best simple feature ablation reached macro-F1 0.560 rather than the earlier perfect score. However, the test set contains only 12 independent families and uses simulator oracle masks. The result is a benchmark-development diagnostic, not a validated appearance classifier.
 
 The pilot demonstrates that the repository can generate a fixed number of low-resolution synthetic records, preserve simulator-native labels, and pass a manifest-integrity audit. It does not demonstrate that the image distribution is representative of coconut orchards. The perfect known-class score is therefore evidence of an under-challenging classification problem, not evidence of a highly capable classifier. In particular, a palette-coded renderer can make the class label nearly identical to a colour threshold; such a result cannot support claims about learned visual understanding.
 

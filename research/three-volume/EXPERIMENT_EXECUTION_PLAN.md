@@ -89,3 +89,14 @@ Compares static A*, time-expanded A* with waiting, and time-expanded A* without 
 - Run tests first; if any test fails, stop and fix before benchmark execution.
 - Do not place exploratory results into manuscript Results until the runner, output artifact and commit SHA are retained and an independent clean-checkout reproduction succeeds.
 - Do not use GitHub Actions as the primary compute environment; use CI only for bounded regression verification. No manual workflow dispatch is required by this plan.
+
+
+## Latest executed pilot and next confirmatory gates
+
+The integrated runner pilot completed successfully in [CI run 52481289334](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52481289334), artifact `18126574193`. Exact results and limitations are recorded in `MASTER_COMPLETENESS_AUDIT.md` and the six working manuscripts.
+
+Do not promote the pilot directly into final confirmatory claims. Next:
+1. V1: at least 300–500 independent scene families, broader texture/morphology/background and illumination/occlusion ranges, and a non-oracle proposal/detection baseline.
+2. V2: improve candidate precision before tuning uncertainty; use larger validation families for bias/scale calibration; test depth discontinuity, correlated calibration error, dropout patterns and multi-target overlap. Product reachability remains blocked until a complete dimensioned robot model exists.
+3. V3: compare planner/verifier variants with the same occupancy information, add uncertainty in hazard forecasts, and retain an independent reference. Current oracle schedule and dense sampler are not physical or formal safety proof.
+4. Re-run clean checkout from the exact commit and retain raw logs, scenario JSON, config/source SHA-256, and artifact digest. Do not use the current pilot as the final Results section without clearly labelling it exploratory.
