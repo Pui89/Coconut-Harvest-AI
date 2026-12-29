@@ -43,14 +43,15 @@ def _family_cluster_collision_bootstrap(rows, status_key, collision_key, *, seed
   "valid_replicates":len(rates)}
 
 def _scenario(i,seed,horizon=16):
- rng=random.Random(seed+i*7919); grid=[[False]*11 for _ in range(7)]
+ family_index=i//4; variant=i%4
+ rng=random.Random(seed+family_index*7919); grid=[[False]*11 for _ in range(7)]
  # Fixed side walls and a narrow passage; the dynamic hazard crosses the direct route.
  for y in range(7): grid[y][5]=True
  grid[3][5]=False
  schedule=[[] for _ in range(horizon+1)]
  y0=rng.choice([1,2,4,5]); direction=rng.choice([-1,1])
  for t in range(horizon+1):
-  y=max(0,min(6,y0+direction*((t+i)%5-2)))
+  y=max(0,min(6,y0+direction*((t+variant)%5-2)))
   schedule[t]=[[4,y],[5,y]]
  return grid,[0,3],[10,3],schedule
 def _collides(path,schedule):
@@ -70,6 +71,7 @@ def run(scenarios=200,seed=20261229):
   wait_path=[[p["x"],p["y"]] for p in with_wait["path"]]
   no_wait_path=[[p["x"],p["y"]] for p in no_wait["path"]]
   rows.append({"scenario_id":f"v3-{seed}-{i:06d}","scene_family_id":f"v3-family-{seed}-{i//4:06d}",
+   "family_variant":i%4,
    "static_status":static["status"],"static_dynamic_collision":_collides(static_path,schedule),
    "time_wait_status":with_wait["status"],"time_wait_collision":_collides(wait_path,schedule),
    "time_wait_steps":with_wait.get("wait_steps",0),
