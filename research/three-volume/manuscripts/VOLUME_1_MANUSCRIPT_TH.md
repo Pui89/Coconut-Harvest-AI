@@ -119,6 +119,10 @@ baseline class-prior มี accuracy 0.25 สำหรับ feature histogram �
 
 *ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 45 families*
 
+### 3.x การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
+
+การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.551–0.655), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.603–0.859) ในกลุ่มแสงต่ำ และ 0.497 (0.388–0.584) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 แต่ลด known coverage เหลือ 0.806 และ macro-F1 เหลือ 0.579 ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
+
 ## 4. อภิปรายผล
 
 ผลนำร่อง 3D ขยายเป็น test 45 families แล้ว โดย histogram macro-F1 เท่ากับ 0.606 แต่ unknown false acceptance ยังสูง 0.444 และผลในแสงสูงลดลงเหลือ 0.497 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
@@ -166,7 +170,7 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 6. Mandava, R. K., Mittal, H., & Hemalatha, N. (2024). Identifying the maturity level of coconuts using deep learning algorithms. *Materials Today: Proceedings, 103*, 410–414. https://doi.org/10.1016/j.matpr.2023.09.071
 7. Fu, Y., Zheng, H., Wang, Z., Huang, J., & Fu, W. (2025). Detection of multi-class coconut clusters for robotic picking under occlusion conditions. *International Journal of Agricultural and Biological Engineering, 18*(1), 267–278. https://doi.org/10.25165/j.ijabe.20251801.9031
 
-8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
+8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology, 14*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
 
 **หมายเหตุการตรวจอ้างอิง:** ตรวจ metadata กับหน้าผู้จัดพิมพ์/ดัชนีระหว่างจัดทำแล้ว แต่ต้องตรวจรายชื่อผู้เขียนทั้งหมด เลขหน้า/เลขบทความ สิทธิ์การเข้าถึง และรูปแบบ citation อีกครั้งก่อนส่ง
 

@@ -16,7 +16,7 @@ The synthetic evaluation protocol defines world, tree, base, camera, and tool co
 
 ### Results
 
-**Exploratory depth-only stress pilot (not confirmatory).** One hundred eighty scene families were evaluated with 29 held-out test families per condition. Under nominal depth noise (σ=5 mm; 5% dropout), the depth-component proposal pipeline achieved precision 0.280 (95% family-cluster interval 0.238–0.323), recall 0.900 (0.803–0.967), F1 0.427 (0.373–0.481), and mean matched-centre error 0.148 m (0.141–0.156). Under stress (σ=20 mm; 25% dropout), precision was 0.160 (0.138–0.182), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302), and mean error 0.159 m (0.150–0.169). Raw first-order covariance had zero marginal 95% coverage on the depth axis. Validation-only bias/scale correction improved held-out marginal coverage but required 37 nominal and 44 stress matched validation targets per axis, with large depth-axis bias. A preliminary base-envelope study is now linked, but boom, tool, load-bearing stabilizer, mass, centre-of-gravity and payload geometry remain missing; reachability stays UNKNOWN.
+**Exploratory depth-only stress pilot (not confirmatory).** One hundred eighty scene families were evaluated with 29 held-out test families per condition. Under nominal depth noise (σ=5 mm; 5% dropout), the depth-component proposal pipeline achieved precision 0.280 (95% family-cluster interval 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481), and mean matched-centre error 0.148 m (0.141–0.159). Under stress (σ=20 mm; 25% dropout), precision was 0.160 (0.138–0.182), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302), and mean error 0.159 m (0.152–0.174). Raw first-order covariance had zero marginal 95% coverage on the depth axis. Validation-only bias/scale correction improved held-out marginal coverage but required 37 nominal and 44 stress matched validation targets per axis, with large depth-axis bias. A preliminary base-envelope study is now linked, but boom, tool, load-bearing stabilizer, mass, centre-of-gravity and payload geometry remain missing; reachability stays UNKNOWN.
 
 ### Conclusions
 The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
@@ -131,6 +131,10 @@ A preliminary base-envelope geometry reference has been connected from the PUI89
 ![Figure 3. V2 marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
 *Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
+
+### 3.x Post-hoc family-level statistical audit
+
+The retained test predictions were reanalysed with 10,000 family-cluster bootstrap replicates, restricting localization estimates to the 29 held-out test families in each condition. Nominal precision was 0.280 (95% interval 0.238–0.323), recall 0.900 (0.814–0.979), and F1 0.427 (0.372–0.481), with 139 false proposals (mean 4.79 per test family). The family-cluster interval for matched 3D error was 0.141–0.159 m. Under stress, precision was 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), and F1 0.270 (0.239–0.302), with 279 false proposals (mean 9.62 per test family); the matched-error interval was 0.152–0.174 m. Raw depth-axis 95% marginal coverage remained 0/54 nominal and 0/53 stress. Validation-calibrated marginal coverage was 54/54, 53/54 and 54/54 for x/y/z nominal, and 52/53, 52/53 and 48/53 under stress. These are marginal axis-wise results from small samples, not joint 3D calibration. Reachability remains UNKNOWN.
 
 ## 4. Discussion
 

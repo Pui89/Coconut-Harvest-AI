@@ -16,7 +16,7 @@ A parameterized synthetic orchard generator is used to produce scene metadata an
 
 ### Results
 
-**Exploratory 3D synthetic pilot (not confirmatory).** Three hundred scene families produced 1,500 3D point-splat scenes with family-disjoint train/validation/test partitions (1,060/215/225 scenes; 45 independent test families). The RGB-histogram 7-nearest-neighbour ablation achieved the highest macro-F1 (0.606; 95% family-cluster bootstrap interval 0.554–0.647), known-class coverage 0.889, and accepted-known accuracy 0.644. Unknown rejection was only 0.556 (false acceptance 0.444). RGB moments and combined features achieved macro-F1 0.569 and 0.562. The class-prior reference accuracy was 0.25. Illumination slices showed marked sensitivity (histogram macro-F1 0.748 at low illumination versus 0.497 at high illumination). Evaluation still used simulator instance masks as an oracle ROI and simulator-defined appearance codes; it does not establish botanical maturity, field performance, or sim-to-real transfer.
+**Exploratory 3D synthetic pilot (not confirmatory).** Three hundred scene families produced 1,500 3D point-splat scenes with family-disjoint train/validation/test partitions (1,060/215/225 scenes; 45 independent test families). The RGB-histogram 7-nearest-neighbour ablation achieved the highest macro-F1 (0.606; 95% family-cluster bootstrap interval 0.551–0.655 (10,000 post-hoc family resamples)), known-class coverage 0.889, and accepted-known accuracy 0.644. Unknown rejection was only 0.556 (false acceptance 0.444). RGB moments and combined features achieved macro-F1 0.569 and 0.562. The class-prior reference accuracy was 0.25. Illumination slices showed marked sensitivity (histogram macro-F1 0.748 at low illumination versus 0.497 at high illumination). Evaluation still used simulator instance masks as an oracle ROI and simulator-defined appearance codes; it does not establish botanical maturity, field performance, or sim-to-real transfer.
 
 ### Conclusions
 The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
@@ -119,6 +119,10 @@ Nuisance-slice analysis exposed sensitivity. For RGB histograms, macro-F1 was 0.
 
 *Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 45 held-out scene families.*
 
+### 3.x Post-hoc analysis of retained test predictions
+
+A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family bootstrap resamples; it did not generate new scenes or an independent test set. The histogram ablation retained macro-F1 0.606 (95% interval 0.551–0.655), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 and unknown false acceptance 0.444. Performance varied with illumination: macro-F1 was 0.748 (0.603–0.859) in the low-illumination slice and 0.497 (0.388–0.584) in the high-illumination slice. Tightening the validation-derived OOD threshold to 0.70 of its original value increased unknown rejection to 0.644 but reduced known coverage to 0.806 and macro-F1 to 0.579. This is an exploratory operating-point trade-off, not a newly selected confirmatory threshold. These results do not validate botanical maturity or field generalization.
+
 ## 4. Discussion
 
 The expanded 3D pilot now contains 45 held-out families. Histogram features achieved macro-F1 0.606, but unknown false acceptance remained 0.444 and high-illumination performance fell to macro-F1 0.497. The oracle ROI and synthetic labels remain substantial limitations; this is a benchmark-development result, not a validated appearance classifier.
@@ -167,7 +171,7 @@ Prior work has already applied deep learning to coconut maturity-level identific
 **Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
 
 
-8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
+8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology, 14*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
 
 ## Revision B — additional implementation and evidence boundary
 
