@@ -77,6 +77,7 @@ def _score(rows):
       "accepted_known_accuracy":correct/accepted if accepted else None,
       "macro_f1_abstention_penalized":sum(f1)/len(f1),
       "unknown_records":unknown_n,"unknown_rejection_rate":unknown_rej/unknown_n if unknown_n else None,
+      "unknown_false_acceptance_rate":(unknown_n-unknown_rej)/unknown_n if unknown_n else None,
       "confusion_matrix":matrix,"known_abstentions_by_class":abstain}
 def run(families=200,seed=20261229,*,width=80,height=60):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
@@ -151,7 +152,8 @@ def run(families=200,seed=20261229,*,width=80,height=60):
                     "known_coverage":sm["known_coverage"],
                     "accepted_known_accuracy":sm["accepted_known_accuracy"],
                     "macro_f1_abstention_penalized":sm["macro_f1_abstention_penalized"],
-                    "unknown_rejection_rate":sm["unknown_rejection_rate"]}
+                    "unknown_rejection_rate":sm["unknown_rejection_rate"],
+                    "unknown_false_acceptance_rate":sm["unknown_false_acceptance_rate"]}
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
