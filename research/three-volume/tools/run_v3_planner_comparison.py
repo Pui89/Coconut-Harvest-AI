@@ -5,7 +5,7 @@ All planners receive the same static map and scenario; only the time-expanded
 variants receive future occupancy. Discrete grid simulation only.
 """
 from __future__ import annotations
-import argparse,hashlib,json,random
+import argparse,hashlib,json,math,random
 from pathlib import Path
 try:
  from .grid_hazard_planner import plan as static_plan
