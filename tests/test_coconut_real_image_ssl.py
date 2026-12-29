@@ -28,6 +28,6 @@ def test_split_group_leakage_fails_closed(tmp_path):
  p=write_manifest(tmp_path,[row("a","x.png",h,"train"),row("b","x.png",h,"test")])
  with pytest.raises(ValueError,match="split leakage"):load_approved_manifest(p,tmp_path)
 def test_unapproved_rights_rejected(tmp_path):
- (tmp_path/"x").write_bytes(b"x");h=hashlib.sha256(b"x").hexdigest();r=row("a","x.png",h);r["rights_decision"]="PENDING"
+ Image.new("RGB",(8,8),(20,100,40)).save(tmp_path/"x.png");h=hashlib.sha256((tmp_path/"x.png").read_bytes()).hexdigest();r=row("a","x.png",h);r["rights_decision"]="PENDING"
  p=write_manifest(tmp_path,[r]);_,bad=load_approved_manifest(p,tmp_path)
  assert "rights_decision_not_approved" in bad[0]["reasons"]
