@@ -1,6 +1,9 @@
-import unittest
-from research.three_volume.tools.coconut_3d_scene import render_scene
-from research.three_volume.tools.render_nuisance import apply_nuisance
+import sys, unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from tools.coconut_3d_scene import render_scene
+from tools.render_nuisance import apply_nuisance
 
 class NuisanceRendererTests(unittest.TestCase):
     def scene(self):
