@@ -144,3 +144,11 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 
 
 - [First-Pass Reference Audit](REFERENCE_AUDIT_LOG.md) — 26 unique DOI/title matches checked; final metadata and citation mapping still open.
+
+
+## 2026-12-29 extended research audit
+
+- [Post-hoc synthetic artifact reanalysis](POSTHOC_REANALYSIS_REPORT.md) — 10,000 family-cluster resamples of retained CI outputs; not a new confirmatory experiment.
+- [Systematic review protocol and evidence map](SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md) — reproducible search strings and first-pass map; independent screening and database exports remain open.
+- [Journal positioning and target matrix](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) — scope, SJR 2025 categories and fee routes.
+- [Author confirmation and declarations checklist](AUTHOR_CONFIRMATION_AND_DECLARATION_CHECKLIST.md) — author-only details remain pending.

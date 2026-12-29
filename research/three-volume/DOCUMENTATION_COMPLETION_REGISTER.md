@@ -66,3 +66,11 @@ A new manuscript revision is warranted only when new verified evidence, an indep
 ## Reference audit update — 2026-12-29
 
 A first-pass audit checked 26 unique DOI/title pairings against publisher/index search records. Bibliography numbering was corrected and Thai lists harmonized for the current draft set. See [REFERENCE_AUDIT_LOG.md](REFERENCE_AUDIT_LOG.md). Complete author lists, final issue/article metadata, in-text citation mapping, ISO edition checks, and reuse-rights review remain open; this does not constitute final bibliographic sign-off.
+
+
+## GPT-side additions — 2026-12-29
+
+- Reanalysed the retained raw CI artifact with 10,000 family-cluster bootstrap replicates and updated all six bilingual manuscripts with supplementary results.
+- Corrected Volume 1 synthetic tomato-harvesting reference volume and Volume 3 in-press fault-recovery reference metadata.
+- Added a structured systematic-review protocol/evidence map, journal target matrix and author-confirmation checklist.
+- The post-hoc statistical analysis does not close new confirmatory experiments, independent reproduction, PRISMA screening or author declarations.

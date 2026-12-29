@@ -172,3 +172,8 @@ The GPT-authored documentation pass for the current evidence baseline is complet
 Latest current-head evidence: [Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`; 134/134 research regression tests passed and integrated evidence-generation steps completed. The full PR workflow set also passed.
 
 **No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, all three papers remain **NO-GO for submission**.
+
+
+## 2026-12-29 journal positioning update
+
+A candidate matrix is now maintained in [JOURNAL_POSITIONING_AND_TARGET_MATRIX.md](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md). Candidates include Smart Agricultural Technology / Computers and Electronics in Agriculture for V1, Robotics and Autonomous Systems / Computers and Electronics in Agriculture for V2, and Safety Science / Robotics and Autonomous Systems for V3. Q1 labels refer to SCImago SJR 2025 categories, not a guaranteed JCR quartile. Subscription publication may avoid author APCs at selected Elsevier journals; Smart Agricultural Technology is fully open access and lists an APC. No journal has been selected and all three remain NO-GO.

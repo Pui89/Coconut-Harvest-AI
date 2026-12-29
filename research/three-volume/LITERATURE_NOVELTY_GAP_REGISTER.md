@@ -105,3 +105,10 @@ The following records were checked against publisher-hosted article pages during
 | V3 | ISO 18497-4:2024 verification/validation principles; ISO 18497-2:2024 obstacle-protection principles; Aby et al. (2024) autonomous agricultural machine risk assessment. | ISO 18497-4:2024; ISO 18497-2:2024; 10.13031/jash.15756 | Simulation results are not compliance evidence; verification, validation and machine-specific risk assessment remain separate gates. |
 
 **Updated novelty decision:** V1 is a narrow family-disjoint open-set benchmark hypothesis; V2 is a synthetic depth-localization failure/uncertainty stress evaluation, not a high-accuracy method; V3 is a bounded fail-closed scenario/fault verification protocol, not a new general planner or safety certification. These positions remain hypotheses until the expanded experiments and systematic review are completed.
+
+
+## Latest 2026 evidence and revised novelty boundaries
+
+New 2026 records narrow the novelty claims: Moonen et al. and Hueller et al. show synthetic agricultural datasets and synthetic-to-real benchmarking; Ushiroji & Fujinaga describe synthetic tomato-harvesting data generation; Fu et al. report multi-target coconut recognition/picking-point localization; Zhao et al. review harvesting-manipulator planning under uncertainty; Wu et al. review 86 harvesting-robot arm/planning studies; Sun et al. report fault diagnosis/self-recovery; Ge et al. report morphology-aware MPPI with a clearance bound and physical indoor analogue. See [SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md](SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md).
+
+Consequences: V1 is a bounded family-disjoint synthetic appearance/OOD benchmark, not a first synthetic dataset; V2 must demonstrate non-oracle depth localization, calibrated uncertainty and product-specific reachability; V3 must isolate fail-closed/recovery verification from known-future-occupancy oracle planning and generic A* claims.

@@ -77,3 +77,8 @@ The exact PR-head run completed 24/24 standard-library tool tests and 110/110 th
 ## Bibliographic audit update
 
 First-pass DOI/title matching: 26 unique records checked; duplicate reference numbering corrected and Thai/English reference lists harmonized. Final metadata, in-text citation mapping, ISO edition/status, and rights checks remain open. See [REFERENCE_AUDIT_LOG.md](REFERENCE_AUDIT_LOG.md).
+
+
+## Post-hoc statistical audit — 2026-12-29
+
+Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd2597101a663596dd691df3302a1d5016`) was reanalysed with 10,000 family-cluster bootstrap replicates. V1 histogram macro-F1 0.606 (95% interval 0.551–0.654), unknown false acceptance 0.444 and clear illumination sensitivity. V2 precision 0.280 nominal / 0.160 stress, raw depth-axis uncertainty coverage 0/54 and 0/53; reachability remains UNKNOWN. V3 static A* had 77/200 collisions versus 0/200 for time-expanded A* under oracle future occupancy; compound-fault supervisor entered STOP_HOLD in all 500/500 declared synthetic scenarios with no actuator commands. Full details: [POSTHOC_REANALYSIS_REPORT.md](POSTHOC_REANALYSIS_REPORT.md). This is post-hoc reanalysis, not new confirmatory or independent replication.
