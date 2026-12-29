@@ -17,7 +17,7 @@ def dhash(path):
  with Image.open(path) as im:
   im=im.convert("L").resize((9,8),Image.Resampling.LANCZOS)
   px=list(im.getdata())
- return sum((1<<i) for i in range(64) if px[(i//8)*9+(i//8)+1] > px[(i//8)*9+(i//8)])
+ return sum((1<<i) for i in range(64) if px[(i//8)*9+(i%8)+1] > px[(i//8)*9+(i%8)])
 def hamming(a,b):return (a^b).bit_count()
 def audit(manifest,image_root,near_threshold=4):
  root=Path(image_root).resolve()
