@@ -652,3 +652,5 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Factory handover responsibility package draft](docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md): GPT/PUI89 retains engineering ownership; one prime contractor is limited to released fabrication, assembly and physical tests. Package remains HOLD.
 
 **Evidence boundary:** new tests have been committed but not run. No real-image training, CPU benchmark, physical calibration, structural validation, released STEP drawings, verified Non-China BOM, prototype build, factory RFQ or field test is claimed.
+
+- [Local real-image ingestion](docs/engineering/COCONUT_REAL_IMAGE_INGESTION_V1.0.md): `tools/coconut_image_ingest.py` preserves original bytes, computes SHA-256, records source/licence/creator/dimensions and defaults to PENDING; it never downloads or approves rights automatically.
