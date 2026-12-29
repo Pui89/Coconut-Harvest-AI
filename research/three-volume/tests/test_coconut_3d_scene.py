@@ -20,6 +20,16 @@ class Coconut3DSceneTests(unittest.TestCase):
         self.assertIn(1,ids); self.assertIn(2,ids)
         self.assertTrue(any(z>0 for row in r["depth_m"] for z in row))
         self.assertEqual(r["ground_truth"]["coordinate_frame"],"camera_optical_x_right_y_down_z_forward_m")
+    def test_appearance_hue_override_changes_material_not_geometry(self):
+        a=self.config(); b=self.config()
+        a["fruits"][0]["appearance_hue_center"]=0.25
+        b["fruits"][0]["appearance_hue_center"]=0.65
+        ra,rb=render_scene(a),render_scene(b)
+        self.assertNotEqual(ra["rgb"],rb["rgb"])
+        self.assertEqual(ra["ground_truth"]["objects"][0]["center_camera_xyz_m"],
+                         rb["ground_truth"]["objects"][0]["center_camera_xyz_m"])
+        bad=self.config(); bad["fruits"][0]["appearance_hue_center"]=1.5
+        with self.assertRaises(ValueError): render_scene(bad)
     def test_unknown_robot_reachability_is_fail_closed(self):
         self.assertEqual(render_scene(self.config())["ground_truth"]["robot_reachability"],"UNKNOWN_NO_DIMENSIONED_ROBOT_MODEL")
     def test_bad_dimensions_and_radii_rejected(self):
