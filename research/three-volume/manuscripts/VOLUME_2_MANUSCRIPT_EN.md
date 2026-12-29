@@ -1,6 +1,6 @@
 # Volume 2 — Full Manuscript Working Draft (English)
 
-**Title:** Deterministic 3D Ground-Truth Generation for Coconut-Bunch Localization and Robotic Harvest Reachability Assessment  
+**Title:** Deterministic 3D Ground Truth and Uncertainty-Aware Depth Localization of Coconut Bunches in Synthetic Orchard Scenes  
 **Document status:** Manuscript Draft B — now includes a depth-only multi-target noise/dropout pilot and validation-only marginal uncertainty calibration. Precision remains low, calibration samples are small, and no product-specific robot geometry exists; full 3D orchard and robot validation remain incomplete. **Not approved for journal submission.**
 
 ## Abstract

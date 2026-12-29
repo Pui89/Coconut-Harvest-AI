@@ -1,6 +1,6 @@
 # Volume 1 — Full Manuscript Working Draft (English)
 
-**Title:** Synthetic-Data-Driven Coconut Appearance-Stage Classification with Deterministic Ground-Truth Generation  
+**Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
 **Document status:** Manuscript Draft B — now includes a 3D nuisance-integrated exploratory pilot, family-cluster intervals, and regression-tested renderer/baseline tooling. The pilot is small, uses oracle ROIs and low-fidelity synthetic rendering; confirmatory benchmark, independent reproduction, and novelty verification remain incomplete. **Not approved for journal submission.**
 
 ## Abstract

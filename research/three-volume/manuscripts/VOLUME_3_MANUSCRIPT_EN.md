@@ -1,6 +1,6 @@
 # Volume 3 — Full Manuscript Working Draft (English)
 
-**Title:** Safety-Aware Robotic Coconut Harvest Planning and Recovery in Synthetic Orchard Environments  
+**Title:** Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
 **Document status:** Manuscript Draft B — now includes paired dynamic-grid planning, a 500-scenario sampled dynamic-retreat campaign, and a 500-scenario compound-fault campaign. These remain synthetic, oracle-schedule/generic-arm experiments; independent safety review and product-specific 3D validation remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
