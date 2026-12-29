@@ -107,7 +107,7 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 
 | Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.554–0.647 | 0.556 |
+| RGB histogram | 0.889 | 0.644 | 0.606 | 0.551–0.654 | 0.556 |
 | RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
 | Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
 

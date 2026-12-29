@@ -117,8 +117,8 @@ The depth-only multi-target pilot used 180 synthetic scene families, with 29 hel
 
 | Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
 |---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 mm, 5% dropout | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 m (0.141–0.156) | 0.194 m |
-| Stress, σ=20 mm, 25% dropout | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 m (0.150–0.169) | 0.236 m |
+| Nominal, σ=5 mm, 5% dropout | 0.280 (0.238–0.323) | 0.900 (0.814–0.979) | 0.427 (0.372–0.481) | 0.148 m (0.141–0.159) | 0.194 m |
+| Stress, σ=20 mm, 25% dropout | 0.160 (0.139–0.181) | 0.883 (0.800–0.963) | 0.270 (0.239–0.302) | 0.159 m (0.152–0.174) | 0.236 m |
 
 High recall is accompanied by many false proposals (139 nominal and 279 stress), so precision and F1 remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.833, 0.981, 0.000] on x/y/z for nominal data and [0.679, 0.849, 0.000] for stress data. This exposes a large systematic depth-axis bias.
 

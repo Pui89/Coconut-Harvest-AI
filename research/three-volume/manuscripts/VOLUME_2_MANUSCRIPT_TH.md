@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.156) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ mean error 0.159 ม. (0.150–0.169) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มี preliminary base-envelope study เชื่อมแล้ว แต่ boom, tool, load-bearing stabilizer, mass, COG และ payload geometry ยังขาด จึงคง reachability เป็น UNKNOWN
+**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.159) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ mean error 0.159 ม. (0.152–0.174) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มี preliminary base-envelope study เชื่อมแล้ว แต่ boom, tool, load-bearing stabilizer, mass, COG และ payload geometry ยังขาด จึงคง reachability เป็น UNKNOWN
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -114,8 +114,8 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 | เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
 |---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 มม., dropout 5% | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 ม. (0.141–0.156) | 0.194 ม. |
-| Stress, σ=20 มม., dropout 25% | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 ม. (0.150–0.169) | 0.236 ม. |
+| Nominal, σ=5 มม., dropout 5% | 0.280 (0.238–0.323) | 0.900 (0.814–0.979) | 0.427 (0.372–0.481) | 0.148 ม. (0.141–0.159) | 0.194 ม. |
+| Stress, σ=20 มม., dropout 25% | 0.160 (0.139–0.181) | 0.883 (0.800–0.963) | 0.270 (0.239–0.302) | 0.159 ม. (0.152–0.174) | 0.236 ม. |
 
 แม้ recall สูง แต่มี false proposals จำนวนมาก (139 nominal และ 279 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.833, 0.981, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.679, 0.849, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
 
