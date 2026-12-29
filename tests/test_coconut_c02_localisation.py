@@ -15,3 +15,9 @@ def test_stale_timestamp_fails_closed():
  assert localise(320,240,4,K,T,timestamp_age_s=1)["reason"]=="stale_timestamp"
 def test_high_occlusion_fails_closed():
  assert localise(320,240,4,K,T,occlusion_fraction=.9)["reason"]=="occlusion_too_high"
+
+def test_non_orthonormal_camera_transform_fails_closed():
+ bad=[row[:] for row in T];bad[0][0]=2.0
+ assert localise(320,240,4,K,bad)["reason"]=="rotation_not_orthonormal"
+def test_negative_uncertainty_fails_closed():
+ assert localise(320,240,4,K,T,sigma_depth_m=-.1)["reason"]=="negative_uncertainty"
