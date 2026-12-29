@@ -654,3 +654,5 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 **Evidence boundary:** new tests have been committed but not run. No real-image training, CPU benchmark, physical calibration, structural validation, released STEP drawings, verified Non-China BOM, prototype build, factory RFQ or field test is claimed.
 
 - [Local real-image ingestion](docs/engineering/COCONUT_REAL_IMAGE_INGESTION_V1.0.md): `tools/coconut_image_ingest.py` preserves original bytes, computes SHA-256, records source/licence/creator/dimensions and defaults to PENDING; it never downloads or approves rights automatically.
+
+- [Non-cutting prototype test plan](docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md) and [Non-China BOM evidence rules](docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md) define the pre-factory verification and COO evidence gates; all remain HOLD until measured evidence exists.
