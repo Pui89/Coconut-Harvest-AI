@@ -1,5 +1,17 @@
 > **อัปเดตวิศวกรรม — 29 ธันวาคม 2026:** GPT จัดทำชุดปรับปรุงวิศวกรรมไว้บน branch `gpt/coconut-harvest-ai-engineering-improvements` ดู [ชุดปรับปรุงวิศวกรรม](docs/engineering/PUI89_COCONUT_HARVEST_AI_GPT_ENGINEERING_IMPROVEMENT_PACKAGE_20261229.md) และ [ทะเบียนติดตาม 12 workstreams](docs/engineering/COCONUT_HARVEST_AI_GPT_WORKSTREAM_TRACKER_20261229.csv) เอกสารนี้เป็นแนวทางดำเนินงาน ไม่ใช่หลักฐานว่ารันการทดสอบแล้ว มี AI accuracy มีเครื่องต้นแบบ หรือพร้อมผลิต ระยะเอื้อม 20 เมตรเป็นเพียงเป้าหมายเพื่อศึกษาความเป็นไปได้ และช่วงภาพ 0–30 เมตรไม่ได้หมายถึงระยะเอื้อมของเครื่อง C01 จำกัดเฉพาะการจำแนกลักษณะปรากฏ ใช้ pseudo-label อัตโนมัติและ `UNKNOWN`; การตรวจสอบโดยมนุษย์ใช้กับสิทธิ์ข้อมูลและความปลอดภัย ไม่ใช่การกำหนดหรือแก้ label
 >
+## หลักฐานการดำเนินงานโดย GPT — 29 ธันวาคม 2026
+
+- ปิดข้อกำหนดวิจัย C01/C02: [Research Specification v1.0](docs/C01_C02_RESEARCH_SPECIFICATIONS_V1.0.md)
+- Auto-GT แบบ synthetic: [ตัวสร้างข้อมูลและทดสอบ](tools/coconut_auto_gt.py) สร้างภาพ C01 320 ภาพ และฉาก geometry C02 จำนวน 120 ฉาก ผล C01 เป็น synthetic-only ไม่ใช่ความแม่นยำในสวนจริง
+- ตรวจสิทธิ์ข้อมูล: [เครื่องมือตรวจสิทธิ์](tools/coconut_rights_audit.py) และ [รายงานผู้สมัคร 5 รายการ](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json) — HOLD ทั้ง 5 รายการ ไม่มีรายการอนุมัติ training
+- ระยะ 20 เมตร: [ผลคำนวณ feasibility เบื้องต้น](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) ไม่ผ่านภายใต้สมมติฐาน cantilever ที่ระบุ ยังไม่มี reach/payload rating
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad) และ [ภาพร่าง 2D](cad/coconut_harvester_concept_elevation.svg) เป็นเพียง concept ไม่ใช่แบบผลิต
+- [Non-China BOM](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) มี 25 รายการ ทุกบรรทัดยัง HOLD และยังไม่มีหลักฐานผู้ผลิต/ประเทศผลิต/ราคา
+- [Prototype Release Package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) ยัง HOLD ไม่ใช่อนุมัติผลิต
+- ปิดการทำงาน planner/IK แบบ fail-closed จนกว่าจะตรวจสอบ collision model และ FK/IK กับ geometry จริงได้ และนำ cutter joint ออกจาก legacy URDF
+- Runtime นี้ไม่มี ROS 2/Gazebo และ FreeCAD จึงยังไม่อ้างว่ารัน Gazebo หรือปล่อย native FreeCAD/STEP แล้ว
+
 # Coconut Harvest AI
 
 **การประเมินลักษณะความแก่ของมะพร้าวด้วยภาพ และสนับสนุนการวางแผนเก็บเกี่ยวโดยมีมนุษย์ตรวจสอบ**
