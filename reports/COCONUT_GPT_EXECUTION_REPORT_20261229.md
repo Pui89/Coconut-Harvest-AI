@@ -4,7 +4,7 @@
 **Branch:** `gpt/coconut-harvest-ai-engineering-improvements`
 
 ## Executed locally
-- New implementation unit tests: **11 passed**.
+- Committed GPT implementation tests: **9 passed**; combined local validation workspace: **20 passed** (includes 11 additional local checks).
 - C01 synthetic crops: 320 (80/class), seed 8901; 64 held-out synthetic test scenes.
 - C01 synthetic metrics: accuracy 0.7500 (UNKNOWN counted as error); macro P/R/F1 0.890476/0.750000/0.786729; micro P/R/F1 0.872727/0.750000/0.806723; UNKNOWN 9/64 = 14.0625%.
 - C02 synthetic geometry Auto-GT: 120 scenes, seed 8902; 104 nominal, 7 depth-dropout, 5 stale-timestamp, 4 calibration-missing. Fault cases withhold estimated XYZ. No robot reachability labels generated.
