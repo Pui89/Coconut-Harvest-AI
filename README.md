@@ -1,5 +1,17 @@
 > **Engineering update — 29 December 2026:** A GPT-prepared improvement package is being developed on branch `gpt/coconut-harvest-ai-engineering-improvements`. See [Engineering Improvement Package](docs/engineering/PUI89_COCONUT_HARVEST_AI_GPT_ENGINEERING_IMPROVEMENT_PACKAGE_20261229.md) and [12-workstream tracker](docs/engineering/COCONUT_HARVEST_AI_GPT_WORKSTREAM_TRACKER_20261229.csv). This is a proposed implementation baseline, not evidence of tests run, AI accuracy, a built robot or manufacturing readiness. The 20 m reach objective is a feasibility target only; 0–30 m image strata do not imply machine reach. C01 remains appearance-only with automatic labels/pseudo-labels and `UNKNOWN`; human review is for rights/safety governance, not class annotation or correction.
 >
+## GPT execution evidence — 29 December 2026
+
+- C01/C02 research specifications: [research spec v1.0](docs/C01_C02_RESEARCH_SPECIFICATIONS_V1.0.md).
+- Synthetic Auto-GT: [generator](tools/coconut_auto_gt.py); 320 C01 synthetic crops and 120 C02 geometric scenes were generated locally. C01 metrics are synthetic-only and are not real-orchard accuracy.
+- Dataset rights: [audit tool](tools/coconut_rights_audit.py) and [five-candidate audit](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json); all five remain HOLD, zero training-approved.
+- 20 m reach: [first-order screening](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) failed for the illustrative mobile cantilever assumptions; no rated reach or payload.
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad) and [2D elevation](cad/coconut_harvester_concept_elevation.svg); concept only, not fabrication geometry.
+- [Non-China BOM register](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) contains 25 HOLD lines with no verified manufacturer/origin/price.
+- [Prototype release package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) is HOLD, not manufacturing authorisation.
+- Motion planning/IK are intentionally fail-closed until exact-geometry collision checking and FK/IK are validated. The legacy URDF cutter joint was removed.
+- ROS 2/Gazebo and FreeCAD were unavailable in the local runtime; no Gazebo simulation or native FreeCAD/STEP release is claimed.
+
 # Coconut Harvest AI
 
 ## 360° Engineering — Seven Mandatory Gates
