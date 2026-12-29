@@ -40,6 +40,13 @@ def _dense_reference_collision(joints, waypoints, hazards, horizon, subdivisions
                         return True
     return False
 
+def _wilson(successes,total,z=1.96):
+    if total<=0: return None
+    p=successes/total; den=1+z*z/total
+    centre=(p+z*z/(2*total))/den
+    half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/den
+    return [max(0.0,centre-half),min(1.0,centre+half)]
+
 def run_campaign(count=500, seed=901, *, horizon=10, subdivisions=50):
     if isinstance(count, bool) or not isinstance(count, int) or count < 1:
         raise ValueError("count must be a positive integer")
