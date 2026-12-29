@@ -12,6 +12,11 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("validation_calibrated_marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("uncertainty_calibration",a["test_metrics"])
   self.assertIn("family_cluster_bootstrap_95",a)
+  geometry=a["robot_geometry_reference"]
+  self.assertEqual(geometry["stowed_length_midpoint"],2600)
+  self.assertEqual(geometry["deployed_stabilizer_width_datum_midpoint"],3200)
+  self.assertEqual(geometry["reachability_status"],"UNKNOWN")
+  self.assertFalse(geometry["reachability_computation_permitted"])
   self.assertGreaterEqual(a["test_metrics"]["uncertainty_matched_targets"],0)
  def test_stronger_noise_is_recorded(self):
   r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
