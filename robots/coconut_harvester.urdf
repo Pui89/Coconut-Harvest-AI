@@ -1,4 +1,5 @@
 <?xml version="1.0"?>
+<!-- LEGACY RESEARCH MOCKUP: two-wheel base, unverified 8 m mast and placeholder arm. Not for motion control or manufacturing. -->
 <robot name="coconut_harvester">
   <link name="base_link"><inertial><mass value="180"/><inertia ixx="12" iyy="18" izz="22" ixy="0" ixz="0" iyz="0"/></inertial><visual><geometry><box size="1.2 0.9 0.36"/></geometry></visual><collision><geometry><box size="1.2 0.9 0.36"/></geometry></collision></link>
   <link name="left_wheel"><inertial><mass value="12"/><inertia ixx="0.2" iyy="0.2" izz="0.2" ixy="0" ixz="0" iyz="0"/></inertial><visual><geometry><cylinder radius="0.22" length="0.12"/></geometry></visual><collision><geometry><cylinder radius="0.22" length="0.12"/></geometry></collision></link>
@@ -23,6 +24,5 @@
   <joint name="joint_5" type="revolute"><parent link="wrist_2"/><child link="tool_mount"/><origin xyz="0 0 0.18"/><axis xyz="0 1 0"/><limit lower="-2.4" upper="2.4" effort="120" velocity="2"/></joint>
   <link name="harvest_tool"><inertial><mass value="2"/><inertia ixx="0.03" iyy="0.03" izz="0.03" ixy="0" ixz="0" iyz="0"/></inertial><visual><geometry><box size="0.35 0.18 0.12"/></geometry></visual><collision><geometry><box size="0.35 0.18 0.12"/></geometry></collision></link>
   <joint name="tool_joint" type="fixed"><parent link="tool_mount"/><child link="harvest_tool"/><origin xyz="0.2 0 0"/></joint>
-  <link name="cutter_blade"><inertial><mass value="0.8"/><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/></inertial><visual><geometry><box size="0.22 0.025 0.06"/></geometry></visual><collision><geometry><box size="0.22 0.025 0.06"/></geometry></collision></link>
-  <joint name="cutter_joint" type="prismatic"><parent link="harvest_tool"/><child link="cutter_blade"/><origin xyz="0.18 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper="0.12" effort="250" velocity="0.2"/></joint>
+  <!-- Cutter removed: this legacy model is a non-cutting research mockup only. -->
 </robot>
