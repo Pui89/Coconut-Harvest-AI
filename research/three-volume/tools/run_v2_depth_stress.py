@@ -19,6 +19,10 @@ except ImportError:
  from depth_component_localization import localize_depth_components
  from pose_uncertainty import propagate_pixel_depth_covariance
 
+def _p95(values):
+ values=sorted(values)
+ return values[max(0,math.ceil(.95*len(values))-1)] if values else 0.0
+
 def _split(fid):
  b=int(hashlib.sha256(fid.encode()).hexdigest()[:8],16)%100
  return "train" if b<70 else ("validation" if b<85 else "test")
@@ -34,7 +38,7 @@ def _match(candidates,truth,tolerance):
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
  if not math.isfinite(depth_sigma_m) or depth_sigma_m<0 or not 0<=dropout<1: raise ValueError("invalid sensor stress parameters")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_ratios=[[],[],[]]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -59,22 +63,40 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   candidates=[c for c in result["candidates"] if 8<=c["pixel_count"]<=900]
   truth=[o["center_camera_xyz_m"] for o in scene["ground_truth"]["objects"]]
   tp,fp,fn,errs,pairs=_match(candidates,truth,.35)
+  if split=="validation":
+   for cand,gt in pairs:
+    x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
+    cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
+    sigma=cov["standard_deviation_m"]
+    for j in range(3):
+     residual=cov["position_m"][j]-gt[j]
+     calibration_residuals[j].append(residual)
+     calibration_ratios[j].append(abs(residual)/max(1e-9,sigma[j]))
   if split=="test":
    totals["tp"]+=tp; totals["fp"]+=fp; totals["fn"]+=fn; errors.extend(errs)
    for cand,gt in pairs:
     x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
     cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
-    delta=[abs(cov["position_m"][j]-gt[j]) for j in range(3)]
     sigma=cov["standard_deviation_m"]
-    covered=[delta[j]<=1.96*sigma[j] for j in range(3)]
-    for j in range(3): axis_cover[j]+=int(covered[j])
+    raw_delta=[abs(cov["position_m"][j]-gt[j]) for j in range(3)]
+    raw_covered=[raw_delta[j]<=1.96*sigma[j] for j in range(3)]
+    for j in range(3): axis_cover[j]+=int(raw_covered[j])
     axis_n+=1
-    uncertainty_rows.append({"scene_family_id":family,"axis_covered_95":[bool(v) for v in covered],"axis_abs_error_m":delta,"axis_sigma_m":sigma})
+    uncertainty_rows.append({"scene_family_id":family,"prediction_xyz_m":cov["position_m"],"truth_xyz_m":gt,
+      "raw_axis_abs_error_m":raw_delta,"axis_sigma_m":sigma,"raw_axis_covered_95":raw_covered})
    rows.append({"scene_family_id":family,"targets":len(truth),"candidate_count":len(candidates),
      "tp":tp,"fp":fp,"fn":fn,"matched_errors_m":errs,"localizer_status":result["status"]})
   else:
    rows.append({"scene_family_id":family,"split":split,"targets":len(truth),"candidate_count":len(candidates),
      "tp":tp,"fp":fp,"fn":fn})
+ for j in range(3):
+  bias=statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0
+  scale=max(1.0,_p95(calibration_ratios[j])/1.96) if calibration_ratios[j] else 1.0
+  for row in uncertainty_rows:
+   row.setdefault("calibrated_axis_abs_error_m",[]).append(abs(row["prediction_xyz_m"][j]-bias-row["truth_xyz_m"][j]))
+   row.setdefault("calibrated_axis_sigma_m",[]).append(row["axis_sigma_m"][j]*scale)
+   row.setdefault("calibrated_axis_covered_95",[]).append(abs(row["prediction_xyz_m"][j]-bias-row["truth_xyz_m"][j])<=1.96*row["axis_sigma_m"][j]*scale)
+  calibrated_axis_cover[j]=sum(int(row["calibrated_axis_covered_95"][j]) for row in uncertainty_rows)
  precision=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0
  recall=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0
  return {"experiment":"V2_depth_only_multi_target_noise_dropout","seed":seed,"families":families,
@@ -83,10 +105,10 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   "test_metrics":{"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
     "precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0,
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
-    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"uncertainty_matched_targets":axis_n},
+    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95(v)/1.96) if v else 1.0 for v in calibration_ratios],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
-  "uncertainty_note":"Marginal axis-wise 95% coverage is computed from first-order pinhole covariance with assumed independent pixel/depth/intrinsic variances; this is not sensor-calibrated joint 3D coverage.",
+  "uncertainty_note":"Raw and validation-calibrated marginal axis-wise 95% coverage are reported. Calibration uses validation families only; the first-order covariance still assumes independent pixel/depth/intrinsic variances and is not calibrated joint 3D coverage.",
   "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
    "no semantic target association or real sensor calibration","no product robot geometry; reachability must remain UNKNOWN"]}
 def main():
