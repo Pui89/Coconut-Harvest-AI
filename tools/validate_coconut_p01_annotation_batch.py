@@ -4,13 +4,14 @@ import argparse, csv, math, sys
 from pathlib import Path
 LABELS={"YOUNG_GREEN","MATURE_GREEN","YELLOW","BROWN","UNSURE","OUT_OF_SCOPE","DISPUTED"}
 SPLITS={"TRAIN","VALIDATION","TEST","HOLD"}
-REQUIRED={"batch_id","sample_id","fruit_id","view_id","parent_asset_id","orchard_id_pseudonymous","tree_id_pseudonymous","split_group_id","annotator_id_pseudonymous","rubric_version","label","confidence_0_to_1","evidence_observed","evidence_ref","annotation_status","adjudicator_id_pseudonymous","adjudication_status","final_label","split"}
+REQUIRED_COLUMNS={"batch_id","sample_id","fruit_id","view_id","parent_asset_id","orchard_id_pseudonymous","tree_id_pseudonymous","split_group_id","annotator_id_pseudonymous","rubric_version","label","confidence_0_to_1","evidence_observed","evidence_ref","annotation_status","adjudicator_id_pseudonymous","adjudication_status","final_label","split"}
+REQUIRED_VALUES=REQUIRED_COLUMNS-{"adjudicator_id_pseudonymous","final_label"}
 KEY=("sample_id","view_id","annotator_id_pseudonymous")
 def validate(rows):
     errors=[]; seen=set(); groups={}; views={}
     for line,row in enumerate(rows,2):
         tag="line {}".format(line)
-        for field in REQUIRED:
+        for field in REQUIRED_VALUES:
             if not (row.get(field) or "").strip(): errors.append("{}: missing {}".format(tag,field))
         key=tuple((row.get(k) or "").strip() for k in KEY)
         if all(key) and key in seen: errors.append("{}: duplicate annotation key".format(tag))
@@ -33,9 +34,18 @@ def validate(rows):
         status=(row.get("adjudication_status") or "").strip()
         adjudicator=(row.get("adjudicator_id_pseudonymous") or "").strip()
         annotator=(row.get("annotator_id_pseudonymous") or "").strip()
-        if status=="ADJUDICATED" and (not adjudicator or adjudicator==annotator): errors.append("{}: adjudicator must be independent".format(tag))
         final=(row.get("final_label") or "").strip()
-        if status=="UNRESOLVED" and final not in {"UNSURE","DISPUTED"}: errors.append("{}: unresolved case must remain UNSURE or DISPUTED".format(tag))
+        if status not in {"PENDING","ADJUDICATED","UNRESOLVED"}:
+            errors.append("{}: invalid adjudication_status {}".format(tag,status))
+        elif status=="PENDING":
+            if adjudicator: errors.append("{}: pending adjudication must not name an adjudicator".format(tag))
+            if final: errors.append("{}: pending adjudication must not set final_label".format(tag))
+        elif status=="ADJUDICATED":
+            if not adjudicator or adjudicator==annotator: errors.append("{}: adjudicator must be independent".format(tag))
+            if not final: errors.append("{}: adjudicated case requires final_label".format(tag))
+        elif status=="UNRESOLVED":
+            if not adjudicator or adjudicator==annotator: errors.append("{}: adjudicator must be independent".format(tag))
+            if final not in {"UNSURE","DISPUTED"}: errors.append("{}: unresolved case must remain UNSURE or DISPUTED".format(tag))
         view=((row.get("sample_id") or "").strip(),(row.get("view_id") or "").strip())
         if all(view): views.setdefault(view,[]).append(row)
     for (sample,view),annotations in views.items():
@@ -46,7 +56,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("csv_path",type=Path); a=p.parse_args()
     try:
         with a.csv_path.open(newline="",encoding="utf-8-sig") as f:
-            reader=csv.DictReader(f); missing=REQUIRED-set(reader.fieldnames or [])
+            reader=csv.DictReader(f); missing=REQUIRED_COLUMNS-set(reader.fieldnames or [])
             if missing: print("FAIL: missing columns "+", ".join(sorted(missing)),file=sys.stderr); return 2
             rows=list(reader)
     except OSError as e: print("FAIL: {}".format(e),file=sys.stderr); return 2
