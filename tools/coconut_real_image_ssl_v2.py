@@ -105,6 +105,7 @@ def run(manifest,image_root,out,epochs,batch,size,seed,resume=False,export=False
   start=int(state["completed_epochs"]);history=list(state.get("history",[]))
   random.setstate(state["python_rng_state"]);torch.set_rng_state(state["torch_rng_state"])
  ds=PairSet(splits["train"],size);gen=torch.Generator().manual_seed(seed+start)
+ if resume and state.get("loader_rng_state") is not None:gen.set_state(state["loader_rng_state"])
  loader=DataLoader(ds,batch_size=min(batch,len(ds)),shuffle=True,num_workers=0,drop_last=True,generator=gen)
  if not len(loader):raise RuntimeError("no full training batch; add approved images")
  for ep in range(start,epochs):
@@ -112,7 +113,7 @@ def run(manifest,image_root,out,epochs,batch,size,seed,resume=False,export=False
   for a,b in loader:
    opt.zero_grad(set_to_none=True);loss=ntxent(model(a),model(b));loss.backward();opt.step();losses.append(float(loss.detach()))
   history.append({"epoch":ep+1,"nt_xent_loss":sum(losses)/len(losses)})
-  state={"schema":"pui89-coconut-real-image-ssl-v2","model_state_dict":model.state_dict(),"optimizer_state_dict":opt.state_dict(),"completed_epochs":ep+1,"seed":seed,"image_size":size,"manifest_digest":manifest_digest(splits),"history":history,"python_rng_state":random.getstate(),"torch_rng_state":torch.get_rng_state(),"training_hashes":{r["record_id"]:r["sha256"] for r in splits["train"]}}
+  state={"schema":"pui89-coconut-real-image-ssl-v2","model_state_dict":model.state_dict(),"optimizer_state_dict":opt.state_dict(),"completed_epochs":ep+1,"seed":seed,"image_size":size,"manifest_digest":manifest_digest(splits),"history":history,"python_rng_state":random.getstate(),"torch_rng_state":torch.get_rng_state(),"loader_rng_state":gen.get_state(),"training_hashes":{r["record_id"]:r["sha256"] for r in splits["train"]}}
   torch.save(state,ckpt)
  report={"schema":"pui89-coconut-real-image-ssl-run-v2","status":"TRAINED_SELF_SUPERVISED_REAL_IMAGES","epochs_completed":len(history),"resumed":resume,"train_count":len(splits["train"]),"validation_count":len(splits["validation"]),"test_count":len(splits["test"]),"rejected_count":len(rejected),"manifest_digest":manifest_digest(splits),"history":history,"checkpoint":str(ckpt),"labels_used":False,"pseudo_labels_used":False,"pretrained_weights_used":False,"claim_limit":"Representation pretraining only; no maturity accuracy, biological maturity, harvest readiness or field performance claim."}
  if export:report["export"]=export_encoder(model,out/"coconut_edge_encoder",size)
