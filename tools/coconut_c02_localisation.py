@@ -12,6 +12,15 @@ def localise(u,v,depth_m,K,T_world_camera,sigma_pixel=1.0,sigma_depth_m=0.02,
  if not calibration_valid:return {"status":"UNKNOWN","reason":"calibration_invalid"}
  if K.shape!=(3,3) or T.shape!=(4,4) or not np.isfinite(K).all() or not np.isfinite(T).all():
   return {"status":"UNKNOWN","reason":"invalid_calibration_matrix"}
+ if not all(math.isfinite(float(x)) for x in (u,v,sigma_pixel,sigma_depth_m,sigma_translation_m,sigma_rotation_rad,timestamp_age_s,occlusion_fraction)):
+  return {"status":"UNKNOWN","reason":"non_finite_input"}
+ if min(sigma_pixel,sigma_depth_m,sigma_translation_m,sigma_rotation_rad)<0:
+  return {"status":"UNKNOWN","reason":"negative_uncertainty"}
+ if not np.allclose(T[3,:],[0,0,0,1],atol=1e-6) or not np.allclose(K[2,:],[0,0,1],atol=1e-6):
+  return {"status":"UNKNOWN","reason":"invalid_homogeneous_calibration"}
+ Rcheck=T[:3,:3]
+ if not np.allclose(Rcheck.T@Rcheck,np.eye(3),atol=1e-3) or np.linalg.det(Rcheck)<0.999:
+  return {"status":"UNKNOWN","reason":"rotation_not_orthonormal"}
  if depth_m is None or not math.isfinite(float(depth_m)) or depth_m<=0:return {"status":"UNKNOWN","reason":"depth_missing_or_invalid"}
  if timestamp_age_s<0 or timestamp_age_s>max_timestamp_age_s:return {"status":"UNKNOWN","reason":"stale_timestamp"}
  if not 0<=occlusion_fraction<0.8:return {"status":"UNKNOWN","reason":"occlusion_too_high"}
