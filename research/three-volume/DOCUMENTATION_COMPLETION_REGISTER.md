@@ -32,7 +32,7 @@ The Thai manuscripts are harmonized working companions, not certified translatio
 | Publication readiness plan | `PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md` | Updated to current evidence and blockers |
 | Master completeness audit | `MASTER_COMPLETENESS_AUDIT.md` | Current-head evidence and artifact recorded |
 | Figures | `figures/*.svg` (six figures) | Present; exploratory synthetic results only |
-| Research README and root README | `README.md`, repository root `README.md` | Cross-linked to final working titles and register |
+| Research README and root README | `research/three-volume/README.md`, repository root `README.md` | Cross-linked to final working titles and register |
 
 ## 3. Latest verified software/simulator evidence
 
