@@ -1,0 +1,43 @@
+{
+  "schema": "pui89-coconut-real-image-training-status-v1",
+  "date": "2026-12-29",
+  "pipeline": "IMPLEMENTED_NOT_RUN",
+  "training_executed": false,
+  "current_candidate_records": 5,
+  "approved_for_training": 0,
+  "metadata_gate_pass": 0,
+  "required_next_evidence": [
+    "per-file commercial/derivative rights approval",
+    "original local image bytes",
+    "verified SHA-256",
+    "allowlisted licence and URL",
+    "valid image decoding",
+    "creator and source provenance",
+    "non-leaking split_group",
+    "fixed train/validation/test split"
+  ],
+  "model_method": "self-supervised contrastive representation learning (NT-Xent)",
+  "pretrained_weights": false,
+  "synthetic_images": false,
+  "human_class_annotations": false,
+  "pseudo_label_supervision": false,
+  "paid_services": false,
+  "performance_metrics": null,
+  "claims_permitted": [
+    "pipeline source implemented",
+    "rights and data gates are fail-closed",
+    "no real-image training has been run"
+  ],
+  "claims_prohibited": [
+    "real-image model trained",
+    "coconut maturity classifier trained",
+    "biological maturity accuracy",
+    "harvest readiness",
+    "field performance"
+  ],
+  "blockers": [
+    "No approved real image files",
+    "No independent biological maturity ground truth for supervised maturity claims"
+  ],
+  "note": "A successful self-supervised run would establish representation pretraining only, not a maturity classifier or product performance."
+}
