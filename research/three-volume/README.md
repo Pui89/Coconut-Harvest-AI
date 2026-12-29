@@ -128,3 +128,10 @@ Figures are generated from the recorded exploratory CI artifact and are not inde
 
 ## Latest expanded integrated pilot
 [Coconut Research CI run 52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852) passed all steps. Artifact ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`. The run covers 300 V1 families, 180 V2 families per condition, 200 paired V3 planner scenarios, 500 dynamic-retreat and 500 compound-fault scenarios. Full results and caveats are in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md).
+
+
+## Current paper positioning
+- V1: family-disjoint synthetic benchmark for coconut appearance-state recognition with open-set abstention.
+- V2: family-disjoint stress evaluation of depth-only coconut-bunch localization and pinhole uncertainty.
+- V3: scenario-based fail-closed dynamic-hazard verification and recovery planning.
+See [Literature and Novelty Gap Register](LITERATURE_NOVELTY_GAP_REGISTER.md). These titles and contributions are deliberately narrower than state-of-the-art or certification claims.

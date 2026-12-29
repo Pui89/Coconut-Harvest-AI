@@ -90,3 +90,18 @@ The following records were checked against publisher-hosted article pages during
 | 3 | Sun et al. (2026), “Vision-based early fault diagnosis and self-recovery for strawberry harvesting robots,” *Artificial Intelligence in Agriculture*, available online 2 June 2026. | https://doi.org/10.1016/j.aiia.2026.05.009 | Harvesting-robot fault diagnosis and self-recovery are established. Novelty must lie in a precise, reproducible fail-closed benchmark and independently checked recovery outcome, not generic recovery logic. |
 
 **Search provenance:** targeted DOI/title checks against ScienceDirect and Frontiers publisher records on 2026-12-29. Search was not exhaustive; author metadata, issue pagination, corrections and final citation style still require a full submission-time Crossref/publisher audit.
+
+
+## Expanded publisher-record literature audit — 2026-12-29
+
+| Volume | Additional directly relevant work | DOI / publisher record | Consequence for positioning |
+|---|---|---|---|
+| V1 | Ushiroji & Fujinaga (2026), automatic synthetic dataset generation for tomato-harvesting robot vision. | 10.1016/j.atech.2026.101947 | Automatic synthetic agricultural dataset generation is established; novelty cannot rest on synthetic data generation alone. |
+| V2 | Bhattacharya et al. (2025), vision-language detection + instance segmentation + DBSCAN, 7.7 mm MAE on 219 apples. | 10.1016/j.atech.2025.101642 | Depth-only proposal baseline must be framed as a stress/failure audit; current 148–159 mm error is far from mature orchard localization results. |
+| V2 | Hossain et al. (2026), dual detector + depth-aware back-projection; 93.3% F1 and 86.42 FPS reported. | 10.3390/robotics15020047 | Strong real RGB-D localization exists; do not claim state-of-the-art accuracy. |
+| V2 | Hu et al. (2026), calibrated multi-view RGB-D strawberry localization under occlusion; 6.3 mm reported. | 10.1016/j.compag.2025.111221 | Calibration and multi-view fusion are established; current pinhole covariance work is a synthetic diagnostic only. |
+| V3 | Fu et al. (2026), Push-or-Avoid orchard harvesting with semantic 3DGS, uncertainty propagation and dynamic action shielding. | 10.3390/agriculture16060670 | Dynamic obstacle-aware harvesting and uncertainty propagation are not novel by themselves. |
+| V3 | Zhao et al. (2026), review of manipulator planning under environmental uncertainty and engineering trade-offs. | 10.1016/j.atech.2026.102418 | A basic planner comparison is insufficient novelty; task-level robustness and matched-information evaluation are needed. |
+| V3 | ISO 18497-4:2024 verification/validation principles; ISO 18497-2:2024 obstacle-protection principles; Aby et al. (2024) autonomous agricultural machine risk assessment. | ISO 18497-4:2024; ISO 18497-2:2024; 10.13031/jash.15756 | Simulation results are not compliance evidence; verification, validation and machine-specific risk assessment remain separate gates. |
+
+**Updated novelty decision:** V1 is a narrow family-disjoint open-set benchmark hypothesis; V2 is a synthetic depth-localization failure/uncertainty stress evaluation, not a high-accuracy method; V3 is a bounded fail-closed scenario/fault verification protocol, not a new general planner or safety certification. These positions remain hypotheses until the expanded experiments and systematic review are completed.

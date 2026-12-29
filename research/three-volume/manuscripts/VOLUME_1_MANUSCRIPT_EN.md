@@ -53,6 +53,10 @@ Can a procedural synthetic orchard pipeline with deterministic simulator-native 
 - H3: Controlled changes in illumination, viewpoint, scale, and occlusion affect classification performance and can be quantified through predeclared stress slices.
 - H4: An abstention policy trades coverage for lower selective risk; the direction and magnitude must be measured rather than assumed.
 
+### 1.4 Related work and novelty positioning
+
+Synthetic agricultural dataset generation and automatic ground-truth production are established research directions. Moonen et al. (2026) benchmarked synthetic and mixed real/synthetic data across three agricultural tasks and documented a synthetic-to-real performance gap. Hueller et al. (2026) developed procedural fruit-detection datasets using Blender/Unreal and compared domain-generalization strategies; Ushiroji and Fujinaga (2026) likewise described automatic synthetic dataset generation for tomato-harvesting robot vision. Therefore, this paper does not claim novelty in synthetic data generation itself, automatic labeling, or sim-to-real transfer. Its narrower hypothesis is that a deterministic coconut appearance-code contract, family-disjoint evaluation, open-set abstention, and nuisance-stratified reporting can form a reproducible synthetic benchmark. The present 3D pilot still uses oracle instance-mask ROIs, weak unknown rejection and low-fidelity image formation; it does not yet establish a validated benchmark or agricultural maturity recognition.
+
 ## 2. Materials and Methods
 
 ### 2.1 Study design and scope
@@ -162,6 +166,9 @@ Prior work has already applied deep learning to coconut maturity-level identific
 
 **Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
 
+
+
+9. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
 
 ## Revision B — additional implementation and evidence boundary
 

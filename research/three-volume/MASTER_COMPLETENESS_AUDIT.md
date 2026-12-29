@@ -24,3 +24,12 @@ All regression, legacy smoke, expanded integrated benchmark, dynamic retreat, co
 V2 intervals use 500 family-cluster bootstrap replicates; V3 planner intervals use 2,000 family-cluster replicates plus Wilson intervals. These quantify only generated synthetic family/scenario variation and are not field-risk estimates.
 
 All six manuscripts have been repositioned to evidence-bounded titles and now include the expanded results, tables and six SVG figures. The papers remain Draft B / **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.
+
+
+## Literature and novelty repositioning update — 2026-12-29
+
+The six EN/TH manuscripts now include a focused related-work/novelty-positioning subsection and additional DOI-identified literature. Direct implications:
+- V1: synthetic agricultural data generation, automatic labels and mixed-domain benchmarking are established. Novelty is narrowed to the coconut appearance-code contract, family-disjoint open-set evaluation and nuisance-stratified synthetic benchmark; no sim-to-real claim.
+- V2: high-performing RGB-D orchard localization and multi-view calibration already exist. Current depth-only F1/error are far below those studies and are framed as a synthetic stress/failure and uncertainty-miscalibration audit, not a new high-accuracy method.
+- V3: uncertainty-aware obstacle planning, dynamic action shielding and agricultural safety standards already exist. Contribution is narrowed to scenario/fault reproducibility, fail-closed state supervision, explicit false-safe accounting and an independently coded planar FK reference; no safety certification or continuous proof.
+The latest DOI records and exact novelty boundaries are in `LITERATURE_NOVELTY_GAP_REGISTER.md`. The search is targeted, not exhaustive; systematic search strings, screening, citation chaining and final Crossref/publisher checks remain required before submission.

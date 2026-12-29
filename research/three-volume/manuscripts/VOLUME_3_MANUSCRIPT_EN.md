@@ -1,6 +1,6 @@
 # Volume 3 — Full Manuscript Working Draft (English)
 
-**Title:** Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
+**Title:** Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
 **Document status:** Manuscript Draft B — now includes paired dynamic-grid planning, a 500-scenario sampled dynamic-retreat campaign, and a 500-scenario compound-fault campaign. These remain synthetic, oracle-schedule/generic-arm experiments; independent safety review and product-specific 3D validation remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
@@ -53,6 +53,10 @@ Can a fail-closed planning and recovery architecture reject unsafe or infeasible
 - H1: Explicit precondition checks and conservative margins reduce simulated constraint violations relative to a nominal planner.
 - H2: A guarded recovery state machine improves safe-stop and recovery outcomes under controlled faults.
 - H3: Treating missing, invalid, stale, contradictory, or non-finite safety inputs as STOP reduces false-safe outputs compared with permissive defaults.
+
+### 1.4 Related work and novelty positioning
+
+Obstacle-aware agricultural harvesting and uncertainty-aware planning are active research areas. Fu et al. (2026) proposed Push-or-Avoid, combining semantic 3D Gaussian-splatting scene representations, uncertainty propagation and dynamic action shielding for orchard harvesting. Zhao et al. (2026) reviewed manipulator path planning under environmental uncertainty, including multi-objective, contact-aware and learning-based methods. ISO 18497-1/-2/-3/-4:2024 separately addresses machine design principles, obstacle-protection systems, autonomous operating zones, and verification/validation principles. Aby et al. (2024) also cautioned that standards compliance alone does not guarantee safe operation of autonomous agricultural machinery. Therefore, this paper does not claim novelty for generic obstacle avoidance, dynamic planning, STOP/HOLD logic, or safety certification. Its narrow contribution hypothesis is a reproducible fail-closed scenario/fault campaign with explicit false-safe accounting and a separately implemented planar-kinematics reference. The current evidence remains synthetic, uses oracle future occupancy in planner comparisons, and relies on a sampled temporal reference; it is not a continuous safety proof or conformity assessment.
 
 ## 2. Materials and Methods
 
@@ -191,6 +195,10 @@ Recent work already addresses dynamic geometry and inter-sample clearance in agr
 
 **Reference verification note:** confirm standard editions/status and complete article metadata immediately before submission.
 
+
+
+9. Fu, H., Li, T., Feng, Q., & Chen, L. (2026). Push-or-Avoid: Deep reinforcement learning of obstacle-aware harvesting for orchard robots. *Agriculture, 16*(6), 670. https://doi.org/10.3390/agriculture16060670
+10. Zhao, J., Yu, Y., Wu, G., Chen, L., & Zhu, Q. (2026). Path planning for agricultural harvesting manipulators under environmental uncertainty: Optimization objectives, engineering trade-offs, and learning-based adaptation. *Smart Agricultural Technology, 14*, 102418. https://doi.org/10.1016/j.atech.2026.102418
 
 ## Revision B — additional implementation and evidence boundary
 

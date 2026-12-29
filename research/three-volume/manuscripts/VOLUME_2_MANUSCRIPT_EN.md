@@ -1,6 +1,6 @@
 # Volume 2 — Full Manuscript Working Draft (English)
 
-**Title:** Deterministic 3D Ground Truth and Uncertainty-Aware Depth Localization of Coconut Bunches in Synthetic Orchard Scenes  
+**Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
 **Document status:** Manuscript Draft B — now includes a depth-only multi-target noise/dropout pilot and validation-only marginal uncertainty calibration. Precision remains low, calibration samples are small, and no product-specific robot geometry exists; full 3D orchard and robot validation remain incomplete. **Not approved for journal submission.**
 
 ## Abstract
@@ -50,6 +50,10 @@ Can a procedural orchard simulator generate exact, reproducible 3D target truth 
 - H2: Range, occlusion, depth noise, and calibration perturbation produce measurable changes in localization error and valid-depth coverage.
 - H3: A collision-checked robot model identifies a subset of visually detected targets that are not mechanically reachable.
 - H4: An explicit unknown state reduces false-safe classification relative to a forced binary decision; the coverage trade-off must be measured.
+
+### 1.4 Related work and novelty positioning
+
+High-performance fruit localization from RGB-D data is already established. Bhattacharya et al. (2025) combined vision-language detection, instance segmentation and DBSCAN clustering, reporting 7.7 mm mean absolute localization error on 219 apples across indoor/outdoor scenes and an in-field harvesting platform. Hossain et al. (2026) combined YOLOv8, Mask R-CNN and depth-aware back-projection, reporting an F1-score of 93.3% and 86.42 FPS. Hu et al. (2026) reported 6.3 mm 3D localization under occlusion using calibrated multi-view RGB-D fusion. These studies use different sensors, datasets and task definitions and are not direct head-to-head comparisons, but they establish a substantially higher performance context than the present depth-only component baseline (F1 0.427 nominal, 0.270 stress; mean error 148–159 mm). Accordingly, this paper is positioned as a family-disjoint synthetic stress audit of depth-only proposal failure and pinhole uncertainty miscalibration—not as a new state-of-the-art localization method. Its contribution hypothesis is the explicit separation of deterministic 3D simulator truth, non-oracle depth proposals, validation-only uncertainty correction, and a fail-closed robot-geometry gate. Product reachability remains UNKNOWN.
 
 ## 2. Materials and Methods
 
@@ -168,6 +172,11 @@ The 2026 review by Gao et al. organizes harvesting perception into detection/seg
 6. Fu, Y., Zheng, H., Wang, Z., Huang, J., & Fu, W. (2025). Detection of multi-class coconut clusters for robotic picking under occlusion conditions. *International Journal of Agricultural and Biological Engineering, 18*(1), 267–278. https://doi.org/10.25165/j.ijabe.20251801.9031
 7. Zheng, H., Fu, Y., Wang, Z., Yin, X., Xia, Y., & Fu, W. (2024). Design and experiment of coconut picking robot with climbing. *Smart Agricultural Technology, 9*, 100617. https://doi.org/10.1016/j.atech.2024.100617
 8. Gao, L., Wang, P., Liu, L., Liu, H., Li, J., Wu, J., & Yang, X. (2026). From visual perception to actionable information for autonomous harvesting robots: A review. *Computers and Electronics in Agriculture, 254*, 112552. https://doi.org/10.1016/j.compag.2026.112552
+
+
+9. Bhattacharya, S., Arunachalam, C., Zhang, K., Li, J., Lu, R., & Li, Z. (2025). Detect, segment, cluster: Apple localization for robotic harvesting in complex orchards. *Smart Agricultural Technology, 12*, 101642. https://doi.org/10.1016/j.atech.2025.101642
+10. Hossain, T., Shi, P., & Kovacs, L. (2026). Dual-detector vision and depth-aware back-projection for accurate apple detection and 3D localisation for robotic harvesting. *Robotics, 15*(2), 47. https://doi.org/10.3390/robotics15020047
+11. Hu, S., Sun, M., Zhao, C., & Xiong, Y. (2026). Calibration-enhanced multi-view RGB-D vision for robust recognition and 3D localization of strawberries under occlusions. *Computers and Electronics in Agriculture, 241*, 111221. https://doi.org/10.1016/j.compag.2025.111221
 
 **Reference verification:** Author lists, titles, publication years, volume/article numbers, and DOI identifiers were checked against publisher/index records during this revision. Recheck the journal's citation style before submission.
 
