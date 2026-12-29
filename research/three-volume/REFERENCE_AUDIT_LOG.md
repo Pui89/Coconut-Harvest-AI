@@ -1,12 +1,12 @@
-# First-Pass Reference Audit — 2026-12-29
+# Reference Metadata Audit — 2026-12-29
 
-## Scope and method
+## Scope and limitations
 
-A GPT-assisted first-pass audit was performed against the six English/Thai working manuscripts. DOI identifiers were checked by exact-identifier searches against publisher pages and scholarly indexes. The check confirmed DOI-to-title/venue matching for 26 unique DOI records and spot-checked author/year/article metadata where visible. This is not a Crossref API export, not a systematic review, and not a substitute for final author-by-author and in-text citation checking. DOI match does not establish source quality, relevance, reuse permission, or novelty.
+A GPT-assisted first-pass DOI/title audit covered 26 unique DOI records cited across the three English manuscripts. Exact-identifier searches were checked against publisher/index records; selected author, year, volume/article-number and publication-status fields were cross-checked where exposed. This is not a Crossref API export and is not final bibliographic sign-off. The systematic-review search is separately documented in `SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md`.
 
-## Confirmed DOI-to-record matches
+## DOI/title crosswalk
 
-| DOI | Matched record |
+| DOI | Matched title |
 |---|---|
 | 10.1016/j.compag.2017.12.001 | Data synthesis methods for semantic segmentation in agriculture: A Capsicum annuum dataset |
 | 10.1016/j.cviu.2020.103009 | Scalable learning for bridging the species gap in image-based plant phenotyping |
@@ -18,7 +18,7 @@ A GPT-assisted first-pass audit was performed against the six English/Thai worki
 | 10.1016/j.atech.2026.101947 | Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision |
 | 10.1016/j.compag.2022.106716 | Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards |
 | 10.3390/s24248113 | Development of a Collision-Free Path Planning Method for a 6-DoF Orchard Harvesting Manipulator Using RGB-D Camera and Bi-RRT Algorithm |
-| 10.1002/rob.22268 | An automated apple harvesting robot—From system design to field evaluation |
+| 10.1002/rob.22268 | An automated apple harvesting robot — From system design to field evaluation |
 | 10.3390/agriengineering7120417 | Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map |
 | 10.1016/j.compag.2026.111429 | Multi-target recognition and picking point location for intelligent coconut picking |
 | 10.1016/j.atech.2024.100617 | Design and experiment of coconut picking robot with climbing |
@@ -35,19 +35,27 @@ A GPT-assisted first-pass audit was performed against the six English/Thai worki
 | 10.3390/agriculture16060670 | Push-or-Avoid: Deep Reinforcement Learning of Obstacle-Aware Harvesting for Orchard Robots |
 | 10.1016/j.atech.2026.102418 | Path planning for agricultural harvesting manipulators under environmental uncertainty: Optimization objectives, engineering trade-offs, and learning-based adaptation |
 
-## Corrections applied
+## Metadata corrections applied
 
-- Volume 1: inserted the missing reference 8 for Ushiroji & Fujinaga (2026) in both languages.
-- Volume 2: harmonized Thai references 9–11 with the English manuscript (apple localization, depth-aware back-projection, and multi-view RGB-D calibration).
-- Volume 3: corrected duplicate numbering by assigning the two appended 2026 works references 13 and 14 in English; added the same records to Thai.
-- Adjacent-crop papers are methodological context only, not coconut-specific evidence.
+1. **Volume 1 reference 8:** publisher/index record identifies *Smart Agricultural Technology*, volume 14 (2026), article 101947; the manuscript now includes volume 14.
+2. **Volume 3 reference 10:** publisher page currently exposes the paper as *In Press, Corrected Proof*, available online 2 June 2026. The previously listed volume/issue/pages (16(3), 1552–1566) were unsupported and have been removed.
+3. **Volume 3 reference 14:** publisher full text confirms author order Jiamuyang Zhao, Yang Yu, Guangwei Wu, Liping Chen and Qingzhen Zhu.
+4. Bilingual reference numbering is consistent at 8 / 11 / 14 entries for Volumes 1 / 2 / 3.
 
-## Remaining checks
+## Targeted citation-to-reference crosswalk
 
-1. Verify every complete author list, issue/page/article number, online-first versus final issue metadata, and in-text citation-to-reference mapping against the publisher's final record.
-2. Check the five ISO references and standard editions/status directly with ISO.
-3. Check reuse rights/licences for third-party figures, tables, datasets, code, and supplements; citation does not grant reuse rights.
-4. Complete a systematic literature search with documented databases, search strings, dates, deduplication, screening decisions, exclusion reasons, and PRISMA flow only if those steps are actually performed and recorded.
-5. Select target journals before final style, scope, ranking, APC/fee, and author-declaration checks.
+- **Volume 1:** Barth et al. (2018) → 1; Ward & Moghadam (2020) → 2; Schieber et al. (2024) → 3; Moonen et al. (2026) → 4; Hueller et al. (2026) / Antonelli (2026) → 5; Mandava et al. (2024) → 6; Fu et al. (2025) → 7; Ushiroji & Fujinaga (2026) → 8.
+- **Volume 2:** Wang et al. (2022) → 1; Liu et al. (2024) → 2; Zhang et al. (2024) → 3; Han et al. (2025) → 4; Fu et al. (2026) → 5; Fu et al. (2025) → 6; Zheng et al. (2024) → 7; Gao et al. (2026) → 8; Bhattacharya et al. (2025) → 9; Hossain et al. (2026) → 10; Hu et al. (2026) → 11.
+- **Volume 3:** ISO 12100 and ISO 18497 parts 1–4 → 1–5; Aby et al. (2024) → 6; Liu et al. (2024) → 7; Song et al. (2026) → 8; Wu et al. (2026) → 9; Sun et al. (2026) → 10; Ge et al. (2026) → 11; Xu (2026) → 12; Fu et al. (2026) → 13; Zhao et al. (2026) → 14.
 
-**Status:** first-pass DOI/title matching completed for 26 unique DOI records; final bibliographic sign-off remains open. No source content, weights, datasets, code, hardware, or paid service was imported into the project.
+This is a targeted author-year/reference-list crosswalk, not a guarantee that every sentence-level citation in every revision is error-free. Final line-by-line human checking remains required.
+
+## Still open
+
+- Verify all author names/diacritics, final issue/article metadata, page ranges and every in-text citation against the publisher's final record.
+- Verify ISO 12100:2010 and all four ISO 18497:2024 parts' status/edition directly with ISO immediately before submission.
+- Verify third-party figure/table/data/code reuse rights; citation does not grant reuse rights.
+- Complete systematic database searches and independent screening; GPT-only searching is not an independent second reviewer.
+- Apply each target journal's reference style and declarations.
+
+**Status:** DOI/title first-pass and targeted crosswalk completed; final bibliographic sign-off remains OPEN.
