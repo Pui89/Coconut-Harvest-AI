@@ -4,7 +4,7 @@ WS-02,Dataset provenance and rights,File-level rights audit and SHA-256 ledger,O
 WS-03,C01 synthetic Auto-GT and CPU baseline,Deterministic crops/manifest/confusion metrics,Reproducible simulator truth and UNKNOWN metrics,EXECUTED_SYNTHETIC_ONLY,320 generated; 64 held out; 75% synthetic accuracy
 WS-04,C01 real-image benchmark,Independent real-image benchmark,Approved real data and valid independent truth,BLOCKED,No approved images or valid independent class truth
 WS-05,C02 geometry Auto-GT,3D scene GT and fault injection,World XYZ/intrinsics/extrinsics/occlusion/fault state generated,EXECUTED_SYNTHETIC_ONLY,120 scenes; no reachability labels
-WS-06,C02 ROS2/Gazebo and calibration,Runtime simulation and sensor calibration,Versioned simulator run and measured calibration,NOT_RUN,ROS2/Gazebo unavailable in current runtime
+WS-06,C02 ROS2/Gazebo and calibration,Runtime simulation and sensor calibration,Versioned simulator run and measured calibration,SDF_SOURCE_PREPARED_NOT_RUN,Static orchard/camera SDF and exact pose GT manifest XML-parse; ROS2/Gazebo runtime unavailable
 WS-07,CAD and kinematics,3D concept and 2D drawing plus verified kinematics,Collision-aware FK/IK and controlled CAD geometry,PARTIAL_HOLD,OpenSCAD SCAD/STL/DXF concept; STL non-watertight; planner disabled
 WS-08,Structural reach stability and payload,Load/stability calculations,Verified stress buckling deflection wind dynamic soil and tipping cases,FAIL_SCREENING_ONLY,20m cantilever assumptions fail; alternative architecture needed
 WS-09,Non-China BOM and cost,25-line evidence register,Exact MPN/manufacturing origin/datasheet/price verified,HOLD,All 25 items TBD; no supplier evidence
