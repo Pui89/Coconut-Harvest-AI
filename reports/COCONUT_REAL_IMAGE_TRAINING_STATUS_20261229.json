@@ -92,5 +92,16 @@
   "tests": {
     "new_tests_committed": true,
     "executed": false
+  },
+  "data_ingestion": {
+    "status": "IMPLEMENTED_LOCAL_ONLY_NOT_RUN",
+    "tool": "tools/coconut_image_ingest.py",
+    "preserves_original_bytes": true,
+    "content_addressed_storage": true,
+    "sha256": true,
+    "records_provenance": true,
+    "automatic_download": false,
+    "automatic_rights_approval": false,
+    "default_rights_decision": "PENDING"
   }
 }
