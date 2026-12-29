@@ -6,6 +6,7 @@ from pathlib import Path
 from collections import defaultdict
 REQUIRED={"record_id","local_filename","source_page_url","creator","license_as_displayed","license_url","sha256","rights_decision","training_approved","split_group","split"}
 SPLITS={"train","validation","test"}
+ALLOWED_LICENSES={"CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0","CC0 1.0"}
 def sha256_file(p):
  h=hashlib.sha256()
  with p.open("rb") as f:
@@ -16,7 +17,7 @@ def load_approved_manifest(manifest,image_root):
   rd=csv.DictReader(f); missing=REQUIRED-set(rd.fieldnames or [])
   if missing: raise ValueError("manifest missing columns: "+", ".join(sorted(missing)))
   rows=list(rd)
- accepted=[]; rejected=[]; ids=set(); groups=defaultdict(set)
+ accepted=[]; rejected=[]; ids=set(); groups=defaultdict(set); hash_splits=defaultdict(set)
  for r in rows:
   rid=(r.get("record_id") or "").strip(); why=[]
   if not rid or rid in ids: why.append("missing_or_duplicate_record_id")
@@ -26,6 +27,7 @@ def load_approved_manifest(manifest,image_root):
   if not (r.get("source_page_url") or "").startswith("https://"):why.append("source_url_missing")
   if not (r.get("creator") or "").strip():why.append("creator_missing")
   if not (r.get("license_url") or "").startswith("https://"):why.append("license_url_missing")
+  if (r.get("license_as_displayed") or "").strip() not in ALLOWED_LICENSES:why.append("license_not_allowlisted_or_needs_review")
   name=(r.get("local_filename") or "").strip(); p=Path(name)
   if not name or p.is_absolute() or ".." in p.parts: why.append("unsafe_or_missing_local_filename"); fp=None
   else:
@@ -33,7 +35,14 @@ def load_approved_manifest(manifest,image_root):
    if not fp.is_file():why.append("image_bytes_missing")
   digest=(r.get("sha256") or "").strip().lower()
   if len(digest)!=64 or any(c not in "0123456789abcdef" for c in digest):why.append("invalid_sha256")
-  elif fp is not None and fp.is_file() and sha256_file(fp)!=digest:why.append("sha256_mismatch")
+  elif fp is not None and fp.is_file():
+   if sha256_file(fp)!=digest:why.append("sha256_mismatch")
+   else:
+    hash_splits[digest].add((r.get("split") or "").strip().lower())
+    try:
+     from PIL import Image
+     with Image.open(fp) as im: im.verify()
+    except Exception:why.append("invalid_image_bytes")
   group=(r.get("split_group") or "").strip(); split=(r.get("split") or "").strip().lower()
   if not group:why.append("split_group_missing")
   if split not in SPLITS:why.append("invalid_split")
