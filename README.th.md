@@ -6,11 +6,11 @@
 - Auto-GT แบบ synthetic: [ตัวสร้างข้อมูลและทดสอบ](tools/coconut_auto_gt.py) สร้างภาพ C01 320 ภาพ และฉาก geometry C02 จำนวน 120 ฉาก ผล C01 เป็น synthetic-only ไม่ใช่ความแม่นยำในสวนจริง
 - ตรวจสิทธิ์ข้อมูล: [เครื่องมือตรวจสิทธิ์](tools/coconut_rights_audit.py) และ [รายงานผู้สมัคร 5 รายการ](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json) — HOLD ทั้ง 5 รายการ ไม่มีรายการอนุมัติ training
 - ระยะ 20 เมตร: [ผลคำนวณ feasibility เบื้องต้น](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) ไม่ผ่านภายใต้สมมติฐาน cantilever ที่ระบุ ยังไม่มี reach/payload rating
-- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad) และ [ภาพร่าง 2D SVG](cad/coconut_harvester_concept_elevation.svg) และ [ไฟล์ DXF แก้ไขได้](cad/coconut_harvester_concept_elevation.dxf) เป็นเพียง concept ไม่ใช่แบบผลิต
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad), [ภาพร่าง 2D SVG](cad/coconut_harvester_concept_elevation.svg) และ [ไฟล์ DXF แก้ไขได้](cad/coconut_harvester_concept_elevation.dxf) เป็นเพียง concept ไม่ใช่แบบผลิต
 - [Non-China BOM](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) มี 25 รายการ ทุกบรรทัดยัง HOLD และยังไม่มีหลักฐานผู้ผลิต/ประเทศผลิต/ราคา
 - [Prototype Release Package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) ยัง HOLD ไม่ใช่อนุมัติผลิต
 - ปิดการทำงาน planner/IK แบบ fail-closed จนกว่าจะตรวจสอบ collision model และ FK/IK กับ geometry จริงได้ และนำ cutter joint ออกจาก legacy URDF
-- Runtime นี้ไม่มี ROS 2/Gazebo และ FreeCAD จึงยังไม่อ้างว่ารัน Gazebo หรือปล่อย native FreeCAD/STEP แล้ว
+- เพิ่ม [Gazebo SDF orchard scene](simulation/gazebo/coconut_auto_gt_orchard.sdf) และ [manifest พิกัด GT](simulation/gazebo/coconut_auto_gt_scene_manifest.json) พร้อมตรวจ XML แล้ว แต่ runtime นี้ไม่มี ROS 2/Gazebo และ FreeCAD จึงยังไม่อ้างว่ารัน simulation หรือปล่อย native FreeCAD/STEP แล้ว
 
 # Coconut Harvest AI
 
