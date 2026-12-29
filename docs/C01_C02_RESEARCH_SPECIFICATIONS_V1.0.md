@@ -54,7 +54,7 @@ Each generated scene records deterministic scene ID/seed, timestamp, world frame
 - No perception result may command a cutter or actuator.
 
 ### Executed synthetic scenes — 29 Dec 2026
-Generated 120 scenes (seed 8902): 104 nominal, 7 depth-dropout, 5 stale-timestamp and 4 calibration-missing. Fault scenes have no estimated XYZ. This validates deterministic GT and fault-injection output only. It is not a ROS 2/Gazebo run, camera calibration, real orchard benchmark or physical validation.
+Generated 120 scenes (seed 8902): 104 nominal, 7 depth-dropout, 5 stale-timestamp and 4 calibration-missing. Fault scenes have no estimated XYZ. A Gazebo SDF orchard scene and exact static model-pose GT manifest were also prepared and XML-parsed. This validates scene-source structure only; it is not a ROS 2/Gazebo runtime run, camera calibration, real orchard benchmark or physical validation.
 
 ## Acceptance gates
 
