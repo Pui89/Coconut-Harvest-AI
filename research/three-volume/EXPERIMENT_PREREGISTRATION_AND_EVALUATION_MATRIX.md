@@ -1,6 +1,6 @@
 # Three-Volume Experiment Preregistration and Evaluation Matrix
 
-**Status:** prospective protocol; this document does not claim that new experiments have been executed.  
+**Status:** base prospective protocol with Amendment 1.1 executed on fresh seed 20261231; see [Protocol Amendment 2026-12-31](PROTOCOL_AMENDMENT_2026-12-31.md) and [Integrated Rerun Report](INTEGRATED_RERUN_REPORT_2026-12-31.md). Results remain exploratory synthetic evidence, not physical or independent validation.  
 **Scope:** Volumes 1–3 and shared synthetic-data infrastructure.  
 **Execution:** CPU-first, local-first, free software only. No paid APIs, hosted compute, Kaggle, or GitHub Actions as research compute.
 
@@ -235,3 +235,8 @@ If any mandatory gate is open, status remains working draft / NO-GO for submissi
 This is a prospective protocol. Previously retained pilot/smoke outputs and CI checks remain the established evidence. Existing foundations include a 2D orthographic appearance proxy, depth-component localization fixtures, generic DH kinematics, a sampled joint-trajectory checker and a 2D time-expanded grid planner. These do not yet satisfy 3D, robot-specific, integrated-hazard or full confirmatory requirements.
 
 **Publication decision: NO-GO for all three volumes** until experiment, novelty, provenance, reproduction, citation and author/journal gates are satisfied.
+
+
+## 10. Executed protocol amendment — 2026-12-31
+
+The protocol changes frozen in [PROTOCOL_AMENDMENT_2026-12-31.md](PROTOCOL_AMENDMENT_2026-12-31.md) were executed on fresh deterministic families using master seed 20261231 and retreat seed 902. The final CI run was [52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589); 24 standard-library tests and 116 three-volume regression tests passed (140/140), and all 12 PR workflows succeeded. The updated metrics, validation calibration, uncertainty coverage, campaign denominators and remaining NO-GO gates are documented in [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md). This is a fresh synthetic rerun under the amended protocol, not independent reproduction or external validity.

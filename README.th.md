@@ -14,7 +14,7 @@
 >
 > **สถานะการส่งตีพิมพ์: NOT APPROVED FOR SUBMISSION.** ผลปัจจุบันเป็นหลักฐานทดลองจาก Synthetic/Simulation เท่านั้น ยังต้องทำ Independent Reproduction ปรับปรุงวิธีที่ไม่พึ่ง Oracle เพิ่มความทนทานและการสอบเทียบ ใช้ Geometry เฉพาะผลิตภัณฑ์ ตรวจ Literature/Novelty ให้ครบ ปิด Author Declarations และตรวจข้อกำหนดเฉพาะวารสาร
 >
-> **ทางลัดไปยังงานวิจัย:** [ต้นฉบับทั้ง 6 ไฟล์ EN/TH](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [หลักฐาน CI: ผ่าน 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714)
+> **ทางลัดไปยังงานวิจัย:** [ต้นฉบับทั้ง 6 ไฟล์ EN/TH](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [หลักฐาน CI: ผ่าน 140/140 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589)
 >
 > ---
 

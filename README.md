@@ -14,7 +14,7 @@
 >
 > **Current publication gate: NOT APPROVED FOR SUBMISSION.** Current results are exploratory synthetic/simulation evidence. Independent reproduction, stronger non-oracle methods, robustness and calibration improvements, product-specific geometry, complete literature/novelty review, final author declarations and journal-specific checks remain required.
 >
-> **Research navigation:** [All six EN/TH manuscripts](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [CI evidence: 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714)
+> **Research navigation:** [All six EN/TH manuscripts](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [CI evidence: 140/140 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589)
 >
 > ---
 

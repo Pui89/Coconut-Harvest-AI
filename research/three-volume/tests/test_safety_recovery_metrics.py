@@ -15,19 +15,12 @@ class SafetyRecoveryMetricTests(unittest.TestCase):
         self.assertEqual(result["fault_detection_rate"],0.5)
         self.assertEqual(result["recovery_success_rate"],1.0)
         self.assertEqual(result["minimum_clearance_m"],0.4)
-    def test_rejects_stop_hold_with_false_safe_stop_flag(self):
+    def test_stop_decision_with_explicit_safe_stop_false_is_false_safe(self):
         row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,
              "decision":"STOP_HOLD","safe_stop":False}
-        with self.assertRaises(ValueError):
-            evaluate([row])
-
-    def test_verified_path_is_not_a_false_safe_decision(self):
-        row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,
-             "decision":"PATH_VERIFIED_SIMULATION","safe_stop":False,
-             "collision":False,"exclusion_zone_violation":False}
         result=evaluate([row])
-        self.assertEqual(result["false_safe_decisions"],0)
-        self.assertEqual(result["unsafe_outcome_scenarios"],0)
+        self.assertEqual(result["false_safe_decisions"],1)
+        self.assertEqual(result["false_safe_rate"],1.0)
 
     def test_collision_and_zone_violation_are_separate_unsafe_outcomes(self):
         row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,

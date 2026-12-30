@@ -4,7 +4,7 @@
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
-**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
+**Document status:** Manuscript Draft D — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
 
 ## Abstract
 
@@ -19,7 +19,7 @@ The synthetic evaluation protocol defines world, tree, base, camera, and tool co
 
 ### Results
 
-**Exploratory depth-only stress pilot (not confirmatory).** One hundred eighty scene families were evaluated with 29 held-out test families per condition. Under nominal depth noise (σ=5 mm; 5% dropout), the depth-component proposal pipeline achieved precision 0.280 (95% family-cluster interval 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481), and mean matched-centre error 0.148 m (0.141–0.159). Under stress (σ=20 mm; 25% dropout), precision was 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302), and mean error 0.159 m (0.152–0.174). Raw first-order covariance had zero marginal 95% coverage on the depth axis. Validation-only bias/scale correction improved held-out marginal coverage but required 37 nominal and 44 stress matched validation targets per axis, with large depth-axis bias. A preliminary base-envelope study is now linked, but boom, tool, load-bearing stabilizer, mass, centre-of-gravity and payload geometry remain missing; reachability stays UNKNOWN.
+**Fresh depth-only stress rerun (seed 20261231; exploratory, not confirmatory).** The 180-family benchmark retained 29 held-out test families per condition. After replacing candidate-ordered greedy matching with exact maximum-cardinality one-to-one matching, nominal precision was 0.266 (95% family-cluster interval 0.235–0.299), recall 0.875 (0.800–0.944), F1 0.408 (0.370–0.448), and mean matched-centre error 0.152 m (0.143–0.161). Under stress, precision was 0.152 (0.128–0.173), recall 0.893 (0.810–0.965), F1 0.259 (0.223–0.291), and mean error 0.152 m (0.139–0.167). False proposals remained 135 nominal and 280 stress. Raw depth-axis marginal coverage remained 0.020 nominal and 0.000 stress; product-specific reachability remains UNKNOWN.
 
 ### Conclusions
 The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
@@ -116,20 +116,20 @@ Reachability metrics include the confusion matrix over reachable/unreachable/unk
 
 ## 3. Results
 
-The depth-only multi-target pilot used 180 synthetic scene families, with 29 held-out test families per condition. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space. Family-cluster bootstrap intervals used 500 resamples of the 29 test families.
+The fresh seed-20261231 depth-only rerun used 180 synthetic scene families, with 29 held-out test families per condition. Proposals were generated exclusively from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Candidate-to-truth assignment was corrected to exact maximum-cardinality matching followed by minimum total distance, avoiding candidate-order greedy undercounting. Family-cluster bootstrap intervals use 500 resamples.
 
 **Table 1. Depth-only localization performance under nominal and stress conditions.**
 
-| Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
-|---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 mm, 5% dropout | 0.280 (0.238–0.323) | 0.900 (0.814–0.979) | 0.427 (0.372–0.481) | 0.148 m (0.141–0.159) | 0.194 m |
-| Stress, σ=20 mm, 25% dropout | 0.160 (0.139–0.181) | 0.883 (0.800–0.963) | 0.270 (0.239–0.302) | 0.159 m (0.152–0.174) | 0.236 m |
+| Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | False proposals |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal, σ=5 mm, 5% dropout | 0.266 (0.235–0.299) | 0.875 (0.800–0.944) | 0.408 (0.370–0.448) | 0.152 m (0.143–0.161) | 0.241 m | 135 |
+| Stress, σ=20 mm, 25% dropout | 0.152 (0.128–0.173) | 0.893 (0.810–0.965) | 0.259 (0.223–0.291) | 0.152 m (0.139–0.167) | 0.241 m | 280 |
 
-High recall is accompanied by many false proposals (139 nominal and 279 stress), so precision and F1 remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.833, 0.981, 0.000] on x/y/z for nominal data and [0.679, 0.849, 0.000] for stress data. This exposes a large systematic depth-axis bias.
+High recall remains accompanied by many false proposals, so precision and F1 are inadequate for a harvesting system. The raw first-order pinhole covariance model produced marginal 95% axis coverage [0.816, 0.980, 0.020] for nominal x/y/z and [0.740, 0.880, 0.000] under stress. The depth-axis uncertainty remains severely under-covered before calibration.
 
-A bias and scale correction was fit using validation families only. Nominal validation contained 37 matched targets per axis and produced bias [0.010, −0.005, −0.133] m with scale factors [5.53, 1.00, 7.90]; held-out marginal coverage was [1.000, 0.981, 1.000]. Stress validation contained 44 matched targets per axis and produced bias [−0.003, −0.001, −0.132] m with scale factors [4.99, 2.20, 1.21]; held-out coverage was [0.981, 0.981, 0.906]. These are marginal axis-wise intervals, not joint 3D coverage. The large depth-axis bias and scale factors show that the original covariance model is not calibrated.
+A bias and scale correction was fitted on validation families only. Nominal validation contained 63 matched targets per axis, with bias [0.007, 0.003, −0.140] m and scale factors [4.37, 1.00, 3.74]; held-out validation-calibrated marginal coverage was [0.918, 0.980, 0.898]. Stress validation contained 61 matched targets per axis, with bias [0.007, −0.001, −0.129] m and scale factors [4.76, 1.73, 2.24]; held-out calibrated coverage was [0.980, 0.940, 1.000]. These are marginal axis-wise intervals, not joint 3D coverage. Large bias/scale corrections show that the raw covariance model remains poorly specified.
 
-A preliminary base-envelope geometry reference has been connected from the PUI89 coconut-crawler study: stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m, and ground clearance 0.35–0.50 m. However, boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are missing. The source is preliminary and not frozen for manufacture. Reachability computation is explicitly disabled and product reachability remains UNKNOWN.
+The preliminary base-envelope geometry reference remains incomplete: boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are missing. Reachability computation remains disabled and product reachability remains **UNKNOWN**.
 
 ![Figure 2. V2 localization precision, recall and F1 under nominal and stress depth conditions](../figures/v2_localization_precision_recall.svg)
 
@@ -137,13 +137,13 @@ A preliminary base-envelope geometry reference has been connected from the PUI89
 
 *Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
 
-### 3.1 Post-hoc family-level statistical audit
+### 3.1 Evaluation and calibration boundary
 
-The retained test predictions were reanalysed with 10,000 family-cluster bootstrap replicates, restricting localization estimates to the 29 held-out test families in each condition. Nominal precision was 0.280 (95% interval 0.238–0.323), recall 0.900 (0.814–0.979), and F1 0.427 (0.372–0.481), with 139 false proposals (mean 4.79 per test family). The family-cluster interval for matched 3D error was 0.141–0.159 m. Under stress, precision was 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), and F1 0.270 (0.239–0.302), with 279 false proposals (mean 9.62 per test family); the matched-error interval was 0.152–0.174 m. Raw depth-axis 95% marginal coverage remained 0/54 nominal and 0/53 stress. Validation-calibrated marginal coverage was 54/54, 53/54 and 54/54 for x/y/z nominal, and 52/53, 52/53 and 48/53 under stress. These are marginal axis-wise results from small samples, not joint 3D calibration. Reachability remains UNKNOWN.
+The global one-to-one assignment correction changes the matching contract; prior greedy-matcher metrics are historical and are not pooled with this rerun. The held-out results still show high false-proposal counts and weak precision. Validation calibration improves marginal coverage but requires substantial axis-specific scale inflation and does not establish joint 3D uncertainty calibration. Reachability remains UNKNOWN.
 
 ## 4. Discussion
 
-The expanded V2 pilot now uses 29 held-out families per condition. Precision remains low (0.280 nominal; 0.160 stress), and raw depth-axis coverage remains zero. Validation-only correction improves marginal coverage using 37–44 matched validation targets per axis, but the large bias/scale and non-joint intervals remain a major limitation. The preliminary base envelope is insufficient for robot-specific reachability.
+The fresh seed-20261231 rerun uses 29 held-out families per condition and the corrected global one-to-one matcher. Precision remains low (0.266 nominal; 0.152 stress), with 135 and 280 false proposals, respectively. Raw depth-axis coverage remains 0.020 nominal and zero under stress. Validation-only correction improves marginal coverage using 63 and 61 matched targets per axis, but large bias/scale corrections and non-joint intervals remain major limitations. The preliminary base envelope is insufficient for robot-specific reachability.
 
 The camera and manipulator fixtures demonstrate that the repository contains executable mathematical paths for pinhole projection, depth-derived localization under an oracle mask, and inverse-kinematics solving for a generic two-link arm. Their exact or near-exact answers are expected because the fixtures use known geometry and, for localization, a symmetric noise-free target with simulator point-ID masking. They are software checks, not estimates of performance on unknown coconut bunches.
 
@@ -159,7 +159,7 @@ The repository's current camera model is a mathematical pinhole fixture, not a v
 
 ## 6. Conclusion
 
-The current work provides a protocol and tested fixtures separating simulator truth, sensor-estimated position and robot reachability. With 29 held-out families, depth-only localization achieved F1 0.427 nominal and 0.270 under stress, with many false proposals and zero raw depth-axis coverage. Validation-only marginal correction improves coverage but does not make the estimator suitable for harvesting decisions. A stronger contribution requires better segmentation/association, realistic depth-error models, a complete product robot model and independent evaluation. Reachability remains UNKNOWN.
+The current work provides a protocol and tested fixtures separating simulator truth, sensor-estimated position and robot reachability. With 29 held-out families per condition, corrected depth-only localization achieved F1 0.408 nominal and 0.259 under stress, but precision remained 0.266/0.152 with 135/280 false proposals. Raw depth-axis marginal coverage remained 0.020/0.000. Validation-only marginal correction improves coverage but does not make the estimator suitable for harvesting decisions. A stronger contribution requires better segmentation/association, realistic depth-error models, a complete product robot model and independent evaluation. Reachability remains UNKNOWN.
 
 ## Declarations
 
@@ -206,8 +206,8 @@ The Thai companion manuscripts were harmonized to this Draft B evidence boundary
 
 **GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
 
-- Latest verified GitHub Actions evidence: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — successful on branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [uploaded evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run completed 24 standard-library tests and 110 three-volume regression tests (134/134 total), plus the configured synthetic benchmark campaigns.
-- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
+- Latest verified GitHub Actions evidence: [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — successful on tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114). The run completed 24 standard-library tests and 116 three-volume regression tests (140/140 total), plus fresh-seed integrated synthetic campaigns.
+- The tested source commit completed 24 standard-library tool tests and 116 three-volume regression tests (140/140 passed), plus shared-data audit, 800-scene rendering audit, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault and artifact-generation steps. All 12 PR workflow checks completed successfully.
 - Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
 - Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
 

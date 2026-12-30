@@ -11,9 +11,9 @@
 
 | Paper | Final working title | English manuscript | Thai manuscript | Evidence boundary / outstanding scientific gate |
 |---|---|---|---|---|
-| 1 | *Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention* | [EN](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | 300 families / 1,500 synthetic 3D point-splat scenes; best histogram kNN macro-F1 0.606, unknown rejection 0.556. Oracle instance-mask ROI, low-fidelity renderer and illumination sensitivity remain. No botanical maturity or field-performance claim. |
-| 2 | *Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes* | [EN](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | 180 families per condition. Nominal F1 0.427 / mean error 0.148 m; stress F1 0.270 / mean error 0.159 m. False positives remain high; raw depth-axis uncertainty coverage is zero; product reachability is UNKNOWN. |
-| 3 | *Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments* | [EN](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | 200 paired planner scenarios / 50 families; 500 dynamic-retreat and 500 compound-fault scenarios. Oracle future occupancy, generic arm geometry and sampled temporal reference remain; no physical safety proof. |
+| 1 | *Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention* | [EN](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: 300 families / 1,500 scenes; best RGB-moments macro-F1 0.575 (0.494–0.658), unknown false acceptance 0.372. Oracle ROI, simplified renderer and illumination sensitivity remain; no botanical maturity or field-performance claim. |
+| 2 | *Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes* | [EN](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: nominal F1 0.408 / precision 0.266; stress F1 0.259 / precision 0.152; false proposals 135/280. Raw depth-axis coverage 0.020/0.000; product reachability remains UNKNOWN. |
+| 3 | *Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments* | [EN](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: static planner 74/200 collisions vs time-expanded 0/200 (oracle occupancy); retreat 252/500 verified; compound-fault STOP_HOLD 500/500. Generic geometry and sampled reference remain; no physical safety proof. |
 
 The Thai manuscripts are harmonized working companions, not certified translations. All numerical results are synthetic and must be read with the limitations stated in each paper.
 
@@ -34,11 +34,12 @@ The Thai manuscripts are harmonized working companions, not certified translatio
 | Figures | `figures/*.svg` (six figures) | Present; exploratory synthetic results only |
 | Research README and root README | `research/three-volume/README.md`, repository root `README.md` | Cross-linked to final working titles and register |
 
-## 3. Latest verified software/simulator evidence
+## 3. Latest verified software/simulator evidence — 2026-12-31
 
-- [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success on tested source commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; current branch head `cac943b6e199012009cb142f83e3099a35c2ece8` contains documentation-only updates after that run.
-- [Evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) — retained by GitHub Actions. Its ZIP SHA-256 was not recalculated in this revision; the previous artifact checksum is not reused.
-- Research regression tests: 24/24 standard-library tool tests and 110/110 three-volume tests; 134/134 total.
+- [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — success on tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`.
+- [Evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114) — SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`.
+- Research tests: 24/24 standard-library + 116/116 three-volume = **140/140 passed**; all 12 PR workflows succeeded.
+- Full metrics and limitations: [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md).
 - Integrated synthetic metadata, rendering audit, V1/V2/V3 benchmark steps, dynamic-retreat and compound-fault campaigns completed; evidence artifact uploaded.
 - All 12 PR workflows for commit `3ef88522eac78d930a4249b40dbca12c0812e819` completed successfully.
 

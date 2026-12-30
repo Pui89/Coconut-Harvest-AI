@@ -1,7 +1,7 @@
 # Volume 3 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การตรวจสอบอันตรายแบบ fail-closed และการวางแผนกู้คืนสำหรับหุ่นยนต์เก็บเกี่ยวมะพร้าวในสภาพแวดล้อมสวนจำลอง  
-**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผล synthetic planner, retreat และ compound-fault campaigns ล่าสุด ยังมีข้อจำกัดเรื่อง oracle occupancy, generic geometry และ sampled verification **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft D — ปรับให้ตรงกับผล synthetic planner, retreat และ compound-fault campaigns ล่าสุด ยังมีข้อจำกัดเรื่อง oracle occupancy, generic geometry และ sampled verification **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลการทดลองจำลองนำร่อง (ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉาก แบ่งเป็น 50 hazard families static A* เกิด collision 77/200 (0.385; family-cluster 95% interval 0.35–0.42) ขณะที่ time-expanded A* ทั้งแบบ allow-wait และ no-wait เกิด collision 0/200 เมื่อได้รับ future occupancy schedule ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของแขนกล DH สองข้อต่อแบบ generic ใช้ independent closed-form planar kinematics และ dense sampler 50 subdivisions ต่อช่วง พบฉากชน 166 ฉาก verifier อนุมัติ retreat 248 ฉาก เข้า STOP_HOLD 252 ฉาก และไม่พบ false-safe (exact one-sided 95% upper bound 0.0060) มี conservative stops 86 ฉาก ส่วน compound-fault campaign 500 ฉากฉีด fault 1,426 events และเข้า STOP_HOLD ครบ 500 ฉาก ไม่พบ false-safe และไม่มี actuator commands future schedule เป็น oracle และ dense reference ยังเป็น sampling ไม่ใช่ continuous-time proof
+**ผลการทดลองจำลองรอบใหม่ (seed 20261231; ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉากจาก 50 hazard families static A* ชนกับ dynamic occupancy 74/200 (0.370; Wilson 95% interval 0.306–0.439; family-cluster interval 0.335–0.405) ส่วน time-expanded A* ทั้งแบบ wait และ no-wait ชน 0/200 เมื่อได้รับ future occupancy ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของ generic DH arm พบ reference-collision 173 ฉาก, verified retreats 252, STOP_HOLD 248, conservative stops 75 และ false-safe 0 เมื่อเทียบ sampled reference (exact one-sided 95% upper bound 0.00597) ส่วน compound-fault campaign 500 ฉากมี fault events 1,400 รายการและ STOP_HOLD ครบ 500 ฉาก ไม่มี false-safe และไม่มี actuator commands ยังมีข้อจำกัดจาก oracle occupancy, generic geometry และ sampled verification
 
 ### สรุป
 ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
@@ -110,21 +110,27 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 ## 3. ผลการศึกษา
 
-ดำเนินการทดลองจำลองนำร่อง 3 ชุด โดยใช้ source revision เดียวกัน
+integrated rerun ใช้ source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`, master seed 20261231 (dynamic-retreat seed 902) และ deterministic synthetic scenarios รายงานแยกตาม campaign เนื่องจากนิยามสถานการณ์และ denominator แตกต่างกัน
 
-**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 200 scenarios แบ่งเป็น 50 hazard families โดยมี 4 variants ต่อ family static A* พบ collision 77/200 เส้นทาง (rate 0.385; Wilson 95% interval 0.320–0.454; family-cluster bootstrap interval 0.35–0.42) ส่วน time-expanded A* พบ 0/200 ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% 0.0188; family-cluster interval 0–0) ทุกวิธีหาเส้นทางได้ครบ 200 ฉาก อย่างไรก็ตาม time-expanded planners ได้รับ future occupancy schedule ที่ถูกต้องแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่ perception/prediction
+**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 200 scenarios แบ่งเป็น 50 hazard families โดยมี 4 variants ต่อ family static A* พบ collision 74/200 ฉาก (0.370; Wilson 95% interval 0.306–0.439; family-cluster interval 0.335–0.405) ส่วน time-expanded A* พบ 0/200 ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% bound 0.0188; family-cluster interval 0–0) ทุกวิธีหาเส้นทางได้ครบ 200 ฉาก โดย time-expanded planners ได้รับ future occupancy schedule ที่ทราบแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่ perception/prediction ผล paired exact McNemar test ระหว่าง static กับ time-expanded-with-wait ได้ p = 1.06 × 10⁻²² (มี discordant pairs 74 คู่ และไม่มีคู่ในทิศทางกลับกัน)
 
-**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และแบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก (rate 0.332; Wilson 95% interval 0.292–0.374) verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496; Wilson 95% interval 0.452–0.540) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference (exact one-sided 95% upper bound 0.0060) และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ independent planar FK ผ่าน regression cross-check กับ DH implementation แต่ temporal reference ยังเป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
+**Grid hazard/fault campaign.** ใน 2D grid scenarios 120 ฉาก มี dynamic hazard 42 ฉาก โดย 28 ฉากจบด้วย STOP_HOLD และอีก 14 ฉากใช้เส้นทางที่ replan และตรวจแล้วใน simulator มี fault injected 48 รายการและตรวจพบครบ 48/48 ไม่พบ grid-path collision, exclusion-zone violation หรือ false-safe; minimum abstract clearance เท่ากับ 0.1036 ม. ค่านี้ขึ้นกับ grid cell 0.25 ม. และ footprint หนึ่ง cell ไม่ใช่ระยะ clearance เชิงกล
 
-**Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก (Wilson 95% interval 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.0060) และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
+**Fault/recovery campaign.** event campaign แยกต่างหาก 140 ฉาก มี fault injected และ detected 122/122 (fault-detection rate 1.0), safe stops 126 ครั้ง และ recovery attempts 18 ครั้ง โดยสำเร็จ 14 ครั้ง (0.778) ไม่พบ collision, exclusion-zone violation หรือ false-safe ตามนิยามของ log ทั้งนี้ recovery ที่ไม่สำเร็จ 4 ครั้งต้องคงรายงานเป็น unsuccessful outcomes ไม่ใช่นับเป็น successful recovery
 
-**ตารางที่ 1 สรุปผลการทดลองจำลองด้านความปลอดภัยและการกู้คืนทั้งสามชุด**
+**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และ 50 subdivisions ต่อ interval (500 reference samples ต่อ scenario) reference พบ collision scenarios 173 ฉาก (rate 0.346; Wilson 95% interval 0.306–0.389) verifier ยืนยัน retreat 252 ฉาก (verified fraction 0.504; Wilson 95% interval 0.460–0.548) และเข้า STOP_HOLD 248 ฉาก ไม่พบ false-safe เทียบ sampled reference (exact one-sided 95% upper bound 0.00597) มี conservative stops 75 ฉาก และตรวจ hazard pairs 22,178 คู่ temporal reference ยังเป็น sampling ไม่ใช่ formal continuous-time proof
+
+**Compound-fault supervisor.** 500 state-vector scenarios มี fault events 1,400 รายการ ทุก scenario เข้า fail-closed STOP_HOLD ครบ 500/500 ไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) และไม่มี actuator commands เป็นการทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์ physical fault detection หรือ machine response
+
+**ตารางที่ 1 สรุปผลการทดลองจำลองด้านความปลอดภัยและการกู้คืนรอบใหม่**
 
 | Campaign | จำนวนฉาก | ผลหลัก | ขอบเขต |
 |---|---:|---|---|
-| Static vs time-expanded A* | 200 / 50 families | Static 77/200 collisions (0.385; family CI 0.35–0.42); time-expanded 0/200 | ได้รับ future occupancy แบบ oracle; discrete grid |
-| Dynamic retreat verifier | 500 | verified 248; STOP_HOLD 252; false-safe 0; conservative stops 86 | Generic DH arm; independent planar FK + sampled temporal reference |
-| Compound-fault supervisor | 500 | 1,426 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
+| Static vs time-expanded A* | 200 / 50 families | Static 74/200 collisions (0.370; family CI 0.335–0.405); time-expanded 0/200 | ได้รับ future occupancy แบบ oracle; discrete grid |
+| Grid hazard/fault | 120 | ตรวจพบ fault 48/48; collision 0; false-safe 0; hazard 42 ฉาก | 2D grid; abstract clearance 0.1036 ม. |
+| Fault/recovery event log | 140 | ตรวจพบ fault 122/122; recovery สำเร็จ 14/18; unsafe outcomes 0 | Synthetic event definitions |
+| Dynamic retreat verifier | 500 | verified 252; STOP_HOLD 248; false-safe 0; conservative stops 75 | Generic DH arm; sampled temporal reference |
+| Compound-fault supervisor | 500 | 1,400 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
 
 ![Figure 4. อัตรา collision ของ dynamic-grid planner ใน Paper 3](../figures/v3_planner_collision_rate.svg)
 
@@ -134,17 +140,17 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 *ภาพที่ 4–6. ผลขึ้นกับสถานการณ์สังเคราะห์, oracle occupancy และ generic arm geometry*
 
-### 3.1 การตรวจแบบจับคู่และ exact-binomial ภายหลัง
+### 3.1 ขอบเขตทางสถิติและตัวชี้วัดความปลอดภัย
 
-การวิเคราะห์แบบจับคู่ของ planner scenarios 200 รายการ (50 hazard families) พบ dynamic-occupancy collisions 77/200 สำหรับ static A* และ 0/200 สำหรับ time-expanded ทั้งสองแบบ โดย exact paired McNemar test ได้ p = 1.32 × 10⁻²³ อย่างไรก็ตาม ผลนี้เกิดภายใต้เงื่อนไขที่ time-expanded planners ได้รับตาราง future occupancy ที่ทราบแน่นอนล่วงหน้า จึงยังไม่แสดงสมรรถนะเมื่อ occupancy มีความไม่แน่นอนหรือมาจากการพยากรณ์ ทั้งแบบ wait และ no-wait ให้ผลเหมือนกันในชุดสถานการณ์นี้ ใน dynamic-retreat campaign 500 สถานการณ์ ยอมรับ retreat 248 สถานการณ์ เข้าสู่ STOP_HOLD 252 สถานการณ์ และไม่พบ false-safe เมื่อเทียบกับ sampled reference ที่แบ่ง 50 ช่วงต่อ interval โดย exact one-sided 95% upper bound ของอัตราเหตุการณ์ในตัวอย่างนี้เท่ากับ 0.0060 ใน compound-fault campaign 500 สถานการณ์ มี fault events 1,426 รายการ และเข้าสู่ STOP_HOLD ครบ 500 สถานการณ์ ไม่พบ false-safe และไม่มี actuator command โดย upper bound เท่ากับ 0.0060 เช่นกัน ขอบเขตเหล่านี้ใช้ได้เฉพาะสถานการณ์สังเคราะห์ที่กำหนดและ sampled reference เท่านั้น ไม่ใช่หลักฐานความปลอดภัยทางกายภาพแบบ continuous-time
+เมื่อไม่พบ false-safe ใน 500 scenarios exact one-sided 95% binomial upper bound เท่ากับ 0.00597 ซึ่งเป็นขอบเขต finite-sample เฉพาะ simulator scenarios ที่กำหนดไว้ evaluator แยก false-safe decisions ออกจาก unsafe outcomes (collision หรือ exclusion-zone violation) และไม่ตีความ verified replanned path หลัง dynamic hazard ว่าเป็นความผิดพลาดเพียงเพราะไม่ได้สั่ง stop ทั้งจำนวนศูนย์และ confidence bounds ไม่ได้ยืนยัน continuous-time collision freedom, physical risk reduction, product safety หรือ certification
 
 ## 4. อภิปรายผล
 
-planner campaign ขยายเป็น 200 scenarios และ 50 families ส่วน retreat reference ใช้ independent planar FK แยกจาก DH implementation แต่ยังเป็น temporal sampling planner ยังคงได้รับ oracle future occupancy และผล false-safe เป็นศูนย์ไม่ได้เป็น continuous-time guarantee หรือหลักฐานความปลอดภัยทางกายภาพ
+rerun seed 20261231 มี planner scenarios 200 ฉากใน 50 families โดย static A* ชน 74/200 ขณะที่ time-expanded ทั้งสองแบบชน 0/200 ภายใต้ oracle future occupancy ส่วน retreat campaign 500 ฉากมี verified retreats 252, STOP_HOLD 248, reference-collision 173 และ conservative stops 75 โดยไม่พบ false-safe เมื่อเทียบ sampled reference แต่ oracle occupancy และ sampled verification ยังคงเป็นข้อจำกัด ผลศูนย์ไม่ใช่ continuous-time guarantee หรือหลักฐานความปลอดภัยทางกายภาพ
 
-smoke campaigns แสดงว่า software ปัจจุบันสามารถรัน fault injection แบบ deterministic และตรวจเส้นทางบน 2D grid ภายใต้นิยาม scenario ที่ป้อนให้ได้ standalone fault campaign ตรวจพบ injected faults ทั้ง 126 รายการ แต่มี retreat requests เพียง 7 จาก 14 รายการที่มีเส้นทางถอยผ่านการตรวจสอบ นี่ไม่จำเป็นต้องหมายถึงระบบล้มเหลว เพราะเมื่อไม่สามารถยืนยันความปลอดภัยของ retreat ได้ การคงสถานะ STOP_HOLD คือผลแบบ fail-closed ที่ตั้งใจไว้ อย่างไรก็ตาม อีกเจ็ดกรณีต้องวิเคราะห์แยกตาม fault type และ scenario family ก่อนกล่าวอ้างสมรรถนะ recovery จำนวน STOP_HOLD รวม 133/140 เป็นเพียงสถิติเชิงพรรณนา ไม่ใช่ตัวชี้วัดประสิทธิผลด้านความปลอดภัย
+fault/recovery event log 140 ฉากตรวจพบ fault ครบ 122/122 และมี recovery สำเร็จ 14 จาก 18 attempts (อีก 4 attempts ไม่สำเร็จและต้องคงเป็น failure outcomes) มี safe stops 126 ครั้งและไม่พบ collision, exclusion-zone violation หรือ false-safe ตามนิยาม log ตัวเลขเหล่านี้เป็นผล simulator เชิงพรรณนา ไม่ใช่ประสิทธิผลด้านความปลอดภัยในโลกจริง
 
-2D grid campaign แยกต่างหากตรวจพบ injected faults 55/55 และไม่พบ grid-path collisions หรือ false-safe decisions ใน 120 scenarios ผลศูนย์ดังกล่าวขึ้นกับ grid geometry, obstacle definitions, event logic และจำนวน scenario ที่ทดสอบ ไม่ได้แปลว่าความเสี่ยงจริงเป็นศูนย์หรือความน่าจะเป็นอุบัติเหตุภาคสนามต่ำมาก minimum clearance 0.10355 เมตรผูกกับ abstraction ของ cell 0.25 เมตรและ footprint หนึ่ง cell จึงห้ามตีความเป็นระยะ clearance เชิงกล
+2D grid campaign 120 ฉากตรวจพบ fault ครบ 48/48 และไม่พบ grid-path collisions หรือ false-safe มี dynamic hazard 42 ฉาก โดย 28 ฉาก STOP_HOLD และ 14 ฉากใช้ replanned path ที่ผ่านการตรวจใน simulator minimum clearance 0.1036 เมตรผูกกับ abstraction ของ cell 0.25 เมตรและ footprint หนึ่ง cell จึงห้ามตีความเป็นระยะ clearance เชิงกล ผลศูนย์ขึ้นกับ grid geometry, obstacle definitions และจำนวน scenario ไม่ได้แปลว่าความเสี่ยงจริงเป็นศูนย์
 
 time-expanded A* เพิ่มขอบเขตการทดสอบการวางแผนโดยอนุญาตให้รอเมื่อมี dynamic-occupancy schedule ที่กำหนดไว้ แต่ไม่ได้แก้ปัญหา perception หรือ prediction และการรู้ตารางการเคลื่อนที่ล่วงหน้าอาจมองโลกดีเกินจริงเมื่ออนาคตไม่แน่นอน ส่วน sampled joint-trajectory checker เพิ่มการตรวจ collision ระหว่าง configuration แต่ capsule/sphere approximation และจำนวน sample จำกัดอาจพลาด collision ระหว่าง sample เครื่องมือทั้งสองไม่ได้เปลี่ยนการทดลอง 2D grid ให้กลายเป็น integrated 3D orchard safety benchmark
 
@@ -158,7 +164,7 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 
 ## 6. สรุป
 
-หลักฐานปัจจุบันรองรับได้เฉพาะ simulation ที่มีขอบเขตชัดเจนสำหรับ dynamic-grid planning, sampled DH-arm retreat verification และ fail-closed compound-fault supervision มี family-cluster intervals และ Wilson intervals แล้ว และ dense reference ใช้ independent planar FK แต่ยังเป็น sampling ภายใต้ generic geometry และ oracle schedule งานฉบับสมบูรณ์ต้องเปรียบเทียบ planner ภายใต้ข้อมูลเดียวกัน เพิ่ม hazard prediction uncertainty ใช้ geometry 3D ของผลิตภัณฑ์ และทำ collision analysis แบบ continuous หรือ conservative bound พร้อม independent safety review ไม่มีข้อกล่าวอ้างด้านความปลอดภัยทางกายภาพหรือการรับรองมาตรฐาน
+หลักฐานปัจจุบันรองรับได้เฉพาะ simulation ที่มีขอบเขตชัดเจนสำหรับ dynamic-grid planning, sampled DH-arm retreat verification และ fail-closed compound-fault supervision ผลรอบใหม่มี static A* collision 74/200 เทียบกับ time-expanded 0/200 ภายใต้ oracle occupancy; retreat verifier ยืนยัน 252/500 และเข้า STOP_HOLD 248/500 โดยไม่พบ false-safe ใน sampled reference; compound-fault supervisor เข้า STOP_HOLD 500/500 จาก 1,400 fault events งานฉบับสมบูรณ์ยังต้องเปรียบเทียบ planner ภายใต้ข้อมูลเดียวกัน เพิ่ม hazard prediction uncertainty ใช้ geometry 3D ของผลิตภัณฑ์ และทำ collision analysis แบบ continuous หรือ conservative bound พร้อม independent safety review ไม่มีข้อกล่าวอ้างด้านความปลอดภัยทางกายภาพหรือการรับรองมาตรฐาน
 
 ## คำประกาศ
 
@@ -203,7 +209,7 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 **สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
 
 - หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
-- CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
+- CI บน source commit ที่ทดสอบรัน standard-library tool tests 24 รายการ และ three-volume regression tests 116 รายการ รวมผ่าน 140/140 พร้อม shared-data audit, render audit 800 ฉาก, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault และ artifact โดย workflow checks ทั้ง 12 รายการสำเร็จ
 - ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
 - ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
 

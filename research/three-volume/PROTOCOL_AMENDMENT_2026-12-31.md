@@ -21,4 +21,4 @@
 - A successful test run validates software invariants only. It does not establish biological validity, real-orchard generalization, product-specific reachability, continuous collision freedom, physical safety, or journal readiness.
 - If the new test metrics remain below useful levels, retain the negative result and revise the scientific hypothesis/design; do not tune against the held-out test partition.
 
-**Status before execution:** proposed/frozen amendment; no new campaign result is claimed in this file.
+**Execution status:** executed successfully by [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) on source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`. All 140/140 tests passed (24 standard-library + 116 three-volume), all 12 PR workflows succeeded, and the fresh-seed V1/V2/V3 campaigns completed. [Evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114), ZIP SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`. Full results: [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md).

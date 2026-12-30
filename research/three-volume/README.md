@@ -36,7 +36,7 @@
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
 
-ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft C ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
+ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft D ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
 
 - [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
 
@@ -104,13 +104,13 @@ The new DH-arm dynamic-hazard verifier has eight focused GPT-side regression tes
 These runners are implemented but not yet executed as confirmatory experiments. No product robot geometry is available; Volume 2 reachability remains UNKNOWN.
 
 
-## Latest integrated pilot
+## Historical integrated pilot — superseded by 2026-12-31 rerun
 The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md). Reproducibility artifact: [CI run 52481289334](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52481289334), artifact ID `18126574193`. Current results are exploratory only; no paper is approved for submission.
 - Compound-fault campaign runner: [run_compound_fault_campaign.py](tools/run_compound_fault_campaign.py)
 - Dynamic retreat campaign: [run_dynamic_retreat_campaign.py](tools/run_dynamic_retreat_campaign.py)
 
 
-## Latest integrated pilot
+## Historical integrated pilot — superseded by 2026-12-31 rerun
 The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md). Reproducibility artifact: [CI run 52481289334](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52481289334), artifact ID `18126574193`. Current results are exploratory only; no paper is approved for submission.
 - Compound-fault campaign runner: [run_compound_fault_campaign.py](tools/run_compound_fault_campaign.py)
 - Dynamic retreat campaign: [run_dynamic_retreat_campaign.py](tools/run_dynamic_retreat_campaign.py)
@@ -127,7 +127,7 @@ The latest integrated V1/V2/V3 pilot is recorded in [Master Completeness Audit](
 Figures are generated from the recorded exploratory CI artifact and are not independent experimental evidence.
 
 
-## Latest expanded integrated pilot
+## Historical expanded integrated pilot — superseded by 2026-12-31 rerun
 [Coconut Research CI run 52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852) passed all steps. Artifact ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`. The run covers 300 V1 families, 180 V2 families per condition, 200 paired V3 planner scenarios, 500 dynamic-retreat and 500 compound-fault scenarios. Full results and caveats are in [Master Completeness Audit](MASTER_COMPLETENESS_AUDIT.md).
 
 
@@ -146,7 +146,7 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 - [First-Pass Reference Audit](REFERENCE_AUDIT_LOG.md) — 26 unique DOI/title matches checked; final metadata and citation mapping still open.
 
 
-## 2026-12-29 extended research audit
+## Historical 2026-12-29 extended research audit
 
 - [Post-hoc synthetic artifact reanalysis](POSTHOC_REANALYSIS_REPORT.md) — 10,000 family-cluster resamples of retained CI outputs; not a new confirmatory experiment.
 - [Systematic review protocol and evidence map](SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md) — reproducible search strings and first-pass map; independent screening and database exports remain open.
@@ -154,7 +154,7 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 - [Author confirmation and declarations checklist](AUTHOR_CONFIRMATION_AND_DECLARATION_CHECKLIST.md) — author-only details remain pending.
 
 
-## Latest verified branch-head run — 2026-12-30
+## Historical verified branch-head run — 2026-12-30
 
 **Repository:** [Pui89/Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI)  
 **Branch:** `research/three-volume-parallel-plan-20261228`  
@@ -163,3 +163,8 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 **Regression tests:** 24/24 standard-library tests + 110/110 three-volume tests = **134/134 passed**.  
 **Executed campaigns:** shared synthetic metadata and split audit; 800-scene render audit; V1 appearance, V2 nominal/stress depth, V3 planner comparison, dynamic retreat and compound-fault campaigns.  
 **Evidence boundary:** this is a successful software/simulator rerun on the current branch head. It is not independent clean-checkout reproduction, real-orchard validation, physical robot safety evidence or journal approval. All three manuscripts remain **NO-GO for submission**.
+
+
+## Latest integrated rerun — 2026-12-31
+
+The latest fresh-seed V1/V2/V3 evidence is consolidated in [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md). [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114), SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`. All 140/140 tests passed (24 standard-library + 116 three-volume) and all 12 PR workflows succeeded. This is software/simulator verification only; all three papers remain NO-GO for submission.

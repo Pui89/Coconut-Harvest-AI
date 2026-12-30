@@ -4,7 +4,7 @@
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
-**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
+**Document status:** Manuscript Draft D — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
 
 ## Abstract
 
@@ -19,7 +19,7 @@ A parameterized synthetic orchard generator is used to produce scene metadata an
 
 ### Results
 
-**Exploratory 3D synthetic pilot (not confirmatory).** Three hundred scene families produced 1,500 3D point-splat scenes with family-disjoint train/validation/test partitions (1,060/215/225 scenes; 45 independent test families). The RGB-histogram 7-nearest-neighbour ablation achieved the highest macro-F1 (0.606; 95% family-cluster bootstrap interval 0.551–0.654 based on 10,000 post-hoc family resamples), known-class coverage 0.889, and accepted-known accuracy 0.644. Unknown rejection was only 0.556 (false acceptance 0.444). RGB moments and combined features achieved macro-F1 0.569 and 0.562. The class-prior reference accuracy was 0.25. Illumination slices showed marked sensitivity (histogram macro-F1 0.748 at low illumination versus 0.497 at high illumination). Evaluation still used simulator instance masks as an oracle ROI and simulator-defined appearance codes; it does not establish botanical maturity, field performance, or sim-to-real transfer.
+**Fresh 3D synthetic rerun (seed 20261231; exploratory, not confirmatory).** Three hundred scene families produced 1,500 point-splat scenes with family-disjoint train/validation/test partitions of 1,095/190/215 scenes and 43 held-out test families (172 known and 43 unknown records). Validation-only OOD thresholds were calibrated using both known and unknown validation examples by balanced accuracy. RGB moments achieved the highest held-out macro-F1 (0.575; 95% family-cluster interval 0.494–0.658), with known coverage 0.820, accepted-known accuracy 0.638, unknown rejection 0.628 and false acceptance 0.372. The simulator instance mask still supplies an oracle ROI; classes remain simulator-defined appearance codes, not botanical maturity labels.
 
 ### Conclusions
 The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
@@ -106,31 +106,33 @@ Every run must record commit SHA, environment, dependency versions, seed, split-
 
 ## 3. Results
 
-The integrated 3D pilot generated 300 scene families and 1,500 scenes. The deterministic family split yielded 1,060 training, 215 validation and 225 test scenes, with 45 independent held-out test families (180 known and 45 unknown records). The 7-nearest-neighbour classifier used train-only standardization; the open-set threshold was selected from validation-known nearest-neighbour distances. The simulator instance mask supplied an oracle ROI, so the experiment isolates appearance features rather than end-to-end detection. Five hundred family-cluster bootstrap replicates were used.
+The fresh integrated rerun used seed 20261231 and generated 300 scene families (1,500 scenes). Family-disjoint partitions contained 1,095 training, 190 validation and 215 held-out test scenes, corresponding to 43 independent test families (172 known and 43 unknown records). The classifier remained 7-nearest-neighbours with train-only standardization. For each feature ablation, the open-set distance threshold was selected using both known and unknown validation examples by maximizing balanced accuracy; test labels were not used for threshold selection. Family-cluster intervals use 500 bootstrap replicates. Simulator instance masks define an oracle ROI upper bound, not an end-to-end detector.
 
 **Table 1. Held-out appearance classification and open-set metrics by feature ablation.**
 
-| Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty | 95% family-cluster interval | Unknown rejection |
+| Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty (95% family CI) | Unknown rejection | Unknown false acceptance |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.551–0.654 | 0.556 |
-| RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
-| Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
+| RGB histogram | 0.785 | 0.578 | 0.507 (0.436–0.584) | 0.651 | 0.349 |
+| RGB moments | 0.820 | 0.638 | **0.575 (0.494–0.658)** | 0.628 | 0.372 |
+| Combined | 0.785 | 0.622 | 0.545 (0.461–0.621) | 0.651 | 0.349 |
 
-The class-prior reference accuracy was 0.25. For the best macro-F1 feature mode, 20 of 45 unknown records were falsely accepted as known (false-acceptance rate 0.444). Thus, the open-set rejection mechanism remains weak despite outperforming the class-prior reference on known appearance codes.
+The class-prior reference accuracy was 0.25. RGB moments produced the highest macro-F1, but still falsely accepted 16 of 43 unknown test records (false-acceptance rate 0.372). Histogram and combined features rejected 28 of 43 unknown records (0.651 rejection), but their macro-F1 remained lower. Thus, validation-based calibration improved the protocol but did not make open-set recognition reliable.
 
-Nuisance-slice analysis exposed sensitivity. For RGB histograms, macro-F1 was 0.748 in low illumination, 0.572 in mid illumination, and 0.497 in high illumination. High-occlusion and low-occlusion slices achieved 0.597 and 0.616, respectively. These are descriptive slices of the same held-out set, not independent test cohorts. The renderer uses per-object overlapping hue centres, random illumination, multiplicative texture and a foreground-bar occluder; these controls are not calibrated natural orchard image formation.
+For the best macro-F1 feature mode (RGB moments), descriptive nuisance slices gave macro-F1 0.682 under low illumination, 0.530 under mid illumination and 0.492 under high illumination. High- and low-occlusion slices achieved 0.593 and 0.541, respectively. These are overlapping descriptive slices of the same held-out set, not independent cohorts. The renderer still uses simplified illumination, texture and foreground-bar occlusion rather than calibrated natural orchard image formation.
 
 ![Figure 1. V1 macro-F1 and family-cluster intervals](../figures/v1_macro_f1_ci.svg)
 
-*Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 45 held-out scene families.*
+*Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 43 held-out scene families.*
 
-### 3.1 Post-hoc analysis of retained test predictions
+### 3.1 Validation-only open-set threshold calibration
 
-A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family bootstrap resamples; it did not generate new scenes or an independent test set. The histogram ablation retained macro-F1 0.606 (95% interval 0.551–0.654), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 and unknown false acceptance 0.444. Performance varied with illumination: macro-F1 was 0.748 (0.602–0.861) in the low-illumination slice and 0.497 (0.385–0.584) in the high-illumination slice. Tightening the validation-derived OOD threshold to 0.70 of its original value increased unknown rejection to 0.644 but reduced known coverage to 0.806 and macro-F1 to 0.579. This is an exploratory operating-point trade-off, not a newly selected confirmatory threshold. These results do not validate botanical maturity or field generalization.
+The threshold-selection procedure used validation-known and validation-unknown distances, maximizing balanced accuracy between known acceptance and unknown rejection. Validation results were: histogram threshold 1.331 (known acceptance 0.829, unknown rejection 0.711, balanced accuracy 0.770); moments threshold 0.619 (0.868, 0.684, 0.776); and combined threshold 1.577 (0.816, 0.711, 0.763). These calibration rates are not held-out test metrics. The held-out unknown false-acceptance rates above remain the decisive generalization check.
+
+The current result supports a reproducible synthetic appearance benchmark prototype only. It does not validate botanical maturity, harvest readiness, natural orchard imagery, cultivar/season transfer, or field performance. The oracle ROI prevents an end-to-end detection claim, and the persistent unknown false acceptance plus illumination sensitivity keep this paper at **NO-GO for submission**.
 
 ## 4. Discussion
 
-The expanded 3D pilot now contains 45 held-out families. Histogram features achieved macro-F1 0.606, but unknown false acceptance remained 0.444 and high-illumination performance fell to macro-F1 0.497. The oracle ROI and synthetic labels remain substantial limitations; this is a benchmark-development result, not a validated appearance classifier.
+The fresh seed-20261231 rerun now contains 43 held-out families. RGB moments achieved macro-F1 0.575 (95% family-cluster interval 0.494–0.658), while unknown false acceptance remained 0.372. High-illumination macro-F1 for the best feature mode was 0.492. Validation-only use of known and unknown examples improved threshold selection, but did not eliminate false acceptance. Oracle ROI and simulator-defined labels remain substantial limitations; this is a benchmark-development result, not a validated appearance classifier.
 
 The pilot demonstrates that the repository can generate a fixed number of low-resolution synthetic records, preserve simulator-native labels, and pass a manifest-integrity audit. It does not demonstrate that the image distribution is representative of coconut orchards. The perfect known-class score is therefore evidence of an under-challenging classification problem, not evidence of a highly capable classifier. In particular, a palette-coded renderer can make the class label nearly identical to a colour threshold; such a result cannot support claims about learned visual understanding.
 
@@ -146,7 +148,7 @@ The renderer is a 64×64 2D orthographic proxy with simplified palettes and fron
 
 ## 6. Conclusion
 
-The current evidence supports a reproducible synthetic benchmark prototype, not a validated agricultural vision benchmark. Across 45 held-out families, the best feature ablation achieved macro-F1 0.606, while unknown false acceptance remained 0.444 and high-illumination performance degraded. The oracle ROI and low-fidelity renderer prevent end-to-end or field claims. A stronger contribution requires non-oracle detection baselines, richer morphology/texture/background variation, improved open-set rejection, frozen stress evaluation and independent reproduction.
+The current evidence supports a reproducible synthetic benchmark prototype, not a validated agricultural vision benchmark. Across 43 held-out families, the best feature ablation achieved macro-F1 0.575, while unknown false acceptance remained 0.372 and high-illumination macro-F1 was 0.492. The oracle ROI and simplified renderer prevent end-to-end or field claims. A stronger contribution requires non-oracle detection baselines, richer morphology/texture/background variation, improved open-set rejection, frozen stress evaluation and independent reproduction.
 
 ## Declarations
 
@@ -194,8 +196,8 @@ The Thai companion manuscripts were harmonized to this Draft B evidence boundary
 
 **GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
 
-- Latest verified GitHub Actions evidence: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — successful on branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [uploaded evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run completed 24 standard-library tests and 110 three-volume regression tests (134/134 total), plus the configured synthetic benchmark campaigns.
-- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
+- Latest verified GitHub Actions evidence: [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — successful on tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114). The run completed 24 standard-library tests and 116 three-volume regression tests (140/140 total), plus fresh-seed integrated synthetic campaigns.
+- The tested source commit completed 24 standard-library tool tests and 116 three-volume regression tests (140/140 passed), plus shared-data audit, 800-scene rendering audit, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault and artifact-generation steps. All 12 PR workflow checks completed successfully.
 - Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
 - Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
 

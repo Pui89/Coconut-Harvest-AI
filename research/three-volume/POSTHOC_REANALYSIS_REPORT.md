@@ -1,4 +1,8 @@
-# Post-hoc Reanalysis of Retained Synthetic CI Artifacts — 2026-12-29
+# Historical Post-hoc Reanalysis of Retained Synthetic CI Artifacts — 2026-12-29 (superseded by the 2026-12-31 fresh-seed rerun)
+
+## Historical snapshot notice
+
+This report preserves the analysis of the earlier CI artifact and is retained for audit history only. Its metrics are superseded as current manuscript results by [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md). Do not cite this report as the latest experiment.
 
 ## Provenance
 - CI run: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52489931567

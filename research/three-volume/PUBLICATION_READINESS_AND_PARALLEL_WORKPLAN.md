@@ -1,15 +1,15 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
 **Review date:** 2026-12-31  
-**Status:** All six English/Thai full-text working manuscripts are Draft C and have been harmonized to the current integrated synthetic benchmark evidence. GPT-side documentation pass is complete for the current evidence baseline. This is not a submission approval; all three remain NO-GO for submission.
+**Status:** All six English/Thai full-text working manuscripts are Draft D and synchronized to the fresh-seed 2026-12-31 integrated rerun. The code corrections and new regression tests passed 140/140 in GitHub CI; the scientific results still leave all three papers NO-GO for submission.
 
 ## 1. Manuscript inventory
 
 | Volume | English manuscript | Thai manuscript | Current manuscript status |
 |---|---|---|---|
-| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft C full text; 300-family synthetic pilot; submission NO-GO |
-| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft C full text; depth-only stress pilot; reachability UNKNOWN; submission NO-GO |
-| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft C full text; planner/retreat/fault simulation campaigns; submission NO-GO |
+| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft D; 300-family fresh-seed rerun; macro-F1 0.575, unknown false acceptance 0.372; submission NO-GO |
+| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft D; corrected one-to-one matcher; nominal/stress F1 0.408/0.259; reachability UNKNOWN; submission NO-GO |
+| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft D; fresh planner/retreat/fault campaigns; oracle occupancy and sampled reference remain; submission NO-GO |
 
 The Thai and English drafts are parallel working texts, not certified translations. Their methods, discussion and evidence boundaries have been harmonized; terminology, references and journal style still require final editorial review.
 
@@ -169,7 +169,7 @@ These are diagnostic pilots, not confirmatory manuscript results. Do not promote
 
 The GPT-authored documentation pass for the current evidence baseline is complete. The six full-text manuscripts, three volume protocols (EN/TH), experiment preregistration/evaluation matrix, shared synthetic-data contract, renderer documentation, literature/novelty register, journal zero-cost screening policy, figures, research README and master audit are linked in the [Documentation Completion Register](DOCUMENTATION_COMPLETION_REGISTER.md).
 
-Latest verified research-code evidence (2026-12-30): [Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) on tested source commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; current documentation-only branch head is `cac943b6e199012009cb142f83e3099a35c2ece8`; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run passed 24/24 standard-library tests and 110/110 three-volume regression tests (134/134 total) and completed integrated synthetic campaigns. The artifact ZIP SHA-256 was not recalculated; the previous checksum applies only to the earlier artifact.
+Latest verified research-code evidence (2026-12-31): [Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) on tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114), SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`. The run passed 24/24 standard-library tests and 116/116 three-volume regression tests (140/140 total); all 12 PR workflows succeeded and the fresh-seed integrated campaigns completed. Full metrics: [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md).
 
 **No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, all three papers remain **NO-GO for submission**.
 
@@ -177,3 +177,8 @@ Latest verified research-code evidence (2026-12-30): [Research CI run 5280109571
 ## 2026-12-29 journal positioning update
 
 A candidate matrix is now maintained in [JOURNAL_POSITIONING_AND_TARGET_MATRIX.md](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md). Candidates include Smart Agricultural Technology / Computers and Electronics in Agriculture for V1, Robotics and Autonomous Systems / Computers and Electronics in Agriculture for V2, and Safety Science / Robotics and Autonomous Systems for V3. Q1 labels refer to SCImago SJR 2025 categories, not a guaranteed JCR quartile. Subscription publication may avoid author APCs at selected Elsevier journals; Smart Agricultural Technology is fully open access and lists an APC. No journal has been selected and all three remain NO-GO.
+
+
+## 2026-12-31 fresh-seed rerun — latest evidence
+
+The amended protocol was executed with master seed 20261231 and dynamic-retreat seed 902. Software verification passed 140/140 tests and 12/12 PR workflows. The new results do not remove the scientific blockers: C01 OOD false acceptance 0.372; C02 nominal/stress precision 0.266/0.152 with reachability UNKNOWN; C03 uses oracle future occupancy and sampled temporal verification. All three remain **NO-GO for submission**. See [full integrated rerun report](INTEGRATED_RERUN_REPORT_2026-12-31.md) and [protocol amendment](PROTOCOL_AMENDMENT_2026-12-31.md).

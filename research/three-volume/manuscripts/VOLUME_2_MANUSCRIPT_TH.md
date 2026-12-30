@@ -1,7 +1,7 @@
 # Volume 2 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การสร้างข้อมูลอ้างอิงความจริงสามมิติแบบกำหนดแน่นอนและการระบุตำแหน่งทะลายมะพร้าวจากข้อมูลความลึกที่คำนึงถึงความไม่แน่นอนในฉากสวนจำลอง  
-**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผล depth-only stress pilot และ CI artifact ล่าสุด precision และ uncertainty calibration ยังไม่เพียงพอ และ reachability ของหุ่นยนต์ผลิตภัณฑ์ยังเป็น UNKNOWN **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft D — ปรับให้ตรงกับผล depth-only stress pilot และ CI artifact ล่าสุด precision และ uncertainty calibration ยังไม่เพียงพอ และ reachability ของหุ่นยนต์ผลิตภัณฑ์ยังเป็น UNKNOWN **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.159) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ mean error 0.159 ม. (0.152–0.174) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มี preliminary base-envelope study เชื่อมแล้ว แต่ boom, tool, load-bearing stabilizer, mass, COG และ payload geometry ยังขาด จึงคง reachability เป็น UNKNOWN
+**ผลการทดลอง depth-only stress รอบใหม่ (seed 20261231; ยังเป็น exploratory).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข หลังแก้ matching จาก greedy เป็น exact maximum-cardinality one-to-one matching ผล nominal ได้ precision 0.266 (ช่วง family-cluster 95% 0.235–0.299), recall 0.875 (0.800–0.944), F1 0.408 (0.370–0.448) และ mean matched-centre error 0.152 ม. (0.143–0.161) ส่วน stress ได้ precision 0.152 (0.128–0.173), recall 0.893 (0.810–0.965), F1 0.259 (0.223–0.291) และ mean error 0.152 ม. (0.139–0.167) ยังมี false proposals 135 nominal และ 280 stress raw depth-axis marginal coverage ยังเป็น 0.020 และ 0.000 ตามลำดับ และ product-specific reachability ยังคง UNKNOWN
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -110,20 +110,20 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 ## 3. ผลการศึกษา
 
-การทดลอง depth-only multi-target ใช้ 180 synthetic scene families และ 29 held-out test families ต่อเงื่อนไข ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. ทำ family-cluster bootstrap 500 รอบจาก 29 test families
+การทดลอง depth-only รอบใหม่ใช้ seed 20261231 และ 180 synthetic scene families โดยมี held-out test 29 families ต่อเงื่อนไข สร้าง candidate จาก depth connected components เท่านั้น ส่วน simulator geometry ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. แก้ matching จาก candidate-order greedy เป็น exact maximum-cardinality assignment แล้วเลือกผลรวมระยะต่ำสุด เพื่อไม่ให้ candidate ก่อนหน้าจับคู่แบบเฉพาะหน้าแล้วทำให้ target อื่นจับคู่ไม่ได้ ช่วงความเชื่อมั่นใช้ family-cluster bootstrap 500 รอบ
 
 **ตารางที่ 1 ผลการระบุตำแหน่งแบบ depth-only ภายใต้เงื่อนไข nominal และ stress**
 
-| เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
-|---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 มม., dropout 5% | 0.280 (0.238–0.323) | 0.900 (0.814–0.979) | 0.427 (0.372–0.481) | 0.148 ม. (0.141–0.159) | 0.194 ม. |
-| Stress, σ=20 มม., dropout 25% | 0.160 (0.139–0.181) | 0.883 (0.800–0.963) | 0.270 (0.239–0.302) | 0.159 ม. (0.152–0.174) | 0.236 ม. |
+| เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | False proposals |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal, σ=5 มม., dropout 5% | 0.266 (0.235–0.299) | 0.875 (0.800–0.944) | 0.408 (0.370–0.448) | 0.152 ม. (0.143–0.161) | 0.241 ม. | 135 |
+| Stress, σ=20 มม., dropout 25% | 0.152 (0.128–0.173) | 0.893 (0.810–0.965) | 0.259 (0.223–0.291) | 0.152 ม. (0.139–0.167) | 0.241 ม. | 280 |
 
-แม้ recall สูง แต่มี false proposals จำนวนมาก (139 nominal และ 279 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.833, 0.981, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.679, 0.849, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
+แม้ recall สูง แต่ยังมี false proposals จำนวนมาก ทำให้ precision และ F1 ไม่เพียงพอสำหรับระบบเก็บเกี่ยว raw first-order pinhole covariance มี marginal 95% axis coverage [0.816, 0.980, 0.020] สำหรับ nominal และ [0.740, 0.880, 0.000] สำหรับ stress บนแกน x/y/z แสดงว่า uncertainty บนแกน depth ยัง under-covered อย่างมากก่อน calibration
 
-ปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 37 ตัวอย่างต่อแกน ให้ bias [0.010, −0.005, −0.133] ม. และ scale [5.53, 1.00, 7.90] ทำให้ held-out marginal coverage เป็น [1.000, 0.981, 1.000] ส่วน stress validation มี matched targets 44 ตัวอย่างต่อแกน ให้ bias [−0.003, −0.001, −0.132] ม. และ scale [4.99, 2.20, 1.21] ทำให้ held-out coverage เป็น [0.981, 0.981, 0.906] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage และ bias/scale ที่สูงแสดงว่า covariance model เดิมยังไม่ calibrated
+ปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 63 ตัวอย่างต่อแกน ให้ bias [0.007, 0.003, −0.140] ม. และ scale [4.37, 1.00, 3.74] ทำให้ held-out validation-calibrated marginal coverage เป็น [0.918, 0.980, 0.898] ส่วน stress validation มี matched targets 61 ตัวอย่างต่อแกน ให้ bias [0.007, −0.001, −0.129] ม. และ scale [4.76, 1.73, 2.24] ทำให้ calibrated coverage เป็น [0.980, 0.940, 1.000] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage และ bias/scale ที่สูงแสดงว่า raw covariance model ยังไม่เหมาะสม
 
-เชื่อม preliminary base-envelope geometry reference จาก PUI89 coconut-crawler study แล้ว ได้แก่ stowed length 2.4–2.8 ม., width 1.35–1.60 ม., height 1.65–1.95 ม., deployed stabilizer width 2.8–3.6 ม. และ ground clearance 0.35–0.50 ม. อย่างไรก็ตาม boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model ยังขาด แหล่งข้อมูลยังเป็น preliminary และไม่ frozen for manufacture จึงปิดการคำนวณ reachability และคงสถานะ UNKNOWN
+preliminary base-envelope geometry reference ยังขาด boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model จึงยังปิดการคำนวณ reachability และคงสถานะ product reachability เป็น **UNKNOWN**
 
 ![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../figures/v2_localization_precision_recall.svg)
 
@@ -131,13 +131,13 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 *ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
 
-### 3.1 การตรวจสถิติภายหลังแบบ family-level
+### 3.1 ขอบเขตของการประเมินและ calibration
 
-นำผลทดสอบที่เก็บไว้กลับมาวิเคราะห์ด้วย family-cluster bootstrap จำนวน 10,000 ครั้ง โดยจำกัดการประเมิน localization ไว้ที่ test set ซึ่งมี 29 held-out families ต่อเงื่อนไข ภาวะ nominal มี precision 0.280 (ช่วง 95%: 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ false proposals 139 รายการ (เฉลี่ย 4.79 ต่อ test family) ช่วง bootstrap ของ matched 3D error เท่ากับ 0.141–0.159 เมตร ภาวะ stress มี precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ false proposals 279 รายการ (เฉลี่ย 9.62 ต่อ test family) โดยช่วงของ matched error เท่ากับ 0.152–0.174 เมตร raw depth-axis 95% marginal coverage ยังคงเป็น 0/54 ใน nominal และ 0/53 ใน stress ส่วน validation-calibrated marginal coverage เท่ากับ 54/54, 53/54 และ 54/54 สำหรับแกน x/y/z ใน nominal และ 52/53, 52/53 และ 48/53 ใน stress ผลเหล่านี้เป็น marginal รายแกนจากตัวอย่างขนาดเล็ก ไม่ใช่ joint 3D calibration และ reachability ยังคงเป็น UNKNOWN
+การแก้ global one-to-one assignment เปลี่ยน matching contract ดังนั้น metrics จาก greedy matcher เดิมเป็นข้อมูลประวัติและไม่นำมารวมกับผลรอบนี้ ผล held-out ยังแสดง false proposals สูงและ precision ต่ำ การ calibration จาก validation ช่วย marginal coverage แต่ต้องเพิ่ม scale แยกตามแกนอย่างมาก และยังไม่ยืนยัน joint 3D uncertainty calibration โดย reachability ยังคง UNKNOWN
 
 ## 4. อภิปรายผล
 
-ผลนำร่อง V2 ขยายเป็น 29 held-out families ต่อเงื่อนไข แต่ precision ยังต่ำ (0.280 nominal; 0.160 stress) และ raw depth-axis coverage ยังเป็นศูนย์ การปรับ validation-only ใช้ 37–44 matched targets ต่อแกน แต่ depth bias และ scale ยังสูง อีกทั้ง preliminary base envelope ยังไม่เพียงพอสำหรับคำนวณ reachability
+การทดลอง seed 20261231 มี 29 held-out families ต่อเงื่อนไขและใช้ global one-to-one matcher ที่แก้แล้ว แต่ precision ยังต่ำ (0.266 nominal; 0.152 stress) และมี false proposals 135/280 รายการ raw depth-axis coverage เท่ากับ 0.020 nominal และ 0.000 stress การปรับ validation-only ใช้ matched targets 63 และ 61 ต่อแกน แต่ depth bias และ scale ยังสูง อีกทั้ง preliminary base envelope ยังไม่เพียงพอสำหรับคำนวณ reachability
 
 กล้องและ manipulator fixtures แสดงว่า repository มีเส้นทางคำนวณที่รันได้สำหรับ pinhole projection, depth-derived localization ภายใต้ oracle mask และ inverse kinematics ของแขนสองข้อแบบ generic คำตอบที่ตรงหรือเกือบตรงเป็นผลที่คาดได้ เพราะ fixture ใช้เรขาคณิตที่ทราบอยู่แล้ว และกรณี localization ใช้เป้าหมายสมมาตร ไม่มี noise พร้อม mask ที่อาศัย simulator point ID สิ่งเหล่านี้เป็น software checks ไม่ใช่การวัดสมรรถนะกับทะลายมะพร้าวที่ไม่ทราบตำแหน่ง
 
@@ -155,7 +155,7 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 ## 6. สรุป
 
-งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ให้ F1 0.427 nominal และ 0.270 stress พร้อม false proposals จำนวนมากและ raw depth-axis coverage เป็นศูนย์ การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
+งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ต่อเงื่อนไขให้ F1 0.408 nominal และ 0.259 stress พร้อม precision ต่ำและ false proposals 135/280 รายการ raw depth-axis coverage ยังต่ำมาก การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
 
 ## คำประกาศ
 
@@ -196,8 +196,8 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 **สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
 
-- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
-- CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
+- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — สำเร็จบน source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 116 รายการ (รวม 140/140) พร้อม fresh-seed synthetic benchmark campaigns.
+- CI บน source commit ที่ทดสอบรัน standard-library tool tests 24 รายการ และ three-volume regression tests 116 รายการ รวมผ่าน 140/140 พร้อม shared-data audit, render audit 800 ฉาก, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault และ artifact โดย workflow checks ทั้ง 12 รายการสำเร็จ
 - ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
 - ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
 

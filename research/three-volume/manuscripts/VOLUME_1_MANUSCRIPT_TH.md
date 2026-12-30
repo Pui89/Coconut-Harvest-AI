@@ -1,7 +1,7 @@
 # Volume 1 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
 **ชื่อเรื่อง:** การประเมินแบบแยกกลุ่มฉากสำหรับการรู้จำลักษณะปรากฏของผลมะพร้าวจากข้อมูลสังเคราะห์พร้อมการปฏิเสธกรณีนอกขอบเขต  
-**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผลนำร่องสังเคราะห์และ CI artifact ล่าสุด ผลยังเป็น exploratory; การทำซ้ำโดยอิสระและการตรวจข้อกำหนดวารสารยังไม่เสร็จ **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft D — ปรับให้ตรงกับผลนำร่องสังเคราะห์และ CI artifact ล่าสุด ผลยังเป็น exploratory; การทำซ้ำโดยอิสระและการตรวจข้อกำหนดวารสารยังไม่เสร็จ **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -16,7 +16,7 @@
 
 ### ผลการศึกษา
 
-**ผลนำร่อง 3D สังเคราะห์ (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 300 scene families รวม 1,500 ฉาก 3D แบบ point-splat แบ่ง train/validation/test แบบแยก family เป็น 1,060/215/225 ฉาก และมี test อิสระ 45 families ตัวจำแนก 7-nearest-neighbour แบบ RGB histogram ให้ macro-F1 สูงสุด 0.606 (ช่วง family-cluster bootstrap 95% เท่ากับ 0.551–0.654), known-class coverage 0.889 และ accepted-known accuracy 0.644 แต่ unknown rejection มีเพียง 0.556 (false acceptance 0.444) ส่วน RGB moments และ combined ได้ macro-F1 0.569 และ 0.562 ตามลำดับ baseline class-prior มี accuracy 0.25 ผลแยกตามแสงแสดงความไวชัดเจน (histogram macro-F1 0.748 ในแสงต่ำ เทียบกับ 0.497 ในแสงสูง) การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label จาก simulator จึงไม่ยืนยันระยะความแก่ทางพฤกษศาสตร์ สมรรถนะภาคสนาม หรือ sim-to-real
+**ผลการทดลอง 3D สังเคราะห์รอบใหม่ (seed 20261231; ยังเป็น exploratory).** สร้าง 300 scene families รวม 1,500 ฉาก แบ่ง train/validation/test แบบแยก family เป็น 1,095/190/215 ฉาก และมี held-out test 43 families (known 172 และ unknown 43 records) ปรับ OOD threshold จาก validation ทั้ง known และ unknown โดยใช้ balanced accuracy เป็นเกณฑ์ RGB moments ให้ macro-F1 สูงสุด 0.575 (ช่วง family-cluster 95% 0.494–0.658), known coverage 0.820, accepted-known accuracy 0.638, unknown rejection 0.628 และ false acceptance 0.372 การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label เป็น appearance code จาก simulator ไม่ใช่ความสุกทางชีววิทยา
 
 ### สรุป
 งานนี้อาจพัฒนาเป็น benchmark ลักษณะปรากฏภายใน simulator ที่ทำซ้ำได้ หากพัฒนา generator, renderer, การป้องกันข้อมูลรั่วไหล, baseline, การทดสอบ และการทำซ้ำได้ครบถ้วน ไม่สามารถใช้ยืนยันความแก่ทางพฤกษสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว หรือความแม่นยำในสวนจริงได้
@@ -103,31 +103,33 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 
 ## 3. ผลการศึกษา
 
-การทดลองนำร่อง 3D สร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic family split ได้ train 1,060, validation 215 และ test 225 ฉาก โดยมี test อิสระ 45 families (known 180 records และ unknown 45 records) ตัวจำแนก 7-nearest-neighbour ใช้การปรับมาตรฐานจาก train เท่านั้น และเลือก open-set threshold จากระยะ nearest-neighbour ของ validation-known เท่านั้น ใช้ simulator instance mask เป็น oracle ROI จึงแยกการทดลองเฉพาะ feature ของ appearance ไม่ใช่ end-to-end detection ทำ family-cluster bootstrap 500 รอบ
+การทดลองแบบ integrated rerun ใช้ seed 20261231 สร้าง 300 scene families รวม 1,500 ฉาก แบ่ง train 1,095, validation 190 และ held-out test 215 ฉากแบบแยก family โดยมี test อิสระ 43 families (known 172 และ unknown 43 records) ใช้ 7-nearest-neighbours และ standardization จาก train เท่านั้น สำหรับแต่ละ feature ablation เลือก open-set distance threshold จาก validation ทั้ง known และ unknown โดย maximize balanced accuracy ไม่ใช้ label ของ test ในการเลือก threshold ช่วงความเชื่อมั่นใช้ family-cluster bootstrap 500 รอบ simulator instance mask ยังเป็น oracle ROI upper bound ไม่ใช่ end-to-end detector
 
 **ตารางที่ 1 ผลการจำแนกลักษณะปรากฏและการปฏิเสธข้อมูลนอกกลุ่มในชุดทดสอบ แยกตาม feature ablation**
 
-| Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
+| Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention (95% family CI) | Unknown rejection | Unknown false acceptance |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.551–0.654 | 0.556 |
-| RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
-| Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
+| RGB histogram | 0.785 | 0.578 | 0.507 (0.436–0.584) | 0.651 | 0.349 |
+| RGB moments | 0.820 | 0.638 | **0.575 (0.494–0.658)** | 0.628 | 0.372 |
+| Combined | 0.785 | 0.622 | 0.545 (0.461–0.621) | 0.651 | 0.349 |
 
-baseline class-prior มี accuracy 0.25 สำหรับ feature histogram ที่มี macro-F1 สูงสุด ยังมี unknown 20 จาก 45 records ที่ถูกยอมรับผิดเป็น known (false-acceptance rate 0.444) จึงยังมีข้อจำกัดด้าน open-set rejection แม้จะดีกว่า baseline class-prior สำหรับ known appearance codes
+baseline class-prior มี accuracy 0.25 แม้ RGB moments ให้ macro-F1 สูงสุด แต่ยังยอมรับ unknown ผิด 16 จาก 43 records (false-acceptance rate 0.372) ส่วน histogram และ combined ปฏิเสธ unknown ได้ 28 จาก 43 records (0.651) แต่ macro-F1 ต่ำกว่า การปรับ calibration จาก validation จึงทำให้วิธีเลือก threshold ถูกต้องขึ้น แต่ยังไม่ได้ทำให้ open-set recognition เชื่อถือได้
 
-การวิเคราะห์ nuisance slices พบความไวต่อแสง สำหรับ RGB histogram ค่า macro-F1 เท่ากับ 0.748 ในแสงต่ำ, 0.572 ในแสงกลาง และ 0.497 ในแสงสูง ส่วน high-occlusion และ low-occlusion ได้ 0.597 และ 0.616 ตามลำดับ เป็น descriptive slices ของ test set เดียวกัน ไม่ใช่ independent test cohorts renderer ใช้ hue centre รายวัตถุที่ซ้อนทับกัน สุ่มแสง multiplicative texture และ foreground-bar occluder ซึ่งยังไม่ใช่แบบจำลองภาพสวนธรรมชาติที่สอบเทียบแล้ว
+สำหรับ feature ที่มี macro-F1 สูงสุด (RGB moments) ค่า macro-F1 ใน nuisance slices เท่ากับ 0.682 เมื่อแสงต่ำ, 0.530 เมื่อแสงกลาง และ 0.492 เมื่อแสงสูง ส่วน high-occlusion และ low-occlusion เท่ากับ 0.593 และ 0.541 ตามลำดับ เป็น descriptive slices จาก test set เดียวกัน ไม่ใช่ independent cohorts renderer ยังใช้แบบจำลองแสง texture และ foreground-bar occlusion ที่เรียบง่าย ไม่ใช่ natural orchard image formation ที่สอบเทียบแล้ว
 
 ![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
 
-*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 45 families*
+*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 43 families*
 
-### 3.1 การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
+### 3.1 การเลือก OOD threshold จาก validation เท่านั้น
 
-การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.551–0.654), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.602–0.861) ในกลุ่มแสงต่ำ และ 0.497 (0.385–0.584) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 แต่ลด known coverage เหลือ 0.806 และ macro-F1 เหลือ 0.579 ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
+การเลือก threshold ใช้ระยะของ known และ unknown ใน validation โดย maximize balanced accuracy ระหว่าง known acceptance และ unknown rejection ผล validation ได้แก่ histogram threshold 1.331 (known acceptance 0.829, unknown rejection 0.711, balanced accuracy 0.770), moments threshold 0.619 (0.868, 0.684, 0.776) และ combined threshold 1.577 (0.816, 0.711, 0.763) ค่านี้เป็น validation calibration ไม่ใช่ผล test ส่วน unknown false-acceptance rate ใน held-out test ยังคงเป็นตัวชี้วัดการ generalize ที่สำคัญ
+
+หลักฐานปัจจุบันรองรับเพียง synthetic appearance benchmark prototype ไม่ได้ยืนยัน botanical maturity, harvest readiness, ภาพสวนธรรมชาติ, cultivar/season transfer หรือผลภาคสนาม การใช้ oracle ROI ทำให้ยังอ้าง end-to-end detection ไม่ได้ และ unknown false acceptance รวมถึง illumination sensitivity ยังสูง จึงคงสถานะ **NO-GO สำหรับส่งวารสาร**
 
 ## 4. อภิปรายผล
 
-ผลนำร่อง 3D ขยายเป็น test 45 families แล้ว โดย histogram macro-F1 เท่ากับ 0.606 แต่ unknown false acceptance ยังสูง 0.444 และผลในแสงสูงลดลงเหลือ 0.497 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
+การทดลอง seed 20261231 มี held-out test 43 families โดย RGB moments ให้ macro-F1 0.575 (95% family-cluster interval 0.494–0.658) แต่ unknown false acceptance ยัง 0.372 และ macro-F1 ในแสงสูงเท่ากับ 0.492 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
 
 ผลนำร่องแสดงว่า repository สามารถสร้างระเบียนสังเคราะห์จำนวนคงที่ รักษาป้ายกำกับจาก simulator และผ่านการตรวจความสมบูรณ์ของ manifest ได้ แต่ยังไม่แสดงว่าการกระจายภาพเป็นตัวแทนสวนมะพร้าวจริง คะแนน known-class ที่สมบูรณ์แบบจึงเป็นสัญญาณว่าโจทย์จำแนกง่ายเกินไป มากกว่าจะเป็นหลักฐานว่า classifier มีสมรรถนะสูง โดยเฉพาะ renderer ที่กำหนดสีตามคลาสอาจทำให้ label แทบเท่ากับการ threshold สี จึงไม่รองรับข้อกล่าวอ้างเรื่อง visual understanding
 
@@ -145,7 +147,7 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 ## 6. สรุป
 
-หลักฐานปัจจุบันรองรับได้เพียง synthetic benchmark prototype ที่ทำซ้ำได้ ไม่ใช่ benchmark วิสัยทัศน์ทางการเกษตรที่ผ่านการยืนยัน จาก 45 held-out families histogram macro-F1 สูงสุด 0.606 แต่ unknown false acceptance ยัง 0.444 และแสงสูงทำให้ประสิทธิภาพลดลง การใช้ oracle ROI และ renderer ความละเอียดต่ำไม่รองรับข้อกล่าวอ้าง end-to-end หรือภาคสนาม งานต่อไปต้องเพิ่ม non-oracle detection baseline ความหลากหลายด้าน morphology/texture/background ปรับ open-set rejection และทำ independent reproduction
+หลักฐานปัจจุบันรองรับได้เพียง synthetic benchmark prototype ที่ทำซ้ำได้ ไม่ใช่ benchmark วิสัยทัศน์ทางการเกษตรที่ผ่านการยืนยัน จาก 43 held-out families RGB moments ให้ macro-F1 สูงสุด 0.575 แต่ unknown false acceptance ยัง 0.372 และ macro-F1 ในแสงสูงเท่ากับ 0.492 การใช้ oracle ROI และ renderer ที่เรียบง่ายไม่รองรับข้อกล่าวอ้าง end-to-end หรือภาคสนาม งานต่อไปต้องเพิ่ม non-oracle detection baseline ความหลากหลายด้าน morphology/texture/background ปรับ open-set rejection และทำ independent reproduction
 
 ## คำประกาศ
 
@@ -188,8 +190,8 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 **สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
 
-- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
-- CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
+- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — สำเร็จบน source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 116 รายการ (รวม 140/140) พร้อม fresh-seed synthetic benchmark campaigns.
+- CI บน source commit ที่ทดสอบรัน standard-library tool tests 24 รายการ และ three-volume regression tests 116 รายการ รวมผ่าน 140/140 พร้อม shared-data audit, render audit 800 ฉาก, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault และ artifact โดย workflow checks ทั้ง 12 รายการสำเร็จ
 - ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
 - ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
 

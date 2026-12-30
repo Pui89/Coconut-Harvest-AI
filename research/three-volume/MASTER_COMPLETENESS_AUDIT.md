@@ -1,8 +1,8 @@
 
 
-## Expanded integrated benchmark evidence — 2026-12-29
+## Historical expanded integrated benchmark evidence — 2026-12-29 (superseded by 2026-12-31 rerun)
 
-**Latest successful run:** [Coconut Research CI / run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714)  
+**Historical run:** [Coconut Research CI / run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714)  
 **PR source head:** `83884cd7c3b7bdf22d7601d540f86599fbed4da4`  
 **Workflow checkout/merge commit:** `1572c3dc864290438840656313c4a756f2d7651b`  
 **Artifact:** `coconut-research-ci-evidence`, ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`.
@@ -23,7 +23,7 @@ All regression, legacy smoke, expanded integrated benchmark, dynamic retreat, co
 
 V2 intervals use 500 family-cluster bootstrap replicates; V3 planner intervals use 2,000 family-cluster replicates plus Wilson intervals. These quantify only generated synthetic family/scenario variation and are not field-risk estimates.
 
-All six manuscripts have been repositioned to evidence-bounded titles and now include the expanded results, tables and six SVG figures. The papers remain Draft C / **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.
+At that historical snapshot, the six manuscripts were Draft C. They have since been updated to Draft D against the 2026-12-31 fresh-seed rerun. All three remain **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.
 
 
 ## Literature and novelty repositioning update — 2026-12-29
@@ -84,7 +84,7 @@ First-pass DOI/title matching: 26 unique records checked; duplicate reference nu
 Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd2597101a663596dd691df3302a1d5016`) was reanalysed with 10,000 family-cluster bootstrap replicates. V1 histogram macro-F1 0.606 (95% interval 0.551–0.654), unknown false acceptance 0.444 and clear illumination sensitivity. V2 precision 0.280 nominal / 0.160 stress, raw depth-axis uncertainty coverage 0/54 and 0/53; reachability remains UNKNOWN. V3 static A* had 77/200 collisions versus 0/200 for time-expanded A* under oracle future occupancy; compound-fault supervisor entered STOP_HOLD in all 500/500 declared synthetic scenarios with no actuator commands. Full details: [POSTHOC_REANALYSIS_REPORT.md](POSTHOC_REANALYSIS_REPORT.md). This is post-hoc reanalysis, not new confirmatory or independent replication.
 
 
-## Latest CI verification of research code — 2026-12-30
+## Historical CI verification of research code — 2026-12-30
 
 **CI-tested source head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` on `research/three-volume-parallel-plan-20261228`.  
 **Current documentation-only branch head:** `cac943b6e199012009cb142f83e3099a35c2ece8` (subsequent changes are limited to manuscripts, status registers and evidence links).  
@@ -93,3 +93,27 @@ Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd25971
 **Integrated steps:** synthetic metadata/split audit, 800-scene rendering audit, V1/V2/V3 benchmark campaigns, dynamic-retreat and compound-fault campaigns; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) uploaded.  
 
 This verifies the configured software paths and synthetic simulator campaigns on the branch head. It does not establish independent reproduction, field validity, physical safety, product readiness or journal acceptance. All three papers remain **NO-GO for submission**.
+
+
+## Latest integrated rerun and evidence lock — 2026-12-31
+
+**Tested source commit:** `0c7dd505fb6a7ac3f5e90d6782855ea86c175853` on `research/three-volume-parallel-plan-20261228`.  
+**CI:** [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — success.  
+**Tests:** 24/24 standard-library + 116/116 three-volume = **140/140 passed**.  
+**PR workflows:** 12/12 succeeded.  
+**Artifact:** [18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114), SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`.  
+**Fresh seed:** 20261231 (dynamic retreat 902). Shared audit 5,000 records / 1,000 families; render audit 800/800 passed.
+
+### Current scientific results
+
+| Volume | Latest result | Remaining failure / boundary |
+|---|---|---|
+| V1 | 300 families / 1,500 scenes; 43 test families. RGB moments macro-F1 0.575 (0.494–0.658); known coverage 0.820; unknown rejection 0.628; false acceptance 0.372. | OOD false acceptance and illumination sensitivity remain; oracle instance-mask ROI and simulator appearance labels remain. |
+| V2 nominal | Precision 0.266 (0.235–0.299), recall 0.875, F1 0.408 (0.370–0.448), mean error 0.152 m; 135 false proposals. | Raw z-axis marginal coverage 0.020; calibrated marginal coverage is not joint 3D calibration. |
+| V2 stress | Precision 0.152 (0.128–0.173), recall 0.893, F1 0.259 (0.223–0.291), mean error 0.152 m; 280 false proposals. | Raw z-axis coverage 0; product-specific reachability remains UNKNOWN. |
+| V3 planner | Static A* collisions 74/200 (0.370; family CI 0.335–0.405); time-expanded wait/no-wait 0/200 under exact future occupancy. | Oracle future occupancy; discrete grid only. |
+| V3 grid/fault | Grid 120 scenarios: 48/48 faults detected, zero collisions/false-safe. Fault log 140 scenarios: 122/122 faults detected, recovery 14/18. | Synthetic event definitions; four recovery attempts unsuccessful. |
+| V3 retreat | 500 scenarios: 252 sampled-verified retreats, 248 STOP_HOLD, 173 reference-collision scenarios, 75 conservative stops, zero false-safe. | Generic DH arm; 50-subdivision sampled reference, not continuous-time proof. |
+| V3 compound fault | 500 scenarios / 1,400 fault events; STOP_HOLD 500/500; zero false-safe; no actuator commands. | Synthetic supervisor state-vector only; not physical fault response. |
+
+The full numerical record, calibration values, confidence bounds and code corrections are in [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md). Software/simulator verification is PASS; scientific validation and journal submission remain **HOLD / NO-GO**. Independent clean-checkout reproduction, real-orchard/physical validation, complete product geometry, literature/provenance audit and author/journal declarations remain open.
