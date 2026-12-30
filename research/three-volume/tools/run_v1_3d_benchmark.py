@@ -199,5 +199,5 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
         "no real camera, cultivar, season, orchard or sensor transfer evidence"]}
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args(); result=run(a.families,a.seed); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
+    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
 if __name__=="__main__": main()
