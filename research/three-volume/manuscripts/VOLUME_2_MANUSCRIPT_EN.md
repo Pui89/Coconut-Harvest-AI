@@ -1,4 +1,9 @@
-# PUI89-PSP-C02 — Volume 2 — Full Manuscript Working Draft (English)
+# Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes
+
+**Manuscript ID:** PUI89-PSP-C02  
+**Article type:** Original Research Article  
+**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C02`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
@@ -9,22 +14,21 @@
 ## Abstract
 
 ### Background
-Robotic harvesting requires more than detecting a fruit in an image. Image-space detection, 3D localization, and mechanical reachability are distinct inference and feasibility problems. A visible target may still be outside a robot's collision-free workspace.
+Robotic harvesting requires target localization and robot-specific reachability assessment, but these are distinct problems. A depth-based proposal may identify a plausible target location while still producing large errors, poorly calibrated uncertainty or an infeasible manipulation target.
 
 ### Objective
-This study proposes a reproducible synthetic benchmark that derives exact target geometry from a simulator scene graph and evaluates 3D localization separately from robot reachability.
+To evaluate a depth-only multi-target localization component under controlled synthetic depth noise and dropout, quantify first-order pinhole uncertainty miscalibration, and define an evidence-gated boundary for product-specific reachability.
 
 ### Methods
-The synthetic evaluation protocol defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. Reachability is evaluated only when a named, complete robot model is available; otherwise the result is UNKNOWN. Any future model must include joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
+We generated 180 synthetic orchard scene families, each containing one to three procedurally modelled fruits, and evaluated two depth conditions: nominal noise (5 mm standard deviation, 5% dropout) and stress noise (20 mm, 25% dropout). A depth connected-component localizer generated proposals without using simulator masks during inference. Proposals were matched one-to-one to simulator target centres within a 0.35 m tolerance only for scoring. A first-order pinhole covariance model propagated pixel, depth and intrinsic uncertainty. Axis-wise bias and scale corrections were fitted on validation-family matches only. Precision, recall, F1, matched-centre error and marginal 95% axis coverage were evaluated on held-out families using family-cluster bootstrap intervals.
 
 ### Results
-
-**Exploratory depth-only stress pilot (not confirmatory).** One hundred eighty scene families were evaluated with 29 held-out test families per condition. Under nominal depth noise (σ=5 mm; 5% dropout), the depth-component proposal pipeline achieved precision 0.280 (95% family-cluster interval 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481), and mean matched-centre error 0.148 m (0.141–0.159). Under stress (σ=20 mm; 25% dropout), precision was 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302), and mean error 0.159 m (0.152–0.174). Raw first-order covariance had zero marginal 95% coverage on the depth axis. Validation-only bias/scale correction improved held-out marginal coverage but required 37 nominal and 44 stress matched validation targets per axis, with large depth-axis bias. A preliminary base-envelope study is now linked, but boom, tool, load-bearing stabilizer, mass, centre-of-gravity and payload geometry remain missing; reachability stays UNKNOWN.
+There were 29 held-out test families per condition. Nominal performance was precision 0.280, recall 0.900 and F1 0.427, with mean matched-centre error 0.148 m and p95 error 0.194 m. Under stress, precision was 0.160, recall 0.883 and F1 0.270, with mean error 0.159 m and p95 error 0.236 m. The raw marginal 95% depth-axis coverage was zero in both conditions. Validation-only bias/scale correction improved marginal axis coverage, but did not establish joint 3D calibration. Product-specific reachability was not computed because the robot geometry and load-bearing model were incomplete.
 
 ### Conclusions
-The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
+The depth-only component produced many false proposals and poorly calibrated raw depth uncertainty under the tested synthetic conditions. The results support a bounded stress/failure analysis, not a high-accuracy localization claim. Product reachability remains unknown until a dimensioned robot model and independently validated feasibility checker are available.
 
-**Keywords:** agricultural robotics; coconut harvesting; 3D localization; ground truth; RGB-D; inverse kinematics; reachability; collision checking; synthetic benchmark
+**Keywords:** coconut harvesting; 3D localization; depth sensing; synthetic orchard; pinhole camera; uncertainty calibration; family-disjoint evaluation; robotic reachability
 
 ## 1. Introduction
 
@@ -60,59 +64,48 @@ High-performance fruit localization from RGB-D data is already established. Bhat
 
 ## 2. Materials and Methods
 
-### 2.1 Benchmark boundary
+### 2.1 Study design and evidence boundary
 
-The benchmark is simulation-only. It does not establish field localization accuracy, physical robot reach, harvesting success, or safety certification. All geometric truth is exact only with respect to the declared simulator scene and its coordinate conventions.
+This was a simulation-only stress evaluation of depth-based target proposals and first-order position uncertainty. It did not use a physical RGB-D camera, physical robot or orchard measurements. Simulator geometry supplied target-centre ground truth for scoring only. The localization pipeline generated candidates from the noisy depth image and did not use the simulator instance mask to create those candidates. Product-specific reachability was deliberately disabled because the required robot geometry and mechanical constraints were not available as a frozen, dimensioned model.
 
-### 2.2 Coordinate-frame contract
+### 2.2 Scene-family generation and camera model
 
-The implementation must declare:
-- World frame and handedness.
-- SI units and gravity direction.
-- Tree/trunk frame, mobile-base frame, camera frame, manipulator base frame, and tool frame.
-- Homogeneous-transform direction and composition convention.
-- Camera intrinsic matrix, distortion model, extrinsic transform, depth scale, valid range, and calibration version.
-- Robot joint order, joint types, limits, link geometry, base footprint, stabilizer geometry, and tool reference point.
+The benchmark generated 180 scene families. Each family contained one, two or three fruit targets, with the target count determined by the family index. Fruit centres were sampled in camera coordinates with x positions arranged around a nominal lateral sequence, bounded lateral/vertical perturbations and depth between approximately 3.3 and 4.5 m. Fruit radii were independently sampled from 0.15–0.23 m, 0.19–0.28 m and 0.14–0.22 m along the three model axes. Appearance codes cycled across the four known operational labels; appearance classification was not an endpoint in this paper.
 
-Each record must retain the complete transform chain and version identifiers. Non-finite coordinates, invalid depth, stale calibration, or frame mismatch must yield `NOT_EVALUABLE`, never a fabricated zero coordinate.
+The raster was 96 × 72 pixels with pinhole intrinsics fx = fy = 85 pixels, cx = 47.5 pixels and cy = 35.5 pixels. The trunk reference depth was 5.2 m. The deterministic 3D point-splat renderer produced RGB, depth and instance buffers. A nuisance pass used fixed illumination level 0.75, texture strength 0.05 and a per-family foreground-occlusion fraction sampled from 0 to 0.12. The camera convention was x-right, y-down and z-forward in metres.
 
-### 2.3 Deterministic scene and target truth
+### 2.3 Depth sensor perturbation
 
-Procedural scenes should vary palm/trunk/canopy geometry, bunch pose, fruit cluster geometry, foliage occlusion, terrain, target range, and camera pose. Exact target centre, surface geometry, bounding volume, visible mask, and scene-graph object ID are exported from the simulator. Scene-family IDs and fixed seeds support leakage-controlled splits.
+Two experimental conditions were evaluated independently on the same family-generation protocol:
 
-### 2.4 Virtual sensor model
+- **Nominal:** additive Gaussian depth noise with standard deviation 0.005 m and independent per-pixel dropout probability 0.05.
+- **Stress:** additive Gaussian depth noise with standard deviation 0.020 m and independent per-pixel dropout probability 0.25.
 
-A calibrated virtual RGB-D model must specify projection, intrinsics/extrinsics, depth units, quantization, noise distribution, dropout, invalid-pixel codes, and range limits. Ideal-depth and perturbed-depth conditions should be retained as separate experimental arms. The current 2D renderer's constant-per-fruit depth proxy is insufficient for this stage and must not be described as RGB-D ground truth.
+For valid depth pixels, noise was added and values were lower-bounded at 0.05 m. Invalid/background pixels remained zero. These parameters define synthetic perturbations; they are not measurements of a commercial depth camera or a calibrated sensor noise model.
 
-### 2.5 Localization methods
+### 2.4 Depth-only proposal generation
 
-At minimum, evaluate: (i) an ideal-depth geometric reference baseline; (ii) a depth-based centroid or surface estimator with declared masking; and (iii) a point-cloud or geometric fitting method if computationally feasible. Oracle-mask and non-oracle estimates must be reported separately; oracle masks are diagnostic upper-bound fixtures, not deployable perception. All methods must output coordinates in the same declared frame. If an estimate cannot be produced, it must abstain with a reason code. Retain raw per-target estimates and error vectors.
+The localizer segmented the depth image into connected components using an absolute depth-jump threshold of max(0.025 m, 4σ), a relative depth-jump threshold of 0.02, a minimum component size of six pixels, a maximum component size of 1,200 pixels and an accepted depth range of 2.5–5.5 m. Candidate components were subsequently restricted to 8–900 pixels. Candidate positions were estimated from component image bounds and median depth using the declared pinhole intrinsics. Trunk and frond structures were not semantically classified, so they could contribute false proposals.
 
-### 2.6 Robot-specific reachability
+No simulator mask or target identity was used during proposal generation. After inference, candidates were sorted by pixel count and greedily matched one-to-one to the nearest remaining simulator target centre if the Euclidean centre distance was no greater than 0.35 m. This matching rule was used only to calculate true positives, false positives, false negatives and localization errors. It is not an operational target-association algorithm.
 
-Reachability must be computed for one fully specified robot model. Required model evidence includes link dimensions, joint axes, joint limits, tool geometry, base pose, collision meshes, and any stabilizer or support assumptions. The solver must test inverse-kinematic feasibility and collision/clearance constraints. Tree height alone is not a reachability metric.
+### 2.5 First-order uncertainty propagation
 
-Labels are:
-- `reachable`: a feasible configuration exists and passes all declared collision and margin checks.
-- `unreachable`: the solver establishes infeasibility within the fully specified search/model envelope.
-- `unknown`: model, solver, calibration, or evidence is insufficient.
+The covariance utility propagated declared variances in image coordinates, depth and camera intrinsics through the Jacobian of the pinhole projection. The input variances used for matched proposals were 0.25 pixel² for u and v, σ² for depth, and 0.04 for each of fx, fy, cx and cy. The method assumed independent input errors and local linearity. It did not model correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty or non-Gaussian tails.
 
-An unknown result must never be counted as reachable. The false-safe rate is the fraction of truly unreachable or unknown cases that the system incorrectly declares reachable; report the two components separately.
+For each matched validation target, the residual between the estimated camera-frame position and simulator centre was retained per axis. A validation-only correction was fitted separately for x, y and z: the bias was the median residual, and the scale factor was the larger of 1 and the 95th percentile of absolute bias-corrected standardized residual divided by 1.96. These corrections were then applied unchanged to the held-out test matches. Corrected marginal axis coverage is not joint 3D coverage and does not establish a calibrated multivariate confidence region.
 
-### 2.7 Metrics, uncertainty, and reachability analysis
+### 2.6 Localization metrics and statistical analysis
 
-Localization metrics include 3D Euclidean error, signed axis-wise error, median and 95th-percentile error, valid-depth coverage, abstention rate, and error by range, occlusion, and calibration condition. The implemented first-order pose-uncertainty utility propagates declared variances in pixel coordinates, depth, and camera intrinsics through the pinhole-projection Jacobian to a 3×3 position covariance; an optional camera-to-world rotation transforms that covariance into the world frame. Its current assumptions are independent input errors and local linearity. It does not model correlated calibration errors, lens distortion, segmentation uncertainty, or non-Gaussian tails.
+A candidate was a true positive only when matched within 0.35 m of a unique simulator target. Precision, recall and F1 were calculated from aggregate TP/FP/FN counts. Mean and 95th-percentile Euclidean centre error were calculated over matched targets only; they therefore do not include localization errors for missed targets or false proposals. Raw and validation-corrected marginal 95% coverage were reported separately for each coordinate axis. The held-out test set contained 29 scene families per condition. Confidence intervals were obtained by resampling test scene families with replacement (500 replicates in the original analysis; the retained-prediction post-hoc audit used 10,000 replicates). Targets within a family were kept together during resampling.
 
-Reachability metrics include the confusion matrix over reachable/unreachable/unknown, precision and recall for reachable targets, false-safe rate, false-unreachable rate, unknown rate, minimum clearance, workspace margin, solver runtime, and failure reasons. The sampled workspace utility estimates voxel occupancy from a finite joint-grid sample and must be labelled an approximation, not a continuous workspace proof. Confidence intervals must resample at scene-family level. Calibration perturbations and noise settings must be declared before test evaluation.
+### 2.7 Robot-specific reachability gate
 
-### 2.8 Baselines and ablations
+Reachability was not evaluated. A preliminary base-envelope reference contained stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m and ground clearance 0.35–0.50 m. This envelope was explicitly marked preliminary, not frozen and not for manufacture. Boom sections, joints, tool and actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model were missing. Therefore, the solver was disabled and product reachability remained UNKNOWN. No result from a generic arm fixture was substituted for the product robot.
 
-- Ideal depth versus noisy/dropout depth.
-- RGB-only geometry versus RGB-D.
-- Nominal versus perturbed calibration.
-- Point estimate versus uncertainty-aware conservative decision.
-- Workspace-only versus workspace plus collision/clearance checks.
-- Reachability classification with and without explicit unknown state.
+### 2.8 Reproducibility and implementation
+
+The experiment used dependency-light Python modules for deterministic 3D scene generation, nuisance rendering, depth connected-component localization and pinhole covariance propagation. Each condition used a fixed master seed and a deterministic family split (70% training, 15% validation and 15% test by hash); only validation-family matches were used for uncertainty correction. The historical research CI evidence and exact benchmark source are recorded in the repository audit. Per-run runner inventory, exact package versions, full environment provenance and clean-checkout independent reproduction remain pending.
 
 ## 3. Results
 
@@ -141,24 +134,25 @@ The retained test predictions were reanalysed with 10,000 family-cluster bootstr
 
 ## 4. Discussion
 
-The expanded V2 pilot now uses 29 held-out families per condition. Precision remains low (0.280 nominal; 0.160 stress), and raw depth-axis coverage remains zero. Validation-only correction improves marginal coverage using 37–44 matched validation targets per axis, but the large bias/scale and non-joint intervals remain a major limitation. The preliminary base envelope is insufficient for robot-specific reachability.
+The principal finding is the mismatch between high recall and low precision. Under nominal noise, the component localizer recovered 90.0% of target instances but precision was only 28.0%, producing 139 false proposals. Under stress noise and dropout, precision fell to 16.0%, F1 to 0.270 and false proposals increased to 279, while recall remained 88.3%. This behaviour indicates that the proposal mechanism is permissive: it frequently returns candidate components that cannot be associated with a target under the evaluation tolerance. For robotic harvesting, false proposals increase downstream association and planning burden and should not be hidden by recall alone.
 
-The camera and manipulator fixtures demonstrate that the repository contains executable mathematical paths for pinhole projection, depth-derived localization under an oracle mask, and inverse-kinematics solving for a generic two-link arm. Their exact or near-exact answers are expected because the fixtures use known geometry and, for localization, a symmetric noise-free target with simulator point-ID masking. They are software checks, not estimates of performance on unknown coconut bunches.
+Matched-centre error was 0.148 m nominally and 0.159 m under stress, with p95 errors of 0.194 m and 0.236 m. These errors are large relative to the precision needed for manipulation and are computed only on matched proposals. They do not describe the error distribution of missed targets or false proposals. The results should therefore be interpreted as a stress audit of a simple depth-only component baseline, not as evidence of accurate 3D coconut localization.
 
-The added covariance propagation makes uncertainty assumptions explicit and can support sensitivity studies, but first-order covariance is only as credible as its input variances and independence assumptions. It does not automatically account for segmentation errors, correlated camera calibration, depth discontinuities, or non-Gaussian outliers. A covariance matrix computed from assumed variances must not be described as empirically calibrated uncertainty.
+The raw first-order uncertainty model failed particularly strongly on the depth axis: raw marginal 95% coverage was zero in both conditions. The validation-only correction improved marginal coverage by fitting axis-wise bias and scale factors on validation matches, but the required depth-axis bias was approximately −0.132 to −0.133 m and scale factors were large. Such corrections reveal systematic model mismatch rather than validating the original covariance assumptions. Furthermore, marginal coverage on each axis does not imply joint 3D coverage. The method assumes independent input errors and local linearity and does not represent correlated calibration uncertainty, segmentation uncertainty or non-Gaussian tails.
 
-The sampled workspace and generic DH collision utilities are useful scaffolding for reproducible geometry experiments. They do not yet represent a named coconut-harvesting robot, its complete links/tool/base/stabilizers, structural deflection, payload, or dynamic constraints. A finite joint grid may miss narrow feasible regions; likewise, collision-free samples do not prove that the continuous path between samples is collision-free. The new sampled swept-trajectory checker must therefore be treated as a conservative screening utility only after its geometric assumptions and sampling resolution are reported.
+The study deliberately separates localization from reachability. A target coordinate is not a manipulation-feasibility result. The available base-envelope study is preliminary and omits the boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload and soil support. Since the robot-specific feasibility checker was disabled, no product reachability labels or false-safe reachability rates exist. This is a positive evidence-control decision: UNKNOWN is preferable to an unsupported reachable/unreachable claim.
 
-The central scientific question remains open: whether a deterministic scene-graph and coordinate-frame contract, combined with uncertainty-aware localization and independently auditable robot reachability, adds value beyond existing orchard RGB-D and reachability methods. The current fixtures do not answer that question. A full study requires a 3D orchard scene graph, non-oracle target localization, controlled sensor perturbations, a fully specified robot model, family-held-out tests, and a false-safe analysis in which unknown cases are never counted as reachable.
+Prior work has already demonstrated RGB-D fruit localization, collision-aware orchard manipulation and reachability/inverse-reachability mapping. The contribution here is narrower and less ambitious: a family-disjoint synthetic stress evaluation of a depth-only connected-component baseline, explicit reporting of false proposals, and a validation-only audit of first-order pinhole uncertainty. It is not a new high-accuracy localization method, a new reachability algorithm or a field-tested harvesting system.
+
+Future work should first reduce false proposals through a non-oracle semantic/instance proposal method and a clearly defined target-association protocol. It should then evaluate depth calibration across range, occlusion and sensor perturbation, using independent validation families and joint uncertainty metrics. Product reachability should remain disabled until a traceable robot model and complete mechanical constraints are available. These steps require new experiments and cannot be inferred from the present results.
 
 ## 5. Limitations
 
-The repository's current camera model is a mathematical pinhole fixture, not a validated sensor model. The depth-localization demonstration uses an oracle mask and symmetric noise-free geometry. A full 3D orchard scene graph, non-oracle segmentation/localization, calibrated sensor-noise study, product-specific robot geometry, complete tool/base/stabilizer collision model, and independent robot validation remain absent. The two-link DH arm is generic. Sampled workspace voxels are approximate, and the swept-trajectory checker samples intermediate joint configurations using simplified capsule/sphere geometry; neither proves continuous reachability or continuous swept-volume clearance. Structural compliance, wind, vibration, crop motion, base stability, payload, and dynamic feasibility are not modelled. The current work therefore cannot support physical reach claims, including a specific maximum reach distance.
+The scene generator and virtual depth process are simplified synthetic approximations. Noise is additive Gaussian perturbation with independent pixel dropout and does not represent the full failure modes of a physical depth sensor, including multipath, reflective surfaces, sunlight interference, motion, temporal correlation or calibration drift. The component localizer uses depth discontinuities and size filters; trunk/frond clutter is not semantically rejected. The 0.35 m matching tolerance is an evaluation convention and not a manipulation tolerance. Matched-centre error excludes unmatched targets and false proposals. The uncertainty model uses a first-order Jacobian and independent input variances, while its validation correction is axis-wise and not joint 3D calibration. Only 29 held-out families per condition were evaluated. No physical sensor, orchard, robot or harvesting trial was used. Product-specific reachability was not computed because the required mechanical model was incomplete. The experiment therefore supports only a synthetic stress/failure analysis.
 
 ## 6. Conclusion
 
-The current work provides a protocol and tested fixtures separating simulator truth, sensor-estimated position and robot reachability. With 29 held-out families, depth-only localization achieved F1 0.427 nominal and 0.270 under stress, with many false proposals and zero raw depth-axis coverage. Validation-only marginal correction improves coverage but does not make the estimator suitable for harvesting decisions. A stronger contribution requires better segmentation/association, realistic depth-error models, a complete product robot model and independent evaluation. Reachability remains UNKNOWN.
-
+A depth-only connected-component localizer was evaluated on 180 synthetic scene families under nominal and stressed depth-noise/dropout conditions. It achieved high recall but low precision: F1 was 0.427 nominally and 0.270 under stress, with 139 and 279 false proposals, respectively. Raw marginal 95% depth-axis uncertainty coverage was zero in both conditions. Validation-only axis-wise correction improved marginal coverage but required large bias and scale adjustments and did not establish joint 3D calibration. Product-specific reachability was not computed and remains UNKNOWN because the robot model is incomplete. The results identify failure modes in a simple synthetic localization baseline; they do not demonstrate accurate field localization, harvesting capability or physical reachability.
 
 ### 2.9 Equipment, computing environment, and software actually used
 
