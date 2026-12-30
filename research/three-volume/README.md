@@ -38,7 +38,11 @@
 
 ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft C ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
 
-- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
+- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## International journal submission
+
+- [International Journal Submission Gap Register](INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md) — รายการความพร้อมและ blockers แยก C01/C02/C03; สถานะปัจจุบัน NO-GO for submission.
+
+## เอกสารควบคุม
 
 - [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
 - [นโยบายตรวจสอบวารสารและค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
