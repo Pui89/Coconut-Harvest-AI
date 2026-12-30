@@ -212,6 +212,50 @@ The Discussion must answer each research question using the reported evidence, c
 
 The study separates target localization from mechanical reachability. The reported depth-only pilot has low precision and F1, high false-proposal counts, and zero raw marginal 95% coverage on the depth axis. Validation-only correction improves marginal axis coverage but does not establish joint 3D calibration. A preliminary base envelope is not a complete harvesting robot model. Because boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload, soil interaction, and collision geometry are incomplete, product-specific reachability must remain **UNKNOWN**. Do not convert target localization metrics into a reachability success rate.
 
+
+## Expanded scientific specification — C02
+
+### 1.5 Research construct and estimands
+
+This study separates two questions that are often conflated: where the target is estimated to be, and whether a particular machine can physically reach it. Localization error is an estimator-performance quantity. Reachability is a feasibility predicate defined by a specific robot geometry, joint limits, tool envelope, collision model, base pose, stabilizer state, payload and environmental constraints. A low localization error cannot establish reachability, and a reachable target under one robot configuration cannot establish reachability for another.
+
+The primary localization estimand is the distribution of target-position error on held-out synthetic scene families under the declared sensor and coordinate-frame model. Reachability is reported only for a fully specified robot configuration and a separately validated feasibility checker. Because the present product-specific geometry and mechanical parameters are incomplete, product-level reachability remains UNKNOWN rather than being inferred from the generic simulator.
+
+### 1.6 Coordinate-frame and measurement contract
+
+Every position must declare its frame, units, axis directions, handedness, timestamp and transform provenance. The manuscript should distinguish orchard/world, robot base, sensor optical, target and tool frames. Transform composition must be explicit and testable; a numerically plausible point in the wrong frame is an invalid estimate. Ground-truth target coordinates are generated from deterministic scene geometry. Sensor observations are derived through the declared virtual-sensor model and must not be confused with ground truth.
+
+The data record should include scene-family and scene identifiers, target identifier, world-frame truth, sensor-frame observation, estimated pose, transform chain, sensor noise parameters, occlusion state, range, timestamp, robot configuration identifier and validity flags. Invalid, missing or stale measurements must be retained as explicit failure cases rather than silently removed.
+
+### 2.15 Localization pipeline and baseline fairness
+
+All methods must receive the same sensor observations, coordinate conventions, target definitions and train/validation/test partitions. The baseline set should include a simple geometric or depth-only estimator, a robust estimator with declared outlier handling, and a clearly specified oracle upper bound only when it is labelled as such. Parameter tuning occurs on validation families. The test set is not used to choose thresholds, filter sizes, depth corrections or model variants. Report the full error distribution and failure rate, not only mean error.
+
+### 2.16 Robot-specific reachability formulation
+
+For a robot configuration q, target pose x, tool geometry G, environment obstacles O and operational constraints C, define reachability as a conjunction of: inverse-kinematic feasibility; joint-limit compliance; collision-free swept volume; tool approach and retreat feasibility; base/stabilizer support; payload and torque limits; and safety-zone compliance. If any required term is unknown, the overall product-level result is UNKNOWN. A generic two-link or abstract arm may be used for algorithmic unit tests, but its result must be labelled generic-fixture feasibility and cannot be transferred to the coconut harvester product.
+
+### 2.17 Evaluation metrics and statistical interpretation
+
+Localization reporting should include axis-wise bias and absolute error, Euclidean position error, median and upper quantiles, failure-to-estimate rate, outlier rate, and marginal as well as joint coverage for uncertainty intervals. Marginal 95% coverage on each axis does not imply 95% joint 3D coverage. Report precision/recall/F1 for any target-proposal stage with the exact matching tolerance. Reachability metrics, if later eligible, must include false-reachable and false-unreachable rates, collision-check assumptions and the proportion of UNKNOWN decisions. Family-level resampling is required when scenes share a generated orchard family.
+
+### 3.1 Reading the current pilot
+
+The depth-only pilot's low precision/F1 and high false-proposal count indicate that the current proposal stage is not sufficiently selective. Zero raw marginal 95% depth-axis coverage is a calibration failure under the evaluated configuration. A validation-only correction that improves marginal coverage does not demonstrate joint 3D calibration and must not be described as a general solution. These findings motivate improved sensor modelling and calibration analysis; they do not support claims about a real depth camera or a functioning harvest arm.
+
+### 4.1 Error propagation and engineering implications
+
+The next analysis should propagate target-position uncertainty through the transform chain and into a robot-specific workspace boundary. It should distinguish perception uncertainty from geometric-model uncertainty and mechanical uncertainty. A target near a workspace boundary should not be labelled reachable merely because its point estimate lies inside the boundary. Conservative margins must be justified by measured or bounded uncertainty sources. Where those bounds are unavailable, the system should abstain or return UNKNOWN.
+
+### 5.1 Threats to validity
+
+The virtual sensor may omit real depth failure modes, reflective surfaces, sunlight interference, motion blur, calibration drift and occlusion complexity. Generic geometry cannot represent product link dimensions, joint limits, boom flex, tool envelope, base stability, soil interaction or payload. Oracle target truth and simplified proposals may create optimistic estimates. Family-level sample sizes may be insufficient for narrow uncertainty claims. These limitations preclude physical reachability and field-performance conclusions.
+
+### 6.1 Gate for product-level reachability claims
+
+Before any product-level reachability result is reported, the project must freeze a traceable CAD-derived robot model; joint and actuator limits; tool and payload geometry; base and stabilizer constraints; mass, centre-of-gravity and soil-support assumptions; collision geometry; sensor calibration; and an independently tested feasibility checker. The complete model and its provenance must be versioned. Until then, product-specific reachability is UNKNOWN and journal submission remains NO-GO.
+
+
 ## Declarations
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual project records and journal policies. Do not invent affiliations, ORCID identifiers, funding, or validation partners.
