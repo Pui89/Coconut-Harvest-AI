@@ -1,0 +1,58 @@
+{
+  "source_commits": {
+    "primary_campaign": "730af211dce3db7dbefe2f68476de332f5cb136f",
+    "multi_seed_campaigns": "1b0cf8a40530e59df0b3d2e7c6cb221ef0dc1de9"
+  },
+  "source_artifacts": [
+    {"run_id": 52823458393, "artifact_id": 18270487707, "name": "coconut-fast-track-ci-evidence"},
+    {"run_id": 52825227533, "artifact_id": 18269779662, "name": "c01-paired-seed-20261232"},
+    {"run_id": 52825227533, "artifact_id": 18270773457, "name": "c01-paired-seed-20261233"},
+    {"run_id": 52825227533, "artifact_id": 18271187708, "name": "c02-sensitivity-seed-20261232"},
+    {"run_id": 52825227533, "artifact_id": 18271033068, "name": "c02-sensitivity-seed-20261233"},
+    {"run_id": 52825227533, "artifact_id": 18272615039, "name": "c03-non-oracle-interval-seed-20261231"},
+    {"run_id": 52825227533, "artifact_id": 18271506315, "name": "c03-non-oracle-interval-seed-20261232"}
+  ],
+  "source_files_sha256": {
+    "C01_seed31_class_correlated": "54f03888474336f3c6b804d0fb96b29baab6672ed2b52c268bb5c02c2339b1f5",
+    "C01_seed31_label_independent": "f9589a972b617325abcdff504268b2f4b235ebc32d134d84f58531aabcc32d88",
+    "C01_seed32_class_correlated": "93007b5188cfe909f30e70fa122bb651e3f377a17479c5e70569ef4915d9c034",
+    "C01_seed32_label_independent": "087037b876c725728416d897ae1687496d3122f811ee32ea95bbcda6a79419ca",
+    "C01_seed33_class_correlated": "9ed2ceba9b2bc91dcf798f80ddc2bc5da42a436ea9613aa484a6055337e91cde",
+    "C01_seed33_label_independent": "f0c86d77f2d6827fe1888b6e917e02173a31bc7c780441572c50a71f901d7145",
+    "C02_seed31_nominal": "5381bfcaa96ea272abfae1b1242a382aed6672f83cec2fea1132a82f4bcd519a",
+    "C02_seed31_stress": "82e87ee47ab2c862ed2296cf4c5cf8dab907b1c4e47b81d820109b3a7d5ceda1",
+    "C02_seed32_nominal": "05eb823d0d6775f8c17793b1007dc04cfd7938347ca4929fe5f8fdb105157821",
+    "C02_seed32_intermediate": "d2e40c236b907578f2cc404d753dbd729d420d1cb293d9b0ac2aa18bf2000893",
+    "C02_seed32_stress": "ef01dc28b68bff3057639ea5e17e1a5495c099dc84210c8dbbcb0cf4331b250f",
+    "C02_seed33_nominal": "f51a9399ffd2f01b1b7c830144e5f3491f87fce80785ef4f87de90b83ea6960e",
+    "C02_seed33_intermediate": "7ef8825a845331d6146a733024eaae8d83d94ae44a242f28e5578ebca9b5212b",
+    "C02_seed33_stress": "f8f55f701ccd4efc9b33bd5b4248dfe3e66a1e2650f92f9c25a15042869c7719",
+    "C03_oracle_planner_seed31": "4b33d28248f40ae87c806af1b365fa51ab6884bd7299701dd3e19fdcd2825d17",
+    "C03_retreat_seed31": "97ab2174ada6a2d20ef3ebf3b9bc86f3755852bf777bf755382d4ab86d4a86cb",
+    "C03_fault_seed31": "6b3060920fd2612f116e132aad1252b65348d5c8382f44b8fb051e3f62653929",
+    "C03_predictor_seed31": "00ea29a207edb9539ffdd7b39364e8b9ded2a5c497d4ce88719132f8f412aa33",
+    "C03_interval_seed31": "1f19f9c90866fe61bd7b426d6425a43bae27ca69aeb4de1f9998b12d6ad68b43",
+    "C03_predictor_seed32": "111ef2035130221cab659b5266137de9cb8793aab050840d758c17eb8017e771",
+    "C03_interval_seed32": "8badbc05de6fdde475ca8d96aaa863ce0cbdd5799f31f8ef6e677c4f7ac83aa8"
+  },
+  "c01": {
+    "paired_histogram": [
+      {"seed": 20261231, "families": 300, "test_families": 43, "correlated": 0.5072952686, "independent": 0.1401720738, "delta": 0.3671231948, "delta_ci": [0.2696752057, 0.4664000158]},
+      {"seed": 20261232, "families": 180, "test_families": 29, "correlated": 0.6189759887, "independent": 0.2091181334, "delta": 0.4098578553, "delta_ci": [0.2849726470, 0.5227860722]},
+      {"seed": 20261233, "families": 180, "test_families": 26, "correlated": 0.6625127628, "independent": 0.2467066701, "delta": 0.4158060927, "delta_ci": [0.3027794070, 0.5257587309]}
+    ]
+  },
+  "c02": {
+    "conditions": [
+      {"name": "Nominal", "precision": 0.2601880878, "precision_ci": [0.2427921093,0.2781954887], "recall": 0.8512820513, "recall_ci": [0.8066037736,0.8977272727], "f1": 0.3985594238, "f1_ci": [0.3754693367,0.4218181818], "raw_xyz": [0.7771084337,0.9698795181,0.0060240964], "cal_xyz": [0.9096385542,0.9698795181,0.9277108434], "mean_error": 0.1515053308, "mean_error_ci": [0.1468339154,0.1562983302], "p95_error": 0.2231232577},
+      {"name": "Intermediate", "precision": 0.1947194719, "precision_ci": [0.1770491803,0.2130872483], "recall": 0.8489208633, "recall_ci": [0.7867647059,0.9076923077], "f1": 0.3167785235, "f1_ci": [0.2911051213,0.3427762040], "raw_xyz": [0.7881355932,0.9576271186,0.0], "cal_xyz": [0.9661016949,0.9661016949,0.9491525424], "mean_error": 0.1505686329, "mean_error_ci": [0.1433998317,0.1586254266], "p95_error": 0.2492339496},
+      {"name": "Stress", "precision": 0.1574158326, "precision_ci": [0.1450450450,0.1699819168], "recall": 0.8871794872, "recall_ci": [0.8469387755,0.9270833333], "f1": 0.2673879444, "f1_ci": [0.2488262911,0.2857142857], "raw_xyz": [0.7398843931,0.9132947977,0.0173410405], "cal_xyz": [0.9826589595,0.9653179191,0.9826589595], "mean_error": 0.1532904928, "mean_error_ci": [0.1475882426,0.1594412230], "p95_error": 0.2405112878}
+    ]
+  },
+  "c03": {
+    "planner": {"static_200": 0.37, "oracle_200": 0.0, "static_400": 0.37, "predicted_400": 0.37, "oracle_400": 0.0},
+    "retreat": {"scenarios": 500, "reference_collision": 173, "verified": 252, "stop_hold": 248, "conservative_stops": 75, "false_safe": 0},
+    "fault": {"scenarios": 500, "fault_events": 1400, "stop_hold": 500, "false_safe": 0},
+    "interval": {"scenarios": 480, "collision": 298, "certified_clear": 182, "uncertain_stop": 0, "false_certified_clear": 0, "dense_reference_steps": 1000}
+  }
+}
