@@ -155,6 +155,59 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ให้ F1 0.427 nominal และ 0.270 stress พร้อม false proposals จำนวนมากและ raw depth-axis coverage เป็นศูนย์ การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
 
+
+### 2.9 อุปกรณ์ สภาพแวดล้อมคอมพิวเตอร์ และซอฟต์แวร์ที่ใช้จริง
+
+งานนี้เป็นการศึกษาด้านคอมพิวเตอร์/การจำลอง ไม่ได้อ้างว่าใช้หุ่นยนต์เก็บเกี่ยวมะพร้าวจริงในสวน ชุดเซนเซอร์ภาคสนาม หรือเครื่องมือวัดที่สอบเทียบแล้วในการทดลองที่รายงานอยู่ รุ่น CPU, RAM, GPU/VRAM และพื้นที่จัดเก็บของ GitHub-hosted runner ในแต่ละ run ยัง **NOT VERIFIED จากหลักฐานที่เชื่อมโยงไว้ในต้นฉบับฉบับนี้** และจะไม่นำสเปกเครื่องพัฒนาของเจ้าของโครงการมาแทนเครื่องที่รัน CI โดยไม่มีหลักฐาน
+
+| รายการ | ข้อเท็จจริงตามหลักฐานที่มี | สถานะ |
+|---|---|---|
+| หุ่นยนต์/กลไกเก็บเกี่ยวจริง | ไม่ได้ใช้หุ่นยนต์ผลิตภัณฑ์จริงใน campaign ที่รายงาน | NOT APPLICABLE สำหรับการทดลองซอฟต์แวร์นี้ |
+| กล้อง/เซนเซอร์วัดระยะจริง | ไม่มีการอ้างผลวัดจากกล้องหรือ depth sensor จริง | NOT APPLICABLE |
+| CPU / RAM / GPU ของเครื่องรัน | ต้องอ่านจาก environment report ของ CI run ที่อ้างอิง ยังไม่ระบุโดยไม่มีรายงาน | NOT VERIFIED |
+| ระบบปฏิบัติการ/สถาปัตยกรรม | runner จัดการโดย CI ต้องผูกเวอร์ชัน image กับ run artifact | NOT VERIFIED |
+| Python / runtime | ต้องยืนยันจาก environment report และ dependency manifest ของ run | NOT VERIFIED |
+| Simulator / renderer / libraries | ต้องระบุเวอร์ชันจริงและเชื่อมกับ commit/run ใน software manifest | NOT VERIFIED |
+| โปรแกรม CAD / วิศวกรรมกายภาพ | ไม่ได้ใช้สร้างผล benchmark เชิงคำนวณที่รายงานในบทความนี้ | NOT APPLICABLE |
+
+บัญชีซอฟต์แวร์สำหรับส่งวารสารต้องระบุชื่อ package, version ที่แน่นอน, license, การตรวจแหล่งที่มา/ต้นกำเนิด และ run ที่ใช้จริง การมีโปรแกรมอยู่ใน repository หรือในเครื่องพัฒนาไม่ใช่หลักฐานว่าใช้โปรแกรมนั้นในการทดลอง
+
+### 2.10 ชุดข้อมูล แหล่งที่มา และการจัดการข้อมูล
+
+ระเบียนที่ประเมินเป็นข้อมูลสังเคราะห์ที่สร้างจาก simulator ขอบเขตของ ground truth คือสถานะ simulator และกฎการสร้างข้อมูลที่ระบุเวอร์ชันเท่านั้น บทความนี้ไม่ได้อ้างว่ามีชุดภาพสวนจริงที่ผ่านการตรวจสิทธิ์ การวัดชีววิทยาอ้างอิง หรือ ground truth ที่มนุษย์ติดป้ายกำกับ ชุดข้อมูลฉบับส่งวารสารต้องมี manifest ระบุ generator version, scene-family IDs, seeds, split, จำนวนระเบียน, schema, hashes, ระเบียนที่ตัดออก และผลตรวจสิทธิ์/แหล่งที่มาของ assets หรือ dependencies ทุกไฟล์ จนกว่าจะมี manifest ที่ตรึงและตรวจครบ ให้ถือว่า provenance และความพร้อมในการเผยแพร่ข้อมูลเป็น **NOT VERIFIED**
+
+### 2.11 ระเบียบวิธีทดลองและหลักฐานการทำซ้ำ
+
+ผลนำร่องที่รายงานเป็น exploratory และใช้ได้เฉพาะการกระจายสถานการณ์สังเคราะห์ที่ระบุไว้ ชุดหลักฐานสำหรับทำซ้ำฉบับสมบูรณ์ต้องเชื่อมทุกตารางและรูปกับ (1) commit SHA (2) workflow/run ID (3) คำสั่งและ configuration (4) รายการ seed (5) hash ของ input/split manifest (6) raw prediction หรือ event log (7) analysis script และ (8) checksum ของ artifact ให้ใช้หลักฐานเฉพาะ run เป็นแหล่งอ้างอิงหลัก และตรวจตัวเลขในบทความกับไฟล์ดิบก่อนส่งวารสาร ข้อความนี้ไม่ได้หมายความว่ามีการ rerun หรือ independent reproduction ที่ยังไม่มีหลักฐาน
+
+### 2.12 การรายงานสถิติและหน่วยวิเคราะห์
+
+ใช้ scene family / hazard family เป็นหน่วย cluster เมื่อรายงาน family-level resampling ห้ามถือภาพ เป้าหมาย หรือ scenario variants ที่อยู่ใน family เดียวกันเป็นตัวอย่างอิสระ ช่วงความเชื่อมั่นและค่า p ใช้ได้ภายใต้ benchmark สังเคราะห์และวิธีวิเคราะห์ที่กำหนดเท่านั้น ไม่ยืนยัน external validity การวิเคราะห์ภายหลังต้องระบุว่าเป็น post-hoc หากเปลี่ยน threshold, metric, เกณฑ์ตัดข้อมูล หรือวิธีวิเคราะห์หลังเห็นผล test ต้องเปิดเผยอย่างชัดเจน
+
+### 2.13 ทะเบียนหลักฐานรูปภาพและตาราง
+
+| รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
+|---|---|---|
+| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
+| แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
+| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+
+ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+
+### 2.14 เอกสารเสริมและชุดหลักฐานทำซ้ำ
+
+เอกสารเสริมที่ต้องจัดเตรียม ได้แก่ (S1) dataset schema/data dictionary (S2) generator และ label-rule specification (S3) frozen split manifest และ hashes (S4) software/dependency พร้อม license/provenance manifest (S5) hardware/runner environment report ต่อ run (S6) commands/configurations/seeds (S7) raw predictions หรือ event logs (S8) metric/statistical analysis scripts (S9) figure-generation scripts และ checksums และ (S10) CI logs กับ artifact index รายการที่ยังไม่มีจริงต้องระบุ NOT RUN หรือ NOT VERIFIED ห้ามเขียนเสมือนแนบไว้แล้ว
+
+## รายการตรวจอภิปรายผลและสรุปอย่างเป็นระบบ
+
+ส่วนอภิปรายผลต้องตอบคำถามวิจัยจากหลักฐานที่รายงาน เปรียบเทียบเฉพาะงานเดิมที่ตรวจสอบแล้ว อธิบายผลลบและ failure modes และแยก exploratory ออกจาก confirmatory ห้ามเพิ่มผลใหม่ที่ไม่รายงาน ส่วนข้อจำกัดต้องระบุ fidelity ของ simulator, sampling, ความเสี่ยง leakage, oracle/privileged inputs, การขาด independent reproduction และการไม่ผ่าน physical validation ส่วนสรุปต้องกล่าวเฉพาะสิ่งที่ผลจำลองรองรับและระบุสิ่งที่ยังไม่ทราบ รายการนี้เป็นข้อกำหนดด้านบรรณาธิการ ไม่ใช่ผลการทดลองใหม่
+
+
+### การตีความหลักฐานเฉพาะหัวข้อ — C02
+
+งานนี้แยกการระบุตำแหน่งเป้าหมายออกจากความสามารถเชิงกลในการเข้าถึง ผลนำร่อง depth-only มี precision/F1 ต่ำ จำนวน false proposals สูง และ raw marginal 95% coverage บนแกน depth เป็นศูนย์ การปรับด้วย validation ช่วย marginal axis coverage แต่ไม่ได้ยืนยัน joint 3D calibration ค่า base envelope เบื้องต้นยังไม่ใช่แบบจำลองหุ่นยนต์เก็บเกี่ยวที่สมบูรณ์ เนื่องจาก boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload, soil interaction และ collision geometry ยังไม่ครบ จึงต้องคงสถานะ product-specific reachability เป็น **UNKNOWN** ห้ามนำ metric localization ไปแทนอัตราความสำเร็จในการเข้าถึง
+
 ## คำประกาศ
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องยืนยันจากข้อมูลจริงและนโยบายวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือพันธมิตรตรวจสอบ
