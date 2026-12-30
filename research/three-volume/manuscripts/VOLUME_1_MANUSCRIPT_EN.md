@@ -51,12 +51,12 @@ Can a procedural synthetic orchard pipeline with deterministic simulator-native 
 3. Measure descriptive performance differences across the generated illumination and occlusion slices.
 4. State the limits imposed by the point-splat renderer, simulator-assigned appearance codes and oracle instance-mask ROI.
 
-### 1.3 Testable hypotheses
+### 1.3 Research questions
 
-- H1: A fixed-seed generator produces byte-identical metadata records and deterministic rendering outputs under a pinned software environment.
-- H2: Scene-family-separated evaluation produces a more defensible estimate of within-simulator generalization than record-level random splitting.
-- H3: Controlled changes in illumination, viewpoint, scale, and occlusion affect classification performance and can be quantified through predeclared stress slices.
-- H4: An abstention policy trades coverage for lower selective risk; the direction and magnitude must be measured rather than assumed.
+- RQ1: Which of the three tested RGB feature representations gives the strongest within-simulator performance under the declared family-disjoint split?
+- RQ2: How often does the validation-selected open-set threshold reject unknown test records, and what known-class coverage is retained?
+- RQ3: How does classification performance vary across the generated illumination and occlusion slices?
+- RQ4: What limits the interpretation of these metrics as evidence about real coconut appearance?
 
 ### 1.4 Related work and novelty positioning
 
