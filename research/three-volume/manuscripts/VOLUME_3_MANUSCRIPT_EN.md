@@ -107,6 +107,8 @@ Wilson 95% intervals were used for binomial proportions where reported. Planner 
 
 The campaigns were implemented in dependency-light Python modules for grid planning, time-expanded planning, DH kinematics, dynamic retreat verification and timestamp-aware supervision. The retreat campaign used a fixed seed of 901; the compound-fault campaign used its declared deterministic seed and fixed evaluation time. Source modules, regression tests and historical CI run identifiers are retained in the repository. Exact runner inventory, per-run package manifest, independent clean-checkout reproduction and final source-to-figure checksums remain pending.
 
+**Archived execution evidence:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. This is a historical successful synthetic research run, not a rerun of the current documentation branch and not independent reproduction.
+
 ### 2.8 Safety interpretation
 
 A STOP_HOLD outcome is a conservative stop, not a successful recovery. A retreat accepted by the sampled verifier is only RETREAT_VERIFIED_SAMPLED under the generic fixture; it is not proof of physical safety. A state returning REVIEW_REQUIRED is not an authorization to move. No result in this study demonstrates a physical emergency-stop chain, stopping distance, structural stability, human detection, actuator safety or conformity with ISO standards.
