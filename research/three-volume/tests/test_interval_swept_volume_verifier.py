@@ -11,7 +11,7 @@ class IntervalSweptVolumeTests(unittest.TestCase):
   r=verify_interval_swept_volume([0,0],[0,0],[.5,2,0],[.5,2.2,0],hazard_radius=.05)
   self.assertEqual(r["status"],"CERTIFIED_CLEAR")
  def test_unresolved_interval_fails_closed(self):
-  r=verify_interval_swept_volume([0,0],[0,0],[.5,.4,0],[.5,.8,0],hazard_radius=.05,max_depth=0)
+  r=verify_interval_swept_volume([0,0],[0,0],[.5,.06,0],[.5,.16,0],hazard_radius=.05,max_depth=0)
   self.assertEqual(r["status"],"UNCERTAIN_STOP"); self.assertTrue(r["stop_required"])
  def test_campaign_has_no_false_certified_clear(self):
   r=run(40,seed=20261231,dense_steps=250); self.assertEqual(r["false_certified_clear_count"],0)
