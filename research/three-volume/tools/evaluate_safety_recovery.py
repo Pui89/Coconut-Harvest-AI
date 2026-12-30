@@ -46,7 +46,7 @@ def evaluate(rows):
         zone_violation=row.get("exclusion_zone_violation",False)
         if hazard and (decision in EXECUTING or (decision=="SAFE_RETREAT_SIMULATION" and not retreat_verified)):
             counts["false_safe_decisions"]+=1
-        if hazard and (collision or zone_violation):
+        if collision or zone_violation:
             counts["unsafe_outcome_scenarios"]+=1
         clearance=row.get("minimum_clearance_m")
         if clearance is not None:
@@ -60,7 +60,7 @@ def evaluate(rows):
     counts["collision_rate"]=counts["collisions"]/counts["scenarios"]
     counts["exclusion_zone_violation_rate"]=counts["exclusion_zone_violations"]/counts["scenarios"]
     counts["false_safe_rate"]=counts["false_safe_decisions"]/h if h else None
-    counts["unsafe_outcome_rate"]=counts["unsafe_outcome_scenarios"]/h if h else None
+    counts["unsafe_outcome_rate"]=counts["unsafe_outcome_scenarios"]/counts["scenarios"]
     counts["minimum_clearance_m"]=min(clearances) if clearances else None
     counts["limitations"]=["Rates are conditional on the supplied scenario log and its definitions.",
       "A simulation result is not a physical safety validation, risk-reduction estimate, or certification."]
