@@ -4,7 +4,7 @@
 **Branch:** `research/three-volume-parallel-plan-20261228`  
 **CI run:** [Coconut Research CI #52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589)  
 **Tested source commit:** `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`  
-**Current branch head after documentation/metadata synchronization:** `59fabca040435cdbdcef652d91367314bc07ca75`  
+**Post-run code synchronization commit:** `7ae83aa139e7eaaf56940ccfada53310457975f9` (restores the V3 evaluator/tests to the exact tested source content and corrects only the V2 matcher-description string; no algorithm behavior changed).  
 **Evidence artifact:** [18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114)  
 **Artifact ZIP SHA-256:** `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`
 
