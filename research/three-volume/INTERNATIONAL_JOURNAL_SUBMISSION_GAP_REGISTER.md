@@ -1,6 +1,8 @@
 # International Journal Submission Gap Register — PUI89-PSP-C01/C02/C03
 
-**Review date:** 2026-12-31  
+**Review date:** 2026-12-31
+
+**Latest CI evidence:** [Run 52816427360 — SUCCESS](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360); [evidence artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739). See [Reproducibility CI and Statistical Audit](REPRODUCIBILITY_CI_AND_STATISTICAL_AUDIT_20261231.md).  
 **Branch:** `docs/full-research-article-standard-20261231`  
 **Purpose:** Control the transition from evidence-bounded English full-text manuscripts to journal-specific submission packages.  
 **Decision:** **NO-GO FOR SUBMISSION** for all three papers at this review.
@@ -20,7 +22,7 @@ These are full-text, journal-neutral original-research working manuscripts. They
 ### C01 — Appearance-state classification
 
 **Evidence already reported**
-- 300 scene families / 1,500 scenes; family-disjoint split 1,060 / 215 / 225.
+- 300 scene families / 1,500 scenes; family-disjoint split 1,060 / 215 / 225; latest CI histogram macro-F1 0.606 (500-resample 95% family interval 0.554–0.647).
 - 45 held-out test families; 180 known and 45 unknown records.
 - RGB-histogram 7-NN: macro-F1 0.606 (post-hoc 10,000-family-bootstrap 95% interval 0.551–0.654), known coverage 0.889, accepted-known accuracy 0.644.
 - Unknown rejection 0.556; false acceptance 0.444.
@@ -106,7 +108,8 @@ A journal with a free subscription route is not automatically a good scientific 
 - Internal revision logs and editorial checklists were removed from the article body.
 - Six linked SVG files were confirmed to exist in the repository and were read back as SVG documents with title metadata. Their plotted-value lineage and checksums remain unverified.
 - The manuscript branch is `docs/full-research-article-standard-20261231`; PR #449 is OPEN / DRAFT / NOT MERGED.
-- On manuscript commit `6a1532fd5b12b67733135ad6eabc72ca0dcd957b`, five PR checks completed SUCCESS and one duplicate Automated Verification run was CANCELLED. The later `5582da0845c4ab9d8d23e75cbbfce4270b08fc10` commit only corrected word counts in this gap register; no manuscript code or experiment changed. The green checks are documentation/security verification, not a scientific reproduction and do not close paper-specific experimental gates.
+- Latest `Coconut Research CI` run 52816427360 completed SUCCESS on commit `1965980cc681722a88abc0e4480170b8df749a19`: 24 + 110 = 134 unit/regression tests passed; 5,000-record split audit, 800-scene render audit, and C01/C02/C03 integrated campaigns completed; artifact SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61`.
+- On manuscript commit `6a1532fd5b12b67733135ad6eabc72ca0dcd957b`, five PR checks completed SUCCESS and one duplicate Automated Verification run was CANCELLED. Subsequent documentation-only edits corrected article word counts and synchronized current CI results; no new physical or independent experiment is claimed. The green checks are documentation/security verification, not a scientific reproduction and do not close paper-specific experimental gates.
 
 ## 6. Release decision
 
