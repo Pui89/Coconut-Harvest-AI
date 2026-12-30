@@ -84,9 +84,10 @@ First-pass DOI/title matching: 26 unique records checked; duplicate reference nu
 Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd2597101a663596dd691df3302a1d5016`) was reanalysed with 10,000 family-cluster bootstrap replicates. V1 histogram macro-F1 0.606 (95% interval 0.551–0.654), unknown false acceptance 0.444 and clear illumination sensitivity. V2 precision 0.280 nominal / 0.160 stress, raw depth-axis uncertainty coverage 0/54 and 0/53; reachability remains UNKNOWN. V3 static A* had 77/200 collisions versus 0/200 for time-expanded A* under oracle future occupancy; compound-fault supervisor entered STOP_HOLD in all 500/500 declared synthetic scenarios with no actuator commands. Full details: [POSTHOC_REANALYSIS_REPORT.md](POSTHOC_REANALYSIS_REPORT.md). This is post-hoc reanalysis, not new confirmatory or independent replication.
 
 
-## Latest branch-head verification — 2026-12-30
+## Latest CI verification of research code — 2026-12-30
 
-**Verified branch head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` on `research/three-volume-parallel-plan-20261228`.  
+**CI-tested source head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` on `research/three-volume-parallel-plan-20261228`.  
+**Current documentation-only branch head:** `cac943b6e199012009cb142f83e3099a35c2ece8` (subsequent changes are limited to manuscripts, status registers and evidence links).  
 **GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success.  
 **Tests:** 24/24 standard-library tool tests and 110/110 three-volume regression tests; **134/134 passed**.  
 **Integrated steps:** synthetic metadata/split audit, 800-scene rendering audit, V1/V2/V3 benchmark campaigns, dynamic-retreat and compound-fault campaigns; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) uploaded.  

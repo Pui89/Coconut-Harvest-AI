@@ -3,7 +3,7 @@
 **Date:** 2026-12-31  
 **Repository:** [Pui89/Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI)  
 **Working branch:** `research/three-volume-parallel-plan-20261228`  
-**Current source/documentation baseline:** `642d2b22c8a03da8b7390173b395a6d20d34ac81`  
+**Current source/documentation baseline:** `cac943b6e199012009cb142f83e3099a35c2ece8`  
 **Document state:** GPT documentation pass complete for the current evidence snapshot.  
 **Submission state:** NO-GO — all three manuscripts remain working drafts.
 
@@ -36,7 +36,7 @@ The Thai manuscripts are harmonized working companions, not certified translatio
 
 ## 3. Latest verified software/simulator evidence
 
-- [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success on branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`.
+- [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success on tested source commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; current branch head `cac943b6e199012009cb142f83e3099a35c2ece8` contains documentation-only updates after that run.
 - [Evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) — retained by GitHub Actions. Its ZIP SHA-256 was not recalculated in this revision; the previous artifact checksum is not reused.
 - Research regression tests: 24/24 standard-library tool tests and 110/110 three-volume tests; 134/134 total.
 - Integrated synthetic metadata, rendering audit, V1/V2/V3 benchmark steps, dynamic-retreat and compound-fault campaigns completed; evidence artifact uploaded.

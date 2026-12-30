@@ -158,7 +158,7 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 
 **Repository:** [Pui89/Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI)  
 **Branch:** `research/three-volume-parallel-plan-20261228`  
-**Verified PR/branch head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` (Draft PR #439 remains open and unmerged).  
+**Current documentation branch head:** `cac943b6e199012009cb142f83e3099a35c2ece8`. **CI-tested source head at run time:** `642d2b22c8a03da8b7390173b395a6d20d34ac81`; the two subsequent commits updated documentation/manuscript wording and evidence pointers only. Draft PR #439 remains open and unmerged.  
 **GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435).  
 **Regression tests:** 24/24 standard-library tests + 110/110 three-volume tests = **134/134 passed**.  
 **Executed campaigns:** shared synthetic metadata and split audit; 800-scene render audit; V1 appearance, V2 nominal/stress depth, V3 planner comparison, dynamic retreat and compound-fault campaigns.  
