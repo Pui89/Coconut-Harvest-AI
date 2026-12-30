@@ -18,27 +18,6 @@
 >
 > ---
 
-# PUI89-PSP — ชุดงานวิจัยมะพร้าวข้อมูลสังเคราะห์ 3 เรื่อง
-
-**ชุดวิจัยหลักที่ใช้งาน — รหัสประจำชุด:** `PUI89-PSP-C01`, `PUI89-PSP-C02` และ `PUI89-PSP-C03` รหัสเหล่านี้ใช้แยกงานวิจัยสามเรื่องนี้ออกจากโครงการผลิตภัณฑ์และงานวิจัย PUI89 ชุดอื่นอย่างชัดเจน ให้ใช้รหัสเดียวกันในต้นฉบับ การทดลอง ชุดข้อมูล หลักฐาน รูป ตาราง การอ้างอิง และการแก้ไขในอนาคต ห้ามสร้างชุดสำเนาหรือชุดแข่งขันใน Repository อื่น
-
-**แหล่งข้อมูลหลักเพียงแห่งเดียว:** Repository นี้และ [พื้นที่ทำงานวิจัยสามเล่ม](research/three-volume/README.md) โดยมีต้นฉบับภาษาอังกฤษและภาษาไทยรวม 6 ฉบับตามรายการด้านล่าง
-
-| รหัสประจำเรื่อง | ขอบเขตงานวิจัย | ต้นฉบับภาษาอังกฤษ | ต้นฉบับภาษาไทย |
-|---|---|---|---|
-| **PUI89-PSP-C01** | การจำแนกลักษณะปรากฏของมะพร้าวด้วยภาพสังเคราะห์ การแยกกลุ่มข้อมูลตาม family และการปฏิเสธกรณีที่ไม่รู้จัก | [Volume 1 — English](research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [เล่ม 1 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C02** | การระบุตำแหน่งทะลายมะพร้าวสามมิติด้วย depth-only และการประเมินความไม่แน่นอนของกล้อง pinhole ภายใต้สถานการณ์สวนจำลอง | [Volume 2 — English](research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [เล่ม 2 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C03** | การวางแผนหลบหลีกอันตรายแบบ fail-closed และการฟื้นคืนการทำงานของหุ่นยนต์เก็บเกี่ยวมะพร้าวในสวนจำลอง | [Volume 3 — English](research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [เล่ม 3 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_TH.md) |
-
-**วัตถุประสงค์:** พัฒนางานวิจัยทั้งสามเรื่องเป็นผลงานทางวิชาการประกอบการยื่นขอกำหนดตำแหน่งข้าราชการพลเรือนระดับ **ชำนาญการพิเศษ** และเตรียมประเมินความเหมาะสมเพื่อส่งวารสารนานาชาติระดับ **Q1, Q2 หรือ Q3** ตามขอบเขตวารสาร ความใหม่ หลักฐาน การจัดทำดัชนี และเงื่อนไขค่าใช้จ่ายที่ตรวจสอบได้ วัตถุประสงค์นี้ **ไม่ใช่** การยืนยันสิทธิ์เลื่อนระดับ การจัดอันดับวารสาร การตอบรับ การตีพิมพ์ หรือการรับประกันผล ต้องตรวจเกณฑ์ของหน่วยงาน/ก.พ. และสถานะ/ค่าใช้จ่ายของวารสารในเวลาที่จะยื่นจริง
-
-**ความถูกต้องทางวิจัยและสถานะ:** ใช้การทดลองข้อมูลสังเคราะห์เท่านั้น สร้าง ground truth แบบกำหนดแน่นอนจาก simulator และไม่ใช้ human annotation, manual label correction หรือ pseudo-label ข้อมูลจริงจาก simulator ไม่ใช่ ground truth ทางชีววิทยาหรือหลักฐานภาคสนาม ต้นฉบับปัจจุบันเป็น Draft C และผล benchmark แบบบูรณาการยังเป็น exploratory research **สถานะการส่งวารสาร: NO-GO** จนกว่าจะปิดประเด็นทางวิทยาศาสตร์ การทำซ้ำโดยอิสระ การตรวจ novelty สิทธิ์/ที่มาของข้อมูลและ dependency รูป/ตาราง ผู้เขียน และข้อกำหนดวารสารครบถ้วน การผ่าน software tests ไม่ได้พิสูจน์ประสิทธิภาพภาคสนาม ความปลอดภัยทางกายภาพ ความสามารถในการเอื้อมถึงของผลิตภัณฑ์ หรือการรับรอง
-
-**หลักฐานและเอกสารควบคุม:** [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [แผน preregistration และเมทริกซ์ประเมิน](research/three-volume/EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md) · [หลักฐาน CI — ผ่าน 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811)
-
-**กติกา Repository:** พัฒนาและดูแลชุดวิจัยนี้ใน `Pui89/Coconut-Harvest-AI` บน branch `research/three-volume-parallel-plan-20261228` จนกว่าจะปิดเกณฑ์วิจัยและการตีพิมพ์ทั้งหมด ห้ามทำสำเนาคู่ขนานของงานวิจัยสามเรื่องนี้ไว้ใน `Pui89/PUI89-Research`
-
----
 
 # Coconut Harvest AI
 
