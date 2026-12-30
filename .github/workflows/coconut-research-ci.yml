@@ -72,3 +72,111 @@ jobs:
           name: coconut-research-ci-evidence
           path: /tmp/coconut-ci/
           if-no-files-found: ignore
+
+  c01-multi-seed-palette:
+    name: C01 paired palette intervention across seeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [20261232, 20261233]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Run matched class-correlated and label-independent palette conditions
+        run: |
+          mkdir -p reports/c01
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode class_correlated --output reports/c01/class-correlated-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode label_independent --output reports/c01/label-independent-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c01-paired-seed-${{ matrix.seed }}
+          path: reports/c01/
+
+  c02-multi-seed-noise-sensitivity:
+    name: C02 multi-seed noise and dropout sensitivity
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [20261232, 20261233]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Run nominal, intermediate and stress conditions
+        run: |
+          mkdir -p reports/c02
+          python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed ${{ matrix.seed }} --depth-sigma-m 0.005 --dropout 0.05 --output reports/c02/nominal-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed ${{ matrix.seed }} --depth-sigma-m 0.010 --dropout 0.15 --output reports/c02/intermediate-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed ${{ matrix.seed }} --depth-sigma-m 0.020 --dropout 0.25 --output reports/c02/stress-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c02-sensitivity-seed-${{ matrix.seed }}
+          path: reports/c02/
+
+  c03-non-oracle-and-interval:
+    name: C03 non-oracle occupancy and interval-bounded collision screening
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [20261231, 20261232]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Run predicted occupancy planner without future input
+        run: |
+          mkdir -p reports/c03
+          python research/three-volume/tools/run_v3_predicted_occupancy_campaign.py --scenarios 200 --seed ${{ matrix.seed }} --inflation-cells 1 --output reports/c03/predicted-occupancy-${{ matrix.seed }}.json
+      - name: Run adaptive interval swept-volume regression campaign
+        run: |
+          python research/three-volume/tools/run_interval_swept_volume_campaign.py --count 240 --seed ${{ matrix.seed }} --dense-steps 1000 --output reports/c03/interval-swept-volume-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c03-non-oracle-interval-seed-${{ matrix.seed }}
+          path: reports/c03/
+
+  fresh-runner-clean-checkout-replay:
+    name: Fresh-runner replay (not independent third-party reproduction)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs:
+      - stdlib-research-tests
+      - c01-multi-seed-palette
+      - c02-multi-seed-noise-sensitivity
+      - c03-non-oracle-and-interval
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          clean: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Replay regression tests and miniature campaigns
+        run: |
+          python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v
+          mkdir -p reports/replay
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 60 --seed 20261231 --palette-mode class_correlated --output reports/replay/c01.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 60 --seed 20261231 --depth-sigma-m 0.005 --dropout 0.05 --output reports/replay/c02.json
+          python research/three-volume/tools/run_v3_predicted_occupancy_campaign.py --scenarios 40 --seed 20261231 --output reports/replay/c03-predicted.json
+          python research/three-volume/tools/run_interval_swept_volume_campaign.py --count 40 --seed 20261231 --dense-steps 250 --output reports/replay/c03-interval.json
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-runner-clean-checkout-replay
+          path: reports/replay/
