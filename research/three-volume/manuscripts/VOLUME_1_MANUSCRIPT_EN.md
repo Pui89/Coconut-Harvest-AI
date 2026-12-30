@@ -67,6 +67,8 @@ More recent agricultural benchmarks raise the validation bar. Moonen et al. (202
 Coconut-specific literature also distinguishes appearance classification from harvesting perception. Mandava et al. (2024) studied coconut maturity-level identification using deep-learning algorithms, while Fu et al. (2025) reported multi-class coconut-cluster detection under occlusion. Those studies do not validate the operational palette codes used here, and their datasets or annotations are not imported into this synthetic-only experiment. The four labels in the present work remain renderer-defined visible-appearance codes, not biological maturity classes.
 
 Accordingly, this paper does not claim novelty in synthetic data generation, automatic labeling, coconut maturity recognition or sim-to-real transfer. Its narrower contribution is a deterministic, family-disjoint synthetic benchmark protocol for project-defined coconut appearance codes, with explicit unknown handling and nuisance-stratified evaluation. The present pilot remains exploratory because it uses oracle instance-mask ROIs, weak unknown rejection and low-fidelity image formation.
+## 2. Materials and Methods
+
 ### 2.1 Study design and evidence boundary
 
 This was a computational, synthetic-only benchmark study. The unit of partitioning and uncertainty resampling was the scene family. The simulator state defined the reference appearance code; no human annotation, manual correction, pseudo-labeling, biological assay or real-orchard image was used. The five simulator codes comprised four operational appearance categories (young_green, mature_green, yellow and brown_aging) and an explicit unknown code. These labels describe the renderer's assigned appearance palette and must not be interpreted as physiological maturity, internal quality or harvest readiness.
@@ -212,10 +214,6 @@ This study evaluated a deterministic, family-disjoint synthetic benchmark for fo
 - **Data/code availability:** Repository branch and release artefacts to be frozen and checked before submission.
 - **Author contributions:** To be completed by the actual contributors; no roles are to be invented.
 - **AI assistance disclosure:** Complete according to the selected journal's current policy and actual use.
-
-## Related-work update — 2026-12-29
-
-Prior work has already applied deep learning to coconut maturity-level identification (Mandava et al., 2024), while recent coconut-harvesting studies address multi-class cluster detection under occlusion (Fu et al., 2025) and broader canopy target recognition (Fu et al., 2026). This study therefore does not claim the first coconut maturity classifier, first coconut detector, or first automated coconut picking-point method. Its four labels remain simulator-defined visible-appearance codes, not biological maturity states. Any defensible contribution is restricted to deterministic coconut-specific synthetic rendering and a family-disjoint synthetic-domain benchmark with explicit OOD/selective prediction and calibration analysis. The oracle instance mask used in the current pilot is an upper-bound classification input, not a deployed detector; no real-world transfer or field performance is claimed.
 
 ## References
 
