@@ -198,6 +198,48 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 ตัวแปรเป้าหมายคือ appearance code ที่ simulator กำหนด ไม่ใช่ระยะความแก่ทางพฤกษศาสตร์ ชื่อคลาสทั้งสี่เป็นหมวดสี/ลักษณะปรากฏเชิงปฏิบัติการเท่านั้น ผลนำร่อง 1,500 ฉากและ 45 held-out families รองรับเพียงการวิเคราะห์การจำแนกภายใน renderer แบบ exploratory การใช้ instance-mask ROI จาก simulator เป็น oracle ทำให้การทดลองนี้ไม่ได้ประเมิน detection/localization อัตรา unknown false acceptance 0.444 และความไวต่อ illumination เป็นผลลบสำคัญ ต้องคงไว้ในบทคัดย่อ ผล และอภิปรายผล ไม่มีหลักฐานรองรับข้อกล่าวอ้างเรื่องระยะเก็บเกี่ยว คุณภาพผลผลิต ผลผลิตต่อไร่ หรือการใช้งานในสวนจริง
 
+
+## การขยายกรอบวิทยาศาสตร์และระเบียบวิธี — C01
+
+### 1.5 นิยามสิ่งที่ศึกษาและค่าประมาณเป้าหมาย
+
+สิ่งที่วัดในงานนี้คือรหัสลักษณะปรากฏที่ simulator กำหนดให้ ไม่ใช่สถานะทางชีววิทยาที่วัดได้โดยอิสระ ค่าประมาณเป้าหมายคือสมรรถนะของโมเดลและกฎการตัดสินใจที่ระบุไว้ เมื่อประเมินกับ scene family ที่ไม่เคยใช้ฝึกและสุ่มจาก generator distribution ที่ประกาศไว้ ค่านี้ขึ้นกับ generator version, renderer, แบบจำลองกล้อง, palette ของคลาส, ช่วง nuisance factors, วิธีแบ่งข้อมูล และ protocol การประเมิน หากเปลี่ยนองค์ประกอบใดต้องกำหนด benchmark version ใหม่ ไม่ควรรวมผลเข้ากับ pilot เดิมโดยไม่แยกแยะ
+
+คลาสที่ทราบทั้งสี่เป็นหมวดปฏิบัติการที่ไม่ซ้อนกัน ส่วน unknown หมายถึงข้อมูลที่อยู่นอกชุดคลาสที่รองรับ ไม่ใช่คลาสที่ห้าที่มีลักษณะภาพแน่นอน ระเบียนจะอยู่ในตัวหาร known-class ได้ต่อเมื่อ simulator ระบุรหัสหนึ่งในสี่คลาสอย่างชัดเจน การประเมิน unknown ต้องรายงานแยกตามชุด unknown จริง
+
+### 1.6 ขอบเขตการวัดและความเสี่ยงจาก shortcut
+
+Simulator ควบคุมคลาสและ nuisance variables ส่วนพิกเซลเป็นผลลัพธ์จาก renderer โมเดลอาจใช้ shortcut ที่สัมพันธ์กับ label เช่น palette, ขนาดวัตถุ รูปร่าง mask หรือ artifact ของ renderer ดังนั้นคะแนนสูงไม่ได้พิสูจน์ว่าโมเดลเรียนรู้แนวคิดทางชีววิทยา ควรมี ablation ที่แยกสีออกจาก texture เปลี่ยน texture โดยไม่เปลี่ยนคลาส และสลับ mapping ระหว่างคลาสกับ palette เพื่อวินิจฉัยการพึ่งพาสี การทดสอบเหล่านี้ใช้ตรวจ shortcut เท่านั้น ไม่ได้สร้าง biological validity
+
+### 2.15 นิยามข้อมูลและการแบ่งชุดประเมิน
+
+กำหนดระเบียนฉากเป็น r=(f,s,o,y,u,v) โดย f คือ scene-family ID, s คือ scene ID, o คือ object ID, y คือรหัสคลาสจาก simulator, u คือเวกเตอร์ nuisance variables และ v คือ generator/label-rule version ฟังก์ชันแบ่งข้อมูลต้องกำหนดให้ทุกระเบียนที่มี f เดียวกันอยู่ใน partition เดียวเท่านั้น ต้องตรึง family mapping ก่อนฝึก ตรวจ duplicate ทั้งระดับ metadata และไฟล์ภาพ และบันทึกเกณฑ์ near-duplicate โดยไม่ใช้ผล test ในการเลือก threshold ระเบียนที่ตัดออกต้องอยู่ใน exclusion ledger พร้อมเหตุผลและ source hash
+
+### 2.16 การฝึกโมเดลและกฎการตัดสินใจ
+
+ค่าการ preprocess ทั้งหมดต้อง fit จาก training เท่านั้น การเลือก hyperparameters และ abstention threshold ใช้ validation เท่านั้น ส่วน test ใช้สำหรับการเปรียบเทียบตามแผนที่กำหนดไว้ ต้องระบุ feature vector, distance metric, จำนวนเพื่อนบ้าน, scaling, tie-breaking, การจัดการ missing values และวิธีเลือก threshold ของแต่ละ baseline ผล 7-nearest-neighbour เป็นผล pilot เชิงสำรวจ ไม่ใช่โมเดลที่ดีที่สุดในทุกบริบท หากเปรียบเทียบหลายโมเดล ต้องกำหนด primary model และ primary metric ก่อนการประเมินแบบ confirmatory
+
+### 2.17 การทดลอง robustness และการวินิจฉัยที่ต้องทำต่อ
+
+ชุดทดลองถัดไปควรประกอบด้วย (1) feature สีอย่างเดียว, texture อย่างเดียว และแบบผสม (2) การสลับ palette ระหว่างคลาสเพื่อเปิดเผย shortcut (3) ช่วง illumination และ camera range ที่กันไว้ทดสอบ (4) การควบคุม occlusion และ scale (5) การทำซ้ำด้วย renderer seeds และ scene families (6) unknown ที่สร้างจากการผสม appearance ซึ่งไม่รองรับ และ (7) การเปรียบเทียบ oracle mask กับ ROI ที่ตรวจจับได้จริง หากมี detector การทดลองเหล่านี้เป็นเกณฑ์ที่เสนอ ยังไม่ใช่ผลที่ทำเสร็จ แต่ละรายการต้องกำหนด outcome หลักและเหตุผลด้านจำนวนตัวอย่างก่อนรัน test
+
+### 3.1 การอ่านผล pilot และการใช้ตัวหาร
+
+ชุด test pilot มี 225 scenes แบ่งเป็น known 180 และ unknown 45 ค่า known-class coverage, accepted-known accuracy และ unknown rejection มีตัวหารต่างกัน จึงต้องรายงานทั้ง numerator และ denominator เสมอ Macro-F1 ที่มี abstention penalty เป็น aggregate ที่โครงการกำหนดเอง ต้องแสดงสูตรคำนวณ การ bootstrap ต้องสุ่มระดับ scene family ไม่ใช่ภาพรายภาพ และระบุจำนวน resamples กับ seed ให้สอดคล้องกัน การเปลี่ยน threshold ภายหลังเป็น sensitivity analysis ไม่ใช่การแทนที่ operating point ที่รายงานครั้งแรก
+
+### 4.1 ข้อสรุปที่หลักฐานรองรับ
+
+ผลปัจจุบันแสดงเพียงว่า feature สีแบบง่ายสามารถแยก palette classes ที่ simulator กำหนดได้บางส่วน ภายใต้ renderer สังเคราะห์ความละเอียดต่ำและการใช้ instance-mask ROI แบบ oracle ค่า unknown rejection ที่อ่อนและความไวต่อ illumination เป็นผลสำคัญ ไม่ใช่ข้อสังเกตประกอบ งานต่อไปต้องแสดงว่า benchmark ยังมีความหมายเมื่อ shortcut จาก palette ลดลง และ morphology, occlusion และ illumination มีความท้าทายมากขึ้น ผลปัจจุบันไม่รองรับข้อกล่าวอ้างเรื่องระยะสุก เวลาเก็บเกี่ยว คุณภาพ หรือการใช้ในสวนจริง
+
+### 5.1 ภัยคุกคามต่อความเที่ยงตรงของงาน
+
+ความเที่ยงตรงเชิง construct จำกัดเพราะรหัส appearance ไม่ใช่สถานะพฤกษศาสตร์ที่วัดอิสระ ความเที่ยงตรงภายในขึ้นกับการแยก family, ขอบเขตการ fit preprocessing และ lineage ของ artifact ความเที่ยงตรงทางสถิติจำกัดจากจำนวน test families อิสระที่ยังน้อยและ scenes ที่สัมพันธ์กัน ส่วน external validity ยังไม่ได้ทดสอบเพราะไม่ใช้ภาพจริงหรือ field validation การทำซ้ำยังไม่สมบูรณ์จนกว่าจะเชื่อม environment, dependency versions, raw predictions, figure scripts และ checksums ของแต่ละ run
+
+### 6.1 เกณฑ์ก่อนยกระดับเป็น confirmatory
+
+ฉบับ confirmatory ต้องมี generator และ split manifest ที่ตรึงแล้ว การทดลองแทรกแซง class/palette การประเมิน unknown ที่เข้มขึ้น การทำซ้ำจาก clean checkout โดยอิสระ บันทึก environment และ provenance ครบถ้วน รูปที่สร้างใหม่จาก raw predictions และ analysis plan ที่กำหนดล่วงหน้า จนกว่าจะครบให้คงสถานะ exploratory working manuscript และ journal submission NO-GO
+
+
 ## คำประกาศ
 
 - **ทุนวิจัย:** ผู้เขียนต้องยืนยันตามข้อเท็จจริง ห้ามอนุมานว่ามีทุนภายนอก
