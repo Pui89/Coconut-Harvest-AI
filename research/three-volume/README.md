@@ -38,7 +38,15 @@
 
 ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft C ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
 
-- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
+- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## Latest reproducibility verification
+
+- [Reproducibility CI and Statistical Audit](REPRODUCIBILITY_CI_AND_STATISTICAL_AUDIT_20261231.md) — GitHub Actions run 52816427360, 134 tests, integrated C01/C02/C03 campaigns and artifact checksum.
+
+## International journal submission
+
+- [International Journal Submission Gap Register](INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md) — รายการความพร้อมและ blockers แยก C01/C02/C03; สถานะปัจจุบัน NO-GO for submission.
+
+## เอกสารควบคุม
 
 - [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
 - [นโยบายตรวจสอบวารสารและค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
@@ -56,7 +64,7 @@
 
 Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tools/cluster_bootstrap_metrics.py). The new calibration evaluator reports Brier score, fixed-bin ECE and selective risk/coverage. Volume 2 covariance propagation is a first-order independent-error approximation. Volume 3 trajectory checking samples interpolated configurations and inflates obstacle spheres by a declared margin. All tools are CPU-first and simulation-only. The 2D renderer is not calibrated RGB-D; the DH arm is a generic fixture, not a selected product robot; the A* planner is a 2D grid prototype, not an orchard physics or certified safety system.
 
-## Earlier reproducibility evidence — 2026-12-28 snapshot
+## Latest reproducibility evidence
 
 - [Full CPU-only three-volume CI run — 59 tests passed](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010)
 - [Machine-readable experiment artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592)
@@ -69,7 +77,7 @@ Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tool
 - See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md). The updated core manifest passed pip-audit and Bandit in [CI run 52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036).
 
 
-## Historical manuscript revision status — 2026-12-29 (Draft B snapshot)
+## Manuscript revision status — 2026-12-29
 
 - [Experiment preregistration and evaluation matrix](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
 - Thai Draft B harmonization commit: `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`
@@ -138,7 +146,7 @@ Figures are generated from the recorded exploratory CI artifact and are not inde
 See [Literature and Novelty Gap Register](LITERATURE_NOVELTY_GAP_REGISTER.md). These titles and contributions are deliberately narrower than state-of-the-art or certification claims.
 
 
-## Historical current-head evidence lock — 2026-12-29
+## Current-head evidence lock — 2026-12-29
 
 The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), with [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. The research job passed 24/24 tool tests and 110/110 three-volume tests and completed the integrated evidence-generation steps. All 12 PR checks for the source/documentation commit completed successfully. This is not physical validation or submission approval.
 
@@ -153,13 +161,13 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 - [Journal positioning and target matrix](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) — scope, SJR 2025 categories and fee routes.
 - [Author confirmation and declarations checklist](AUTHOR_CONFIRMATION_AND_DECLARATION_CHECKLIST.md) — author-only details remain pending.
 
+## PUI89 Full Research Article Standard
 
-## Latest verified branch-head run — 2026-12-30
+ใช้มาตรฐานเดียวกันสำหรับบทความวิจัยทั้งสามเล่ม โดยปรับรูปแบบขั้นสุดท้ายตาม Author Guidelines ของวารสารเป้าหมาย
 
-**Repository:** [Pui89/Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI)  
-**Branch:** `research/three-volume-parallel-plan-20261228`  
-**Current documentation branch head:** `cac943b6e199012009cb142f83e3099a35c2ece8`. **CI-tested source head at run time:** `642d2b22c8a03da8b7390173b395a6d20d34ac81`; the two subsequent commits updated documentation/manuscript wording and evidence pointers only. Draft PR #439 remains open and unmerged.  
-**GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435).  
-**Regression tests:** 24/24 standard-library tests + 110/110 three-volume tests = **134/134 passed**.  
-**Executed campaigns:** shared synthetic metadata and split audit; 800-scene render audit; V1 appearance, V2 nominal/stress depth, V3 planner comparison, dynamic retreat and compound-fault campaigns.  
-**Evidence boundary:** this is a successful software/simulator rerun on the current branch head. It is not independent clean-checkout reproduction, real-orchard validation, physical robot safety evidence or journal approval. All three manuscripts remain **NO-GO for submission**.
+- [PUI89 Full Research Article Standard (FRAS) v1.0](PUI89_FULL_RESEARCH_ARTICLE_STANDARD.md)
+- [Three-paper full article completeness audit](THREE_PAPER_FULL_ARTICLE_COMPLETENESS_AUDIT.md)
+
+มาตรฐานครอบคลุม Title, Authors/Affiliations, Abstract, Keywords, Introduction, Literature Review, Research Gap, Objectives/Hypotheses, Materials and Methods, Equipment/Hardware, Computer Environment, Software/Versions, Dataset/Ground Truth, Experimental Design, Evaluation Metrics, Statistical Analysis, Results, Figures/Tables, Discussion, Limitations, Conclusion/Future Work, Declarations, References และ Supplementary Materials
+
+การมีหัวข้อครบไม่เท่ากับมีหลักฐานครบ: ห้ามแต่งผลทดลอง รุ่นเครื่อง/โปรแกรมที่ไม่ได้ใช้ เอกสารอ้างอิง หรือคำประกาศของผู้เขียน สถานะการส่งวารสารยังคง NO-GO จนกว่าจะผ่าน evidence และ journal-specific gates.

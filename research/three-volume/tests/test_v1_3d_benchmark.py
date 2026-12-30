@@ -28,6 +28,15 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   def test_ood_threshold_rejects_missing_validation_stratum(self):
    with self.assertRaises(ValueError):
     _select_ood_threshold([0.1,0.2],["young_green","yellow"])
+ def test_label_independent_palette_intervention_is_replayable(self):
+  a=run(30,seed=73,width=40,height=32,palette_mode="label_independent")
+  b=run(30,seed=73,width=40,height=32,palette_mode="label_independent")
+  self.assertEqual(a,b)
+  self.assertEqual(a["palette_mode"],"label_independent")
+  self.assertIn("all classes including unknown draw hue independently of label",a["appearance_hue_policy"])
+ def test_invalid_palette_mode_is_rejected(self):
+  with self.assertRaises(ValueError):
+   run(30,seed=73,width=40,height=32,palette_mode="unknown_mode")
  def test_seeded_replay(self):
   a=run(30,seed=72,width=40,height=32); b=run(30,seed=72,width=40,height=32)
   self.assertEqual(a,b)

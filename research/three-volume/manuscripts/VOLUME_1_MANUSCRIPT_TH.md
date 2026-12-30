@@ -12,11 +12,10 @@
 งานนี้มุ่งพัฒนาชุดทดสอบที่ทำซ้ำได้สำหรับจำแนกลักษณะปรากฏของผลมะพร้าว 4 กลุ่มเชิงปฏิบัติการ จากภาพที่สร้างด้วยกระบวนการเชิงขั้นตอน โดยใช้ป้ายกำกับจาก simulator การแยกชุดข้อมูลตามกลุ่มฉาก การจัดการสถานะไม่ทราบค่า และการประเมินความทนทาน
 
 ### วิธีการ
-กำหนดตัวสร้างฉากสวนมะพร้าวสังเคราะห์และรหัสลักษณะปรากฏ เก็บเวอร์ชัน generator และกฎการติดป้ายกำกับ random seed, scene-family ID, ระยะกล้อง การบดบัง แสง พิกัด และค่า hash จากนั้นสร้างภาพ RGB และ instance masks ด้วย renderer แบบกำหนดแน่นอน ประเมิน baseline จากคุณลักษณะสี/พื้นผิวและตัวจำแนกที่ทำงานบน CPU ได้ โดยแยกชุด train/validation/test ตาม scene family และประเมินการ abstain กับกรณี stress test
-
+สร้างฉาก 3D point-splat แบบ low-fidelity จำนวน 1,500 ฉากจาก 300 scene families โดยแต่ละฉากมีผลมะพร้าวหนึ่งผลและรหัสลักษณะปรากฏจาก simulator แบ่งข้อมูลแบบ deterministic ตาม family เป็น training/validation/test จำนวน 1,060/215/225 ฉาก ใช้ simulator instance mask เป็น oracle ROI แล้วเปรียบเทียบ RGB histogram, RGB moments และ combined features ด้วย Euclidean 7-nearest-neighbour โดย fit standardization จาก training set เท่านั้น กำหนด open-set rejection threshold จาก percentile ที่ 95 ของระยะ nearest-neighbour ใน validation-known records วิเคราะห์ความไม่แน่นอนด้วย family-cluster bootstrap
 ### ผลการศึกษา
 
-**ผลนำร่อง 3D สังเคราะห์ (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 300 scene families รวม 1,500 ฉาก 3D แบบ point-splat แบ่ง train/validation/test แบบแยก family เป็น 1,060/215/225 ฉาก และมี test อิสระ 45 families ตัวจำแนก 7-nearest-neighbour แบบ RGB histogram ให้ macro-F1 สูงสุด 0.606 (ช่วง family-cluster bootstrap 95% เท่ากับ 0.551–0.654), known-class coverage 0.889 และ accepted-known accuracy 0.644 แต่ unknown rejection มีเพียง 0.556 (false acceptance 0.444) ส่วน RGB moments และ combined ได้ macro-F1 0.569 และ 0.562 ตามลำดับ baseline class-prior มี accuracy 0.25 ผลแยกตามแสงแสดงความไวชัดเจน (histogram macro-F1 0.748 ในแสงต่ำ เทียบกับ 0.497 ในแสงสูง) การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label จาก simulator จึงไม่ยืนยันระยะความแก่ทางพฤกษศาสตร์ สมรรถนะภาคสนาม หรือ sim-to-real
+**ผลนำร่อง 3D สังเคราะห์ (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 300 scene families รวม 1,500 ฉาก 3D แบบ point-splat แบ่ง train/validation/test แบบแยก family เป็น 1,060/215/225 ฉาก และมี test อิสระ 45 families ตัวจำแนก 7-nearest-neighbour แบบ RGB histogram ให้ macro-F1 สูงสุด 0.606 (ช่วง family-cluster bootstrap 95% จาก 500 resamples เท่ากับ 0.554–0.647), known-class coverage 0.889 และ accepted-known accuracy 0.644 แต่ unknown rejection มีเพียง 0.556 (false acceptance 0.444) ส่วน RGB moments และ combined ได้ macro-F1 0.569 และ 0.562 ตามลำดับ baseline class-prior มี accuracy 0.25 ผลแยกตามแสงแสดงความไวชัดเจน (histogram macro-F1 0.748 ในแสงต่ำ เทียบกับ 0.497 ในแสงสูง) การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label จาก simulator จึงไม่ยืนยันระยะความแก่ทางพฤกษศาสตร์ สมรรถนะภาคสนาม หรือ sim-to-real
 
 ### สรุป
 งานนี้อาจพัฒนาเป็น benchmark ลักษณะปรากฏภายใน simulator ที่ทำซ้ำได้ หากพัฒนา generator, renderer, การป้องกันข้อมูลรั่วไหล, baseline, การทดสอบ และการทำซ้ำได้ครบถ้วน ไม่สามารถใช้ยืนยันความแก่ทางพฤกษสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว หรือความแม่นยำในสวนจริงได้
@@ -57,59 +56,118 @@
 
 การสร้างชุดข้อมูลเกษตรสังเคราะห์และการสร้าง ground truth อัตโนมัติเป็นแนวทางที่มีงานวิจัยรองรับแล้ว Moonen et al. (2026) เปรียบเทียบข้อมูลสังเคราะห์และข้อมูลผสมจริง/สังเคราะห์ในสามงานเกษตรและรายงานช่องว่าง synthetic-to-real ส่วน Hueller et al. (2026) พัฒนาชุดข้อมูลผลไม้ด้วย Blender/Unreal และประเมิน domain generalization ขณะที่ Ushiroji และ Fujinaga (2026) เสนอการสร้างชุดข้อมูลสังเคราะห์สำหรับระบบมองเห็นของหุ่นยนต์เก็บมะเขือเทศ ดังนั้นบทความนี้ไม่อ้าง novelty จากการสร้างข้อมูลสังเคราะห์ การสร้าง label อัตโนมัติ หรือ sim-to-real แต่ตั้งสมมติฐานที่แคบกว่า คือการใช้ appearance-code contract ของมะพร้าวแบบ deterministic ร่วมกับ family-disjoint evaluation, open-set abstention และ nuisance-stratified reporting ผลนำร่องปัจจุบันยังใช้ oracle instance-mask ROI มี unknown rejection ต่ำ และ renderer ความละเอียดต่ำ จึงยังไม่ใช่ benchmark ที่ผ่านการยืนยันหรือระบบจำแนกระยะความแก่ทางการเกษตร
 
+### การทบทวนงานที่เกี่ยวข้องเพิ่มเติม
+
+มีงานก่อนหน้าใช้ deep learning ระบุระดับความสุกของมะพร้าวแล้ว (Mandava et al., 2024) และมีงานตรวจจับกลุ่มมะพร้าวหลายประเภทภายใต้การบัง รวมถึงการรับรู้เป้าหมายในเรือนยอดเพื่อการเก็บเกี่ยว (Fu et al., 2025; Fu et al., 2026) ดังนั้นงานนี้ไม่อ้างว่าเป็นระบบแรกในการจำแนกระดับความสุก ตรวจจับมะพร้าว หรือหาจุดเก็บเกี่ยวโดยอัตโนมัติ ป้ายกำกับทั้งสี่ประเภทของงานนี้เป็นรหัสลักษณะปรากฏที่กำหนดใน simulator ไม่ใช่สถานะความสุกทางชีววิทยา contribution ที่อาจปกป้องได้จำกัดอยู่ที่ตัวสร้างข้อมูลสังเคราะห์ 3D เฉพาะมะพร้าวแบบ deterministic และ benchmark ในโดเมนสังเคราะห์ที่แยก scene families พร้อมประเมิน OOD/selective prediction และ calibration อย่างชัดเจน การใช้ instance mask จาก simulator ใน pilot เป็น oracle upper bound ไม่ใช่ตัวตรวจจับที่ใช้งานจริง และไม่มีการอ้าง sim-to-real หรือผลภาคสนาม
+
+
 ## 2. วัสดุและวิธีการ
 
-### 2.1 รูปแบบและขอบเขตการศึกษา
+### 2.1 รูปแบบการศึกษาและขอบเขตของหลักฐาน
 
-เป็นการศึกษา benchmark เชิงคำนวณ ground truth มาจากสถานะที่เชื่อถือได้ของ simulator ไม่ใช่การตีความภาพโดยมนุษย์และไม่ใช่การวัดทางชีววิทยา ห้ามใช้ human annotation, manual label correction หรือ pseudo-label ทุกข้อสรุปต้องระบุชัดว่าเป็นหลักฐานด้าน deterministic metadata, ความสมบูรณ์ของ renderer, สมรรถนะบนภาพสังเคราะห์ หรือความถูกต้องในโลกจริง ซึ่งเป็นหลักฐานคนละระดับ
+การศึกษานี้เป็น benchmark เชิงคำนวณที่ใช้ข้อมูลสังเคราะห์เท่านั้น หน่วยที่ใช้แบ่งข้อมูลและสุ่มตัวอย่างเพื่อประเมินความไม่แน่นอนคือ scene family สถานะของ simulator เป็นแหล่งกำหนดรหัสลักษณะปรากฏอ้างอิง ไม่มีการใช้การติดป้ายกำกับโดยมนุษย์ การแก้ป้ายกำกับด้วยมือ pseudo-label การทดสอบทางชีววิทยา หรือภาพจากสวนจริง รหัสของ simulator มีห้าประเภท ได้แก่ รหัสลักษณะปรากฏเชิงปฏิบัติการที่ทราบค่า 4 ประเภท (young_green, mature_green, yellow และ brown_aging) และรหัส unknown อีก 1 ประเภท ป้ายกำกับเหล่านี้อธิบายชุดสีที่ renderer กำหนด ไม่ใช่ระดับความแก่ทางสรีรวิทยา คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว
 
-### 2.2 Data contract และการสร้างฉาก
+การทดลองเปรียบเทียบตัวแทนคุณลักษณะ 3 รูปแบบ ภายใต้ generator seed เดียวและการแบ่งข้อมูลแบบแยก family เพียงชุดเดียว การทดลองนี้ไม่ได้ประเมินตัวตรวจจับวัตถุ โดยใช้ instance mask จาก simulator เป็น oracle fruit ROI สำหรับดึงพิกเซล ดังนั้นค่าประมาณทั้งหมดตั้งอยู่บนเงื่อนไขว่ามีการแยกบริเวณผลมะพร้าวเป้าหมายได้แล้ว
 
-แต่ละระเบียนควรมี schema version, source type, generator/simulator version, seed, scene ID, scene-family ID, split, object ID, appearance code/class/status, label-rule version, ตำแหน่งสามมิติ, coordinate frame, nuisance parameters และ SHA-256 digest สถานะ unknown ต้องแสดงแยกและห้ามบังคับจัดเข้า 4 คลาส
+### 2.2 การสร้าง scene family
 
-generator ปัจจุบันใช้ pseudorandom seed คงที่ และกำหนด split จาก hash ของ scene-family ID เพื่อให้ข้อมูลที่เกี่ยวข้องอยู่ในชุดเดียวกัน split auditor ตรวจ required fields, ความสอดคล้องของ class code, finite values, รหัส scene/object ซ้ำ, family isolation, deterministic split และ record hashes ทั้งหมดนี้ยังเป็นเพียงสถานะ implementation จนกว่าจะรันทดสอบและเก็บ log
+benchmark สร้าง 300 scene families ครอบคลุม 5 scenes ต่อ family รวมทั้งสิ้น 1,500 scenes แต่ละฉากมีผลมะพร้าวที่สร้างด้วยกระบวนการเชิงขั้นตอนหนึ่งผลและบริบทสวนจำลอง รหัส scene และ family เป็นสตริง deterministic ที่คำนวณจาก master seed และ family index ตัวสร้างเลขสุ่มแบบ pseudorandom ที่กำหนดไว้ควบคุมขนาด ตำแหน่ง ทิศทาง เฉดสีประจำคลาส และ nuisance parameters ของผล
 
-### 2.3 กระบวนการเรนเดอร์
+ภาพ raster มีขนาด 80 × 60 pixels โดยใช้พารามิเตอร์ pinhole projection คือ fx = fy = 72 pixels, cx = 39.5 pixels และ cy = 29.5 pixels กำหนดพิกัดกล้องเป็น x ไปทางขวา, y ลงด้านล่าง และ z ไปข้างหน้า โดยระยะทางใช้หน่วยเมตร ระยะอ้างอิงของลำต้นเท่ากับ 5.0 m จุดศูนย์กลางผลสุ่มในช่วง x ∈ [−0.22, 0.22] m, y ∈ [−0.16, 0.16] m และ z ∈ [3.2, 4.2] m รัศมีผลทั้งสามแกนสุ่มอย่างอิสระในช่วง [0.18, 0.29] m, [0.22, 0.34] m และ [0.17, 0.27] m ตามลำดับ ส่วน orientation สุ่มภายในขอบเขต Euler angles ที่กำหนด
 
-renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PPM ขนาด 64×64, depth proxy แบบ PGM และ instance mask แบบ PGM เป็นภาพฉาย orthographic 2 มิติ ใช้สีผลอย่างง่ายและเส้นใบเพื่อแสดงบริบท depth เป็นค่าคงที่ต่อผลจาก camera range ไม่ได้จำลอง perspective, camera intrinsics/extrinsics ที่สอบเทียบแล้ว, วัสดุทางกายภาพ, การบดบังใบไม้ที่สมจริง, sensor noise หรือ depth ที่ถูกต้องทางเรขาคณิต
+พื้นผิวผลแต่ละผลแทนด้วยจุดตัวอย่าง Fibonacci-sphere ประมาณ 420 จุดที่กระจายค่อนข้างสม่ำเสมอ จากนั้นแปลงตาม orientation และฉายผ่าน pinhole model ใช้ z-buffer เลือกจุดที่มองเห็นได้ในแต่ละ pixel ลักษณะสีของคลาสเข้ารหัสด้วย hue centre ประจำคลาส ร่วมกับการสุ่ม hue, saturation, value และความแปรผันรายจุดภายในขอบเขตที่กำหนด ฉากมีลำต้นเชิงขั้นตอนและโครงสร้างบริบทคล้ายทางใบ 7 โครงสร้าง renderer นี้เป็น low-fidelity point-splat renderer ไม่ใช่ physically based renderer หรือแบบจำลองกล้องที่ผ่านการสอบเทียบ
 
-ดังนั้น renderer ปัจจุบันเหมาะกับการทดสอบการสร้างไฟล์แบบกำหนดแน่นอน masks, manifests และความสมบูรณ์ของ pipeline เท่านั้น ยังไม่เหมาะกับการกล่าวอ้างความสมจริงของภาพมะพร้าว การวัด RGB-D ที่สอบเทียบ หรือ sim-to-real transfer การเพิ่ม renderer ที่มีความเที่ยงตรงสูงต้องผ่านการตรวจใบอนุญาตซอฟต์แวร์ แหล่งที่มาของ assets ต้นกำเนิด/การควบคุม dependency และความเป็นไปได้ในการประมวลผลในเครื่องก่อน
+### 2.3 การเรนเดอร์ nuisance
 
-### 2.4 การแบ่งข้อมูลและป้องกัน leakage
+หลังการเรนเดอร์เรขาคณิต ขั้นตอน nuisance แบบ deterministic ใช้แสงที่เปลี่ยนแปลงเชิงพื้นที่ ความแปรผันของ texture แบบคูณ และแถบ foreground occlusion โดยสุ่ม illumination level ในช่วง [0.20, 1.00], requested occlusion fraction ในช่วง [0, 0.24] และ texture strength ในช่วง [0.02, 0.20] ขั้นตอน nuisance ใช้ seed แบบ deterministic เฉพาะฉาก แถบ foreground จะเปลี่ยน RGB, depth และ instance buffers จึงสามารถบังพิกเซลของผลที่มองเห็นได้จริง ไม่ใช่เพียงวางสีทับพิกเซล พารามิเตอร์เหล่านี้เป็นการรบกวนสังเคราะห์ที่ควบคุมได้ ไม่ใช่การแจกแจงที่สอบเทียบจากแสง ใบไม้ หรือ noise ของกล้องในสวนจริง
 
-หน่วยหลักในการแบ่งข้อมูลคือ scene family ไม่ใช่ภาพเดี่ยว family หนึ่งต้องอยู่ใน train, validation หรือ test เพียงชุดเดียว ต้องตรึง split manifest ก่อนเลือกโมเดล ตรวจข้อมูลซ้ำและใกล้เคียงซ้ำจาก metadata และ hash ของภาพ พร้อมกำหนด threshold ของ perceptual similarity หากใช้ ห้ามใช้ test เพื่อเลือกโมเดล ปรับ threshold หรือปรับ renderer
+### 2.4 การแบ่งข้อมูลและการควบคุม data leakage
 
-### 2.5 Baseline สำหรับการจำแนก
+กำหนด scene families ด้วยฟังก์ชัน SHA-256 bucket แบบ deterministic: buckets 0–69 สำหรับ training, 70–84 สำหรับ validation และ 85–99 สำหรับ test ฉากทั้งหมดที่อยู่ใน family เดียวกันถูกเก็บไว้ใน partition เดียวกัน ผลการแบ่งข้อมูลคือ training 1,060 scenes, validation 215 scenes และ test 225 scenes โดยมี test families ที่ไม่เคยเห็น 45 families ชุด test ประกอบด้วย known records 180 รายการและ unknown records 45 รายการ ฟังก์ชันแบ่งข้อมูลถูกใช้ก่อนการ fit คุณลักษณะ การแยกในระดับ family ช่วยป้องกัน scene leakage ภายใน family แต่ไม่ได้พิสูจน์ว่าไม่มี generator shortcut ทุกชนิด
 
-ชุดเปรียบเทียบขั้นต่ำประกอบด้วย (1) baseline สถิติสีที่อธิบายได้ (2) คุณลักษณะสีร่วมกับพื้นผิว (3) classical classifier ที่ทำงานบน CPU ได้ และ (4) compact learning model เฉพาะเมื่อเครื่องมือฟรีและทรัพยากรในเครื่องรองรับการทำซ้ำ ต้องระบุ feature, preprocessing, hyperparameters, กฎการเลือกโมเดล เวอร์ชันซอฟต์แวร์ และ compute environment
+### 2.5 การสกัดคุณลักษณะและการจำแนก
 
-### 2.6 การจัดการ unknown และ selective prediction
+สำหรับแต่ละฉาก ดึงค่า RGB เฉพาะพิกเซลที่ simulator instance identifier ตรงกับ target fruit identifier โดยใช้ oracle mask เพื่อกำหนด ROI เท่านั้น เปรียบเทียบ feature modes 3 แบบ ได้แก่
 
-ระเบียนที่มี appearance code เป็น unknown ต้องแยกออกจากการคำนวณ supervised accuracy ของ 4 คลาส และเก็บเป็นชุดประเมิน unknown/out-of-domain ต่างหาก โมเดลอาจงดทำนายเมื่อ confidence ต่ำกว่า threshold ที่กำหนดจาก validation เท่านั้น coverage คือสัดส่วนตัวอย่างที่ได้รับการทำนาย ส่วน selective risk คืออัตราความผิดพลาดในกลุ่มที่ระบบยอมทำนาย ต้องประกาศ threshold วิธี calibration และการจัดการกรณีคะแนนเท่ากันไว้ล่วงหน้า
+1. **RGB histogram:** 8 normalized bins ต่อ channel รวม 24 features
+2. **RGB moments:** ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานของแต่ละ channel รวม 6 features
+3. **Combined:** นำ histogram 24 features มาต่อกับ moment 6 features
 
-### 2.7 ตัวชี้วัด
+standardization ของแต่ละ feature ใช้ mean และ standard deviation จาก training set เท่านั้น แล้วใช้ transform เดียวกันกับ validation และ test การจำแนกใช้ Euclidean 7-nearest-neighbour voting กรณีคะแนนเสมอกันตัดสินแบบ deterministic ตามลำดับ known classes ที่ประกาศไว้ ค่าอ้างอิง class-prior accuracy คำนวณจากความถี่คลาสใน training set
 
-รายงาน precision, recall, F1 รายคลาส, macro-F1, confusion matrix, balanced accuracy, coverage, selective risk, abstention rate, จำนวนตัวอย่างแต่ละคลาส, stress-slice metrics แยกตามแสง ระยะ การบดบัง และมุมมอง, เวลา inference บน CPU, หน่วยความจำสูงสุด และขนาดโมเดล ช่วงความเชื่อมั่นหรือความแปรปรวนจากหลาย seed ต้องใช้หน่วยสุ่มตัวอย่างที่เหมาะสมคือ scene family ไม่ถือภาพที่สัมพันธ์กันใน family เดียวเป็นตัวอย่างอิสระ
+### 2.6 การ abstain สำหรับ open-set
 
-### 2.8 สถิติและการทำซ้ำ
+ใช้ 4 known classes สำหรับ nearest-neighbour voting แบบ supervised ส่วน unknown records เก็บไว้เฉพาะการประเมิน open-set และไม่ได้ใช้เป็นคลาส supervised ลำดับที่ห้า สำหรับ validation-known แต่ละรายการ คำนวณระยะถึง training neighbour ที่ใกล้ที่สุด แล้วใช้ percentile ที่ 95 ของระยะ validation เหล่านี้เป็น rejection threshold แยกตาม feature mode การทำนายบน test จะถูก reject (abstain) เมื่อระยะถึง nearest neighbour สูงกว่า threshold หรือเมื่อ oracle ROI ไม่มีพิกเซลของผล Threshold ถูกตรึงก่อนให้คะแนน test และไม่ได้เลือกจากผล test
 
-แต่ละ run ต้องบันทึก commit SHA, environment, dependency versions, seed, hash ของ split manifest, model configuration, raw predictions และ metrics ต้องทำ clean-checkout reproduction อย่างน้อยหนึ่งครั้ง การเปรียบเทียบทางสถิติต้องระบุหน่วย resampling และการจัดการ multiple comparisons ตามความเหมาะสม ต้องรายงานข้อมูลหายและ run ที่ล้มเหลว ไม่ลบออกโดยไม่มีคำอธิบาย
+known coverage คือสัดส่วน known test records ที่ได้รับการทำนายเป็น known class; accepted-known accuracy คือสัดส่วนการทำนายถูกต้องในกลุ่ม known records ที่ไม่ถูก abstain; macro-F1 คำนวณจาก 4 known classes และนับการ abstain ใน known records เป็น false negatives; unknown rejection คือสัดส่วน unknown test records ที่ถูก reject ส่วน unknown false acceptance เป็นค่าตรงข้ามของ unknown rejection
 
-### 2.9 การประเมิน calibration, selective prediction และความไม่แน่นอนระดับ family
+### 2.7 การประเมินและการวิเคราะห์ทางสถิติ
 
-เครื่องมือประเมินเพิ่มเติมรองรับ multiclass Brier score, fixed-bin Expected Calibration Error (ECE), reliability bins และ risk–coverage curve โดยต้องบันทึกนิยาม bin, จำนวนตัวอย่างในแต่ละ bin และตัวหารของทุก metric การเลือก confidence threshold ต้องทำจาก validation set ที่ตรึงไว้เท่านั้น ห้ามเลือก threshold จาก held-out test set การประมาณช่วงความเชื่อมั่นใช้ scene family เป็นหน่วย resampling ไม่ใช่ภาพแต่ละภาพ เพื่อหลีกเลี่ยงการนับภาพที่สัมพันธ์กันเป็นตัวอย่างอิสระ
+ตัวชี้วัดหลักคือ four-class macro-F1 ที่ลงโทษการ abstain ตัวชี้วัดรอง ได้แก่ known coverage, accepted-known accuracy, unknown rejection และ unknown false-acceptance rate คำนวณ nuisance-slice metrics สำหรับแสงระดับต่ำ กลาง และสูง รวมถึง occlusion ระดับต่ำ/สูง โดยใช้ held-out test set เดียวกัน กลุ่มย่อยเหล่านี้เป็นข้อมูลเชิงพรรณนา ไม่ใช่ cohorts อิสระ
 
-เครื่องมือเหล่านี้เป็น evaluator สำหรับ prediction records ที่ป้อนเข้า ไม่ได้หมายความว่ามีการสร้าง prediction bundle สำหรับ confirmatory benchmark แล้ว และยังไม่มี Brier/ECE หรือ confidence interval ที่รายงานจากการทดลองเต็มรูปแบบ ผล calibration ภายใน simulator ไม่ใช่หลักฐาน calibration ในสวนจริง
+การวิเคราะห์เริ่มต้นใช้ scene-family bootstrap 500 replicates การวิเคราะห์ซ้ำภายหลังจาก retained predictions ใช้ family-cluster bootstrap 10,000 replicates และระบุว่าเป็น post-hoc ตลอดทั้งบทความ สุ่ม family แบบ replacement โดยไม่แยก scenes ภายใน family ออกจากกัน การวิเคราะห์ threshold sensitivity ภายหลังรายงานเป็น exploratory operating-point trade-off และไม่แทนที่ threshold ที่เลือกจาก validation ไม่มีการทดลอง confirmatory แบบหลาย seeds
+
+### 2.8 การทำซ้ำและการนำไปใช้
+
+การ implement ใช้ Python ที่พึ่งพา dependency น้อย พร้อม deterministic pseudorandom seeds, explicit feature extraction และ experiment outputs ที่ serialize ได้ โมดูลต้นทางที่เกี่ยวข้อง ได้แก่ 3D scene renderer, nuisance renderer, benchmark runner และ family-cluster bootstrap utility ภายใน `research/three-volume/tools/` หลักฐาน CI ของการทดลองย้อนหลังระบุไว้ในทะเบียนหลักฐานและ repository audit ส่วน hardware ของ runner, operating-system image, runtime/package versions และ provenance ต่อ run แบบครบถ้วนยังไม่ได้ตรวจยืนยันใน manuscript package และห้ามอนุมานจาก laptop ของผู้พัฒนา การทำซ้ำโดยบุคคลหรือสภาพแวดล้อมอิสระจาก clean checkout ยังอยู่ระหว่างดำเนินการ
+
+**หลักฐานการรันที่เก็บถาวร:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3` หลักฐานนี้เป็นการรัน synthetic research ในอดีตที่สำเร็จ ไม่ใช่การรันซ้ำบน documentation branch ปัจจุบัน และไม่ใช่ independent reproduction
+
+**การตรวจสอบ GitHub ปัจจุบันที่ใช้อ้างอิงผลทดลอง (2026-12-30):** [Coconut Research CI run 52816427360](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360) สำเร็จบน commit `1965980cc681722a88abc0e4480170b8df749a19` โดยผ่าน tool-level unit tests 24 รายการ และ three-volume regression tests 110 รายการ รวม 134 รายการ พร้อม shared synthetic-data audit, render-manifest audit และ integrated synthetic benchmark campaigns ทั้งสามเรื่อง Evidence artifact [coconut-research-ci-evidence, artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739), SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61` runtime คือ Ubuntu 26.04.1 / `ubuntu-26.04` image / CPython 3.11.18 นี่เป็นหลักฐาน CI ของ repository ไม่ใช่ independent reproduction หรือ physical validation
+
+### 2.9 อุปกรณ์ สภาพแวดล้อมคอมพิวเตอร์ และซอฟต์แวร์ที่ใช้จริง
+
+งานนี้เป็นการศึกษาด้านคอมพิวเตอร์/การจำลอง ไม่ได้อ้างว่าใช้หุ่นยนต์เก็บเกี่ยวมะพร้าวจริงในสวน ชุดเซนเซอร์ภาคสนาม หรือเครื่องมือวัดที่สอบเทียบแล้วในการทดลองที่รายงานอยู่ รุ่น CPU, RAM, GPU/VRAM และพื้นที่จัดเก็บของ GitHub-hosted runner ในแต่ละ run ยัง **NOT VERIFIED จากหลักฐานที่เชื่อมโยงไว้ในต้นฉบับฉบับนี้** และจะไม่นำสเปกเครื่องพัฒนาของเจ้าของโครงการมาแทนเครื่องที่รัน CI โดยไม่มีหลักฐาน
+
+| รายการ | ข้อเท็จจริงตามหลักฐานที่มี | สถานะ |
+|---|---|---|
+| หุ่นยนต์/กลไกเก็บเกี่ยวจริง | ไม่ได้ใช้หุ่นยนต์ผลิตภัณฑ์จริงใน campaign ที่รายงาน | NOT APPLICABLE สำหรับการทดลองซอฟต์แวร์นี้ |
+| กล้อง/เซนเซอร์วัดระยะจริง | ไม่มีการอ้างผลวัดจากกล้องหรือ depth sensor จริง | NOT APPLICABLE |
+| CPU / RAM / GPU ของเครื่องรัน | ต้องอ่านจาก environment report ของ CI run ที่อ้างอิง ยังไม่ระบุโดยไม่มีรายงาน | NOT VERIFIED |
+| ระบบปฏิบัติการ/สถาปัตยกรรม | runner จัดการโดย CI ต้องผูกเวอร์ชัน image กับ run artifact | NOT VERIFIED |
+| Python / runtime | ต้องยืนยันจาก environment report และ dependency manifest ของ run | NOT VERIFIED |
+| Simulator / renderer / libraries | ต้องระบุเวอร์ชันจริงและเชื่อมกับ commit/run ใน software manifest | NOT VERIFIED |
+| โปรแกรม CAD / วิศวกรรมกายภาพ | ไม่ได้ใช้สร้างผล benchmark เชิงคำนวณที่รายงานในบทความนี้ | NOT APPLICABLE |
+
+บัญชีซอฟต์แวร์สำหรับส่งวารสารต้องระบุชื่อ package, version ที่แน่นอน, license, การตรวจแหล่งที่มา/ต้นกำเนิด และ run ที่ใช้จริง การมีโปรแกรมอยู่ใน repository หรือในเครื่องพัฒนาไม่ใช่หลักฐานว่าใช้โปรแกรมนั้นในการทดลอง
+
+### 2.10 ชุดข้อมูล แหล่งที่มา และการจัดการข้อมูล
+
+ระเบียนที่ประเมินเป็นข้อมูลสังเคราะห์ที่สร้างจาก simulator ขอบเขตของ ground truth คือสถานะ simulator และกฎการสร้างข้อมูลที่ระบุเวอร์ชันเท่านั้น บทความนี้ไม่ได้อ้างว่ามีชุดภาพสวนจริงที่ผ่านการตรวจสิทธิ์ การวัดชีววิทยาอ้างอิง หรือ ground truth ที่มนุษย์ติดป้ายกำกับ ชุดข้อมูลฉบับส่งวารสารต้องมี manifest ระบุ generator version, scene-family IDs, seeds, split, จำนวนระเบียน, schema, hashes, ระเบียนที่ตัดออก และผลตรวจสิทธิ์/แหล่งที่มาของ assets หรือ dependencies ทุกไฟล์ จนกว่าจะมี manifest ที่ตรึงและตรวจครบ ให้ถือว่า provenance และความพร้อมในการเผยแพร่ข้อมูลเป็น **NOT VERIFIED**
+
+### 2.11 ระเบียบวิธีทดลองและหลักฐานการทำซ้ำ
+
+ผลนำร่องที่รายงานเป็น exploratory และใช้ได้เฉพาะการกระจายสถานการณ์สังเคราะห์ที่ระบุไว้ ชุดหลักฐานสำหรับทำซ้ำฉบับสมบูรณ์ต้องเชื่อมทุกตารางและรูปกับ (1) commit SHA (2) workflow/run ID (3) คำสั่งและ configuration (4) รายการ seed (5) hash ของ input/split manifest (6) raw prediction หรือ event log (7) analysis script และ (8) checksum ของ artifact ให้ใช้หลักฐานเฉพาะ run เป็นแหล่งอ้างอิงหลัก และตรวจตัวเลขในบทความกับไฟล์ดิบก่อนส่งวารสาร ข้อความนี้ไม่ได้หมายความว่ามีการ rerun หรือ independent reproduction ที่ยังไม่มีหลักฐาน
+
+### 2.12 การรายงานสถิติและหน่วยวิเคราะห์
+
+ใช้ scene family / hazard family เป็นหน่วย cluster เมื่อรายงาน family-level resampling ห้ามถือภาพ เป้าหมาย หรือ scenario variants ที่อยู่ใน family เดียวกันเป็นตัวอย่างอิสระ ช่วงความเชื่อมั่นและค่า p ใช้ได้ภายใต้ benchmark สังเคราะห์และวิธีวิเคราะห์ที่กำหนดเท่านั้น ไม่ยืนยัน external validity การวิเคราะห์ภายหลังต้องระบุว่าเป็น post-hoc หากเปลี่ยน threshold, metric, เกณฑ์ตัดข้อมูล หรือวิธีวิเคราะห์หลังเห็นผล test ต้องเปิดเผยอย่างชัดเจน
+
+### 2.13 ทะเบียนหลักฐานรูปภาพและตาราง
+
+| รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
+|---|---|---|
+| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
+| แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
+| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+
+ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+
+### 2.14 เอกสารเสริมและชุดหลักฐานทำซ้ำ
+
+เอกสารเสริมที่ต้องจัดเตรียม ได้แก่ (S1) dataset schema/data dictionary (S2) generator และ label-rule specification (S3) frozen split manifest และ hashes (S4) software/dependency พร้อม license/provenance manifest (S5) hardware/runner environment report ต่อ run (S6) commands/configurations/seeds (S7) raw predictions หรือ event logs (S8) metric/statistical analysis scripts (S9) figure-generation scripts และ checksums และ (S10) CI logs กับ artifact index รายการที่ยังไม่มีจริงต้องระบุ NOT RUN หรือ NOT VERIFIED ห้ามเขียนเสมือนแนบไว้แล้ว
+
 
 ## 3. ผลการศึกษา
 
 การทดลองนำร่อง 3D สร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic family split ได้ train 1,060, validation 215 และ test 225 ฉาก โดยมี test อิสระ 45 families (known 180 records และ unknown 45 records) ตัวจำแนก 7-nearest-neighbour ใช้การปรับมาตรฐานจาก train เท่านั้น และเลือก open-set threshold จากระยะ nearest-neighbour ของ validation-known เท่านั้น ใช้ simulator instance mask เป็น oracle ROI จึงแยกการทดลองเฉพาะ feature ของ appearance ไม่ใช่ end-to-end detection ทำ family-cluster bootstrap 500 รอบ
-
 **ตารางที่ 1 ผลการจำแนกลักษณะปรากฏและการปฏิเสธข้อมูลนอกกลุ่มในชุดทดสอบ แยกตาม feature ablation**
+
 
 | Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.551–0.654 | 0.556 |
+| RGB histogram | 0.889 | 0.644 | 0.606 | 0.554–0.647 | 0.556 |
 | RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
 | Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
 
@@ -123,24 +181,24 @@ baseline class-prior มี accuracy 0.25 สำหรับ feature histogram �
 
 ### 3.1 การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
 
-การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.551–0.654), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.602–0.861) ในกลุ่มแสงต่ำ และ 0.497 (0.385–0.584) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 แต่ลด known coverage เหลือ 0.806 และ macro-F1 เหลือ 0.579 ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
+การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ด้วย seed 20261236 และ nearest-rank percentile limits ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.553–0.653), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.604–0.858) ในกลุ่มแสงต่ำ และ 0.497 (0.390–0.583) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 ลด known coverage เหลือ 0.806 และให้ macro-F1 0.579 (accepted-known accuracy 0.648) ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
 
 ## 4. อภิปรายผล
 
 ผลนำร่อง 3D ขยายเป็น test 45 families แล้ว โดย histogram macro-F1 เท่ากับ 0.606 แต่ unknown false acceptance ยังสูง 0.444 และผลในแสงสูงลดลงเหลือ 0.497 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
 
-ผลนำร่องแสดงว่า repository สามารถสร้างระเบียนสังเคราะห์จำนวนคงที่ รักษาป้ายกำกับจาก simulator และผ่านการตรวจความสมบูรณ์ของ manifest ได้ แต่ยังไม่แสดงว่าการกระจายภาพเป็นตัวแทนสวนมะพร้าวจริง คะแนน known-class ที่สมบูรณ์แบบจึงเป็นสัญญาณว่าโจทย์จำแนกง่ายเกินไป มากกว่าจะเป็นหลักฐานว่า classifier มีสมรรถนะสูง โดยเฉพาะ renderer ที่กำหนดสีตามคลาสอาจทำให้ label แทบเท่ากับการ threshold สี จึงไม่รองรับข้อกล่าวอ้างเรื่อง visual understanding
+ผล 3D pilot ไม่ได้ให้คะแนน known-class สมบูรณ์แบบ: histogram macro-F1 เท่ากับ 0.606 และ accepted-known accuracy เท่ากับ 0.644 ภายใต้ oracle instance-mask ROI โมเดลใช้ global RGB features และ renderer ยังมี hue policy ที่ผูกกับคลาส จึงอาจพึ่ง shortcut จากสีได้ ความไวต่อ illumination และ unknown false acceptance 0.444 เป็นข้อจำกัดหลัก ผลนี้แสดงพฤติกรรมภายใน renderer ที่กำหนด ไม่ใช่ visual understanding หรือความสามารถในสวนจริง
 
 คุณค่าทางวิธีวิจัยที่ยังควรทดสอบคือการรวมสัญญาข้อมูลลักษณะปรากฏที่มีเวอร์ชัน การแบ่งชุดข้อมูลแบบแยก scene family การจัดการ unknown อย่างชัดเจน การรายงาน calibration และการประเมิน nuisance factors แบบควบคุม ต้องเปรียบเทียบกับ pipeline ข้อมูลสังเคราะห์ทางการเกษตรที่มีอยู่ รวมถึง benchmark หลายภารกิจที่เผยแพร่ใหม่ การเพิ่ม Brier score, ECE และ risk–coverage ช่วยให้การประเมินครบขึ้น แต่ไม่ใช่ novelty ทางวิทยาศาสตร์ด้วยตัวมันเอง
 
-การทดลองนำร่อง 800 ฉากมี known-class test เพียง 74 ตัวอย่างและ unknown 16 ตัวอย่าง จึงเล็กและง่ายเกินกว่าจะรองรับช่วงความเชื่อมั่นที่แคบหรือข้อสรุปด้าน robustness การปฏิเสธ unknown ได้ 13/16 ยังหมายความว่ามี unknown สามตัวอย่างที่ classifier ยอมรับ ต้องตรวจสอบข้อผิดพลาดเหล่านี้และห้ามซ่อนไว้ด้วยการรายงานเฉพาะ known-class accuracy ต้องตรึง test set ไว้ระหว่างพัฒนา renderer และ baseline ที่ท้าทายขึ้น
+ชุด test ปัจจุบันมี 225 ฉากจาก 45 held-out families แบ่งเป็น known 180 และ unknown 45 records โดยมี unknown 20/45 records ที่ถูกยอมรับผิดเป็น known ช่วงความเชื่อมั่นจึงต้อง resample ระดับ family และยังขึ้นกับจำนวน family อิสระที่มีอยู่ การเพิ่มจำนวนและความหลากหลายของ unknown families รวมถึงการตรึง test set ก่อนพัฒนา renderer/baselines เป็นสิ่งจำเป็น การปรับ threshold 0.70 เป็น post-hoc sensitivity analysis ไม่ใช่ confirmatory selection
 
 ที่สำคัญ รหัสทั้งสี่เป็นรหัสลักษณะปรากฏเชิงปฏิบัติการ ไม่ใช่ระดับความแก่ทางชีววิทยาที่ผ่านการตรวจสอบ หากไม่มี biological reference อิสระที่ได้รับอนุญาต บทความต้องไม่อนุมานความแก่ทางสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว ผลผลิต หรือความแม่นยำในสวนจริง ภายใต้ข้อจำกัด synthetic-only และ no-human-annotation ข้อกล่าวอ้างที่ป้องกันได้จำกัดอยู่ที่การทำซ้ำและพฤติกรรมการทำนายภายในโดเมน simulator ที่ประกาศไว้
 
 
 ## 5. ข้อจำกัด
 
-implementation ปัจจุบันยังใช้ renderer 2 มิติ orthographic ความละเอียดต่ำ ไม่มีรูปร่างผลมะพร้าวสามมิติ วัสดุเชิงกายภาพ กล้องที่สอบเทียบแล้ว การบดบังใบไม้สมจริง หรือ sensor noise ที่มีแบบจำลองครบถ้วน ยังไม่มีการยืนยันการกระจายลักษณะปรากฏจากข้อมูลเชิงประจักษ์หรือ biological reference อิสระ ชุดทดสอบนำร่องมีขนาดเล็กและคะแนนที่สมบูรณ์แบบชี้ว่าโจทย์ง่ายเกินไป เครื่องมือ calibration และ cluster bootstrap ผ่านการเพิ่มใน codebase แต่ยังไม่มีรายงาน metric จาก held-out prediction bundle เต็มรูปแบบ ไม่มี baseline comparison ที่ครบ ไม่มี stress-slice analysis และไม่มี independent clean-checkout reproduction ข้อจำกัดเหล่านี้ยังไม่อนุญาตให้ส่งบทความที่อ้าง benchmark สมบูรณ์
+renderer ปัจจุบันเป็น 3D point-splat แบบ low-fidelity ไม่ใช่ photorealistic orchard renderer ฉากมีผลหนึ่งผลต่อฉาก ใช้ hue policy ที่กำหนดจาก class, multiplicative illumination/texture และ foreground-bar occluder ซึ่งยังไม่แทนการเกิดภาพในสวนตามธรรมชาติ การใช้ simulator instance mask เป็น oracle ROI ทำให้ไม่ได้ประเมิน end-to-end detection/localization ยังไม่มี real camera, cultivar/site/season data, biological reference หรือ sim-to-real validation มีเพียง 45 held-out test families และ unknown false acceptance 0.444; macro-F1 ลดเหลือ 0.497 ใน high illumination จึงยังไม่รองรับ robustness หรือ field-generalization claims และยังไม่มี independent clean-checkout reproduction
 
 
 ## 6. สรุป
@@ -155,10 +213,6 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 - **การเข้าถึงข้อมูลและโค้ด:** ต้องตรึง branch และตรวจสอบ release artifacts ก่อนส่ง
 - **บทบาทผู้เขียน:** ระบุเฉพาะผู้มีส่วนร่วมจริง ห้ามแต่งบทบาท
 - **การใช้ AI:** เปิดเผยตามนโยบายวารสารที่เลือกและการใช้งานจริง
-
-## ปรับปรุงการทบทวนงานที่เกี่ยวข้อง — 2026-12-29
-
-มีงานก่อนหน้าใช้ deep learning ระบุระดับความสุกของมะพร้าวแล้ว (Mandava et al., 2024) และมีงานตรวจจับกลุ่มมะพร้าวหลายประเภทภายใต้การบัง รวมถึงการรับรู้เป้าหมายในเรือนยอดเพื่อการเก็บเกี่ยว (Fu et al., 2025; Fu et al., 2026) ดังนั้นงานนี้ไม่อ้างว่าเป็นระบบแรกในการจำแนกระดับความสุก ตรวจจับมะพร้าว หรือหาจุดเก็บเกี่ยวโดยอัตโนมัติ ป้ายกำกับทั้งสี่ประเภทของงานนี้เป็นรหัสลักษณะปรากฏที่กำหนดใน simulator ไม่ใช่สถานะความสุกทางชีววิทยา contribution ที่อาจปกป้องได้จำกัดอยู่ที่ตัวสร้างข้อมูลสังเคราะห์ 3D เฉพาะมะพร้าวแบบ deterministic และ benchmark ในโดเมนสังเคราะห์ที่แยก scene families พร้อมประเมิน OOD/selective prediction และ calibration อย่างชัดเจน การใช้ instance mask จาก simulator ใน pilot เป็น oracle upper bound ไม่ใช่ตัวตรวจจับที่ใช้งานจริง และไม่มีการอ้าง sim-to-real หรือผลภาคสนาม
 
 ## เอกสารอ้างอิง
 
@@ -176,21 +230,42 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 **หมายเหตุการตรวจอ้างอิง:** ตรวจ metadata กับหน้าผู้จัดพิมพ์/ดัชนีระหว่างจัดทำแล้ว แต่ต้องตรวจรายชื่อผู้เขียนทั้งหมด เลขหน้า/เลขบทความ สิทธิ์การเข้าถึง และรูปแบบ citation อีกครั้งก่อนส่ง
 
+## ภาคผนวก A: รายละเอียดเพิ่มเติมด้านวิทยาศาสตร์และระเบียบวิธี — C01
 
-## ภาคผนวกการปรับปรุง Draft B — 2026-12-29
+### นิยามสิ่งที่ศึกษาและค่าประมาณเป้าหมาย
 
-ต้นฉบับภาษาไทยฉบับนี้ปรับให้สอดคล้องกับ English Draft B และเอกสาร `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` โดยเพิ่มข้อกำหนด/ข้อจำกัดของเครื่องมือที่พัฒนาแล้ว และเขียนอภิปรายผลจากหลักฐานที่มีจริง ไม่ได้เพิ่มผลการทดลองใหม่หรืออ้างว่าทำ confirmatory benchmark แล้ว การผ่าน unit tests/CI เป็นหลักฐานการตรวจสอบซอฟต์แวร์ ไม่ใช่ผลพิสูจน์สมมติฐานทางวิทยาศาสตร์
+สิ่งที่วัดในงานนี้คือรหัสลักษณะปรากฏที่ simulator กำหนดให้ ไม่ใช่สถานะทางชีววิทยาที่วัดได้โดยอิสระ ค่าประมาณเป้าหมายคือสมรรถนะของโมเดลและกฎการตัดสินใจที่ระบุไว้ เมื่อประเมินกับ scene family ที่ไม่เคยใช้ฝึกและสุ่มจาก generator distribution ที่ประกาศไว้ ค่านี้ขึ้นกับ generator version, renderer, แบบจำลองกล้อง, palette ของคลาส, ช่วง nuisance factors, วิธีแบ่งข้อมูล และ protocol การประเมิน หากเปลี่ยนองค์ประกอบใดต้องกำหนด benchmark version ใหม่ ไม่ควรรวมผลเข้ากับ pilot เดิมโดยไม่แยกแยะ
 
-**สถานะการส่งวารสาร: NO-GO** จนกว่าจะมีผล benchmark ที่ทำซ้ำได้ การตรวจสอบ novelty, provenance/licence/origin, independent reproduction, figures/tables ที่สร้างจาก raw outputs, references ที่ตรวจสอบครบ และ declarations/journal compliance ที่ผู้เขียนยืนยันตามจริง
+คลาสที่ทราบทั้งสี่เป็นหมวดปฏิบัติการที่ไม่ซ้อนกัน ส่วน unknown หมายถึงข้อมูลที่อยู่นอกชุดคลาสที่รองรับ ไม่ใช่คลาสที่ห้าที่มีลักษณะภาพแน่นอน ระเบียนจะอยู่ในตัวหาร known-class ได้ต่อเมื่อ simulator ระบุรหัสหนึ่งในสี่คลาสอย่างชัดเจน การประเมิน unknown ต้องรายงานแยกตามชุด unknown จริง
 
+### ขอบเขตการวัดและความเสี่ยงจาก shortcut
 
-## บันทึกปิดงานเอกสาร — 29 ธันวาคม 2026
+Simulator ควบคุมคลาสและ nuisance variables ส่วนพิกเซลเป็นผลลัพธ์จาก renderer โมเดลอาจใช้ shortcut ที่สัมพันธ์กับ label เช่น palette, ขนาดวัตถุ รูปร่าง mask หรือ artifact ของ renderer ดังนั้นคะแนนสูงไม่ได้พิสูจน์ว่าโมเดลเรียนรู้แนวคิดทางชีววิทยา ควรมี ablation ที่แยกสีออกจาก texture เปลี่ยน texture โดยไม่เปลี่ยนคลาส และสลับ mapping ระหว่างคลาสกับ palette เพื่อวินิจฉัยการพึ่งพาสี การทดสอบเหล่านี้ใช้ตรวจ shortcut เท่านั้น ไม่ได้สร้าง biological validity
 
-**สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
+### นิยามข้อมูลและการแบ่งชุดประเมิน
 
-- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
-- CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
-- ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
-- ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
+กำหนดระเบียนฉากเป็น r=(f,s,o,y,u,v) โดย f คือ scene-family ID, s คือ scene ID, o คือ object ID, y คือรหัสคลาสจาก simulator, u คือเวกเตอร์ nuisance variables และ v คือ generator/label-rule version ฟังก์ชันแบ่งข้อมูลต้องกำหนดให้ทุกระเบียนที่มี f เดียวกันอยู่ใน partition เดียวเท่านั้น ต้องตรึง family mapping ก่อนฝึก ตรวจ duplicate ทั้งระดับ metadata และไฟล์ภาพ และบันทึกเกณฑ์ near-duplicate โดยไม่ใช้ผล test ในการเลือก threshold ระเบียนที่ตัดออกต้องอยู่ใน exclusion ledger พร้อมเหตุผลและ source hash
 
-**สถานะส่งวารสารยังเป็น NO-GO** งานต่อไปต้องอาศัยผลวิจัยใหม่หรือการยืนยันจากผู้เขียน/วารสาร ไม่ใช่เพียงการแก้ถ้อยคำ ได้แก่ การปิด experimental gates ของแต่ละเล่ม การทำซ้ำจาก clean checkout โดยอิสระ การตรวจ provenance/licence/origin แบบครบถ้วน การทบทวนวรรณกรรมอย่างเป็นระบบ การตรวจ references ขั้นสุดท้าย การตรวจ scope/ranking/fees/template ของวารสารเป้าหมาย และการยืนยัน declarations โดยผู้เขียน ห้ามแต่ง affiliation, funding, ethics approval, ORCID หรือ conflict of interest
+### การฝึกโมเดลและกฎการตัดสินใจ
+
+ค่าการ preprocess ทั้งหมดต้อง fit จาก training เท่านั้น การเลือก hyperparameters และ abstention threshold ใช้ validation เท่านั้น ส่วน test ใช้สำหรับการเปรียบเทียบตามแผนที่กำหนดไว้ ต้องระบุ feature vector, distance metric, จำนวนเพื่อนบ้าน, scaling, tie-breaking, การจัดการ missing values และวิธีเลือก threshold ของแต่ละ baseline ผล 7-nearest-neighbour เป็นผล pilot เชิงสำรวจ ไม่ใช่โมเดลที่ดีที่สุดในทุกบริบท หากเปรียบเทียบหลายโมเดล ต้องกำหนด primary model และ primary metric ก่อนการประเมินแบบ confirmatory
+
+### การทดลอง robustness และการวินิจฉัยที่ต้องทำต่อ
+
+ชุดทดลองถัดไปควรประกอบด้วย (1) feature สีอย่างเดียว, texture อย่างเดียว และแบบผสม (2) การสลับ palette ระหว่างคลาสเพื่อเปิดเผย shortcut (3) ช่วง illumination และ camera range ที่กันไว้ทดสอบ (4) การควบคุม occlusion และ scale (5) การทำซ้ำด้วย renderer seeds และ scene families (6) unknown ที่สร้างจากการผสม appearance ซึ่งไม่รองรับ และ (7) การเปรียบเทียบ oracle mask กับ ROI ที่ตรวจจับได้จริง หากมี detector การทดลองเหล่านี้เป็นเกณฑ์ที่เสนอ ยังไม่ใช่ผลที่ทำเสร็จ แต่ละรายการต้องกำหนด outcome หลักและเหตุผลด้านจำนวนตัวอย่างก่อนรัน test
+
+### การอ่านผล pilot และการใช้ตัวหาร
+
+ชุด test pilot มี 225 scenes แบ่งเป็น known 180 และ unknown 45 ค่า known-class coverage, accepted-known accuracy และ unknown rejection มีตัวหารต่างกัน จึงต้องรายงานทั้ง numerator และ denominator เสมอ Macro-F1 ที่มี abstention penalty เป็น aggregate ที่โครงการกำหนดเอง ต้องแสดงสูตรคำนวณ การ bootstrap ต้องสุ่มระดับ scene family ไม่ใช่ภาพรายภาพ และระบุจำนวน resamples กับ seed ให้สอดคล้องกัน การเปลี่ยน threshold ภายหลังเป็น sensitivity analysis ไม่ใช่การแทนที่ operating point ที่รายงานครั้งแรก
+
+### ข้อสรุปที่หลักฐานรองรับ
+
+ผลปัจจุบันแสดงเพียงว่า feature สีแบบง่ายสามารถแยก palette classes ที่ simulator กำหนดได้บางส่วน ภายใต้ renderer สังเคราะห์ความละเอียดต่ำและการใช้ instance-mask ROI แบบ oracle ค่า unknown rejection ที่อ่อนและความไวต่อ illumination เป็นผลสำคัญ ไม่ใช่ข้อสังเกตประกอบ งานต่อไปต้องแสดงว่า benchmark ยังมีความหมายเมื่อ shortcut จาก palette ลดลง และ morphology, occlusion และ illumination มีความท้าทายมากขึ้น ผลปัจจุบันไม่รองรับข้อกล่าวอ้างเรื่องระยะสุก เวลาเก็บเกี่ยว คุณภาพ หรือการใช้ในสวนจริง
+
+### ภัยคุกคามต่อความเที่ยงตรงของงาน
+
+ความเที่ยงตรงเชิง construct จำกัดเพราะรหัส appearance ไม่ใช่สถานะพฤกษศาสตร์ที่วัดอิสระ ความเที่ยงตรงภายในขึ้นกับการแยก family, ขอบเขตการ fit preprocessing และ lineage ของ artifact ความเที่ยงตรงทางสถิติจำกัดจากจำนวน test families อิสระที่ยังน้อยและ scenes ที่สัมพันธ์กัน ส่วน external validity ยังไม่ได้ทดสอบเพราะไม่ใช้ภาพจริงหรือ field validation การทำซ้ำยังไม่สมบูรณ์จนกว่าจะเชื่อม environment, dependency versions, raw predictions, figure scripts และ checksums ของแต่ละ run
+
+### เกณฑ์ก่อนยกระดับเป็น confirmatory
+
+ฉบับ confirmatory ต้องมี generator และ split manifest ที่ตรึงแล้ว การทดลองแทรกแซง class/palette การประเมิน unknown ที่เข้มขึ้น การทำซ้ำจาก clean checkout โดยอิสระ บันทึก environment และ provenance ครบถ้วน รูปที่สร้างใหม่จาก raw predictions และ analysis plan ที่กำหนดล่วงหน้า จนกว่าจะครบให้คงสถานะ exploratory working manuscript และ journal submission NO-GO

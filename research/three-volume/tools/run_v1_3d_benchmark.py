@@ -108,9 +108,11 @@ def _score(rows):
       "unknown_records":unknown_n,"unknown_rejection_rate":unknown_rej/unknown_n if unknown_n else None,
       "unknown_false_acceptance_rate":(unknown_n-unknown_rej)/unknown_n if unknown_n else None,
       "confusion_matrix":matrix,"known_abstentions_by_class":abstain}
-def run(families=200,seed=20261229,*,width=80,height=60):
+def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated"):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
+    if palette_mode not in ("class_correlated","label_independent"):
+        raise ValueError("palette_mode must be class_correlated or label_independent")
     rng=random.Random(seed); records=[]; feature_by_scene={}
     kcam={"width":width,"height":height,"fx":72.0,"fy":72.0,"cx":(width-1)/2,"cy":(height-1)/2}
     for fi in range(families):
@@ -119,7 +121,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             sid=f"v1-{seed}-{fi:06d}-{ci}"
             scene_seed=seed+fi*17+ci
             radii=[rng.uniform(.18,.29),rng.uniform(.22,.34),rng.uniform(.17,.27)]
-            hue_center=rng.random() if label=="unknown" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
+            hue_center=rng.random() if label=="unknown" or palette_mode=="label_independent" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
               "intrinsics":kcam,"trunk_z_m":5.0,"fruits":[{"object_id":"fruit","center_m":[rng.uniform(-.22,.22),rng.uniform(-.16,.16),rng.uniform(3.2,4.2)],
               "radii_m":radii,"euler_xyz_rad":[rng.uniform(-.5,.5),rng.uniform(-.5,.5),rng.uniform(-math.pi,math.pi)],
@@ -186,7 +188,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
-      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
+      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
@@ -196,6 +198,6 @@ def run(families=200,seed=20261229,*,width=80,height=60):
         "simple foreground-bar occlusion and multiplicative lighting are not calibrated natural image formation",
         "no real camera, cultivar, season, orchard or sensor transfer evidence"]}
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args(); result=run(a.families,a.seed); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
 if __name__=="__main__": main()

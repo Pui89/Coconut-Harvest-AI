@@ -1,10 +1,14 @@
 name: Coconut Research CI
 
 on:
+  push:
+    branches:
+      - research/three-volume-parallel-plan-20261228
   pull_request:
     branches:
       - main
       - master
+      - research/three-volume-parallel-plan-20261228
   workflow_dispatch:
 
 permissions:
@@ -21,6 +25,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Audit six full-text manuscript structures
+        run: python research/three-volume/tools/audit_manuscript_structure.py
       - name: Run all three-volume regression suites
         run: |
           (cd research/three-volume/tools && python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py test_render_manifest_audit.py)
@@ -51,6 +57,7 @@ jobs:
         run: |
           mkdir -p /tmp/coconut-ci/integrated
           python research/three-volume/tools/run_v1_3d_benchmark.py --families 300 --seed 20261231 --output /tmp/coconut-ci/integrated/v1-3d.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 300 --seed 20261231 --palette-mode label_independent --output /tmp/coconut-ci/integrated/v1-3d-palette-independent.json
           python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.005 --dropout 0.05 --output /tmp/coconut-ci/integrated/v2-nominal.json
           python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.020 --dropout 0.25 --output /tmp/coconut-ci/integrated/v2-stress.json
           python research/three-volume/tools/run_v3_planner_comparison.py --scenarios 200 --seed 20261231 --output /tmp/coconut-ci/integrated/v3-planner-comparison.json

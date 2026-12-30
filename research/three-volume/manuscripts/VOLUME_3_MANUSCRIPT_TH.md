@@ -9,14 +9,13 @@
 เครื่องจักรเกษตรอัตโนมัติทำงานใกล้คน สัตว์ โครงสร้างเหนือศีรษะ พื้นที่ลาดเอียง และอันตรายจากสภาพแวดล้อม ระบบวางแผนที่สร้างเส้นทางสั้นไม่ได้หมายความว่าปลอดภัย โดยเฉพาะเมื่อข้อมูลเซนเซอร์ขาดหาย ล้าสมัย ขัดแย้ง หรือไม่ถูกต้อง
 
 ### วัตถุประสงค์
-ศึกษาสถาปัตยกรรม fail-closed สำหรับการวางแผนและ recovery supervisor ในสถานการณ์สวนจำลองที่กำหนดแน่นอน โดยฉีด fault อย่างชัดเจน กำหนด safe-stop states และตรวจสอบการตัดสินใจ recovery ได้
+ประเมินพฤติกรรมของ dynamic-grid planners, retreat verifier และ fail-closed compound-fault supervisor ในชุดสถานการณ์สังเคราะห์ที่กำหนดแน่นอน โดยแยกผล planner, geometric retreat screening และ state-vector fault handling ออกจากกัน
 
 ### วิธีการ
-สถาปัตยกรรมจำลองแยกเป้าหมายงานออกจากข้อจำกัดด้านความปลอดภัย state machine ตรวจสอบ safety inputs ก่อนวางแผน ปฏิเสธสถานะที่ไม่ถูกต้องหรือล้าสมัย ตรวจ exclusion zones และ obstacle clearance และอนุญาตให้ถอยเฉพาะเมื่อมีการตรวจสอบเส้นทางถอยอย่างเป็นอิสระ การฉีด fault ครอบคลุม sensor dropout, stale timestamps, localization jumps, เส้นทางถูกปิดกั้น, communication loss และ actuator faults ในแบบจำลอง ประเมิน planner และ supervisor ด้วย raw transition logs และตัวชี้วัดความปลอดภัยที่กำหนดไว้ล่วงหน้า
-
+ประเมิน deterministic software campaigns แยกกันสามชุด ได้แก่ paired dynamic-grid planner 200 scenarios ใน 50 hazard families เปรียบเทียบ static A* กับ time-expanded A* ที่ได้รับ exact future occupancy schedule; generic two-link DH retreat 500 scenarios เทียบ verifier กับ independent planar forward-kinematics reference ที่สุ่มตรวจ 50 subdivisions ต่อช่วง; และ compound-fault supervisor 500 scenarios ที่ฉีด fault รวม 1,426 events การทดสอบ supervisor ใช้ state vectors และไม่ส่ง actuator commands ไม่มีการเชื่อมต่อหุ่นยนต์หรืออุปกรณ์จริง
 ### ผลการศึกษา
 
-**ผลการทดลองจำลองนำร่อง (ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉาก แบ่งเป็น 50 hazard families static A* เกิด collision 77/200 (0.385; family-cluster 95% interval 0.35–0.42) ขณะที่ time-expanded A* ทั้งแบบ allow-wait และ no-wait เกิด collision 0/200 เมื่อได้รับ future occupancy schedule ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของแขนกล DH สองข้อต่อแบบ generic ใช้ independent closed-form planar kinematics และ dense sampler 50 subdivisions ต่อช่วง พบฉากชน 166 ฉาก verifier อนุมัติ retreat 248 ฉาก เข้า STOP_HOLD 252 ฉาก และไม่พบ false-safe (exact one-sided 95% upper bound 0.0060) มี conservative stops 86 ฉาก ส่วน compound-fault campaign 500 ฉากฉีด fault 1,426 events และเข้า STOP_HOLD ครบ 500 ฉาก ไม่พบ false-safe และไม่มี actuator commands future schedule เป็น oracle และ dense reference ยังเป็น sampling ไม่ใช่ continuous-time proof
+**ผลการทดลองจำลองนำร่อง (ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉาก แบ่งเป็น 50 hazard families static A* เกิด collision 77/200 (0.385; family-cluster 95% interval 0.35–0.42) ขณะที่ time-expanded A* ทั้งแบบ allow-wait และ no-wait เกิด collision 0/200 เมื่อได้รับ future occupancy schedule ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของแขนกล DH สองข้อต่อแบบ generic ใช้ independent closed-form planar kinematics และ dense sampler 50 subdivisions ต่อช่วง พบฉากชน 166 ฉาก verifier อนุมัติ retreat 248 ฉาก เข้า STOP_HOLD 252 ฉาก และไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) มี conservative stops 86 ฉาก ส่วน compound-fault campaign 500 ฉากฉีด fault 1,426 events และเข้า STOP_HOLD ครบ 500 ฉาก ไม่พบ false-safe และไม่มี actuator commands future schedule เป็น oracle และ dense reference ยังเป็น sampling ไม่ใช่ continuous-time proof
 
 ### สรุป
 ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
@@ -58,67 +57,114 @@ ISO 12100 กำหนดหลักการทั่วไปของกา�
 
 การเก็บเกี่ยวด้วยหุ่นยนต์ที่คำนึงถึง obstacle และ uncertainty เป็นหัวข้อที่มีงานวิจัยต่อเนื่อง Fu et al. (2026) เสนอ Push-or-Avoid ซึ่งใช้ semantic 3D Gaussian-splatting, uncertainty propagation และ dynamic action shielding สำหรับการเก็บเกี่ยวในสวน Zhao et al. (2026) ทบทวนการวางแผนแขนกลภายใต้ environmental uncertainty รวมถึง multi-objective, contact-aware และ learning-based planning มาตรฐาน ISO 18497-1/-2/-3/-4:2024 ครอบคลุม machine design principles, obstacle-protection systems, autonomous operating zones และ verification/validation principles ตามลำดับ Aby et al. (2024) ยังชี้ว่าการปฏิบัติตามมาตรฐานเพียงอย่างเดียวไม่ได้รับประกันความปลอดภัยของเครื่องจักรเกษตรอัตโนมัติ บทความนี้จึงไม่อ้าง novelty จาก generic obstacle avoidance, dynamic planning, STOP/HOLD logic หรือ safety certification แต่จำกัด contribution ไว้ที่ reproducible fail-closed scenario/fault campaign, false-safe accounting และ planar-kinematics reference ที่ implement แยกจาก DH implementation หลักฐานปัจจุบันยังเป็น simulation ใช้ oracle future occupancy และ sampled temporal reference ไม่ใช่ continuous safety proof หรือ conformity assessment
 
+### การทบทวนงานที่เกี่ยวข้องเพิ่มเติม
+
+งานล่าสุดได้ศึกษาการวางแผนที่คำนึงถึงรูปทรงที่เปลี่ยนตามเวลาและ clearance ระหว่าง sample ของหุ่นยนต์เกษตร (Ge et al., 2026) การวินิจฉัยความขัดข้องและ self-recovery ของหุ่นยนต์เก็บผลไม้ (Sun et al., 2026) และการระบุตำแหน่งเป้าหมายร่วมกับ obstacle avoidance ของแขนกลเก็บเกี่ยว (Xu, 2026) นอกจากนี้ยังมีงานวางแผนแขนกลในสวนผลไม้และ risk-aware planning แล้ว (Liu et al., 2024; Ma et al., 2024; Wu et al., 2026) ดังนั้น dynamic hazard screening, motion-bound inflation, fault injection, STOP_HOLD หรือ state machine ทั่วไปไม่ใช่ novelty algorithm ของงานนี้ contribution ที่อาจปกป้องได้คือ benchmark ความขัดข้อง/อันตรายในสวนมะพร้าวที่ตรึงและทำซ้ำได้ เชื่อมเวลา hazard, การตัดสินใจของ planner, การตรวจ retreat แยกต่างหาก และ false-safe accounting ตัวตรวจ DH-arm ที่เพิ่มใหม่เป็นเพียงองค์ประกอบ simulation ทั่วไป ไม่ใช่ continuous collision proof, safety controller ของหุ่นยนต์จริง หรือหลักฐานการรับรองมาตรฐาน
+
+
 ## 2. วัสดุและวิธีการ
 
-### 2.1 ขอบเขตและข้อจำกัดด้านความปลอดภัย
+### 2.1 รูปแบบการศึกษาและขอบเขตด้านความปลอดภัย
 
-งานนี้จำกัดเฉพาะ simulation ไม่มี hardware actuator command path และไม่สามารถยืนยันการลดความเสี่ยงทางกายภาพ การรับรอง functional safety หรือความปลอดภัยในการเก็บเกี่ยวจริง ใช้มาตรฐานเป็นแนวทางออกแบบ ไม่ใช่เกณฑ์รับรองซอฟต์แวร์นี้
+การศึกษานี้เป็นการประเมินซอฟต์แวร์แบบ simulation-only ประกอบด้วย campaign แยกกันสามชุด ได้แก่ การเปรียบเทียบ dynamic-grid planner, การคัดกรอง dynamic retreat ของแขนกล generic และการกำกับดูแล compound faults แบบ timestamp-aware สร้างสถานการณ์ด้วย deterministic pseudorandom generation และเก็บผลลัพธ์ราย scenario ไม่มีการเชื่อมต่อหุ่นยนต์จริง actuator, emergency-stop circuit, สวนจริง ผู้เข้าร่วมที่เป็นมนุษย์ หรือ field sensor ผลลัพธ์จึงมีเงื่อนไขตามสถานการณ์สังเคราะห์ที่ประกาศไว้ และไม่อาจตีความเป็น accident probabilities, physical risk reduction หรือการปฏิบัติตามมาตรฐาน
 
-### 2.2 อนุกรมวิธานอันตราย
+### 2.2 การเปรียบเทียบ dynamic-grid planner
 
-ตัวสร้างสถานการณ์ควรครอบคลุมคนหรือสัตว์เข้าสู่ exclusion zone; สายไฟฟ้าและสิ่งกีดขวางเหนือศีรษะ; ฐานอยู่บนพื้นลาด ไม่มั่นคง หรือแรงยึดเกาะต่ำ; ลมหรือสภาพแวดล้อมเกินขีดจำกัด; ลำต้น กิ่ง ใบ ภูมิประเทศ และอุปกรณ์; target pose ที่ไม่แน่นอนหรือล้าสมัย; camera/depth/calibration ที่ไม่ถูกต้อง ล้าสมัย ขัดแย้ง หรือขาดหาย; localization discontinuity หรือ frame mismatch; communication loss และ command timeout; เส้นทางหลักหรือเส้นทางถอยถูกปิดกั้น; joint/actuator fault ในแบบจำลอง; กลไกเก็บผลไม่พร้อมหรือรองรับน้ำหนักไม่ได้; และ emergency-stop activation
+paired planner campaign มี 200 scenarios จัดกลุ่มเป็น 50 hazard families โดยมี 4 variants ต่อ family แต่ละ scenario ใช้ occupancy grid ขนาด 7 × 11 มีผนังแนวตั้งคงที่ที่ x = 5 และมีช่องผ่านเพียงตำแหน่ง y = 3 จุดเริ่มต้นคือ [0, 3] และเป้าหมายคือ [10, 3] synthetic moving hazard เคลื่อนตัดเส้นทางตรงตาม time-indexed occupancy schedule ที่มี horizon 16 steps ค่า seed ของ family กำหนดแถวเริ่มต้นและทิศทางของ hazard ส่วน variant ภายใน family เปลี่ยน schedule phase
 
-severity และ likelihood เป็นพารามิเตอร์ของสถานการณ์ ไม่ใช่ค่าประเมินความเสี่ยงภาคสนาม หากมี risk score ต้องระบุว่าเป็นเพียงค่าจัดลำดับภายใน simulator
+Static A* ได้รับเฉพาะ static occupancy grid และวางแผนโดยไม่ใช้ future dynamic occupancy ส่วน time-expanded A* ได้รับ grid เดียวกันพร้อม exact future occupancy schedule และประเมินทั้งแบบเปิดและปิดการรอ (waiting) การให้คะแนน collision จัดแนวแต่ละ path step กับ time-indexed occupancy set ที่ตรงกัน schedule ในอนาคตที่แน่นอนเป็น privileged oracle information ดังนั้นการทดลองนี้เปรียบเทียบการวางแผนเมื่อทราบ occupancy ในอนาคตกับ static planner ไม่ใช่การเปรียบเทียบ perception หรือ prediction methods grid นี้ไม่มี robot kinematics, continuous geometry, dynamics หรือ 3D orchard representation
 
-### 2.3 State machine และ fail-closed policy
+### 2.3 สถานการณ์ retreat ของแขนกล generic
 
-ลำดับการทำงานปกติใน simulation:
+retreat campaign สร้าง 500 scenarios โดยใช้ generic planar two-revolute-joint DH fixture ความยาว link เท่ากับ 0.60 m และ 0.40 m รัศมี link เท่ากับ 0.025 m และ 0.020 m และกำหนดขอบเขตของแต่ละ joint เป็น [−2.5, 2.5] rad ค่า joint เริ่มต้นและค่าสุดท้ายสุ่มอย่างอิสระในช่วง [−1.5, 1.5] rad แต่ละ trajectory มี 11 joint configurations ที่ interpolate แบบ linear ตลอด horizon 10 time intervals
 
-`IDLE → ASSESS → PLAN → VERIFY → SUPERVISED_REVIEW → SIMULATED_EXECUTION → COMPLETE`
+แต่ละ scenario มี moving spherical hazards 1–3 ลูก จุดศูนย์กลางเริ่มต้นของ hazard สุ่มภายในขอบเขตพิกัดรอบ workspace ของแขนกล ความเร็วสุ่มอย่างอิสระภายในช่วงที่ประกาศ และรัศมี hazard สุ่มในช่วง 0.06–0.22 m ตำแหน่ง hazard interpolate แบบ linear ตลอด horizon 10 intervals เดียวกัน แบบจำลองหุ่นยนต์และ hazard เป็น generic synthetic fixtures ไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวของผลิตภัณฑ์
 
-ลำดับเมื่อเกิด fault:
+### 2.4 retreat verifier และ independent reference
 
-`FAULT_DETECTED → STOP_HOLD → STABILIZE → SAFE_RETREAT_IF_VERIFIED → REPLAN → SUPERVISED_RESET`
+verifier ตรวจแต่ละ joint-space interval ด้วย midpoint samples โดยกำหนด maximum joint step 0.04 rad และ uncertainty margin 0.01 m ในแต่ละ substep ใช้ robot-motion bound และ hazard-motion bound เพื่อเพิ่มขนาด spherical obstacles ก่อนตรวจ collision ระหว่าง capsule/sphere ยอมรับ retreat เมื่อการตรวจแบบ sampled ทั้งหมดผ่านเท่านั้น มิฉะนั้นกำหนดผลเป็น STOP_HOLD
 
-safety input ที่ขาดหาย ไม่ถูกต้อง ล้าสมัย ขัดแย้ง ไม่ finite หรืออยู่นอกช่วงที่กำหนด ต้องทำให้เข้าสู่ `STOP_HOLD` อนุญาตให้ถอยเฉพาะเมื่อ independent safety check ยืนยันว่าเส้นทางถอยปลอดภัยและเป็นไปได้ หากยืนยันไม่ได้ให้หยุดค้าง ไม่มี transition ใดส่งคำสั่ง actuator จริง
+reference implementation คำนวณ planar link origins อย่างเป็นอิสระด้วย closed-form two-link forward kinematics และสุ่มตรวจแต่ละ time interval ที่ 50 subdivisions ตรวจระยะระหว่าง link segments กับ moving spherical hazards ดังนั้น reference มี 500 temporal samples ต่อ scenario เป็น comparator ที่เขียนโค้ดแยกและมีความละเอียดการสุ่มสูงกว่า ไม่ใช่ continuous-time swept-volume proof จำนวน false-safe คือจำนวน trajectories ที่ verifier ยอมรับแต่ชนตาม sampled reference นี้
 
-### 2.4 Planner และ safety supervisor
+### 2.5 timestamp-aware compound-fault supervisor
 
-การทดลองต้องเปรียบเทียบ nominal planner กับ safety-supervised planner โดยประเมิน safety constraints แยกจาก task-cost optimization อย่างน้อยต้องมี exclusion zones, collision geometry, minimum clearance, base stability envelope, operating-zone boundaries และ sensor validity planner ห้าม override สถานะ STOP เพื่อเพิ่ม task completion
+supervisor กำหนด boolean preconditions 9 ข้อ ได้แก่ timestamp validity, localization validity, calibration validity, communications validity, base stability, path clearance, exclusion-zone clearance, acceptable target uncertainty และ collection-system readiness นอกจากนี้ต้องมี finite state timestamp และ positive maximum state age หาก state เก่ากว่าเวลาที่อนุญาต มี timestamp ในอนาคต ข้อมูลขาดหายหรือไม่ใช่ boolean, preconditions ไม่ผ่าน หรือ numeric values ไม่ถูกต้อง จะกำหนดเป็น STOP_HOLD ส่วน state ที่ผ่านการตรวจทั้งหมดจะได้ผล REVIEW_REQUIRED ไม่ใช่ motion authorization
 
-### 2.5 การฉีด fault
+compound-fault campaign สร้าง 500 state-vector scenarios แต่ละ scenario ได้รับ false precondition fields ที่สุ่มเลือก 1–4 fields ทุก scenario ลำดับที่สามจะได้รับ stale timestamp เพิ่มเติม (เก่า 10 s เทียบกับ maximum age 2 s) กำหนด evaluation clock คงที่ที่ 1,000 s campaign บันทึก injected fields, decision และ reason supervisor ไม่ส่ง actuator commands; แม้ state ผ่านทุกเงื่อนไขก็ยังเป็น REVIEW_REQUIRED และต้องผ่าน independent verification และ supervised authorization
 
-ฉีด fault ณ state ที่ควบคุมได้ พร้อมบันทึก deterministic seed และ injection index ครอบคลุม sensor dropout, stale timestamp, contradictory sensors, NaN/Inf, frame mismatch, localization jump, sudden obstacle, blocked retreat, communication loss, actuator fault ในแบบจำลอง และ emergency stop ต้องมี boundary cases และ fault ซ้ำระหว่าง recovery
+### 2.6 ผลลัพธ์และการวิเคราะห์ทางสถิติ
 
-### 2.6 Recovery policy
+ผลลัพธ์ของ planner ประกอบด้วย path-found status และ dynamic collision count ผล retreat ประกอบด้วย reference collision, accepted retreat, STOP_HOLD, false-safe count และ conservative stops (STOP_HOLD ในกรณีที่ sampled reference ไม่พบ collision) ส่วน compound-fault outcomes ประกอบด้วย injected fault events, fail-closed decision และ actuator-command count
 
-ขั้นตอน recovery ได้แก่ (1) ตรวจจับและจำแนก fault (2) เข้าสู่ STOP_HOLD และยับยั้งการดำเนินภารกิจใน simulation (3) ทำให้สถานะจำลองเสถียร (4) ประเมินเส้นทางถอยอย่างเป็นอิสระ (5) ถอยเฉพาะเมื่อผ่านเงื่อนไขทั้งหมด (6) วางแผนใหม่จากสถานะและอันตรายที่อัปเดต และ (7) ต้องมี supervised reset ก่อนกลับมาทำงาน ต้องแยก successful safe stop ออกจาก successful recovery การหยุดค้างเป็นผลลัพธ์ที่ถูกต้องเมื่อพิสูจน์ไม่ได้ว่าการถอยปลอดภัย
+ใช้ Wilson 95% intervals สำหรับ binomial proportions ตามที่รายงาน ช่วงความเชื่อมั่นของ planner collisions เพิ่มเติมใช้ scene-family cluster bootstrap 2,000 replicates กรณีไม่พบ false-safe events ใน 500 retreat หรือ fault scenarios รายงาน exact one-sided 95% upper confidence bound ประมาณ 0.0060 ขอบเขตจาก finite sample เหล่านี้ใช้ได้เฉพาะ synthetic scenarios และ reference procedure ที่ทดสอบเท่านั้น paired McNemar comparison แบบ post-hoc ระหว่าง static กับ time-expanded planner ระบุว่าเป็น post-hoc อย่างชัดเจนและมีเงื่อนไขตาม oracle future-occupancy schedule
 
-### 2.7 ตัวชี้วัด
+### 2.7 การทำซ้ำและการนำไปใช้
 
-รายงาน collision rate, exclusion-zone violation rate, minimum clearance, จำนวน constraint violations, false-safe rate, fault-detection rate, safe-stop rate, recovery success rate, recovery time, task-completion rate, unnecessary-stop rate, path length และ computation time false-safe เป็นความล้มเหลววิกฤต ต้องรายงานแยก ไม่ซ่อนไว้ในคะแนนรวม
+campaigns implement ด้วย Python modules ที่พึ่งพา dependency น้อย สำหรับ grid planning, time-expanded planning, DH kinematics, dynamic retreat verification และ timestamp-aware supervision retreat campaign ใช้ fixed seed 901 ส่วน compound-fault campaign ใช้ deterministic seed และ fixed evaluation time ตามที่ประกาศ เก็บ source modules, regression tests และ historical CI run identifiers ไว้ใน repository ส่วน exact runner inventory, per-run package manifest, independent clean-checkout reproduction และ final source-to-figure checksums ยังอยู่ระหว่างดำเนินการ
 
-### 2.8 การทำซ้ำและสถิติ
+**หลักฐานการรันที่เก็บถาวร:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3` หลักฐานนี้เป็นการรัน synthetic research ในอดีต ไม่ใช่การรันซ้ำบน documentation branch ปัจจุบันและไม่ใช่ independent reproduction
 
-เก็บ scenario seed, hazard configuration, planner configuration, state transitions, decisions, constraint checks, fault-injection events และ raw metrics ทั้งหมด แบ่ง scenario ตาม family เพื่อป้องกันข้อมูลฉากใกล้เคียงรั่วไหล ใช้ family-level resampling สำหรับ uncertainty intervals และทำ clean-checkout reproduction จาก commit ที่ตรึงไว้
+**การตรวจสอบ GitHub ปัจจุบันที่ใช้อ้างอิงผลทดลอง (2026-12-30):** [Coconut Research CI run 52816427360](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360) สำเร็จบน commit `1965980cc681722a88abc0e4480170b8df749a19` โดยผ่าน tool-level unit tests 24 รายการ และ three-volume regression tests 110 รายการ รวม 134 รายการ พร้อม shared synthetic-data audit, render-manifest audit และ integrated synthetic benchmark campaigns ทั้งสามเรื่อง Evidence artifact [coconut-research-ci-evidence, artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739), SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61` runtime คือ Ubuntu 26.04.1 / `ubuntu-26.04` image / CPython 3.11.18 นี่เป็นหลักฐาน CI ของ repository ไม่ใช่ independent reproduction หรือ physical validation
 
-### 2.9 การวางแผนแบบ time-expanded และการตรวจ trajectory
+### 2.8 การตีความด้านความปลอดภัย
 
-เครื่องมือ time-expanded A* ขยายสถานะการค้นหาให้รวมเวลาและอนุญาต action สำหรับรอ โดยใช้ dynamic-occupancy schedule ที่ป้อนให้ล่วงหน้า schedule นี้เป็นข้อมูลอนาคตที่ทราบอยู่แล้วใน simulator จึงเป็น oracle input ไม่ใช่ perception หรือ prediction model ต้องรายงานผลเป็น baseline ภายใต้ known-future occupancy และห้ามกล่าวอ้างว่าระบบทำนายการเคลื่อนที่ของสิ่งกีดขวางได้
+ผล STOP_HOLD คือการหยุดแบบอนุรักษนิยม ไม่ใช่ความสำเร็จของ recovery retreat ที่ verifier ยอมรับเป็นเพียง RETREAT_VERIFIED_SAMPLED ภายใต้ generic fixture ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ state ที่ได้ REVIEW_REQUIRED ไม่ใช่การอนุญาตให้เคลื่อนที่ ไม่มีผลการศึกษาใดแสดง physical emergency-stop chain, stopping distance, structural stability, human detection, actuator safety หรือ conformity กับ ISO standards
 
-เครื่องมือ sampled joint-trajectory verifier แทรก configuration ระหว่างจุดตาม joint-space interpolation และแทน links เป็น capsule กับ obstacles เป็น sphere โดยเพิ่ม uncertainty margin ตามค่าที่กำหนด ผลการตรวจผ่านหมายถึงไม่พบ collision ใน configuration ที่สุ่มตรวจเท่านั้น ไม่ใช่ continuous collision proof หรือการยืนยัน dynamic feasibility ต้องรายงานจำนวน samples, interpolation convention, geometry approximation และ margin ที่ใช้
+### 2.9 อุปกรณ์ สภาพแวดล้อมคอมพิวเตอร์ และซอฟต์แวร์ที่ใช้จริง
+
+งานนี้เป็นการศึกษาด้านคอมพิวเตอร์/การจำลอง ไม่ได้อ้างว่าใช้หุ่นยนต์เก็บเกี่ยวมะพร้าวจริงในสวน ชุดเซนเซอร์ภาคสนาม หรือเครื่องมือวัดที่สอบเทียบแล้วในการทดลองที่รายงานอยู่ รุ่น CPU, RAM, GPU/VRAM และพื้นที่จัดเก็บของ GitHub-hosted runner ในแต่ละ run ยัง **NOT VERIFIED จากหลักฐานที่เชื่อมโยงไว้ในต้นฉบับฉบับนี้** และจะไม่นำสเปกเครื่องพัฒนาของเจ้าของโครงการมาแทนเครื่องที่รัน CI โดยไม่มีหลักฐาน
+
+| รายการ | ข้อเท็จจริงตามหลักฐานที่มี | สถานะ |
+|---|---|---|
+| หุ่นยนต์/กลไกเก็บเกี่ยวจริง | ไม่ได้ใช้หุ่นยนต์ผลิตภัณฑ์จริงใน campaign ที่รายงาน | NOT APPLICABLE สำหรับการทดลองซอฟต์แวร์นี้ |
+| กล้อง/เซนเซอร์วัดระยะจริง | ไม่มีการอ้างผลวัดจากกล้องหรือ depth sensor จริง | NOT APPLICABLE |
+| CPU / RAM / GPU ของเครื่องรัน | ต้องอ่านจาก environment report ของ CI run ที่อ้างอิง ยังไม่ระบุโดยไม่มีรายงาน | NOT VERIFIED |
+| ระบบปฏิบัติการ/สถาปัตยกรรม | runner จัดการโดย CI ต้องผูกเวอร์ชัน image กับ run artifact | NOT VERIFIED |
+| Python / runtime | ต้องยืนยันจาก environment report และ dependency manifest ของ run | NOT VERIFIED |
+| Simulator / renderer / libraries | ต้องระบุเวอร์ชันจริงและเชื่อมกับ commit/run ใน software manifest | NOT VERIFIED |
+| โปรแกรม CAD / วิศวกรรมกายภาพ | ไม่ได้ใช้สร้างผล benchmark เชิงคำนวณที่รายงานในบทความนี้ | NOT APPLICABLE |
+
+บัญชีซอฟต์แวร์สำหรับส่งวารสารต้องระบุชื่อ package, version ที่แน่นอน, license, การตรวจแหล่งที่มา/ต้นกำเนิด และ run ที่ใช้จริง การมีโปรแกรมอยู่ใน repository หรือในเครื่องพัฒนาไม่ใช่หลักฐานว่าใช้โปรแกรมนั้นในการทดลอง
+
+### 2.10 ชุดข้อมูล แหล่งที่มา และการจัดการข้อมูล
+
+ระเบียนที่ประเมินเป็นข้อมูลสังเคราะห์ที่สร้างจาก simulator ขอบเขตของ ground truth คือสถานะ simulator และกฎการสร้างข้อมูลที่ระบุเวอร์ชันเท่านั้น บทความนี้ไม่ได้อ้างว่ามีชุดภาพสวนจริงที่ผ่านการตรวจสิทธิ์ การวัดชีววิทยาอ้างอิง หรือ ground truth ที่มนุษย์ติดป้ายกำกับ ชุดข้อมูลฉบับส่งวารสารต้องมี manifest ระบุ generator version, scene-family IDs, seeds, split, จำนวนระเบียน, schema, hashes, ระเบียนที่ตัดออก และผลตรวจสิทธิ์/แหล่งที่มาของ assets หรือ dependencies ทุกไฟล์ จนกว่าจะมี manifest ที่ตรึงและตรวจครบ ให้ถือว่า provenance และความพร้อมในการเผยแพร่ข้อมูลเป็น **NOT VERIFIED**
+
+### 2.11 ระเบียบวิธีทดลองและหลักฐานการทำซ้ำ
+
+ผลนำร่องที่รายงานเป็น exploratory และใช้ได้เฉพาะการกระจายสถานการณ์สังเคราะห์ที่ระบุไว้ ชุดหลักฐานสำหรับทำซ้ำฉบับสมบูรณ์ต้องเชื่อมทุกตารางและรูปกับ (1) commit SHA (2) workflow/run ID (3) คำสั่งและ configuration (4) รายการ seed (5) hash ของ input/split manifest (6) raw prediction หรือ event log (7) analysis script และ (8) checksum ของ artifact ให้ใช้หลักฐานเฉพาะ run เป็นแหล่งอ้างอิงหลัก และตรวจตัวเลขในบทความกับไฟล์ดิบก่อนส่งวารสาร ข้อความนี้ไม่ได้หมายความว่ามีการ rerun หรือ independent reproduction ที่ยังไม่มีหลักฐาน
+
+### 2.12 การรายงานสถิติและหน่วยวิเคราะห์
+
+ใช้ scene family / hazard family เป็นหน่วย cluster เมื่อรายงาน family-level resampling ห้ามถือภาพ เป้าหมาย หรือ scenario variants ที่อยู่ใน family เดียวกันเป็นตัวอย่างอิสระ ช่วงความเชื่อมั่นและค่า p ใช้ได้ภายใต้ benchmark สังเคราะห์และวิธีวิเคราะห์ที่กำหนดเท่านั้น ไม่ยืนยัน external validity การวิเคราะห์ภายหลังต้องระบุว่าเป็น post-hoc หากเปลี่ยน threshold, metric, เกณฑ์ตัดข้อมูล หรือวิธีวิเคราะห์หลังเห็นผล test ต้องเปิดเผยอย่างชัดเจน
+
+### 2.13 ทะเบียนหลักฐานรูปภาพและตาราง
+
+| รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
+|---|---|---|
+| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
+| แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
+| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+
+ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+
+### 2.14 เอกสารเสริมและชุดหลักฐานทำซ้ำ
+
+เอกสารเสริมที่ต้องจัดเตรียม ได้แก่ (S1) dataset schema/data dictionary (S2) generator และ label-rule specification (S3) frozen split manifest และ hashes (S4) software/dependency พร้อม license/provenance manifest (S5) hardware/runner environment report ต่อ run (S6) commands/configurations/seeds (S7) raw predictions หรือ event logs (S8) metric/statistical analysis scripts (S9) figure-generation scripts และ checksums และ (S10) CI logs กับ artifact index รายการที่ยังไม่มีจริงต้องระบุ NOT RUN หรือ NOT VERIFIED ห้ามเขียนเสมือนแนบไว้แล้ว
+
 
 ## 3. ผลการศึกษา
 
 ดำเนินการทดลองจำลองนำร่อง 3 ชุด โดยใช้ source revision เดียวกัน
 
-**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 200 scenarios แบ่งเป็น 50 hazard families โดยมี 4 variants ต่อ family static A* พบ collision 77/200 เส้นทาง (rate 0.385; Wilson 95% interval 0.320–0.454; family-cluster bootstrap interval 0.35–0.42) ส่วน time-expanded A* พบ 0/200 ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% 0.0188; family-cluster interval 0–0) ทุกวิธีหาเส้นทางได้ครบ 200 ฉาก อย่างไรก็ตาม time-expanded planners ได้รับ future occupancy schedule ที่ถูกต้องแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่ perception/prediction
+**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 200 scenarios แบ่งเป็น 50 hazard families โดยมี 4 variants ต่อ family static A* พบ collision 77/200 เส้นทาง (rate 0.385; Wilson 95% CI 0.320–0.454; family-cluster bootstrap interval 0.35–0.42) ส่วน time-expanded A* พบ 0/200 ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% 0.0188; family-cluster interval 0–0) ทุกวิธีหาเส้นทางได้ครบ 200 ฉาก อย่างไรก็ตาม time-expanded planners ได้รับ future occupancy schedule ที่ถูกต้องแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่ perception/prediction
 
-**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และแบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก (rate 0.332; Wilson 95% interval 0.292–0.374) verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496; Wilson 95% interval 0.452–0.540) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference (exact one-sided 95% upper bound 0.0060) และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ independent planar FK ผ่าน regression cross-check กับ DH implementation แต่ temporal reference ยังเป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
+**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และแบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก (rate 0.332; Wilson 95% CI 0.292–0.374) verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496; Wilson 95% CI 0.452–0.540) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference (exact one-sided 95% upper bound 0.00597) และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ independent planar FK ผ่าน regression cross-check กับ DH implementation แต่ temporal reference ยังเป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
 
-**Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก (Wilson 95% interval 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.0060) และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
-
+**Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก (Wilson 95% CI 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
 **ตารางที่ 1 สรุปผลการทดลองจำลองด้านความปลอดภัยและการกู้คืนทั้งสามชุด**
+
 
 | Campaign | จำนวนฉาก | ผลหลัก | ขอบเขต |
 |---|---:|---|---|
@@ -142,7 +188,7 @@ safety input ที่ขาดหาย ไม่ถูกต้อง ล้�
 
 planner campaign ขยายเป็น 200 scenarios และ 50 families ส่วน retreat reference ใช้ independent planar FK แยกจาก DH implementation แต่ยังเป็น temporal sampling planner ยังคงได้รับ oracle future occupancy และผล false-safe เป็นศูนย์ไม่ได้เป็น continuous-time guarantee หรือหลักฐานความปลอดภัยทางกายภาพ
 
-smoke campaigns แสดงว่า software ปัจจุบันสามารถรัน fault injection แบบ deterministic และตรวจเส้นทางบน 2D grid ภายใต้นิยาม scenario ที่ป้อนให้ได้ standalone fault campaign ตรวจพบ injected faults ทั้ง 126 รายการ แต่มี retreat requests เพียง 7 จาก 14 รายการที่มีเส้นทางถอยผ่านการตรวจสอบ นี่ไม่จำเป็นต้องหมายถึงระบบล้มเหลว เพราะเมื่อไม่สามารถยืนยันความปลอดภัยของ retreat ได้ การคงสถานะ STOP_HOLD คือผลแบบ fail-closed ที่ตั้งใจไว้ อย่างไรก็ตาม อีกเจ็ดกรณีต้องวิเคราะห์แยกตาม fault type และ scenario family ก่อนกล่าวอ้างสมรรถนะ recovery จำนวน STOP_HOLD รวม 133/140 เป็นเพียงสถิติเชิงพรรณนา ไม่ใช่ตัวชี้วัดประสิทธิผลด้านความปลอดภัย
+นอกเหนือจากสาม campaign หลัก ยังมี auxiliary smoke campaigns ที่รันใน CI ได้แก่ standalone fault campaign 140 scenarios ซึ่งตรวจพบ injected faults 126 รายการ และมี retreat requests 14 รายการที่ผ่านการตรวจสอบ 7 รายการ รวมถึง 2D grid safety campaign 120 scenarios ที่ตรวจพบ faults 55/55 โดยไม่พบ grid-path collisions หรือ false-safe decisions ผล auxiliary เหล่านี้ใช้ตรวจ regression ของ software modules ไม่ใช่ผลหลักของ planner/retreat/compound-fault campaigns และไม่ใช่ตัวชี้วัดประสิทธิผลด้านความปลอดภัยทางกายภาพ
 
 2D grid campaign แยกต่างหากตรวจพบ injected faults 55/55 และไม่พบ grid-path collisions หรือ false-safe decisions ใน 120 scenarios ผลศูนย์ดังกล่าวขึ้นกับ grid geometry, obstacle definitions, event logic และจำนวน scenario ที่ทดสอบ ไม่ได้แปลว่าความเสี่ยงจริงเป็นศูนย์หรือความน่าจะเป็นอุบัติเหตุภาคสนามต่ำมาก minimum clearance 0.10355 เมตรผูกกับ abstraction ของ cell 0.25 เมตรและ footprint หนึ่ง cell จึงห้ามตีความเป็นระยะ clearance เชิงกล
 
@@ -153,7 +199,7 @@ time-expanded A* เพิ่มขอบเขตการทดสอบกา
 
 ## 5. ข้อจำกัด
 
-campaign ปัจจุบันเป็น deterministic 2D event/grid smoke tests ไม่ใช่ integrated 3D orchard simulation dynamic-occupancy planner สมมติว่าทราบ schedule ในอนาคต จึงไม่ได้ทดสอบ perception/prediction ภายใต้ความไม่แน่นอน trajectory checker ตรวจ configuration ที่สุ่มตัวอย่างด้วย capsule/sphere approximation และไม่พิสูจน์ continuous swept-volume safety ยังไม่มี baseline comparison ที่ครบ, family-held-out evaluation, adversarial scenario coverage, independent retreat verification ในทุกกรณี, independent safety review หรือ physical validation ไม่ได้ทดสอบ human/animal dynamics, mechanical stopping distance, structural failure, wind, sensor degradation แบบสมจริง หรือ common-cause failures จึงไม่สามารถกล่าวอ้าง risk reduction, functional safety, compliance หรือ field reliability
+campaign หลักทั้งสามชุดยังไม่ใช่ integrated 3D orchard simulation: planner ใช้ discrete 2D grid และได้รับ exact future occupancy schedule แบบ oracle; retreat verifier ใช้ generic two-link DH arm และ sampled temporal reference; compound-fault supervisor ใช้ synthetic state vectors เท่านั้น auxiliary 2D event/grid smoke tests เป็นเพียง regression fixtures แยกต่างหาก ยังไม่มี uncertain occupancy prediction, human/animal dynamics, mechanical stopping distance, structural failure, wind, sensor degradation แบบสมจริง หรือ common-cause failure model การตรวจ retreat ยังไม่ใช่ continuous swept-volume proof และยังไม่มี independent safety review หรือ physical validation จึงไม่สามารถกล่าวอ้าง risk reduction, functional safety, standards compliance หรือ field reliability
 
 
 ## 6. สรุป
@@ -163,10 +209,6 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 ## คำประกาศ
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องกรอกตามข้อเท็จจริงและกฎวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือการอนุมัติ
-
-## ปรับปรุงการทบทวนงานที่เกี่ยวข้อง — 2026-12-29
-
-งานล่าสุดได้ศึกษาการวางแผนที่คำนึงถึงรูปทรงที่เปลี่ยนตามเวลาและ clearance ระหว่าง sample ของหุ่นยนต์เกษตร (Ge et al., 2026) การวินิจฉัยความขัดข้องและ self-recovery ของหุ่นยนต์เก็บผลไม้ (Sun et al., 2026) และการระบุตำแหน่งเป้าหมายร่วมกับ obstacle avoidance ของแขนกลเก็บเกี่ยว (Xu, 2026) นอกจากนี้ยังมีงานวางแผนแขนกลในสวนผลไม้และ risk-aware planning แล้ว (Liu et al., 2024; Ma et al., 2024; Wu et al., 2026) ดังนั้น dynamic hazard screening, motion-bound inflation, fault injection, STOP_HOLD หรือ state machine ทั่วไปไม่ใช่ novelty algorithm ของงานนี้ contribution ที่อาจปกป้องได้คือ benchmark ความขัดข้อง/อันตรายในสวนมะพร้าวที่ตรึงและทำซ้ำได้ เชื่อมเวลา hazard, การตัดสินใจของ planner, การตรวจ retreat แยกต่างหาก และ false-safe accounting ตัวตรวจ DH-arm ที่เพิ่มใหม่เป็นเพียงองค์ประกอบ simulation ทั่วไป ไม่ใช่ continuous collision proof, safety controller ของหุ่นยนต์จริง หรือหลักฐานการรับรองมาตรฐาน
 
 ## เอกสารอ้างอิง
 
@@ -190,21 +232,44 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 
 **หมายเหตุการตรวจอ้างอิง:** ตรวจสอบ edition/status ของมาตรฐานและ metadata บทความอีกครั้งก่อนส่งวารสาร
 
+## ภาคผนวก A: รายละเอียดเพิ่มเติมด้านวิทยาศาสตร์และระเบียบวิธี — C03
 
-## ภาคผนวกการปรับปรุง Draft B — 2026-12-29
+### ขอบเขตระบบและข้อกล่าวอ้างด้านความปลอดภัย
 
-ต้นฉบับภาษาไทยฉบับนี้ปรับให้สอดคล้องกับ English Draft B และเอกสาร `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` โดยเพิ่มข้อกำหนด/ข้อจำกัดของเครื่องมือที่พัฒนาแล้ว และเขียนอภิปรายผลจากหลักฐานที่มีจริง ไม่ได้เพิ่มผลการทดลองใหม่หรืออ้างว่าทำ confirmatory benchmark แล้ว การผ่าน unit tests/CI เป็นหลักฐานการตรวจสอบซอฟต์แวร์ ไม่ใช่ผลพิสูจน์สมมติฐานทางวิทยาศาสตร์
+งานนี้ประเมินการตัดสินใจของซอฟต์แวร์ในสภาพแวดล้อมสังเคราะห์ที่กำหนดไว้ ไม่ได้ประเมินเครื่องจักรเกษตรทั้งระบบ ฟังก์ชันความปลอดภัยที่ได้รับการรับรอง หรือวงจร emergency stop ทางกายภาพ ขอบเขตระบบประกอบด้วย scenario generator, planner, state-estimator abstraction, safety supervisor, fault injector และ event recorder ส่วนการเบรกเชิงกล ความแข็งแรงโครงสร้าง human factors ขั้นตอนผู้ปฏิบัติงาน sensor diagnostics จริง และพลวัตสิ่งแวดล้อมยังอยู่นอกขอบเขตที่พิสูจน์แล้ว เว้นแต่จะเพิ่มและตรวจสอบโดยอิสระ
 
-**สถานะการส่งวารสาร: NO-GO** จนกว่าจะมีผล benchmark ที่ทำซ้ำได้ การตรวจสอบ novelty, provenance/licence/origin, independent reproduction, figures/tables ที่สร้างจาก raw outputs, references ที่ตรวจสอบครบ และ declarations/journal compliance ที่ผู้เขียนยืนยันตามจริง
+ค่าประมาณหลักคือความถี่ของการตัดสินใจที่ไม่ปลอดภัยหรือไม่พร้อมใช้งานใน held-out synthetic hazard/fault families ค่ารองคือสัดส่วน fault ที่นำไปสู่ safe state ที่จำแนกได้ถูกต้อง หรือ recovery outcome ที่ประกาศไว้ ค่าทั้งหมดมีเงื่อนไขตาม hazard taxonomy และ abstraction ใน simulator ไม่ใช่ค่าความน่าจะเป็นอุบัติเหตุในโลกจริง
 
+### อนุกรมวิธานอันตรายและสถานะการทำงาน
 
-## บันทึกปิดงานเอกสาร — 29 ธันวาคม 2026
+hazard record แต่ละรายการควรระบุ initiating condition, observable evidence, เหตุผลด้าน severity, exposure context, subsystem ที่ได้รับผล, detection deadline, safe response และ recovery preconditions กลุ่มอันตรายควรครอบคลุมคนหรือสัตว์เข้าสู่ exclusion zone, สิ่งกีดขวางเหนือศีรษะหรือพื้น, ฐานไม่มั่นคง, สภาพแวดล้อมเกินขีดจำกัด, target pose ล้าสมัยหรือขัดแย้ง, sensor dropout, coordinate-frame mismatch, communication timeout, เส้นทางหลักถูกปิดกั้น, เส้นทางถอยถูกปิดกั้น, actuator/joint fault และเครื่องมือเก็บเกี่ยวไม่พร้อม ทั้งหมดเป็นหมวดสถานการณ์ ไม่ใช่การอ้างว่าจำลองครบทุกกรณีแล้ว
 
-**สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
+state machine ต้องแยกอย่างน้อย NORMAL, DEGRADED, STOP_HOLD, RECOVERY_PENDING, RECOVERY_EXECUTING และ RECOVERY_FAILED การเปลี่ยนสถานะต้องมี guards, input freshness checks, command acknowledgement และ timeout handling ที่ชัดเจน การกลับ NORMAL ต้องมีหลักฐานว่า fault เริ่มต้นหายไปและเงื่อนไขความปลอดภัยที่เกี่ยวข้องกลับมาครบ การส่ง reset command เพียงอย่างเดียวไม่ใช่หลักฐานว่าฟื้นคืนการทำงานแล้ว
 
-- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
-- CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
-- ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
-- ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
+### สัญญาระหว่าง planner และ supervisor
 
-**สถานะส่งวารสารยังเป็น NO-GO** งานต่อไปต้องอาศัยผลวิจัยใหม่หรือการยืนยันจากผู้เขียน/วารสาร ไม่ใช่เพียงการแก้ถ้อยคำ ได้แก่ การปิด experimental gates ของแต่ละเล่ม การทำซ้ำจาก clean checkout โดยอิสระ การตรวจ provenance/licence/origin แบบครบถ้วน การทบทวนวรรณกรรมอย่างเป็นระบบ การตรวจ references ขั้นสุดท้าย การตรวจ scope/ranking/fees/template ของวารสารเป้าหมาย และการยืนยัน declarations โดยผู้เขียน ห้ามแต่ง affiliation, funding, ethics approval, ORCID หรือ conflict of interest
+Planner เสนอ trajectory แต่ไม่มีอำนาจอนุมัติให้เคลื่อนที่เอง Supervisor ต้องตรวจ trajectory แยกต่างหากกับ safety state และข้อจำกัดที่มีอยู่ record ของ interface ควรประกอบด้วย trajectory ID, timestamp, coordinate frame, predicted-occupancy assumptions, clearance margin, fault state, supervisor decision, reason code และ event-log sequence number ข้อมูลที่ล้าสมัยหรือขัดแย้งต้องทำให้ระบบ fail closed หาก planner ใช้ oracle future occupancy ต้องระบุว่าเป็นการจำลองที่รู้อนาคต ไม่ใช่ perception หรือ prediction
+
+### การออกแบบ fault injection
+
+fault campaign ต้องกำหนด injection point, onset rule, duration, severity, observability, combination policy และ safe response ที่คาดหวังก่อนรัน การทดสอบ single fault ใช้ตรวจ transition coverage ส่วน compound fault ใช้ตรวจ interaction และข้อจำกัด common-cause scenario family ต้องถูกแบ่งเป็นชุดทั้ง family เพื่อไม่ให้ fault traces ที่คล้ายกันอยู่ทั้ง development และ evaluation campaign ควรมี negative controls, nominal scenarios และกรณีที่ไม่สามารถ recover ได้โดยตั้งใจ เพื่อประเมิน STOP_HOLD และการปฏิเสธในฐานะผลลัพธ์ที่ถูกต้อง
+
+### การตรวจ trajectory และ retreat
+
+trajectory checker แบบสุ่มตัวอย่างอาจพลาดการชนระหว่าง sample ต้นฉบับต้องรายงาน temporal/spatial sampling resolution, geometric approximation, obstacle inflation, uncertainty margin และ blind spots ที่ทราบ การตรวจ retreat ของ generic DH arm แบบ sampled ไม่ใช่ continuous-time proof และไม่ใช่การตรวจแขนกลผลิตภัณฑ์ เกณฑ์ในอนาคตที่เข้มขึ้นควรใช้ conservative swept-volume bounds หรือ continuous collision checking กับ geometry จาก CAD พร้อมการทบทวนสมมติฐานและ implementation โดยอิสระ
+
+### ประเภทผลลัพธ์และการใช้ตัวหาร
+
+ต้องรายงานแยก unsafe authorization, false-safe decision, correct STOP_HOLD, unnecessary stop, successful recovery ตามกฎจำลอง, recovery rejection, recovery timeout และ unresolved state การเข้าสู่ STOP_HOLD ไม่ใช่ successful recovery การปฏิเสธแบบ conservative อาจเป็นผลด้านความปลอดภัยที่ถูกต้องเมื่อหลักฐานไม่เพียงพอ ทุกอัตราต้องแสดง numerator, denominator, จำนวน families และ confidence interval การไม่พบ false-safe ใน synthetic campaign ที่มีจำนวนจำกัดไม่ได้พิสูจน์ว่าความเสี่ยงเป็นศูนย์
+
+### การตีความหลักฐานปัจจุบัน
+
+หลักฐานปัจจุบันรองรับเฉพาะ discrete-grid planning tests, generic two-link DH retreat fixture ที่ตรวจแบบ temporal sampling และ state-vector fault-injection campaigns เท่านั้น Time-expanded planner ได้รับ oracle future occupancy, retreat reference เป็น sampled check ไม่ใช่ continuous proof และแขนกลไม่ใช่หุ่นยนต์ผลิตภัณฑ์ ดังนั้นผลเป็นการศึกษาความเป็นไปได้ของวิธีซอฟต์แวร์ภายใต้สมมติฐานที่เรียบง่าย ไม่ได้พิสูจน์การลดความเสี่ยงทางกายภาพ การรับรองความปลอดภัย continuous collision avoidance หรือความเชื่อถือได้ในสวนจริง
+
+### ภัยคุกคามต่อความเที่ยงตรง
+
+scenario generator อาจละ hazard สำคัญหรือกำหนดความถี่เหตุการณ์ไม่สมจริง oracle future occupancy ให้ข้อมูลล่วงหน้าที่ระบบจริงอาจไม่มี discrete grid และ generic arm geometry ไม่แทน 3D kinematics หรือ contact dynamics การสุ่มตัวอย่างตามเวลาอาจพลาดการชนชั่วขณะ fault injection ไม่จำลอง hardware failure และ common-cause dependencies ได้ทั้งหมด จำนวน synthetic scenarios จำกัดไม่สามารถใช้ประมาณ accident probability จริงได้ และยังไม่มี independent safety engineering review หรือ physical validation
+
+### เกณฑ์ก่อนยกระดับข้อกล่าวอ้างด้านความปลอดภัย
+
+ข้อกล่าวอ้างที่เข้มขึ้นต้องมี CAD และ actuator models เฉพาะผลิตภัณฑ์ fault models ของ sensor/communication ที่ผ่านการตรวจสอบ collision checking แบบ conservative การวิเคราะห์ stopping distance และ stability เกณฑ์ยอมรับที่ derive จาก hazard, adversarial held-out scenario families, independent code/safety review และ physical testing ภายใต้การกำกับดูแลที่เหมาะสม การอ้างมาตรฐานเป็นบริบทการออกแบบ ไม่ได้แปลว่าผ่านมาตรฐาน จนกว่าจะครบให้รายงานเป็นหลักฐานซอฟต์แวร์สังเคราะห์เท่านั้นและคงสถานะ journal submission NO-GO

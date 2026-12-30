@@ -59,3 +59,28 @@ This is a targeted author-year/reference-list crosswalk, not a guarantee that ev
 - Apply each target journal's reference style and declarations.
 
 **Status:** DOI/title first-pass and targeted crosswalk completed; final bibliographic sign-off remains OPEN.
+
+## Publisher-record spot verification — 2026-12-31
+
+A targeted spot check re-opened selected primary publisher/index records for references central to the three papers. Confirmed examples include:
+- C01 synthetic agricultural data: Barth et al. (2018), Ward & Moghadam (2020), Schieber et al. (2024), Moonen et al. (2026), and Hueller et al. (2026).
+- C02 localization/reachability: Wang et al. (2022), Liu et al. (2024), Han et al. (2025), and the direct coconut canopy/picking-point study by Fu et al. (2026).
+- C03 safety/planning: Aby et al. (2024), the ISO 18497-1:2024 and ISO 18497-4:2024 official records, Song et al. (2026), Wu et al. (2026), and Sun et al. (2026).
+
+Publisher/index records consulted include:
+- https://www.sciencedirect.com/science/article/pii/S0168169917305689
+- https://www.sciencedirect.com/science/article/pii/S1077314220300746
+- https://www.sciencedirect.com/science/article/pii/S1077314223002874
+- https://www.mdpi.com/2624-7402/8/10/414
+- https://www.sciencedirect.com/science/article/pii/S2772375526008300
+- https://www.sciencedirect.com/science/article/pii/S0168169922000333
+- https://www.mdpi.com/1424-8220/24/24/8113
+- https://www.mdpi.com/2624-7402/7/12/417
+- https://www.sciencedirect.com/science/article/pii/S0168169926000244
+- https://www.iso.org/standard/82684.html
+- https://www.iso.org/standard/82688.html
+- https://www.sciencedirect.com/science/article/pii/S0168169926006101
+- https://www.mdpi.com/2073-4395/16/19/1915
+- https://www.sciencedirect.com/science/article/pii/S2589721726000541
+
+This is a selected spot check, not a final line-by-line verification of all 26 records, every author list, every in-text citation, all standards editions, reuse rights or current journal citation styles. The final bibliographic sign-off remains OPEN.
