@@ -1,10 +1,14 @@
 name: Coconut Research CI
 
 on:
+  push:
+    branches:
+      - docs/full-research-article-standard-20261231
   pull_request:
     branches:
       - main
       - master
+      - research/three-volume-parallel-plan-20261228
   workflow_dispatch:
 
 permissions:
