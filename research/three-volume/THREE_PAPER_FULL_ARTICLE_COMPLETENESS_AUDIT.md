@@ -99,3 +99,16 @@ All six working manuscripts (C01/C02/C03, English and Thai) were expanded in the
 - Funding, author order/contributions, affiliation, corresponding-author details, ethics declarations and AI-use disclosure require author confirmation and journal-specific review.
 
 **Current document status:** expanded full working drafts, not submission-ready manuscripts. **Journal submission remains NO-GO.**
+
+
+## 6. Expanded scientific specification implementation — 2026-12-31
+
+A topic-specific scientific expansion was inserted into all six language manuscripts (C01/C02/C03, English and Thai), before Declarations. The additions formalize the construct/estimand, data or system contracts, experimental controls, denominator discipline, interpretation of current pilot evidence, threats to validity, and gates for stronger claims. The additions are methodological and interpretive text; they do not create new experimental results or close any evidence gate.
+
+| Manuscript | Added scientific specification | Evidence boundary |
+|---|---|---|
+| C01 English/Thai | Operational appearance-code construct; family-level estimand; shortcut diagnostics; split/model protocol; robustness experiments; pilot denominator interpretation | No botanical maturity or field-validity claim |
+| C02 English/Thai | Localization versus robot-specific reachability; frame contract; baseline fairness; reachability predicate; uncertainty propagation | Product-specific reachability remains UNKNOWN |
+| C03 English/Thai | Safety system boundary; hazard/state definitions; planner-supervisor contract; fault campaign; trajectory/retreat verification; outcome taxonomy | Synthetic software evidence only; no physical safety or certification claim |
+
+Static readback verified the added section exists in all six files, appears before Declarations, and each manuscript remains readable from the target branch. This is a document-structure/readback check only. It is not a scientific peer review, citation verification, runtime experiment, independent reproduction, or journal-readiness approval. Journal submission remains NO-GO pending the evidence gates already listed in this audit.
