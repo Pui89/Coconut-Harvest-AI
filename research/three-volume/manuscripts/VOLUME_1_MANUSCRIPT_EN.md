@@ -146,6 +146,59 @@ The renderer is a 64×64 2D orthographic proxy with simplified palettes and fron
 
 The current evidence supports a reproducible synthetic benchmark prototype, not a validated agricultural vision benchmark. Across 45 held-out families, the best feature ablation achieved macro-F1 0.606, while unknown false acceptance remained 0.444 and high-illumination performance degraded. The oracle ROI and low-fidelity renderer prevent end-to-end or field claims. A stronger contribution requires non-oracle detection baselines, richer morphology/texture/background variation, improved open-set rejection, frozen stress evaluation and independent reproduction.
 
+
+### 2.9 Equipment, computing environment, and software actually used
+
+This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
+
+| Item | Evidence-backed statement | Status |
+|---|---|---|
+| Physical robot / harvesting mechanism | No product-specific physical robot was used in the reported campaigns | NOT APPLICABLE to these software-only campaigns |
+| Physical camera / depth sensor | No physical camera or depth sensor measurement is claimed | NOT APPLICABLE |
+| Execution CPU / RAM / GPU | Per-run runner inventory must be taken from the archived CI environment report; not stated here without that report | NOT VERIFIED |
+| Operating system / architecture | CI workflow environment is runner-managed; exact per-run image/version must be linked to the run artifact | NOT VERIFIED |
+| Python / runtime version | Must be taken from the run's environment report and dependency manifest; do not infer from workflow defaults | NOT VERIFIED |
+| Simulator / renderer / libraries | Exact versions and commit-to-run mapping must be listed in the supplementary software manifest | NOT VERIFIED |
+| CAD / physical engineering software | Not used to produce the reported computational benchmark results | NOT APPLICABLE |
+
+A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
+
+### 2.10 Dataset, provenance, and data management
+
+The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
+
+### 2.11 Experimental protocol and reproducibility record
+
+The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
+
+### 2.12 Statistical reporting and unit of analysis
+
+Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
+
+### 2.13 Figure and table evidence register
+
+| Item | Content | Evidence requirement |
+|---|---|---|
+| Figure 1–6 (where present) | Existing manuscript-linked SVG result plots | Verify each SVG exists at the linked path, is generated from the cited run's raw outputs, and has a recorded checksum |
+| Result tables | Metrics reproduced in Section 3 | Reconcile every value and denominator with raw run outputs and analysis scripts |
+| Workflow / architecture diagrams | Conceptual diagrams, if added | Label as design diagrams, not empirical results |
+| Synthetic examples | Generated image samples, if added | Label clearly as synthetic and include generator/seed provenance |
+
+At this stage, the manuscript-linked figures are **NOT VERIFIED by this document-only audit**. A Markdown image reference is not proof that the file exists, is current, or matches the reported run. Missing plots must not be replaced with illustrative or fabricated data.
+
+### 2.14 Supplementary materials and reproducibility package
+
+The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
+
+## Structured discussion and conclusion checklist
+
+The Discussion must answer each research question using the reported evidence, compare only with verified prior work, explain negative results and failure modes, and distinguish exploratory from confirmatory analysis. It must not introduce new unreported results. The Limitations section must identify simulator fidelity, sampling, leakage risks, oracle/privileged inputs, missing independent reproduction, and absent physical validation. The Conclusion must state only what the synthetic experiments support and list what remains unknown. These are editorial requirements, not additional experimental findings.
+
+
+### Topic-specific evidence interpretation — C01
+
+The target variable is a simulator-defined visible appearance code, not botanical maturity. The four class names are operational palette categories. The reported 1,500-scene pilot and 45 held-out families support only exploratory within-renderer classification analysis. The oracle instance-mask ROI removes the detection/localization problem from this experiment. The observed unknown false-acceptance rate (0.444) and illumination sensitivity are central negative findings and must remain prominent in the abstract, results, and discussion. No claim about harvest maturity, fruit quality, yield, or orchard deployment is supported.
+
 ## Declarations
 
 - **Funding:** To be confirmed by the author; do not infer external funding.
