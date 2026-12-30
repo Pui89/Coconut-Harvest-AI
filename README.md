@@ -1,3 +1,25 @@
+<!-- PINNED PUI89-PSP THREE-PAPER INDEX. Keep at the very top of this README. -->
+
+# PUI89-PSP — Three-Paper Synthetic Coconut Research Portfolio
+
+**ACTIVE CANONICAL SET · Permanent IDs:** `PUI89-PSP-C01` · `PUI89-PSP-C02` · `PUI89-PSP-C03`
+
+Academic development objective: supporting work toward the Thai civil-service rank of **ชำนาญการพิเศษ** and preparation for suitable international **Q1 / Q2 / Q3** journal consideration. These are goals, not claims of eligibility, journal quartile, acceptance, or publication.
+
+| Permanent ID | Research paper | English | ไทย |
+|---|---|---|---|
+| **PUI89-PSP-C01** | Synthetic coconut appearance-state recognition | [Volume 1 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [เล่ม 1 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_TH.md) |
+| **PUI89-PSP-C02** | Synthetic 3D coconut-bunch localization and reachability research | [Volume 2 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [เล่ม 2 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_TH.md) |
+| **PUI89-PSP-C03** | Synthetic orchard safety planning and fault-recovery research | [Volume 3 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [เล่ม 3 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_TH.md) |
+
+**Research workspace and evidence:** [Three-volume folder](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/README.md) · [Master Completeness Audit](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [CI evidence — 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811)
+
+**Integrity and status:** Synthetic-only experiments with deterministic simulator-derived labels; no human annotation, manual label correction, or pseudo-labels. Simulator evidence is not biological ground truth, field validation, physical safety validation, or certification. Current evidence is exploratory; **journal submission remains NO-GO** until scientific gaps, independent reproduction, novelty, provenance/licensing, complete manuscript evidence, author declarations, and journal requirements are closed.
+
+**Single source of truth:** Continue technical work in [`research/three-volume-parallel-plan-20261228`](https://github.com/Pui89/Coconut-Harvest-AI/tree/research/three-volume-parallel-plan-20261228/research/three-volume). Do not create a duplicate three-paper portfolio in another repository. Keep this index at the top of this README.
+
+---
+
 # Coconut Harvest AI
 
 ## 360° Engineering — Seven Mandatory Gates
