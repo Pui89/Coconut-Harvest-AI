@@ -167,6 +167,8 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 ## 3. Results
 
 The integrated 3D pilot generated 300 scene families and 1,500 scenes. The deterministic family split yielded 1,060 training, 215 validation and 225 test scenes, with 45 independent held-out test families (180 known and 45 unknown records). The 7-nearest-neighbour classifier used train-only standardization; the open-set threshold was selected from validation-known nearest-neighbour distances. The simulator instance mask supplied an oracle ROI, so the experiment isolates appearance features rather than end-to-end detection. Five hundred family-cluster bootstrap replicates were used.
+**Table 1. Held-out appearance classification and open-set metrics by feature ablation.**
+
 
 | Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty | 95% family-cluster interval | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
@@ -182,7 +184,7 @@ Nuisance-slice analysis exposed sensitivity. For RGB histograms, macro-F1 was 0.
 
 *Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 45 held-out scene families.*
 
-### 3.x Post-hoc analysis of retained test predictions
+### 3.1 Post-hoc analysis of retained test predictions
 
 A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family bootstrap resamples with deterministic seed 20261236 and nearest-rank percentile limits; it did not generate new scenes or an independent test set. The histogram ablation retained macro-F1 0.606 (95% interval 0.553–0.653), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 and unknown false acceptance 0.444. Performance varied with illumination: macro-F1 was 0.748 (0.604–0.858) in the low-illumination slice and 0.497 (0.390–0.583) in the high-illumination slice. Tightening the validation-derived OOD threshold to 0.70 of its original value increased unknown rejection to 0.644, reduced known coverage to 0.806 and yielded macro-F1 0.579 (accepted-known accuracy 0.648). This is an exploratory operating-point trade-off, not a newly selected confirmatory threshold. These results do not validate botanical maturity or field generalization.
 

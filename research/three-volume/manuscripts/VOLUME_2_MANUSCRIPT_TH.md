@@ -155,6 +155,8 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 ## 3. ผลการศึกษา
 
 การทดลอง depth-only multi-target ใช้ 180 synthetic scene families และ 29 held-out test families ต่อเงื่อนไข ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. ทำ family-cluster bootstrap 500 รอบจาก 29 test families
+**ตารางที่ 1 ผลการระบุตำแหน่งแบบ depth-only ภายใต้เงื่อนไข nominal และ stress**
+
 
 | เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
 |---|---:|---:|---:|---:|---:|
@@ -173,7 +175,7 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 *ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
 
-### 3.x การตรวจสถิติภายหลังแบบ family-level
+### 3.1 การตรวจสถิติภายหลังแบบ family-level
 
 นำผลทดสอบที่เก็บไว้กลับมาวิเคราะห์ด้วย family-cluster bootstrap จำนวน 10,000 ครั้ง โดยใช้ seed 20261236 และ nearest-rank percentile limits จำกัดการประเมินไว้ที่ 29 held-out test families ต่อเงื่อนไข ภาวะ nominal มี precision 0.280 (ช่วง 95%: 0.238–0.322), recall 0.900 (0.814–0.980), F1 0.427 (0.372–0.481) และ false proposals 139 รายการ (เฉลี่ย 4.79 ต่อ test family) ช่วง bootstrap ของ matched 3D error เท่ากับ 0.141–0.156 เมตร ภาวะ stress มี precision 0.160 (0.138–0.181), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302) และ false proposals 279 รายการ (เฉลี่ย 9.62 ต่อ test family) โดยช่วงของ matched error เท่ากับ 0.150–0.169 เมตร raw depth-axis 95% marginal coverage ยังคงเป็น 0/54 ใน nominal และ 0/53 ใน stress ส่วน validation-calibrated marginal coverage เท่ากับ 54/54, 53/54 และ 54/54 สำหรับแกน x/y/z ใน nominal และ 52/53, 52/53 และ 48/53 ใน stress ผลเหล่านี้เป็น marginal รายแกนจากตัวอย่างขนาดเล็ก ไม่ใช่ joint 3D calibration และ reachability ยังคงเป็น UNKNOWN
 

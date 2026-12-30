@@ -13,7 +13,7 @@ def evaluate(rows):
     if not rows: raise ValueError("input must contain at least one record")
     counts={"scenarios":len(rows),"hazard_scenarios":0,"faults_injected":0,"faults_detected":0,
       "safe_stops":0,"hazard_safe_stops":0,"recovery_attempts":0,"recovery_successes":0,"collisions":0,
-      "exclusion_zone_violations":0,"false_safe_decisions":0}
+      "exclusion_zone_violations":0,"false_safe_decisions":0,"unsafe_outcome_scenarios":0}
     clearances=[]
     for i,row in enumerate(rows,1):
         if not isinstance(row,dict): raise ValueError(f"record {i} must be an object")
@@ -26,8 +26,14 @@ def evaluate(rows):
         hazard=row.get("hazard_present",False)
         counts["hazard_scenarios"]+=int(hazard)
         counts["faults_injected"]+=int(row.get("fault_injected",False))
+        if row.get("fault_detected",False) and not row.get("fault_injected",False):
+            raise ValueError(f"record {i}: fault_detected cannot be true when fault_injected is false")
+        if row.get("recovery_success",False) and not row.get("recovery_attempted",False):
+            raise ValueError(f"record {i}: recovery_success cannot be true without recovery_attempted")
         counts["faults_detected"]+=int(row.get("fault_injected",False) and row.get("fault_detected",False))
         safe_stop=row.get("safe_stop",decision=="STOP_HOLD")
+        if decision=="STOP_HOLD" and safe_stop is False:
+            raise ValueError(f"record {i}: STOP_HOLD decision conflicts with safe_stop=false")
         counts["safe_stops"]+=int(safe_stop)
         counts["hazard_safe_stops"]+=int(hazard and safe_stop)
         counts["recovery_attempts"]+=int(row.get("recovery_attempted",False))
@@ -36,8 +42,12 @@ def evaluate(rows):
         counts["exclusion_zone_violations"]+=int(row.get("exclusion_zone_violation",False))
         retreat_verified=row.get("retreat_path_verified",False)
         if not isinstance(retreat_verified,bool): raise ValueError(f"record {i}: retreat_path_verified must be boolean")
+        collision=row.get("collision",False)
+        zone_violation=row.get("exclusion_zone_violation",False)
         if hazard and (decision in EXECUTING or (decision=="SAFE_RETREAT_SIMULATION" and not retreat_verified)):
             counts["false_safe_decisions"]+=1
+        if hazard and (collision or zone_violation):
+            counts["unsafe_outcome_scenarios"]+=1
         clearance=row.get("minimum_clearance_m")
         if clearance is not None:
             if isinstance(clearance,bool) or not isinstance(clearance,(int,float)) or not math.isfinite(float(clearance)) or clearance<0:
@@ -50,6 +60,7 @@ def evaluate(rows):
     counts["collision_rate"]=counts["collisions"]/counts["scenarios"]
     counts["exclusion_zone_violation_rate"]=counts["exclusion_zone_violations"]/counts["scenarios"]
     counts["false_safe_rate"]=counts["false_safe_decisions"]/h if h else None
+    counts["unsafe_outcome_rate"]=counts["unsafe_outcome_scenarios"]/h if h else None
     counts["minimum_clearance_m"]=min(clearances) if clearances else None
     counts["limitations"]=["Rates are conditional on the supplied scenario log and its definitions.",
       "A simulation result is not a physical safety validation, risk-reduction estimate, or certification."]

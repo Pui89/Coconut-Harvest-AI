@@ -163,6 +163,8 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 **Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และแบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก (rate 0.332; Wilson 95% CI 0.292–0.374) verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496; Wilson 95% CI 0.452–0.540) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference (exact one-sided 95% upper bound 0.00597) และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ independent planar FK ผ่าน regression cross-check กับ DH implementation แต่ temporal reference ยังเป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
 
 **Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก (Wilson 95% CI 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
+**ตารางที่ 1 สรุปผลการทดลองจำลองด้านความปลอดภัยและการกู้คืนทั้งสามชุด**
+
 
 | Campaign | จำนวนฉาก | ผลหลัก | ขอบเขต |
 |---|---:|---|---|
@@ -178,7 +180,7 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 *ภาพที่ 4–6. ผลขึ้นกับสถานการณ์สังเคราะห์, oracle occupancy และ generic arm geometry*
 
-### 3.x การตรวจแบบจับคู่และ exact-binomial ภายหลัง
+### 3.1 การตรวจแบบจับคู่และ exact-binomial ภายหลัง
 
 การวิเคราะห์แบบจับคู่ของ planner scenarios 200 รายการ (50 hazard families) พบ dynamic-occupancy collisions 77/200 สำหรับ static A* และ 0/200 สำหรับ time-expanded ทั้งสองแบบ โดย exact paired McNemar test ได้ p = 1.32 × 10⁻²³ อย่างไรก็ตาม ผลนี้เกิดภายใต้เงื่อนไขที่ time-expanded planners ได้รับตาราง future occupancy ที่ทราบแน่นอนล่วงหน้า จึงยังไม่แสดงสมรรถนะเมื่อ occupancy มีความไม่แน่นอนหรือมาจากการพยากรณ์ ทั้งแบบ wait และ no-wait ให้ผลเหมือนกันในชุดสถานการณ์นี้ ใน dynamic-retreat campaign 500 สถานการณ์ ยอมรับ retreat 248 สถานการณ์ เข้าสู่ STOP_HOLD 252 สถานการณ์ และไม่พบ false-safe เมื่อเทียบกับ sampled reference ที่แบ่ง 50 ช่วงต่อ interval โดย exact one-sided 95% upper bound ของอัตราเหตุการณ์ในตัวอย่างนี้เท่ากับ 0.0060 ใน compound-fault campaign 500 สถานการณ์ มี fault events 1,426 รายการ และเข้าสู่ STOP_HOLD ครบ 500 สถานการณ์ ไม่พบ false-safe และไม่มี actuator command โดย upper bound เท่ากับ 0.0060 เช่นกัน ขอบเขตเหล่านี้ใช้ได้เฉพาะสถานการณ์สังเคราะห์ที่กำหนดและ sampled reference เท่านั้น ไม่ใช่หลักฐานความปลอดภัยทางกายภาพแบบ continuous-time
 

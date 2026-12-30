@@ -159,6 +159,8 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 ## 3. Results
 
 The depth-only multi-target pilot used 180 synthetic scene families, with 29 held-out test families per condition. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space. Primary campaign output retained 500 family-cluster bootstrap resamples of the 29 test families; the table reports these 500-resample intervals.
+**Table 1. Depth-only localization performance under nominal and stress conditions.**
+
 
 | Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
 |---|---:|---:|---:|---:|---:|
@@ -177,7 +179,7 @@ A preliminary base-envelope geometry reference has been connected from the PUI89
 
 *Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
 
-### 3.x Post-hoc family-level statistical audit
+### 3.1 Post-hoc family-level statistical audit
 
 The retained test predictions were independently reanalysed with 10,000 family-cluster bootstrap replicates using deterministic seed 20261236, restricting estimates to the 29 held-out test families in each condition. Nominal precision was 0.280 (95% interval 0.238–0.322), recall 0.900 (0.814–0.980), and F1 0.427 (0.372–0.481), with 139 false proposals (mean 4.79 per test family); the matched 3D error interval was 0.141–0.156 m. Under stress, precision was 0.160 (0.138–0.181), recall 0.883 (0.797–0.964), and F1 0.270 (0.238–0.302), with 279 false proposals (mean 9.62 per test family); the matched-error interval was 0.150–0.169 m. Raw depth-axis 95% marginal coverage remained 0/54 nominal and 0/53 stress. Validation-calibrated marginal coverage was 54/54, 53/54 and 54/54 for x/y/z nominal, and 52/53, 52/53 and 48/53 under stress. These are marginal axis-wise results from small samples, not joint 3D calibration. Reachability remains UNKNOWN.
 

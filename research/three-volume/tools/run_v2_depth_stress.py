@@ -49,14 +49,45 @@ def _split(fid):
  b=int(hashlib.sha256(fid.encode()).hexdigest()[:8],16)%100
  return "train" if b<70 else ("validation" if b<85 else "test")
 def _match(candidates,truth,tolerance):
- remaining=list(range(len(truth))); errors=[]; pairs=[]; fp=0
- for c in sorted(candidates,key=lambda x:-x["pixel_count"]):
-  if not remaining: fp+=1; continue
-  j=min(remaining,key=lambda i:math.dist(c["estimate_camera_xyz_m"],truth[i]))
-  d=math.dist(c["estimate_camera_xyz_m"],truth[j])
-  if d<=tolerance: errors.append(d); pairs.append((c,truth[j])); remaining.remove(j)
-  else: fp+=1
- return len(errors),fp,len(remaining),errors,pairs
+  """Maximum-cardinality one-to-one match, then minimum total 3D distance.
+
+  Candidate-ordered greedy matching can consume the only feasible target for
+  a later candidate. Current benchmark scenes contain at most three targets;
+  exact bitmask assignment supports up to 16 targets.
+  """
+  if isinstance(tolerance,bool) or not isinstance(tolerance,(int,float)) or not math.isfinite(float(tolerance)) or tolerance<0:
+   raise ValueError("tolerance must be finite and non-negative")
+  if len(truth)>16:
+   raise ValueError("exact matcher supports at most 16 ground-truth targets")
+  def point(value,name):
+   if not isinstance(value,(list,tuple)) or len(value)!=3 or not all(
+    not isinstance(v,bool) and isinstance(v,(int,float)) and math.isfinite(float(v)) for v in value
+   ):
+    raise ValueError(name+" must be a finite 3D point")
+   return [float(v) for v in value]
+  targets=[point(x,"truth") for x in truth]
+  estimates=[point(c.get("estimate_camera_xyz_m"),"candidate estimate") for c in candidates]
+  states={0:(0.0,())}
+  for ci,estimate in enumerate(estimates):
+   next_states=dict(states)
+   for mask,(cost,assignment) in states.items():
+    for j,target in enumerate(targets):
+     bit=1<<j
+     if mask&bit: continue
+     distance=math.dist(estimate,target)
+     if distance>tolerance: continue
+     new_mask=mask|bit
+     new_value=(cost+distance,assignment+((ci,j,distance),))
+     previous=next_states.get(new_mask)
+     if previous is None or (new_value[0],new_value[1])<(previous[0],previous[1]):
+      next_states[new_mask]=new_value
+   states=next_states
+  best_mask=min(states,key=lambda mask:(-mask.bit_count(),states[mask][0],states[mask][1]))
+  assignment=states[best_mask][1]
+  errors=[item[2] for item in assignment]
+  pairs=[(candidates[ci],truth[ti]) for ci,ti,_ in assignment]
+  tp=len(assignment)
+  return tp,len(candidates)-tp,len(truth)-tp,errors,pairs
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
  if not math.isfinite(depth_sigma_m) or depth_sigma_m<0 or not 0<=dropout<1: raise ValueError("invalid sensor stress parameters")

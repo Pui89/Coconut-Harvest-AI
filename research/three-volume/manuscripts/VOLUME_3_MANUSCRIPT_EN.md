@@ -167,6 +167,8 @@ Three complementary exploratory campaigns were executed from the same source rev
 **Dynamic retreat verifier.** Five hundred generic two-revolute-joint DH scenarios were evaluated against a dense temporal reference using an independently implemented closed-form planar forward-kinematics calculation and 50 subdivisions per interval (500 reference samples per scenario). The reference flagged 166 collision scenarios (rate 0.332; Wilson 95% interval 0.292–0.374). The verifier accepted 248 retreats (verified fraction 0.496; Wilson 95% interval 0.452–0.540), entered STOP_HOLD in 252 scenarios, and recorded zero false-safe decisions against the sampled reference (exact one-sided 95% upper bound 0.0060). It also produced 86 conservative stops where the dense reference found no collision. The campaign checked 22,723 hazard pairs. The independent planar FK is cross-checked against the DH implementation in regression tests; the temporal reference is still a high-resolution sampler, not a formal continuous-time proof.
 
 **Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD (Wilson 95% interval 0.992–1.000), yielding zero false-safe decisions (exact one-sided 95% upper bound 0.0060). No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
+**Table 1. Summary of the three synthetic safety and recovery campaigns.**
+
 
 | Campaign | Scenarios | Main result | Boundary |
 |---|---:|---|---|
@@ -182,7 +184,7 @@ Three complementary exploratory campaigns were executed from the same source rev
 
 *Figures 4–6. Results are conditional on declared synthetic scenarios, oracle occupancy and generic arm geometry.*
 
-### 3.x Post-hoc paired and exact-binomial audit
+### 3.1 Post-hoc paired and exact-binomial audit
 
 A paired reanalysis of the 200 planner scenarios (50 hazard families) found 77 dynamic-occupancy collisions for static A* and zero for both time-expanded variants; the exact paired McNemar test gave p = 1.32 × 10⁻²³. This comparison is conditional on time-expanded planners receiving the exact future-occupancy schedule, so it does not demonstrate performance under uncertain or predicted occupancy. Waiting and no-wait variants produced identical outcomes in this scenario set. In the 500-scenario dynamic-retreat campaign, 248 retreats were accepted, 252 entered STOP_HOLD, and zero false-safe decisions occurred against the 50-subdivision sampled reference; the exact one-sided 95% upper bound for the finite-sample event rate is 0.0060. In the 500-scenario compound-fault campaign, 1,426 fault events produced STOP_HOLD in all 500 scenarios, zero false-safe outcomes, and no actuator commands; the corresponding upper bound is also 0.0060. These bounds apply only to the declared synthetic scenarios and sampled reference, not continuous-time physical safety.
 

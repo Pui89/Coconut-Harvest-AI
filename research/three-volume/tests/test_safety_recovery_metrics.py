@@ -15,6 +15,37 @@ class SafetyRecoveryMetricTests(unittest.TestCase):
         self.assertEqual(result["fault_detection_rate"],0.5)
         self.assertEqual(result["recovery_success_rate"],1.0)
         self.assertEqual(result["minimum_clearance_m"],0.4)
+    def test_rejects_stop_hold_with_false_safe_stop_flag(self):
+        row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,
+             "decision":"STOP_HOLD","safe_stop":False}
+        with self.assertRaises(ValueError):
+            evaluate([row])
+
+    def test_verified_path_is_not_a_false_safe_decision(self):
+        row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,
+             "decision":"PATH_VERIFIED_SIMULATION","safe_stop":False,
+             "collision":False,"exclusion_zone_violation":False}
+        result=evaluate([row])
+        self.assertEqual(result["false_safe_decisions"],0)
+        self.assertEqual(result["unsafe_outcome_scenarios"],0)
+
+    def test_collision_and_zone_violation_are_separate_unsafe_outcomes(self):
+        row={"scenario_id":"s","scene_family_id":"f","hazard_present":True,
+             "decision":"STOP_HOLD","safe_stop":True,"collision":True,
+             "exclusion_zone_violation":False}
+        result=evaluate([row])
+        self.assertEqual(result["false_safe_decisions"],0)
+        self.assertEqual(result["unsafe_outcome_scenarios"],1)
+        self.assertEqual(result["unsafe_outcome_rate"],1.0)
+
+    def test_rejects_inconsistent_fault_and_recovery_flags(self):
+        with self.assertRaises(ValueError):
+            evaluate([{"scenario_id":"s","scene_family_id":"f","decision":"STOP_HOLD",
+                       "fault_injected":False,"fault_detected":True}])
+        with self.assertRaises(ValueError):
+            evaluate([{"scenario_id":"s","scene_family_id":"f","decision":"STOP_HOLD",
+                       "recovery_attempted":False,"recovery_success":True}])
+
     def test_rejects_negative_clearance(self):
         row={"scenario_id":"s","scene_family_id":"f","hazard_present":False,"decision":"STOP_HOLD","minimum_clearance_m":-0.1}
         with self.assertRaises(ValueError): evaluate([row])
