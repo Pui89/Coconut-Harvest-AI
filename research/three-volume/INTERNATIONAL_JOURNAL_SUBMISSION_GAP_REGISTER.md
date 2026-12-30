@@ -11,7 +11,7 @@
 |---|---|---|---:|---|
 | PUI89-PSP-C01 | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | 4,635 | Exploratory synthetic classification benchmark |
 | PUI89-PSP-C02 | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | 4,710 | Exploratory synthetic localization stress/failure analysis |
-| PUI89-PSP-C03 | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | 4,812 | Exploratory synthetic software-verification campaigns |
+| PUI89-PSP-C03 | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | 4,816 | Exploratory synthetic software-verification campaigns |
 
 These are full-text, journal-neutral original-research working manuscripts. They are not formatted for a selected journal, and the word counts do not include all journal-specific front matter, references or supplementary material. Author names, affiliations, ORCIDs and corresponding-author details remain placeholders pending author confirmation.
 
