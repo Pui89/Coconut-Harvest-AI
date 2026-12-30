@@ -1,71 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
 <title>C02 held-out localization metrics</title>
-<desc>Pooled across synthetic seeds; family-cluster 95% intervals</desc>
-<metadata>{&quot;generator&quot;:&quot;research/three-volume/tools/generate_paper_figures.py&quot;,&quot;source_artifact_ids&quot;:[18270487707,18269779662,18270773457,18271187708,18271033068,18272615039,18271506315],&quot;source_commits&quot;:{&quot;multi_seed_campaigns&quot;:&quot;1b0cf8a40530e59df0b3d2e7c6cb221ef0dc1de9&quot;,&quot;primary_campaign&quot;:&quot;730af211dce3db7dbefe2f68476de332f5cb136f&quot;},&quot;source_manifest_sha256&quot;:&quot;7647d273b754399214416e481fa497936105ca384bfdd7eb2a4a8937a741e40f&quot;}</metadata>
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="90" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold">C02 held-out localization metrics</text>
-<text x="90" y="61" font-family="Arial,sans-serif" font-size="13" fill="#4b5563">Pooled across synthetic seeds; family-cluster 95% intervals</text>
-<line x1="90" y1="435.0" x2="870" y2="435.0" stroke="#e5e7eb"/>
-<text x="78" y="439.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">0.00</text>
-<line x1="90" y1="365.0" x2="870" y2="365.0" stroke="#e5e7eb"/>
-<text x="78" y="369.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">0.20</text>
-<line x1="90" y1="295.0" x2="870" y2="295.0" stroke="#e5e7eb"/>
-<text x="78" y="299.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">0.40</text>
-<line x1="90" y1="225.0" x2="870" y2="225.0" stroke="#e5e7eb"/>
-<text x="78" y="229.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">0.60</text>
-<line x1="90" y1="155.0" x2="870" y2="155.0" stroke="#e5e7eb"/>
-<text x="78" y="159.0" text-anchor ="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">0.80</text>
-<line x1="90" y1="85.0" x2="870" y2="85.0" stroke="#e5e7eb"/>
-<text x="78" y="89.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#374151">1.00</text>
-<line x1="90" y1="435" x2="870" y2="435" stroke="#111827"/>
-<rect x="102.7" y="163.0" width="28.9" height="272.0" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="117.2" y="156.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.78</text>
-<rect x="135.1" y="116.6" width="28.9" height="318.4" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="149.5" y="109.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.91</text>
-<text x="133.3" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Nominal x</text>
-<rect x="189.4" y="95.5" width="28.9" height="339.5" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="203.8" y="97.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.97</text>
-<rect x="221.7" y="95.5" width="28.9" height="339.5" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="236.2" y="97.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.97</text>
-<text x="220.0" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Nominal y</text>
-<rect x="276.0" y="432.9" width="28.9" height="2.1" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="290.5" y="425.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.01</text>
-<rect x="308.4" y="110.3" width="28.9" height="324.7" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="322.8" y="103.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.93</text>
-<text x="306.7" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Nominal z</text>
-<rect x="362.7" y="159.2" width="28.9" height="275.8" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="377.2" y="152.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.79</text>
-<rect x="395.1" y="96.9" width="28.9" height="338.1" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="409.5" y="97.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.97</text>
-<text x="393.3" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Intermediate x</text>
-<rect x="449.4" y="99.8" width="28.9" height="335.2" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="463.8" y="92.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.96</text>
-<rect x="481.7" y="96.9" width="28.9" height="338.1" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="496.2" y="97.0" text-anchor ="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.97</text>
-<text x="480.0" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Intermediate y</text>
-<rect x="536.0" y="435.0" width="28.9" height="0.0" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="550.5" y="428.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.00</text>
-<rect x="568.4" y="102.8" width="28.9" height="332.2" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="582.8" y="95.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.95</text>
-<text x="566.7" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Intermediate z</text>
-<rect x="622.7" y="176.0" width="28.9" height="259.0" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="637.2" y="169.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.74</text>
-<rect x="655.1" y="91.1" width="28.9" height="343.9" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="669.5" y="84.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.98</text>
-<text x="653.3" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Stress x</text>
-<rect x="709.4" y="115.3" width="28.9" height="319.7" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="723.8" y="108.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.91</text>
-<rect x="741.7" y="97.1" width="28.9" height="337.9" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="756.2" y="90.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.97</text>
-<text x="740.0" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Stress y</text>
-<rect x="796.0" y="428.9" width="28.9" height="6.1" fill="#374151" stroke="#111827" stroke-width="0.7"/>
-<text x="810.5" y="421.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.02</text>
-<rect x="828.4" y="91.1" width="28.9" height="343.9" fill="#9ca3af" stroke="#111827" stroke-width="0.7"/>
-<text x="842.8" y="84.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#111827">0.98</text>
-<text x="826.7" y="460" text-anchor ="middle" font-family="Arial,sans-serif" font-size="12" fill="#111827">Stress z</text>
-<rect x="90" y="500" width="14" height="14" fill="#374151" stroke="#111827" stroke-width="0.5"/>
-<text x="111" y="512" font-family="Arial,sans-serif" font-size="12" fill="#111827">Raw</text>
-<rect x="280" y="500" width="14" height="14" fill="#9ca3af" stroke="#111827" stroke-width="0.5"/>
-<text x="301" y="512" font-family="Arial,sans-serif" font-size="12" fill="#111827">Corrected</text>
-<text x="18" y="260.0" transform="rotate(-90 18 260.0)" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">Coverage</text>
+<desc>Pooled across seeds; family-cluster 95% intervals</desc>
+<metadata>{&quot;manifest_sha256&quot;:&quot;7647d273b754399214416e481fa497936105ca384bfdd7eb2a4a8937a741e40f&quot;,&quot;source_artifact_ids&quot;:[18270487707,18269779662,18270773457,18271187708,18271033068,18272615039,18271506315],&quot;source_commits&quot;:{&quot;multi_seed_campaigns&quot;:&quot;1b0cf8a40530e59df0b3d2e7c6cb221ef0dc1de9&quot;,&quot;primary_campaign&quot;:&quot;730af211dce3db7dbefe2f68476de332f5cb136f&quot;}}</metadata>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="90" y="38" font-family="Arial" font-size="24" font-weight="bold">C02 held-out localization metrics</text>
+<text x="90" y="62" font-family="Arial" font-size="13" fill="#4b5563">Pooled across seeds; family-cluster 95% intervals</text>
+<line x1="90" y1="415.0" x2="875" y2="415.0" stroke="#e5e7eb"/>
+<text x="80" y="419.0" text-anchor="end" font-family="Arial" font-size="11">0.00</text>
+<line x1="90" y1="350.0" x2="875" y2="350.0" stroke="#e5e7eb"/>
+<text x="80" y="354.0" text-anchor="end" font-family="Arial" font-size="11">0.20</text>
+<line x1="90" y1="285.0" x2="875" y2="285.0" stroke="#e5e7eb"/>
+<text x="80" y="289.0" text-anchor="end" font-family="Arial" font-size="11">0.40</text>
+<line x1="90" y1="220.0" x2="875" y2="220.0" stroke="#e5e7eb"/>
+<text x="80" y="224.0" text-anchor="end" font-family="Arial" font-size="11">0.60</text>
+<line x1="90" y1="155.0" x2="875" y2="155.0" stroke="#e5e7eb"/>
+<text x="80" y="159.0" text-anchor="end" font-family="Arial" font-size="11">0.80</text>
+<line x1="90" y1="90.0" x2="875" y2="90.0" stroke="#e5e7eb"/>
+<text x="80" y="94.0" text-anchor="end" font-family="Arial" font-size="11">1.00</text>
+<line x1="90" y1="415" x2="875" y2="415" stroke="#111827"/>
+<rect x="109.6" y="330.4" width="48.0" height="84.6" fill="#374151" stroke="#111827" stroke-width=".7"/>
+<line x1="133.6" y1="324.6" x2="133.6" y2="336.1" stroke="#111827" stroke-width="1.5"/><line x1="127.6" y1="324.6" x2="139.6" y2="324.6" stroke="#111827"/><line x1="127.6" y1="336.1" x2="139.6" y2="336.1" stroke="#111827"/>
+<text x="133.6" y="323.4" text-anchor="middle" font-family="Arial" font-size="10">0.26</text>
+<text x="133.6" y="440" text-anchor="middle" font-family="Arial" font-size="11">N-P</text>
+<rect x="196.8" y="138.3" width="48.0" height="276.7" fill="#9ca3af" stroke="#111827" stroke-width=".7"/>
+<line x1="220.8" y1="123.2" x2="220.8" y2="152.9" stroke="#111827" stroke-width="1.5"/><line x1="214.8" y1="123.2" x2="226.8" y2="123.2" stroke="#111827"/><line x1="214.8" y1="152.9" x2="226.8" y2="152.9" stroke="#111827"/>
+<text x="220.8" y="131.3" text-anchor="middle" font-family="Arial" font-size="10">0.85</text>
+<text x="220.8" y="440" text-anchor="middle" font-family="Arial" font-size="11">N-R</text>
+<rect x="284.1" y="285.5" width="48.0" height="129.5" fill="#d1d5db" stroke="#111827" stroke-width=".7"/>
+<line x1="308.1" y1="277.9" x2="308.1" y2="293.0" stroke="#111827" stroke-width="1.5"/><line x1="302.1" y1="277.9" x2="314.1" y2="277.9" stroke="#111827"/><line x1="302.1" y1="293.0" x2="314.1" y2="293.0" stroke="#111827"/>
+<text x="308.1" y="278.5" text-anchor="middle" font-family="Arial" font-size="10">0.40</text>
+<text x="308.1" y="440" text-anchor="middle" font-family="Arial" font-size="11">N-F1</text>
+<rect x="371.3" y="351.7" width="48.0" height="63.3" fill="#374151" stroke="#111827" stroke-width=".7"/>
+<line x1="395.3" y1="345.7" x2="395.3" y2="357.5" stroke="#111827" stroke-width="1.5"/><line x1="389.3" y1="345.7" x2="401.3" y2="345.7" stroke="#111827"/><line x1="389.3" y1="357.5" x2="401.3" y2="357.5" stroke="#111827"/>
+<text x="395.3" y="344.7" text-anchor="middle" font-family="Arial" font-size="10">0.19</text>
+<text x="395.3" y="440" text-anchor="middle" font-family="Arial" font-size="11">I-P</text>
+<rect x="458.5" y="139.1" width="48.0" height="275.9" fill="#9ca3af" stroke="#111827" stroke-width=".7"/>
+<line x1="482.5" y1="120.0" x2="482.5" y2="159.3" stroke="#111827" stroke-width="1.5"/><line x1="476.5" y1="120.0" x2="488.5" y2="120.0" stroke="#111827"/><line x1="476.5" y1="159.3" x2="488.5" y2="159.3" stroke="#111827"/>
+<text x="482.5" y="132.1" text-anchor="middle" font-family="Arial" font-size="10">0.85</text>
+<text x="482.5" y="440" text-anchor="middle" font-family="Arial" font-size="11">I-R</text>
+<rect x="545.7" y="312.0" width="48.0" height="103.0" fill="#d1d5db" stroke="#111827" stroke-width=".7"/>
+<line x1="569.7" y1="303.6" x2="569.7" y2="320.4" stroke="#111827" stroke-width="1.5"/><line x1="563.7" y1="303.6" x2="575.7" y2="303.6" stroke="#111827"/><line x1="563.7" y1="320.4" x2="575.7" y2="320.4" stroke="#111827"/>
+<text x="569.7" y="305.0" text-anchor="middle" font-family="Arial" font-size="10">0.32</text>
+<text x="569.7" y="440" text-anchor="middle" font-family="Arial" font-size="11">I-F1</text>
+<rect x="633.0" y="363.8" width="48.0" height="51.2" fill="#374151" stroke="#111827" stroke-width=".7"/>
+<line x1="656.9" y1="359.8" x2="656.9" y2="367.9" stroke="#111827" stroke-width="1.5"/><line x1="650.9" y1="359.8" x2="662.9" y2="359.8" stroke="#111827"/><line x1="650.9" y1="367.9" x2="662.9" y2="367.9" stroke="#111827"/>
+<text x="656.9" y="356.8" text-anchor="middle" font-family="Arial" font-size="10">0.16</text>
+<text x="656.9" y="440" text-anchor="middle" font-family="Arial" font-size="11">S-P</text>
+<rect x="720.2" y="126.7" width="48.0" height="288.3" fill="#9ca3af" stroke="#111827" stroke-width=".7"/>
+<line x1="744.2" y1="113.7" x2="744.2" y2="139.7" stroke="#111827" stroke-width="1.5"/><line x1="738.2" y1="113.7" x2="750.2" y2="113.7" stroke="#111827"/><line x1="738.2" y1="139.7" x2="750.2" y2="139.7" stroke="#111827"/>
+<text x="744.2" y="119.7" text-anchor="middle" font-family="Arial" font-size="10">0.89</text>
+<text x="744.2" y="440" text-anchor="middle" font-family="Arial" font-size="11">S-R</text>
+<rect x="807.4" y="328.1" width="48.0" height="86.9" fill="#d1d5db" stroke="#111827" stroke-width=".7"/>
+<line x1="831.4" y1="322.1" x2="831.4" y2="334.1" stroke="#111827" stroke-width="1.5"/><line x1="825.4" y1="322.1" x2="837.4" y2="322.1" stroke="#111827"/><line x1="825.4" y1="334.1" x2="837.4" y2="334.1" stroke="#111827"/>
+<text x="831.4" y="321.1" text-anchor="middle" font-family="Arial" font-size="10">0.27</text>
+<text x="831.4" y="440" text-anchor="middle" font-family="Arial" font-size="11">S-F1</text>
+<text x="18" y="252.5" transform="rotate(-90 18 252.5)" text-anchor="middle" font-family="Arial" font-size="13">Score</text>
 </svg>
