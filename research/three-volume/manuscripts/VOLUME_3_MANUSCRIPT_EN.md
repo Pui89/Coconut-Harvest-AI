@@ -49,13 +49,11 @@ A 2026 review by Wu, Tian, and Ma surveys harvesting-manipulator structures and 
 3. Does a timestamp-aware software supervisor fail closed on the declared compound-fault state vectors, without emitting actuator commands?
 ### 1.2 Objectives
 
-1. Define a hazard taxonomy and separate task objectives from safety constraints.
-2. Implement a simulation-only state machine with conservative input validation.
-3. Evaluate planning under static and dynamic obstacles, exclusion zones, and clearance constraints.
-4. Inject sensor, localization, communication, route, and actuator-model faults.
-5. Quantify collision, constraint violations, false-safe decisions, safe stops, and recovery outcomes.
-6. Preserve raw state-transition and decision logs for independent reproduction.
-
+1. Construct a deterministic paired dynamic-grid scenario set and compare static with time-expanded planning under the stated information assumptions.
+2. Evaluate a generic two-link retreat verifier against an independently coded sampled reference.
+3. Inject compound faults into a timestamped software safety-state vector and record supervisor decisions.
+4. Report false-safe events, conservative stops, confidence bounds and the limits of each synthetic campaign.
+5. Maintain a strict boundary between software verification evidence and physical machinery safety claims.
 ### 1.3 Hypotheses
 
 - H1: Explicit precondition checks and conservative margins reduce simulated constraint violations relative to a nominal planner.
