@@ -182,25 +182,25 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 ## 4. อภิปรายผล
 
-ผลนำร่อง V2 ขยายเป็น 29 held-out families ต่อเงื่อนไข แต่ precision ยังต่ำ (0.280 nominal; 0.160 stress) และ raw depth-axis coverage ยังเป็นศูนย์ การปรับ validation-only ใช้ 37–44 matched targets ต่อแกน แต่ depth bias และ scale ยังสูง อีกทั้ง preliminary base envelope ยังไม่เพียงพอสำหรับคำนวณ reachability
+ผลหลักคือ recall สูงแต่ precision ต่ำในทุกระดับ noise pooled nominal F1 เท่ากับ 0.399, intermediate 0.317 และ stress 0.267 false proposals เพิ่มจาก 472 ใน nominal เป็น 926 ใน stress แสดงว่า proposal mechanism permissive และเพิ่มภาระ downstream association/planning ในระบบเก็บเกี่ยว
 
-การทดลอง geometry smoke fixture เป็น auxiliary software check แยกจาก depth-only benchmark หลัก โดย fixture ดังกล่าวใช้ pinhole projection และ inverse kinematics ของแขนสองข้อแบบ generic ภายใต้เรขาคณิตที่ทราบอยู่แล้ว ส่วน benchmark หลักสร้าง candidate จาก depth connected components โดยไม่ใช้ simulator mask ระหว่าง inference และใช้ simulator geometry หลัง inference เพื่อให้คะแนนเท่านั้น ดังนั้นผล localization หลักยังเป็นการประเมิน proposal ภายใน synthetic sensor model ไม่ใช่การวัดสมรรถนะกับ sensor หรือทะลายมะพร้าวจริง
+matched-centre error อยู่ประมาณ 0.15 ม. แต่คำนวณเฉพาะ proposals ที่ match และไม่รวม missed targets กับ false proposals จึงไม่ใช่ end-to-end localization error และไม่ใช่หลักฐานความแม่นยำระดับ manipulation tolerance
 
-การเพิ่ม covariance propagation ทำให้สมมติฐานความไม่แน่นอนชัดเจนขึ้นและรองรับ sensitivity studies ได้ แต่ first-order covariance น่าเชื่อถือได้เท่ากับ input variances และสมมติฐาน independence เท่านั้น ไม่ได้รวม segmentation errors, camera calibration ที่มี correlation, depth discontinuities หรือ non-Gaussian outliers โดยอัตโนมัติ covariance ที่คำนวณจาก variance ที่ตั้งสมมติฐานไว้ห้ามเรียกว่า empirically calibrated uncertainty
+raw marginal 95% coverage บนแกน depth ใกล้ศูนย์ทุกเงื่อนไข (0.006 nominal, 0 intermediate, 0.017 stress) validation-only correction เพิ่ม marginal z-axis coverage แต่ต้องใช้ axis-wise adjustments สูงและยังไม่ยืนยัน joint 3D calibration marginal coverage ไม่เท่ากับ joint coverage
 
-เครื่องมือ sampled workspace และ generic DH collision เป็นโครงสร้างพื้นฐานสำหรับการทดลองเรขาคณิตที่ทำซ้ำได้ แต่ยังไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวรุ่นที่เลือกจริง และยังไม่รวม links/tool/base/stabilizers ครบถ้วน การโก่งตัว โครงสร้างรับน้ำหนัก payload หรือข้อจำกัดพลวัต joint grid ที่มีจำนวนตัวอย่างจำกัดอาจพลาด feasible regions ที่แคบ เช่นเดียวกับการตรวจ collision ผ่านเฉพาะ sample ไม่ได้พิสูจน์ว่าเส้นทางต่อเนื่องระหว่าง sample ปลอดการชน trajectory checker ที่เพิ่มเข้ามาจึงเป็นเพียงเครื่องมือ screening แบบ sampled และต้องรายงานสมมติฐาน geometry กับ sampling resolution
+งานแยก localization จาก reachability อย่างชัดเจน พิกัดเป้าหมายไม่ใช่ผล feasibility สำหรับ manipulation ข้อมูลเรขาคณิตหุ่นยนต์ยังไม่ครบ จึงไม่คำนวณ product-specific reachability และคง UNKNOWN ซึ่งเป็นการควบคุมหลักฐาน ไม่ใช่ผลบวกที่ขาดหาย
 
-คำถามวิจัยหลักยังไม่มีคำตอบว่า scene-graph และ coordinate-frame contract แบบ deterministic เมื่อรวมกับ uncertainty-aware localization และ robot reachability ที่ตรวจสอบได้โดยอิสระ เพิ่มคุณค่าเหนือวิธี orchard RGB-D และ reachability ที่มีอยู่หรือไม่ fixtures ปัจจุบันตอบคำถามนี้ไม่ได้ การศึกษาฉบับเต็มต้องมี 3D orchard scene graph, non-oracle target localization, sensor perturbations แบบควบคุม, robot model ที่ระบุครบ, family-held-out tests และ false-safe analysis ที่ไม่นับกรณี unknown เป็น reachable
-
+contribution จำกัดอยู่ที่ multi-seed synthetic stress evaluation ของ depth-only connected-component baseline การรายงาน false proposals และ pooled family-level uncertainty audit ไม่ใช่วิธี localization ความแม่นยำสูงหรือระบบเก็บเกี่ยวที่ทดสอบภาคสนาม งานต่อไปควรเพิ่ม proposal selectivity, sensor-specific calibration, joint 3D uncertainty และคง reachability gate จนกว่าจะมี product geometry กับ feasibility checker ที่ตรวจสอบอิสระ
 
 ## 5. ข้อจำกัด
 
-benchmark depth-only หลักใช้ connected-component proposals จาก depth โดยไม่ใช้ oracle mask ระหว่าง inference แต่ simulator geometry ยังถูกใช้เพื่อ scoring และยังไม่มี semantic target association หรือ real sensor calibration แบบจำลองกล้องเป็น mathematical pinhole fixture ไม่ใช่ sensor ที่ผ่านการตรวจสอบ ไม่มี 3D orchard scene graph ที่มีความซับซ้อนเพียงพอ และยังไม่มี product-specific robot geometry, collision model ของ tool/base/stabilizers ที่ครบ หรือ independent robot validation ส่วน auxiliary geometry smoke fixture ใช้ oracle mask และ geometry สมมาตรแบบไม่มี noise จึงไม่ใช่หลักฐาน perception ที่ใช้งานจริง แขน DH สองข้อเป็น generic fixture และ sampled workspace/trajectory checker ไม่พิสูจน์ continuous reachability หรือ swept-volume clearance ยังไม่จำลอง structural compliance, wind, vibration, crop motion, base stability, payload หรือ dynamic feasibility จึงไม่รองรับข้อกล่าวอ้างระยะเอื้อมทางกายภาพหรือระยะสูงสุดเฉพาะใด ๆ
+scene generator และ virtual depth process เป็น synthetic approximation แบบง่าย Gaussian perturbation และ pixel dropout อิสระไม่แทน multipath, reflective surfaces, sunlight interference, motion, temporal correlation หรือ calibration drift ของ sensor จริง localizer ใช้ depth discontinuities และ size filters โดยไม่ reject trunk/frond clutter แบบ semantic tolerance 0.35 ม. เป็น evaluation convention ไม่ใช่ manipulation tolerance และ matched-centre error ไม่รวม unmatched targets กับ false proposals
 
+nominal/stress pool 99 held-out families จากสาม seeds ส่วน intermediate pool 70 families จากสอง seeds ช่วง bootstrap สะท้อนความแปรปรวนภายใน synthetic generator เท่านั้น uncertainty model ใช้ first-order Jacobian และ independent input variances; correction เป็น axis-wise ไม่ใช่ joint 3D calibration ไม่มี physical sensor, orchard, robot หรือ harvesting trial product-specific reachability ยังคง UNKNOWN เพราะ mechanical model ไม่ครบ
 
 ## 6. สรุป
 
-งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ให้ F1 0.427 nominal และ 0.270 stress พร้อม false proposals จำนวนมากและ raw depth-axis coverage เป็นศูนย์ การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
+depth-only connected-component localizer ได้ pooled F1 เท่ากับ 0.399 ใน nominal, 0.317 ใน intermediate และ 0.267 ใน stress precision ยังต่ำและ raw marginal depth-axis coverage ใกล้ศูนย์ validation-only correction เพิ่ม marginal coverage แต่ไม่ยืนยัน joint 3D calibration product-specific reachability ไม่ได้คำนวณและยังเป็น UNKNOWN เพราะ robot model ไม่ครบ ผลระบุ failure modes ของ synthetic localization baseline ไม่ได้ยืนยัน field localization, harvesting capability หรือ physical reachability
 
 ## คำประกาศ
 

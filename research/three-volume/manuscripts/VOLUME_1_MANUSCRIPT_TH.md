@@ -197,25 +197,25 @@ label ทั้งหมดยังคงเป็น operational appearance co
 
 ## 4. อภิปรายผล
 
-ผลนำร่อง 3D ขยายเป็น test 45 families แล้ว โดย histogram macro-F1 เท่ากับ 0.606 แต่ unknown false acceptance ยังสูง 0.444 และผลในแสงสูงลดลงเหลือ 0.497 การใช้ oracle ROI และ label สังเคราะห์ยังเป็นข้อจำกัดสำคัญ จึงยังไม่ใช่ตัวจำแนกที่ผ่านการยืนยัน
+ผลหลักคือการจำแนกพึ่งพา hue prior ที่ผูกกับ class อย่างชัดเจน เมื่อทำ paired palette counterfactual โดยสุ่ม hue อย่างอิสระจาก label ค่า histogram macro-F1 ลดลง 0.367–0.416 ในสาม seeds และช่วง paired family-cluster 95% ไม่คร่อมศูนย์ทุก seed median macro-F1 ลดจาก 0.619 เหลือ 0.209 จึงเป็นหลักฐานว่า feature/renderer ปัจจุบันใช้ shortcut จาก palette มากกว่าการเรียนรู้ลักษณะปรากฏที่ robust
 
-ผล 3D pilot ไม่ได้ให้คะแนน known-class สมบูรณ์แบบ: histogram macro-F1 เท่ากับ 0.606 และ accepted-known accuracy เท่ากับ 0.644 ภายใต้ oracle instance-mask ROI โมเดลใช้ global RGB features และ renderer ยังมี hue policy ที่ผูกกับคลาส จึงอาจพึ่ง shortcut จากสีได้ ความไวต่อ illumination และ unknown false acceptance 0.444 เป็นข้อจำกัดหลัก ผลนี้แสดงพฤติกรรมภายใน renderer ที่กำหนด ไม่ใช่ visual understanding หรือความสามารถในสวนจริง
+แม้ใน palette เดิม open-set recognition ยังอ่อน unknown rejection เปลี่ยนจาก 0.577 ถึง 0.793 ระหว่าง seeds ส่วน counterfactual อยู่ระหว่าง 0 ถึง 0.488 ผล feature ablation ใน seed หลักให้ RGB moments macro-F1 0.575, histogram 0.507 และ combined 0.545 ผลเหล่านี้ไม่ชี้ว่ามี feature representation ใดพร้อมใช้งานจริง แต่แสดงว่าคะแนนขึ้นกับการออกแบบ palette และ threshold
 
-คุณค่าทางวิธีวิจัยที่ยังควรทดสอบคือการรวมสัญญาข้อมูลลักษณะปรากฏที่มีเวอร์ชัน การแบ่งชุดข้อมูลแบบแยก scene family การจัดการ unknown อย่างชัดเจน การรายงาน calibration และการประเมิน nuisance factors แบบควบคุม ต้องเปรียบเทียบกับ pipeline ข้อมูลสังเคราะห์ทางการเกษตรที่มีอยู่ รวมถึง benchmark หลายภารกิจที่เผยแพร่ใหม่ การเพิ่ม Brier score, ECE และ risk–coverage ช่วยให้การประเมินครบขึ้น แต่ไม่ใช่ novelty ทางวิทยาศาสตร์ด้วยตัวมันเอง
+family-disjoint split ช่วยป้องกันฉากที่เกี่ยวข้องกันข้าม partition แต่ไม่แก้ construct validity หรือ domain gap renderer ยังเป็น point-splat ความละเอียดต่ำ มี morphology, foliage, lighting และ texture แบบง่าย อีกทั้งใช้ oracle instance mask จึงไม่ได้ทดสอบ detection และ localization
 
-ชุด test ปัจจุบันมี 225 ฉากจาก 45 held-out families แบ่งเป็น known 180 และ unknown 45 records โดยมี unknown 20/45 records ที่ถูกยอมรับผิดเป็น known ช่วงความเชื่อมั่นจึงต้อง resample ระดับ family และยังขึ้นกับจำนวน family อิสระที่มีอยู่ การเพิ่มจำนวนและความหลากหลายของ unknown families รวมถึงการตรึง test set ก่อนพัฒนา renderer/baselines เป็นสิ่งจำเป็น การปรับ threshold 0.70 เป็น post-hoc sensitivity analysis ไม่ใช่ confirmatory selection
-
-ที่สำคัญ รหัสทั้งสี่เป็นรหัสลักษณะปรากฏเชิงปฏิบัติการ ไม่ใช่ระดับความแก่ทางชีววิทยาที่ผ่านการตรวจสอบ หากไม่มี biological reference อิสระที่ได้รับอนุญาต บทความต้องไม่อนุมานความแก่ทางสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว ผลผลิต หรือความแม่นยำในสวนจริง ภายใต้ข้อจำกัด synthetic-only และ no-human-annotation ข้อกล่าวอ้างที่ป้องกันได้จำกัดอยู่ที่การทำซ้ำและพฤติกรรมการทำนายภายในโดเมน simulator ที่ประกาศไว้
-
+คุณค่าของงานจำกัดอยู่ที่ deterministic family-disjoint benchmark ที่จัดการ unknown, nuisance slices และ paired palette-independence counterfactual สำหรับ operational appearance codes จาก simulator ไม่ใช่การสร้าง synthetic agricultural data ใหม่ ไม่ใช่การจำแนก maturity ทางชีววิทยา และไม่ใช่ visual understanding ในสวนจริง ขั้นต่อไปควรออกแบบ generator ให้ label, hue, morphology และ texture แปรอย่างอิสระ เพิ่ม non-oracle target proposals และ unknown families ที่หลากหลาย พร้อมตรึง protocol ก่อนสร้าง test set ใหม่
 
 ## 5. ข้อจำกัด
 
-renderer ปัจจุบันเป็น 3D point-splat แบบ low-fidelity ไม่ใช่ photorealistic orchard renderer ฉากมีผลหนึ่งผลต่อฉาก ใช้ hue policy ที่กำหนดจาก class, multiplicative illumination/texture และ foreground-bar occluder ซึ่งยังไม่แทนการเกิดภาพในสวนตามธรรมชาติ การใช้ simulator instance mask เป็น oracle ROI ทำให้ไม่ได้ประเมิน end-to-end detection/localization ยังไม่มี real camera, cultivar/site/season data, biological reference หรือ sim-to-real validation มีเพียง 45 held-out test families และ unknown false acceptance 0.444; macro-F1 ลดเหลือ 0.497 ใน high illumination จึงยังไม่รองรับ robustness หรือ field-generalization claims และยังไม่มี independent clean-checkout reproduction
+renderer เป็น point-splat ความละเอียดต่ำ มีผลหนึ่งผลต่อฉาก trunk/frond context และ physical material/lighting effects แบบง่าย label เป็น operational appearance codes จาก simulator ไม่ใช่ botanical maturity classes ที่วัดอิสระ classifier ได้ oracle instance-mask ROI จึงไม่ได้ประเมิน detection, segmentation หรือ end-to-end perception palette intervention ตรวจ shortcut ได้เพียงหนึ่งชนิดและไม่ได้กำจัด shortcut อื่นทั้งหมด
 
+seed หลักมี held-out 43 families ส่วนอีกสอง seeds มี 29 และ 26 families แม้เพิ่มการทำซ้ำ แต่ยังเป็นประชากร synthetic ขนาดเล็ก nuisance slices ไม่ใช่ independent cohorts และ unknown rejection แปรผันระหว่าง seeds ไม่มี real camera, biological reference, cultivar/site/season sample, field test หรือ sim-to-real validation
+
+fresh-runner clean-checkout replay เป็น software reproducibility check ไม่ใช่ independent third-party reproduction ส่วน raw-output-to-figure generation/checksum chain, final dependency/licence/provenance audit, author declarations และ journal-specific submission package ยังไม่ครบ
 
 ## 6. สรุป
 
-หลักฐานปัจจุบันรองรับได้เพียง synthetic benchmark prototype ที่ทำซ้ำได้ ไม่ใช่ benchmark วิสัยทัศน์ทางการเกษตรที่ผ่านการยืนยัน จาก 45 held-out families histogram macro-F1 สูงสุด 0.606 แต่ unknown false acceptance ยัง 0.444 และแสงสูงทำให้ประสิทธิภาพลดลง การใช้ oracle ROI และ renderer ความละเอียดต่ำไม่รองรับข้อกล่าวอ้าง end-to-end หรือภาคสนาม งานต่อไปต้องเพิ่ม non-oracle detection baseline ความหลากหลายด้าน morphology/texture/background ปรับ open-set rejection และทำ independent reproduction
+งานนี้ประเมิน synthetic benchmark แบบ deterministic และ family-disjoint สำหรับ operational coconut appearance codes และ unknown state paired palette-independence counterfactual สาม seeds ทำให้ histogram macro-F1 ลดลง 0.367–0.416 และทุก paired family-cluster interval ไม่คร่อมศูนย์ ผลแสดง class-correlated hue shortcut และ open-set robustness ที่ยังอ่อน label จาก simulator และ oracle ROI จำกัดข้อสรุปอยู่ใน synthetic domain เท่านั้น งานนี้ไม่ยืนยัน botanical maturity, harvest readiness, fruit quality, yield หรือ orchard deployment
 
 ## คำประกาศ
 
