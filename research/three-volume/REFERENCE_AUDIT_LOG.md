@@ -84,3 +84,31 @@ Publisher/index records consulted include:
 - https://www.sciencedirect.com/science/article/pii/S2589721726000541
 
 This is a selected spot check, not a final line-by-line verification of all 26 records, every author list, every in-text citation, all standards editions, reuse rights or current journal citation styles. The final bibliographic sign-off remains OPEN.
+
+
+## 2026-12-31 publisher/DOI metadata follow-up
+
+A targeted second-pass metadata check was made against publisher/indexing search records for the DOI-bearing references in all three English manuscripts, and against official ISO catalogue records for the machinery-safety standards. This remains a targeted metadata check, not a final independent bibliographic sign-off.
+
+### Records checked
+
+- **C01:** Barth et al. (2018), Ward et al. (2020), Schieber et al. (2024), Moonen et al. (2026), Hueller et al. (2026), Mandava et al. (2024), Fu et al. (2025), and Ushiroji & Fujinaga (2026).
+- **C02:** Wang et al. (2022), Liu et al. (2024), Zhang et al. (2024), Han et al. (2025), Fu et al. (2024, 2026), Zheng et al. (2025), Gao et al. (2026), Bhattacharya et al. (2025), Hossain et al. (2026), and Hu et al. (2025).
+- **C03:** ISO 12100:2010; ISO 18497-1:2024, -2:2024, -3:2024 and -4:2024; Aby et al. (2024); Liu et al. (2024); Song et al. (2026); Wu et al. (2026); Sun et al. (2026); Ge et al. (2026); Xu (2026); Fu et al. (2026); and Zhao et al. (2026).
+
+### Corrections made
+
+1. Corrected the C03 Frontiers in Robotics and AI author record from **Chen, P.** to **Peng, C.** (the publisher record gives author name Chen Peng) and added article number 2033499.
+2. Added the verified volume/issue designation 103(2) to the Mandava et al. Materials Today: Proceedings reference. Its page range was not independently confirmed and is not invented.
+3. Kept Sun et al. (2026) identified as an in-press/corrected-proof record where final volume/issue pagination was not confirmed; do not invent final page details.
+4. Official ISO catalogue records were checked for Parts 1–4 of ISO 18497:2024. ISO 12100:2010 remains cited as the published edition; the draft revision is not represented as a published replacement.
+
+### Remaining reference gates
+
+- Run a complete citation-to-reference and reference-to-citation audit over all six manuscripts after the latest text edits.
+- Confirm every DOI resolves to the exact cited title, author order, year and publication venue using Crossref and the publisher's canonical page.
+- Check corrections/retractions and ensure all online-first/in-press entries are updated if final volume/issue/page metadata becomes available.
+- Verify each reference's role in the argument and remove citations that do not directly support the adjacent claim.
+- Obtain final bibliographic sign-off before selecting a journal.
+
+**Status:** targeted DOI/publisher/ISO metadata spot-checks completed; full bibliography sign-off remains **OPEN**.
