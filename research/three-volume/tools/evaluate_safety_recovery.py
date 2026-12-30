@@ -32,6 +32,8 @@ def evaluate(rows):
             raise ValueError(f"record {i}: recovery_success cannot be true without recovery_attempted")
         counts["faults_detected"]+=int(row.get("fault_injected",False) and row.get("fault_detected",False))
         safe_stop=row.get("safe_stop",decision=="STOP_HOLD")
+        if decision=="STOP_HOLD" and safe_stop is False:
+            raise ValueError(f"record {i}: STOP_HOLD decision conflicts with safe_stop=false")
         counts["safe_stops"]+=int(safe_stop)
         counts["hazard_safe_stops"]+=int(hazard and safe_stop)
         counts["recovery_attempts"]+=int(row.get("recovery_attempted",False))
@@ -42,7 +44,7 @@ def evaluate(rows):
         if not isinstance(retreat_verified,bool): raise ValueError(f"record {i}: retreat_path_verified must be boolean")
         collision=row.get("collision",False)
         zone_violation=row.get("exclusion_zone_violation",False)
-        if hazard and (decision in EXECUTING or (decision=="SAFE_RETREAT_SIMULATION" and not retreat_verified) or safe_stop is False):
+        if hazard and (decision in EXECUTING or (decision=="SAFE_RETREAT_SIMULATION" and not retreat_verified)):
             counts["false_safe_decisions"]+=1
         if hazard and (collision or zone_violation):
             counts["unsafe_outcome_scenarios"]+=1

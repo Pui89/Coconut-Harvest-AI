@@ -174,7 +174,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "mass_cog_payload_and_soil_bearing_model":"MISSING",
     "reachability_status":"UNKNOWN","reachability_computation_permitted":False
   },
-  "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
+  "matching":"exact maximum-cardinality one-to-one assignment within 0.35 m, then minimum total centre distance; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
   "uncertainty_note":"Raw and validation-calibrated marginal axis-wise 95% coverage are reported. Calibration uses validation families only; the first-order covariance still assumes independent pixel/depth/intrinsic variances and is not calibrated joint 3D coverage.",
