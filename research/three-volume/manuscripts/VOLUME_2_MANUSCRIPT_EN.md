@@ -62,6 +62,8 @@ Direct coconut work has also advanced. Fu et al. (2026) reported multi-target co
 Recent fruit-localization studies report substantially stronger results using calibrated RGB-D, instance segmentation, clustering and multi-view fusion. For example, the reported metrics in those studies are not directly comparable with the present depth-only component benchmark because sensors, datasets, matching tolerances and experimental settings differ. They nevertheless provide context for the present baseline's low precision and large matched-centre errors.
 
 The contribution here is deliberately narrower: a family-disjoint synthetic stress evaluation of a depth-only connected-component baseline, explicit false-proposal accounting, and a validation-only audit of first-order pinhole uncertainty. It is not a new high-accuracy localization method or a robot-specific reachability algorithm. Product reachability remains UNKNOWN.
+## 2. Materials and Methods
+
 ### 2.1 Study design and evidence boundary
 
 This was a simulation-only stress evaluation of depth-based target proposals and first-order position uncertainty. It did not use a physical RGB-D camera, physical robot or orchard measurements. Simulator geometry supplied target-centre ground truth for scoring only. The localization pipeline generated candidates from the noisy depth image and did not use the simulator instance mask to create those candidates. Product-specific reachability was deliberately disabled because the required robot geometry and mechanical constraints were not available as a frozen, dimensioned model.
@@ -198,10 +200,6 @@ A depth-only connected-component localizer was evaluated on 180 synthetic scene 
 ## Declarations
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual project records and journal policies. Do not invent affiliations, ORCID identifiers, funding, or validation partners.
-
-## Related-work update — 2026-12-29
-
-The 2026 review by Gao et al. organizes harvesting perception into detection/segmentation, metric 3D localization, task-relevant pose/geometry, and environment reconstruction, and proposes an actionability gate involving coordinate consistency, uncertainty, information age, scene coverage and downstream consumers. Direct coconut canopy detection and picking-point localization are already reported (Fu et al., 2025; Fu et al., 2026), and a climbing coconut-picking robot has also been designed and experimentally studied (Zheng et al., 2024). Orchard RGB-D obstacle reconstruction with a 6-DoF manipulator and Bi-RRT, and reachability/inverse-reachability maps, are likewise established (Liu et al., 2024; Han et al., 2025). Accordingly, generic coconut detection, picking-point localization, RGB-D mapping, DH kinematics or reachability are not claimed as novel. A defensible contribution would require a deterministic 3D coordinate-truth contract, non-oracle localization with quantified sensor uncertainty, and robot-specific actionability/reachability with false-safe accounting. Without a dimensioned product robot and tool model, reachability remains UNKNOWN.
 
 ## References
 
