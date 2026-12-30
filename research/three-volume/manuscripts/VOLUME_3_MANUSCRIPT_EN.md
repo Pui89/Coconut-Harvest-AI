@@ -42,10 +42,11 @@ Research on autonomous agricultural-machine risk assessment has also highlighted
 
 A 2026 review by Wu, Tian, and Ma surveys harvesting-manipulator structures and motion-planning methods, concluding that single-target geometric planning is relatively well validated while motion-constrained trajectories, online replanning, learning-based planning, and multi-arm coordination still have limited field validation. This reinforces two constraints for the present study: a basic grid planner or a generic fail-closed supervisor is not a novelty claim, and simulator results must be reported at their actual validation level. The potential contribution is a reproducible scenario/fault benchmark with independently verified retreat and explicit false-safe accounting, not a safety guarantee.
 
-### 1.1 Research question
+### 1.1 Research questions
 
-Can a fail-closed planning and recovery architecture reject unsafe or infeasible harvest proposals and return to a verified safe state across reproducible synthetic orchard hazards and injected faults?
-
+1. How often does a static grid path intersect a time-indexed synthetic hazard compared with a time-expanded planner supplied with the exact future occupancy schedule?
+2. How does a sampled dynamic-retreat verifier compare with an independently implemented, higher-resolution sampled planar-kinematics reference on a generic two-link arm?
+3. Does a timestamp-aware software supervisor fail closed on the declared compound-fault state vectors, without emitting actuator commands?
 ### 1.2 Objectives
 
 1. Define a hazard taxonomy and separate task objectives from safety constraints.
