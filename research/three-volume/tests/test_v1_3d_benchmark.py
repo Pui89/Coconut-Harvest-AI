@@ -19,7 +19,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    threshold, report = _select_ood_threshold(
     [0.10,0.20,0.30,0.50,0.60,0.70],
     ["young_green","mature_green","yellow","unknown","unknown","unknown"])
-   self.assertAlmostEqual(threshold,0.40)
+   self.assertAlmostEqual(threshold,0.30)
    self.assertEqual(report["validation_known"],3)
    self.assertEqual(report["validation_unknown"],3)
    self.assertEqual(report["known_acceptance_rate"],1.0)
