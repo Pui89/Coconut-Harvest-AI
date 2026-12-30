@@ -61,6 +61,8 @@ Direct coconut work has also advanced. Fu et al. (2026) reported multi-target co
 
 Recent fruit-localization studies report substantially stronger results using calibrated RGB-D, instance segmentation, clustering and multi-view fusion. For example, the reported metrics in those studies are not directly comparable with the present depth-only component benchmark because sensors, datasets, matching tolerances and experimental settings differ. They nevertheless provide context for the present baseline's low precision and large matched-centre errors.
 
+The broader harvesting literature also includes the climbing coconut-picking robot studied by Zheng et al. (2024), and a perception-to-actionability review by Gao et al. (2026). For context on high-performing non-coconut localization pipelines, Bhattacharya et al. (2025) reported apple localization using detection, segmentation and clustering; Hossain et al. (2026) studied depth-aware back-projection; and Hu et al. (2026) evaluated calibrated multi-view RGB-D localization under occlusion. These results are not direct comparators because their sensors, tasks, data and validation protocols differ, but they reinforce that a simple depth-component baseline should be presented as a failure/stress benchmark rather than a state-of-the-art method.
+
 The contribution here is deliberately narrower: a family-disjoint synthetic stress evaluation of a depth-only connected-component baseline, explicit false-proposal accounting, and a validation-only audit of first-order pinhole uncertainty. It is not a new high-accuracy localization method or a robot-specific reachability algorithm. Product reachability remains UNKNOWN.
 ## 2. Materials and Methods
 
