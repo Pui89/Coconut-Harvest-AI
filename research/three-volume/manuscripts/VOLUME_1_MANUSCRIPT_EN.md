@@ -1,4 +1,7 @@
-# Volume 1 — Full Manuscript Working Draft (English)
+# PUI89-PSP-C01 — Volume 1 — Full Manuscript Working Draft (English)
+
+**Permanent Research ID:** `PUI89-PSP-C01`  
+**Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
