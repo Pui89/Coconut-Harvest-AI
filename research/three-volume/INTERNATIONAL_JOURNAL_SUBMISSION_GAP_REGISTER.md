@@ -105,8 +105,8 @@ A journal with a free subscription route is not automatically a good scientific 
 - Methods sections were synchronized to the actual experiment implementations rather than retaining obsolete planned-method text.
 - Internal revision logs and editorial checklists were removed from the article body.
 - Six linked SVG files were confirmed to exist in the repository and were read back as SVG documents with title metadata. Their plotted-value lineage and checksums remain unverified.
-- The manuscript branch is `docs/full-research-article-standard-20261231`; PR #449 remains OPEN / DRAFT / NOT MERGED unless a later GitHub status check says otherwise.
-- A green documentation/security workflow is not a scientific reproduction and does not close the paper-specific experimental gates.
+- The manuscript branch is `docs/full-research-article-standard-20261231`; PR #449 is OPEN / DRAFT / NOT MERGED.
+- On manuscript commit `6a1532fd5b12b67733135ad6eabc72ca0dcd957b`, five PR checks completed SUCCESS and one duplicate Automated Verification run was CANCELLED. The later `5582da0845c4ab9d8d23e75cbbfce4270b08fc10` commit only corrected word counts in this gap register; no manuscript code or experiment changed. The green checks are documentation/security verification, not a scientific reproduction and do not close paper-specific experimental gates.
 
 ## 6. Release decision
 
