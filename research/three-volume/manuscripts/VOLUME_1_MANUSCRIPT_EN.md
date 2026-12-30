@@ -1,4 +1,9 @@
-# PUI89-PSP-C01 — Volume 1 — Full Manuscript Working Draft (English)
+# Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention
+
+**Manuscript ID:** PUI89-PSP-C01  
+**Article type:** Original Research Article  
+**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C01`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
@@ -9,22 +14,21 @@
 ## Abstract
 
 ### Background
-Agricultural vision systems are constrained by the cost and inconsistency of collecting images and producing reliable annotations. Synthetic data can provide repeatable labels from scene state, but its usefulness depends on whether the simulated appearance distribution is sufficiently specified and whether claims remain bounded by the simulator.
+Synthetic imagery can provide deterministic labels for agricultural vision experiments, but performance on a simplified renderer may reflect palette shortcuts rather than robust visual recognition. The distinction is particularly important when appearance labels are not independently validated biological states.
 
 ### Objective
-This study is designed to establish a reproducible benchmark for classifying four operational coconut-fruit appearance categories from procedurally generated images, with simulator-derived labels, explicit unknown handling, family-level data splits, and robustness evaluation.
+To quantify the behaviour of a family-disjoint, simulator-grounded benchmark for four operational coconut-fruit appearance codes, including unknown rejection and sensitivity to illumination and occlusion.
 
 ### Methods
-A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models were evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
+We generated 1,500 low-fidelity 3D point-splat scenes from 300 scene families. Each scene contained one procedurally modelled fruit, simulator-derived instance masks and one of five appearance codes (four known operational codes plus unknown). A deterministic nuisance renderer varied illumination, texture and foreground occlusion. Scene families were assigned to training, validation and test partitions by a deterministic hash. RGB-histogram, RGB-moment and combined features were evaluated using a 7-nearest-neighbour classifier with training-only standardisation. An open-set distance threshold was selected using validation-known records. The simulator instance mask was used as an oracle region of interest (ROI); therefore, the experiment evaluated appearance classification, not object detection. Uncertainty was estimated by family-cluster bootstrap.
 
 ### Results
-
-**Exploratory 3D synthetic pilot (not confirmatory).** Three hundred scene families produced 1,500 3D point-splat scenes with family-disjoint train/validation/test partitions (1,060/215/225 scenes; 45 independent test families). The RGB-histogram 7-nearest-neighbour ablation achieved the highest macro-F1 (0.606; 95% family-cluster bootstrap interval 0.551–0.654 based on 10,000 post-hoc family resamples), known-class coverage 0.889, and accepted-known accuracy 0.644. Unknown rejection was only 0.556 (false acceptance 0.444). RGB moments and combined features achieved macro-F1 0.569 and 0.562. The class-prior reference accuracy was 0.25. Illumination slices showed marked sensitivity (histogram macro-F1 0.748 at low illumination versus 0.497 at high illumination). Evaluation still used simulator instance masks as an oracle ROI and simulator-defined appearance codes; it does not establish botanical maturity, field performance, or sim-to-real transfer.
+The test partition contained 225 scenes from 45 held-out families (180 known and 45 unknown records). RGB histograms achieved the highest abstention-penalised macro-F1 (0.606; post-hoc 10,000-resample family-cluster 95% interval 0.551–0.654), known coverage of 0.889 and accepted-known accuracy of 0.644. Unknown rejection was 0.556, corresponding to a false-acceptance rate of 0.444. Histogram macro-F1 decreased from 0.748 under low illumination to 0.497 under high illumination. RGB moments and combined features achieved macro-F1 values of 0.569 and 0.562, respectively.
 
 ### Conclusions
-The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
+The benchmark exposes substantial open-set and illumination weaknesses in a deliberately bounded synthetic domain. It supports reproducible within-simulator evaluation only. The operational appearance codes are not validated botanical maturity classes, and the oracle ROI precludes an end-to-end detection claim. Stronger nuisance interventions, non-oracle localization and independent reproduction are required before confirmatory or field-generalisation claims can be made.
 
-**Keywords:** coconut; agricultural computer vision; synthetic data; deterministic ground truth; domain randomization; appearance classification; abstention; reproducibility
+**Keywords:** coconut; agricultural computer vision; synthetic data; deterministic ground truth; open-set recognition; selective prediction; family-disjoint evaluation; reproducibility
 
 ## 1. Introduction
 
@@ -62,47 +66,53 @@ Synthetic agricultural dataset generation and automatic ground-truth production 
 
 ## 2. Materials and Methods
 
-### 2.1 Study design and scope
+### 2.1 Study design and evidence boundary
 
-This is a computational benchmark study. Its ground truth is the authoritative state stored by the simulator, not a human interpretation of an image and not an independent biological measurement. No human annotation, manual label correction, or pseudo-labeling is used. All reported conclusions must identify whether they concern metadata determinism, renderer integrity, model performance on synthetic images, or real-world validity. These are separate evidence levels.
+This was a computational, synthetic-only benchmark study. The unit of partitioning and uncertainty resampling was the scene family. The simulator state defined the reference appearance code; no human annotation, manual correction, pseudo-labeling, biological assay or real-orchard image was used. The five simulator codes comprised four operational appearance categories (young_green, mature_green, yellow and brown_aging) and an explicit unknown code. These labels describe the renderer's assigned appearance palette and must not be interpreted as physiological maturity, internal quality or harvest readiness.
 
-### 2.2 Data contract and scene generation
+The experiment tested three feature representations under one fixed generator seed and one family-disjoint split. It did not evaluate a detector: the simulator instance mask supplied an oracle fruit ROI when extracting pixels. All estimates therefore condition on successful target isolation.
 
-Each record is expected to include schema version, source type, generator/simulator version, seed, scene ID, scene-family ID, split, object ID, appearance code, appearance class, appearance status, label-rule version, 3D position, coordinate-frame declaration, nuisance parameters, and SHA-256 digest. Unknown appearance is represented explicitly and must not be coerced into one of the four classes.
+### 2.2 Scene-family generation
 
-The current metadata generator uses a fixed pseudorandom seed and assigns records to splits through a deterministic hash of scene-family IDs. This is intended to keep related records together. The split auditor checks required fields, class-code consistency, finite values, duplicate scene/object identifiers, family isolation, deterministic split assignment, and record hashes. These checks are implementation claims until the tests are executed and their logs retained.
+The benchmark generated 300 scene families with five scenes per family, yielding 1,500 scenes. Each scene contained one procedurally modelled fruit and an orchard-context proxy. Scene identifiers and family identifiers were deterministic strings derived from the master seed and family index. A fixed pseudorandom generator controlled fruit dimensions, position, orientation, class hue and nuisance parameters.
 
-### 2.3 Rendering pipeline
+The image raster was 80 × 60 pixels. The pinhole projection parameters were fx = fy = 72 pixels, cx = 39.5 pixels and cy = 29.5 pixels. The camera coordinate convention was x-right, y-down and z-forward, with distances in metres. The trunk reference depth was 5.0 m. Fruit centres were sampled over x ∈ [−0.22, 0.22] m, y ∈ [−0.16, 0.16] m and z ∈ [3.2, 4.2] m. The three fruit radii were sampled independently from [0.18, 0.29] m, [0.22, 0.34] m and [0.17, 0.27] m, respectively; orientation was sampled over bounded Euler-angle ranges.
 
-The current renderer produces 64×64 ASCII PPM RGB images, PGM depth proxies, and PGM instance masks. It is a 2D orthographic procedural proxy with simple fruit palettes and frond-like contextual lines. Its depth is a constant per-fruit proxy derived from camera range. It does not model perspective projection, calibrated camera intrinsics/extrinsics, physical materials, realistic foliage occlusion, sensor noise, or physically correct depth.
+Each fruit surface was represented by 420 approximately uniform Fibonacci-sphere samples, transformed by its assigned orientation and projected through the pinhole model. A z-buffer selected the visible sample at each pixel. Class appearance was encoded through a class-dependent hue centre with bounded random hue, saturation, value and per-sample variation. The scene included a procedural trunk and seven frond-like context structures. This is a low-fidelity point-splat renderer, not a physically based renderer or calibrated camera model.
 
-Consequently, the current renderer is suitable for testing deterministic file creation, masks, manifests, and pipeline integrity. It is not yet suitable for claims about realistic coconut appearance, calibrated RGB-D sensing, or sim-to-real transfer. A higher-fidelity renderer may be introduced only after software licensing, asset provenance, dependency origin/control, and local compute feasibility are documented.
+### 2.3 Nuisance rendering
 
-### 2.4 Dataset partitioning and leakage control
+After geometric rendering, a deterministic post-render nuisance stage applied spatially varying illumination, multiplicative texture variation and a foreground occluding strip. Illumination level was sampled from [0.20, 1.00], requested occlusion fraction from [0, 0.24], and texture strength from [0.02, 0.20]. The nuisance stage used a scene-specific deterministic seed. The foreground strip modified RGB, depth and instance buffers, so it could remove visible fruit pixels rather than merely overlay colour. These nuisance parameters were controlled synthetic perturbations; they were not calibrated distributions of natural orchard lighting, foliage or camera noise.
 
-The primary partitioning unit is the scene family, not the individual image. A family must appear in exactly one of training, validation, or test. The split manifest must be frozen before model selection. Duplicate and near-duplicate checks should operate on metadata and rendered-file hashes, with a documented threshold for any perceptual similarity test. Test data must not be used for model selection, threshold tuning, or renderer parameter tuning.
+### 2.4 Data partitioning and leakage control
 
-### 2.5 Classification baselines
+Scene families were assigned by a deterministic SHA-256 bucket function: buckets 0–69 to training, 70–84 to validation and 85–99 to test. All scenes belonging to one family remained in the same partition. The resulting split contained 1,060 training, 215 validation and 225 test scenes, with 45 held-out test families. The test set contained 180 known and 45 unknown records. The split function was applied before feature fitting. A family-level split prevents within-family scene leakage but does not, by itself, prove independence from every possible generator shortcut.
 
-The minimum comparison set is:
-1. A transparent colour-statistics baseline.
-2. A colour-plus-texture feature baseline.
-3. A CPU-feasible classical classifier.
-4. A compact learning-based classifier only if the local free software stack and available hardware support a reproducible run.
+### 2.5 Feature extraction and classification
 
-The final manuscript must state all feature definitions, preprocessing, hyperparameters, model-selection rules, software versions, and compute environment. A model must not be added solely to inflate the number of comparisons.
+For each scene, RGB values were extracted only from pixels whose simulator instance identifier equalled the target fruit identifier. This oracle mask was used only to define the ROI. Three feature modes were compared:
 
-### 2.6 Unknown handling and selective prediction
+1. **RGB histogram:** eight normalised bins per channel, producing 24 features.
+2. **RGB moments:** per-channel mean and standard deviation, producing six features.
+3. **Combined:** concatenation of the 24 histogram and six moment features.
 
-Records with simulator appearance code `unknown` are excluded from four-class supervised accuracy and retained as a separate unknown/out-of-domain evaluation set. A model prediction may be withheld when its confidence is below a threshold fixed using validation data only. Coverage is the proportion of eligible samples receiving a class prediction. Selective risk is the error rate among covered samples. The threshold, calibration procedure, and handling of ties must be predeclared.
+Each feature was standardised using the training-set mean and standard deviation only; the same fitted transform was applied to validation and test records. Classification used Euclidean 7-nearest-neighbour voting. Ties were resolved deterministically using the declared known-class order. The class-prior reference accuracy was calculated from the training class frequencies.
 
-### 2.7 Evaluation metrics and uncertainty
+### 2.6 Open-set abstention
 
-Report per-class precision, recall, and F1; macro-F1; confusion matrix; balanced accuracy; coverage; selective risk; abstention rate; class support; stress-slice metrics by illumination, range, occlusion, and viewpoint; CPU inference time; peak memory; and model size. The implemented calibration utility additionally computes multiclass Brier score, fixed-bin expected calibration error (ECE), reliability-bin counts, and risk–coverage points for explicitly supplied confidence thresholds. Calibration bins and thresholds must be declared before test evaluation; thresholds are selected on validation data only. Calibration is specific to the synthetic distribution and must not be interpreted as biological or field calibration. Confidence intervals or repeated-seed variability must use scene family as the resampling unit; correlated images from one family are not independent replicates.
+The four known classes were used for supervised nearest-neighbour voting. Unknown records were retained exclusively for open-set evaluation and were not treated as a fifth supervised class. For each validation-known record, the distance to its nearest training neighbour was computed. The 95th percentile of these validation distances defined the mode-specific rejection threshold. A test prediction was rejected (abstained) when its nearest-neighbour distance exceeded that threshold or when the oracle ROI contained no fruit pixels. The threshold was fixed before test scoring. No threshold was selected from test outcomes.
 
-### 2.8 Statistical and reproducibility protocol
+Known coverage was the fraction of known test records receiving a known-class prediction. Accepted-known accuracy was the proportion of correct predictions among accepted known records. Macro-F1 used the four known classes and counted abstentions on known records as false negatives. Unknown rejection was the proportion of unknown test records rejected; unknown false acceptance was its complement.
 
-Every run must record commit SHA, environment, dependency versions, seed, split-manifest hash, model configuration, raw predictions, and metrics. At least one clean-checkout reproduction must be completed. Statistical comparisons must state the unit of resampling and multiple-comparison handling where applicable. Missing data and failed runs must be reported rather than silently discarded.
+### 2.7 Evaluation and statistical analysis
+
+The primary metric was four-class macro-F1 with abstention penalty. Secondary metrics were known coverage, accepted-known accuracy, unknown rejection and unknown false-acceptance rate. Nuisance-slice metrics were calculated for low, medium and high illumination and for low/high occlusion using the same held-out test set; these slices are descriptive and are not independent cohorts.
+
+The initial analysis used 500 scene-family bootstrap replicates. A post-hoc reanalysis of retained predictions used 10,000 family-cluster bootstrap replicates and is labelled post-hoc throughout. Families, not individual scenes, were sampled with replacement. The post-hoc threshold sensitivity analysis is reported as an exploratory operating-point trade-off and does not replace the validation-selected threshold. No multiple-seed confirmatory experiment was performed.
+
+### 2.8 Reproducibility and implementation
+
+The implementation is dependency-light Python and uses deterministic pseudorandom seeds, explicit feature extraction and serialisable experiment outputs. The relevant source modules are the 3D scene renderer, nuisance renderer, benchmark runner and family-cluster bootstrap utility in `research/three-volume/tools/`. The historical research CI evidence is identified in the manuscript evidence register and repository audit. Exact runner hardware, operating-system image, runtime/package versions and complete per-run provenance are not yet verified in the manuscript package and must not be inferred from the developer's laptop. A clean-checkout independent reproduction remains pending.
 
 ## 3. Results
 
@@ -128,24 +138,27 @@ A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family boots
 
 ## 4. Discussion
 
-The expanded 3D pilot now contains 45 held-out families. Histogram features achieved macro-F1 0.606, but unknown false acceptance remained 0.444 and high-illumination performance fell to macro-F1 0.497. The oracle ROI and synthetic labels remain substantial limitations; this is a benchmark-development result, not a validated appearance classifier.
+The principal result is not high classification performance but the measured weakness of open-set rejection and the dependence of performance on illumination. The best representation, RGB histograms, achieved an abstention-penalised macro-F1 of 0.606, yet rejected only 55.6% of unknown records. The corresponding 44.4% false-acceptance rate means that nearly half of the unsupported test appearances were assigned one of the known operational codes. Accepted-known accuracy of 0.644 also shows that a high coverage operating point does not guarantee reliable accepted predictions.
 
-The pilot demonstrates that the repository can generate a fixed number of low-resolution synthetic records, preserve simulator-native labels, and pass a manifest-integrity audit. It does not demonstrate that the image distribution is representative of coconut orchards. The perfect known-class score is therefore evidence of an under-challenging classification problem, not evidence of a highly capable classifier. In particular, a palette-coded renderer can make the class label nearly identical to a colour threshold; such a result cannot support claims about learned visual understanding.
+The illumination analysis identifies a material nuisance sensitivity: histogram macro-F1 declined from 0.748 in the low-illumination slice to 0.497 in the high-illumination slice. Because these slices reuse the same held-out families, the contrast is descriptive rather than an independent replicated experiment. Nevertheless, it demonstrates that the benchmark's appearance features are not invariant to the controlled illumination perturbation used here. The post-hoc threshold analysis further shows the expected coverage–rejection trade-off: a stricter threshold increased unknown rejection but reduced known coverage and macro-F1. This should be interpreted as an operating-point sensitivity, not evidence that a robust threshold has been found.
 
-The methodological value that remains worth testing is the combination of a versioned appearance-label contract, family-isolated data splits, explicit unknown handling, calibration reporting, and controlled nuisance-factor evaluation. This contribution must be compared with prior agricultural synthetic-data pipelines, including recent multi-task synthetic benchmarks. A novelty claim should be limited to the exact benchmark design and evidence actually established. The addition of Brier score, ECE, and risk–coverage metrics improves evaluation completeness but is not, by itself, a novel scientific contribution.
+The family-disjoint split is a useful safeguard against leakage among related generated scenes. It does not solve the more fundamental construct and domain limitations. Class labels are assigned through a class-dependent hue centre, while the evaluated features are colour histograms and moments. A classifier can therefore exploit the designed palette mapping without learning coconut morphology or a biological state. The renderer's low-fidelity point-splat geometry, simple context and synthetic nuisance model cannot represent the full variation of real fruit surfaces, foliage, shadows, specularities, camera response or orchard backgrounds.
 
-The 800-scene pilot has only 74 held-out known-class examples and 16 unknown examples. It is too small and too simple to support narrow confidence intervals or meaningful robustness conclusions. The 13/16 unknown rejection count also leaves three unknown examples accepted by the classifier; those errors require inspection and must not be hidden by reporting known-class accuracy alone. The test set must remain frozen while a materially richer renderer and baselines are developed.
+The oracle instance mask is another important boundary. It removes the detection and localization problem from the experiment and gives the feature extractor access to target pixels without having to find the target. The reported metrics therefore cannot be compared directly with end-to-end fruit detection or robotic harvesting systems. A future benchmark should compare oracle-ROI and predicted-ROI conditions, include non-oracle detection proposals, and test class/palette interventions that deliberately break the relationship between label and hue. These are future experiments, not completed results.
 
-Most importantly, the four labels are operational visual appearance codes. They are not independently validated botanical maturity classes. Without a permitted independent biological reference, the paper must not infer physiological maturity, internal quality, harvest readiness, yield, or real-orchard accuracy. Under the project's synthetic-only and no-human-annotation constraints, the defensible claim is limited to reproducibility and predictive behaviour within a declared simulator domain.
+Prior agricultural synthetic-data work has already demonstrated procedural scene generation, automatic labels and domain randomization. The contribution of this study is consequently narrow: a deterministic, family-disjoint benchmark contract with explicit unknown handling and nuisance-stratified evaluation for project-defined coconut appearance codes. It is not a claim to introduce synthetic agricultural data generation or coconut maturity classification. Without an independent biological reference—which is outside the present synthetic-only scope—the four appearance codes must remain operational renderer labels.
+
+A further confirmatory study should predeclare the generator version, class-to-palette intervention, held-out nuisance ranges, unknown composition, primary metric and family-level sample-size rationale. It should report raw predictions, confusion matrices, risk–coverage curves, per-class support and uncertainty intervals. Independent reproduction from a clean checkout and a complete dependency/provenance record are also required. Until these conditions are met, the present paper is best regarded as an exploratory synthetic benchmark and failure-analysis study.
 
 ## 5. Limitations
 
-The renderer is a 64×64 2D orthographic proxy with simplified palettes and frond-like lines. It does not provide realistic 3D coconut morphology, physically based materials, calibrated camera geometry, realistic foliage occlusion, or sensor noise. No empirical coconut appearance distribution or independent biological reference has been established. The pilot test set is small, and the perfect known-class score indicates that the current task is too easy. The new calibration evaluator is unit-tested but has not yet been used to report calibration metrics from a full held-out prediction set. No complete baseline comparison, scene-family bootstrap interval, stress-slice analysis, or independent clean-checkout reproduction of the full scientific experiment is available. These gaps prevent a results-complete journal submission.
+Several limitations constrain interpretation. First, the renderer is a low-fidelity point-splat approximation with one fruit per scene, a simplified trunk/frond context and a synthetic class-dependent hue palette. It does not model realistic coconut morphology, physical materials, natural foliage occlusion, calibrated camera response or photorealistic image formation. Second, labels are simulator-defined operational appearance codes rather than independently measured botanical maturity classes. Third, the classifier receives an oracle instance-mask ROI, so the study does not evaluate detection, segmentation or end-to-end perception. Fourth, only one master seed and one fixed family split were used; the held-out set contains 45 families, and nuisance slices are not independent cohorts. Fifth, unknown rejection remains weak and illumination sensitivity is substantial. Sixth, no real-world, biological, field or sim-to-real validation was performed.
+
+The historical CI evidence demonstrates execution of the configured synthetic benchmark, but the current manuscript package does not yet include a complete per-run environment inventory, final software/licence/origin manifest, clean-checkout independent reproduction or verified figure-to-raw-output checksum chain. These are reproducibility and submission-readiness gaps, not grounds for inventing missing results.
 
 ## 6. Conclusion
 
-The current evidence supports a reproducible synthetic benchmark prototype, not a validated agricultural vision benchmark. Across 45 held-out families, the best feature ablation achieved macro-F1 0.606, while unknown false acceptance remained 0.444 and high-illumination performance degraded. The oracle ROI and low-fidelity renderer prevent end-to-end or field claims. A stronger contribution requires non-oracle detection baselines, richer morphology/texture/background variation, improved open-set rejection, frozen stress evaluation and independent reproduction.
-
+This study evaluated a deterministic, family-disjoint synthetic benchmark for four operational coconut appearance codes with an explicit unknown state. Across 225 held-out scenes from 45 families, RGB histograms achieved the highest abstention-penalised macro-F1 (0.606), but unknown false acceptance remained 0.444 and performance declined under high illumination. These findings expose limitations in open-set rejection and nuisance robustness rather than establish a reliable coconut maturity classifier. Because the experiment used simulator labels and an oracle instance-mask ROI, its conclusions are restricted to the declared synthetic domain. Future work should test palette-independent cues, richer morphology and image formation, non-oracle target proposals, stronger unknown evaluation and independent reproduction. No claim about botanical maturity, harvest readiness, fruit quality, yield or orchard deployment is supported.
 
 ### 2.9 Equipment, computing environment, and software actually used
 
