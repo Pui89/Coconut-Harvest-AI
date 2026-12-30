@@ -1,4 +1,22 @@
-<!-- PUI89-PSP THREE-PAPER RESEARCH PORTFOLIO — KEEP THIS INDEX AT THE TOP OF README -->
+# Coconut Harvest AI
+
+> **ชุดงานวิจัยหลักอย่างเป็นทางการ — 3 เรื่อง แยกรหัสไม่ซ้ำกัน**
+>
+> Branch นี้เป็นแหล่งพัฒนาหลักเพียงแห่งเดียวของงานวิจัยมะพร้าวแบบ Synthetic-only ทั้ง 3 เรื่อง ให้ใช้รหัสถาวรในต้นฉบับ การทดลอง ชุดข้อมูล รายงาน การอ้างอิง และเอกสารส่งวารสาร ห้ามสร้างสำเนางานวิจัยชุดเดียวกันซ้ำใน Repository วิจัย PUI89 แห่งอื่น
+>
+> | รหัสถาวร | ชื่อเรื่องภาษาอังกฤษ |
+> |---|---|
+> | **PUI89-PSP-C01** | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention |
+> | **PUI89-PSP-C02** | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes |
+> | **PUI89-PSP-C03** | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments |
+>
+> **เป้าหมายหลัก:** พัฒนางานวิจัยทั้ง 3 เรื่องเป็นผลงานประกอบการพิจารณาเลื่อนระดับทางวิชาการของข้าราชการไทยเป็น **ชำนาญการพิเศษ** และเตรียมส่งวารสารนานาชาติที่เหมาะสมในกลุ่ม **Q1, Q2 หรือ Q3** โดยพิจารณาจากความใหม่ ความแข็งแรงของระเบียบวิธี การทำซ้ำได้ ขอบเขตวารสาร และเกณฑ์รับตีพิมพ์ ทั้งหมดเป็นเป้าหมาย ไม่ใช่การรับรองคุณสมบัติ การส่งบทความ การตอบรับ หรือการตีพิมพ์แล้ว
+>
+> **สถานะการส่งตีพิมพ์: NOT APPROVED FOR SUBMISSION.** ผลปัจจุบันเป็นหลักฐานทดลองจาก Synthetic/Simulation เท่านั้น ยังต้องทำ Independent Reproduction ปรับปรุงวิธีที่ไม่พึ่ง Oracle เพิ่มความทนทานและการสอบเทียบ ใช้ Geometry เฉพาะผลิตภัณฑ์ ตรวจ Literature/Novelty ให้ครบ ปิด Author Declarations และตรวจข้อกำหนดเฉพาะวารสาร
+>
+> **ทางลัดไปยังงานวิจัย:** [ต้นฉบับทั้ง 6 ไฟล์ EN/TH](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [หลักฐาน CI: ผ่าน 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52486481434)
+>
+> ---
 
 # PUI89-PSP — ชุดงานวิจัยมะพร้าวข้อมูลสังเคราะห์ 3 เรื่อง
 
