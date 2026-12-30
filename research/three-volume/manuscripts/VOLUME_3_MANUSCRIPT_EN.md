@@ -1,4 +1,9 @@
-# PUI89-PSP-C03 — Volume 3 — Full Manuscript Working Draft (English)
+# Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments
+
+**Manuscript ID:** PUI89-PSP-C03  
+**Article type:** Original Research Article  
+**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C03`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
@@ -9,22 +14,21 @@
 ## Abstract
 
 ### Background
-Autonomous agricultural machinery operates around people, animals, overhead infrastructure, uneven terrain, environmental hazards, and uncertain crop geometry. A planner that produces a geometrically short path is not necessarily safe, especially when sensor data are missing, stale, contradictory, or invalid.
+Agricultural robot planning must account for dynamic obstacles and faults that can invalidate sensor data, target poses or retreat routes. A planner's path feasibility under known obstacle schedules is not equivalent to safe operation under uncertain perception or physical machine dynamics.
 
 ### Objective
-This study is designed to evaluate a fail-closed planning and recovery supervisor in deterministic synthetic orchard scenarios, with explicit hazard injection, safe-stop states, and auditable recovery decisions.
+To evaluate, in synthetic software campaigns, (i) static versus time-expanded grid planning under dynamic occupancy, (ii) a fail-closed retreat verifier against an independently implemented sampled reference, and (iii) a timestamp-aware supervisor under compound input faults.
 
 ### Methods
-A simulator-only architecture separates task objectives from safety constraints. The proposed state machine validates safety inputs before planning, rejects invalid or stale states, checks exclusion zones and obstacle clearance, and permits retreat only when the retreat path is independently verified. Fault injection covers sensor dropout, stale timestamps, localization jumps, blocked paths, communication loss, and modelled actuator faults. The planner and supervisor are evaluated using raw transition logs and predeclared safety metrics.
+Three deterministic campaigns were evaluated. The planner comparison used 200 scenarios grouped into 50 families on a 7 × 11 grid; static A* was compared with time-expanded A* with and without waiting. The time-expanded planners received the exact future occupancy schedule. The retreat campaign evaluated 500 trajectories for a generic two-revolute-joint Denavit–Hartenberg arm (link lengths 0.60 and 0.40 m) against moving spherical hazards. The verifier used midpoint sampling with motion-inflated hazard radii and was compared with an independently implemented planar forward-kinematics reference sampled at 50 subdivisions per interval. A separate 500-scenario compound-fault campaign injected 1,426 faults into timestamped safety-state vectors. No actuator commands were available or emitted.
 
 ### Results
-
-**Exploratory simulation campaigns (not physical safety evidence).** In 200 paired grid scenarios grouped into 50 hazard families, static A* produced 77/200 dynamic-occupancy collisions (0.385; family-cluster 95% interval 0.35–0.42), while time-expanded A* with and without waiting produced 0/200 collisions (family-cluster interval 0–0) when supplied the known future occupancy schedule. In a separate 500-scenario generic two-link DH retreat campaign, an independent closed-form planar-kinematics reference with 50 temporal subdivisions identified 166 collision scenarios; the verifier accepted 248 retreats, entered STOP_HOLD in 252, and recorded zero false-safe decisions against that sampled reference (exact one-sided 95% upper bound 0.0060), with 86 conservative stops. A 500-scenario compound-fault campaign injected 1,426 fault events and entered STOP_HOLD in all 500 scenarios, with zero false-safe decisions (exact one-sided 95% upper bound 0.0060) and no actuator commands. The future-occupancy schedule is an oracle, the dense reference is sampled rather than a continuous proof, and the robot is not a coconut-harvester product model.
+Static A* produced 77/200 dynamic-occupancy collisions (0.385; family-cluster 95% interval 0.35–0.42), whereas both time-expanded variants produced 0/200 under the supplied oracle schedule. In the retreat campaign, the reference identified 166/500 collision scenarios; 248 retreats were accepted, 252 entered STOP_HOLD and zero accepted retreats collided against the sampled reference. The verifier also generated 86 conservative stops. In the compound-fault campaign, all 500 scenarios entered STOP_HOLD after 1,426 injected fault events, with zero false-safe decisions and no actuator commands.
 
 ### Conclusions
-The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
+The campaigns demonstrate bounded software behaviour under declared synthetic scenarios: dynamic occupancy can invalidate static-grid paths, and the supervisor rejects the tested invalid/faulted state vectors. However, oracle future occupancy, generic arm geometry and finite temporal sampling limit the claims. The results do not establish continuous collision freedom, physical risk reduction, functional-safety compliance or field reliability.
 
-**Keywords:** agricultural robotics; autonomous machinery; safety supervision; fail-closed control; fault injection; recovery planning; synthetic orchard; risk assessment
+**Keywords:** agricultural robotics; dynamic obstacle planning; fail-closed supervision; fault injection; recovery planning; synthetic orchard; collision screening; reproducibility
 
 ## 1. Introduction
 
@@ -63,69 +67,47 @@ Obstacle-aware agricultural harvesting and uncertainty-aware planning are active
 
 ## 2. Materials and Methods
 
-### 2.1 Scope and safety boundary
+### 2.1 Study design and safety boundary
 
-The work is limited to simulation. It has no hardware actuator command path and cannot establish physical risk reduction, functional-safety certification, or safe field harvesting. Standards are used as design references, not as certification criteria for this software experiment.
+This was a simulation-only software evaluation comprising three separate campaigns: dynamic-grid planner comparison, generic-arm dynamic retreat screening and timestamp-aware compound-fault supervision. The campaigns used deterministic pseudorandom scenario generation and retained per-scenario outcomes. No physical robot, actuator, emergency-stop circuit, orchard, human participant or field sensor was connected. The outcomes are conditional on the declared synthetic scenarios and cannot be interpreted as accident probabilities, physical risk reduction or standards compliance.
 
-### 2.2 Hazard taxonomy
+### 2.2 Dynamic-grid planner comparison
 
-The scenario generator should include:
-- Human or animal entry into a declared exclusion zone.
-- Overhead electrical lines and other overhead obstacles.
-- Sloped, unstable, or low-traction base conditions.
-- Wind or environmental conditions beyond declared limits.
-- Trunk, branch, foliage, terrain, and equipment obstacles.
-- Uncertain or stale target pose.
-- Invalid, stale, contradictory, or missing camera/depth/calibration data.
-- Localization discontinuity or frame mismatch.
-- Communication loss and command timeout.
-- Blocked nominal path or blocked retreat path.
-- Modelled joint/actuator fault.
-- Collection mechanism not ready or unsupported crop load.
-- Emergency-stop activation.
+The paired planner campaign contained 200 scenarios grouped into 50 hazard families, with four variants per family. Each scenario used a 7 × 11 occupancy grid, a fixed vertical wall at x = 5 with a single passage at y = 3, start cell [0, 3] and goal cell [10, 3]. A synthetic moving hazard crossed the direct route according to a finite time-indexed occupancy schedule over a horizon of 16 steps. The family seed determined the hazard's initial row and direction; the within-family variant changed the schedule phase.
 
-Hazard severity and likelihood are scenario parameters, not field-risk estimates. Any risk score must be labelled as a simulator-relative prioritization metric.
+Static A* received the static occupancy grid and planned without future dynamic occupancy. Time-expanded A* received the same grid plus the exact future occupancy schedule and was evaluated with waiting enabled and disabled. Collision scoring aligned each path step with the corresponding time-indexed occupancy set. The exact future schedule is privileged oracle information: the experiment compares planning with known future occupancy against a static planner, not perception or prediction methods. The grid has no robot kinematics, continuous geometry, dynamics or 3D orchard representation.
 
-### 2.3 State machine and fail-closed policy
+### 2.3 Generic-arm retreat scenarios
 
-Nominal simulation flow:
+The retreat campaign generated 500 scenarios using a generic planar two-revolute-joint DH fixture. Link lengths were 0.60 m and 0.40 m, link radii were 0.025 m and 0.020 m, and each joint was bounded to [−2.5, 2.5] rad. Initial and final joint values were sampled independently from [−1.5, 1.5] rad. Each trajectory contained 11 linearly interpolated joint configurations over a horizon of ten time intervals.
 
-`IDLE → ASSESS → PLAN → VERIFY → SUPERVISED_REVIEW → SIMULATED_EXECUTION → COMPLETE`
+Each scenario contained one to three moving spherical hazards. Initial hazard centres were sampled within bounded coordinates around the arm workspace, velocities were sampled independently within the declared ranges, and hazard radii were sampled from 0.06 to 0.22 m. Hazard positions were linearly interpolated over the same ten-interval horizon. The robot model and hazards are generic synthetic fixtures, not the coconut-harvester product.
 
-Fault flow:
+### 2.4 Retreat verifier and independent reference
 
-`FAULT_DETECTED → STOP_HOLD → STABILIZE → SAFE_RETREAT_IF_VERIFIED → REPLAN → SUPERVISED_RESET`
+The verifier checked each joint-space interval using midpoint samples. The maximum joint step was 0.04 rad and the declared uncertainty margin was 0.01 m. For each substep, a robot-motion bound and hazard-motion bound were used to inflate spherical obstacles before capsule/sphere collision screening. A retreat was accepted only when all sampled checks passed; otherwise the outcome was STOP_HOLD.
 
-Any safety input that is missing, invalid, stale, contradictory, non-finite, or outside its declared range causes `STOP_HOLD`. Retreat is permitted only if an independent safety check establishes that the retreat path is clear and feasible. If that cannot be established, the system remains stopped. No transition issues physical actuator commands.
+The reference implementation independently calculated planar link origins using closed-form two-link forward kinematics and sampled each time interval at 50 subdivisions. It checked link-segment distances to the moving spherical hazards. The reference therefore comprised 500 temporal samples per scenario. It is an independently coded, higher-resolution sampled comparator, not a continuous-time swept-volume proof. The false-safe count was the number of verifier-accepted trajectories that collided under this sampled reference.
 
-### 2.4 Planner and safety supervisor
+### 2.5 Timestamp-aware compound-fault supervisor
 
-The experiment compares a nominal planner with a safety-supervised planner. Safety constraints are evaluated independently of task-cost optimization. At minimum, constraints include exclusion zones, collision geometry, minimum clearance, base-stability envelope, operating-zone boundaries, and sensor validity. The planner must not override a STOP state to improve task completion. The current repository includes a 2D grid A* baseline and a time-expanded A* utility that plans over a supplied future dynamic-occupancy schedule, includes a wait action, and enforces a finite planning horizon. The latter assumes that the obstacle schedule is already known; it does not perceive or predict moving hazards.
+The supervisor required nine boolean preconditions: timestamp validity, localization validity, calibration validity, communications validity, base stability, path clearance, exclusion-zone clearance, acceptable target uncertainty and collection-system readiness. It additionally required a finite state timestamp and a positive maximum state age. A state older than the allowed age, a future timestamp, missing or non-boolean inputs, failed preconditions or invalid numeric values caused STOP_HOLD. A state satisfying all checks returned REVIEW_REQUIRED, not motion authorization.
 
-### 2.5 Fault injection
+The compound-fault campaign generated 500 state-vector scenarios. Each scenario received between one and four randomly selected false precondition fields. Every third scenario also received a stale timestamp (10 s old against a 2 s maximum age). The evaluation clock was fixed at 1,000 s. The campaign recorded injected fields, decision and reason. The supervisor did not emit actuator commands; a passing state remained REVIEW_REQUIRED and still required independent verification and supervised authorization.
 
-Faults are injected at controlled scenario states and recorded with a deterministic seed and injection index. Cases include single and compound faults: sensor dropout, stale timestamp, contradictory sensors, NaN/Inf values, frame mismatch, localization jump, sudden obstacle, blocked retreat, communication loss, modelled actuator fault, and emergency stop. Tests must include boundary conditions and repeated faults during recovery.
+### 2.6 Outcomes and statistical analysis
 
-### 2.6 Recovery policy
+Planner outcomes included path-found status and dynamic collision count. Retreat outcomes included reference collision, accepted retreat, STOP_HOLD, false-safe count and conservative stops (STOP_HOLD where the sampled reference found no collision). Compound-fault outcomes included injected fault events, fail-closed decision and actuator-command count.
 
-Recovery stages are:
-1. Detect and classify the fault.
-2. Enter STOP_HOLD and inhibit simulated task progression.
-3. Stabilize the simulated system state.
-4. Independently evaluate any retreat path.
-5. Retreat only if all required conditions are verified.
-6. Replan under updated state and hazard constraints.
-7. Require supervised reset before resuming the task.
+Wilson 95% intervals were used for binomial proportions where reported. Planner collision intervals additionally used 2,000 scene-family cluster bootstrap replicates. For zero false-safe events in 500 retreat or fault scenarios, the exact one-sided 95% upper confidence bound was reported as approximately 0.0060. These finite-sample bounds apply only to the tested synthetic scenarios and reference procedure. The post-hoc paired McNemar comparison of static versus time-expanded planner outcomes is explicitly labelled post-hoc and conditional on the oracle future-occupancy schedule.
 
-The implementation must distinguish a successful safe stop from successful recovery. Remaining stopped is the correct outcome when retreat cannot be proven safe.
+### 2.7 Reproducibility and implementation
 
-### 2.7 Metrics and trajectory screening
+The campaigns were implemented in dependency-light Python modules for grid planning, time-expanded planning, DH kinematics, dynamic retreat verification and timestamp-aware supervision. The retreat campaign used a fixed seed of 901; the compound-fault campaign used its declared deterministic seed and fixed evaluation time. Source modules, regression tests and historical CI run identifiers are retained in the repository. Exact runner inventory, per-run package manifest, independent clean-checkout reproduction and final source-to-figure checksums remain pending.
 
-Report collision rate, exclusion-zone violation rate, minimum clearance, constraint-violation count, false-safe rate, fault-detection rate, safe-stop rate, recovery success rate, recovery time, task-completion rate, unnecessary-stop rate, path length, and computation time. False-safe outputs are critical failures and must be reported separately rather than hidden in a composite score. The new joint-trajectory checker interpolates between supplied DH joint waypoints, models links as capsules and obstacles as spheres, and inflates obstacle radii by a declared uncertainty margin. It reports the first sampled collision and checked-configuration count. A sampled-clear outcome is not a continuous swept-volume proof, dynamic-feasibility result, or physical safety validation.
+### 2.8 Safety interpretation
 
-### 2.8 Reproducibility and statistics
-
-Retain scenario seed, hazard configuration, planner configuration, all state transitions, decisions, constraint checks, fault-injection events, and raw metrics. Split scenarios by family to prevent near-identical scenario leakage. Use family-level resampling for uncertainty intervals. Run a clean-checkout reproduction from a pinned commit.
+A STOP_HOLD outcome is a conservative stop, not a successful recovery. A retreat accepted by the sampled verifier is only RETREAT_VERIFIED_SAMPLED under the generic fixture; it is not proof of physical safety. A state returning REVIEW_REQUIRED is not an authorization to move. No result in this study demonstrates a physical emergency-stop chain, stopping distance, structural stability, human detection, actuator safety or conformity with ISO standards.
 
 ## 3. Results
 
@@ -157,24 +139,25 @@ A paired reanalysis of the 200 planner scenarios (50 hazard families) found 77 d
 
 ## 4. Discussion
 
-The expanded planner campaign now contains 200 scenarios grouped into 50 families, and the retreat verifier uses a separately implemented planar FK reference. These improve statistical and implementation independence, but the planner still receives oracle future occupancy and the temporal reference remains sampled. The zero false-safe counts are not continuous-time or physical safety guarantees.
+The planner campaign illustrates the limitation of planning against static occupancy when hazards move through a route. Static A* produced dynamic-occupancy collisions in 77 of 200 scenarios, whereas time-expanded A* produced none under the supplied future schedule. The result is conditional on a strong information advantage: the time-expanded planners were given the exact future occupancy schedule. It therefore demonstrates the value of time-indexed planning when future occupancy is known, not the ability to perceive or predict moving hazards. The identical outcomes of the wait and no-wait variants also show that the selected scenarios did not establish an advantage for the wait action.
 
-The smoke campaigns show that the current software can execute deterministic fault-injection and 2D grid-path checks under the supplied scenario definitions. The standalone fault campaign detected all 126 injected faults, but only seven of fourteen retreat requests had a verified retreat path. This is not necessarily a system failure: when a retreat cannot be independently verified, remaining in STOP_HOLD is the intended fail-closed outcome. However, the remaining seven cases must be analysed by fault type and scenario family before any recovery-performance claim is made. The overall STOP_HOLD count of 133/140 is a descriptive count, not a measure of safety effectiveness.
+The retreat campaign provides a separate software check of a generic two-link arm against moving spherical hazards. The verifier accepted 248 of 500 trajectories and conservatively stopped in 252. The sampled reference identified 166 collision scenarios; no accepted trajectory collided against that reference, while 86 STOP_HOLD outcomes were conservative relative to the reference. This trade-off matters: a system that stops frequently may avoid false-safe decisions in the tested scenarios but may also reject trajectories that the reference considers clear. The 50-subdivision reference is a higher-resolution sampled comparator, not a continuous-time proof, and both methods share simplified planar geometry and prescribed hazard trajectories.
 
-The separate 2D grid campaign detected 55/55 injected faults and recorded zero grid-path collisions and zero false-safe decisions in 120 scenarios. These zero counts are conditional on the grid geometry, obstacle definitions, event logic, and scenario sample. They do not imply a zero real-world risk or a statistically negligible field failure probability. The minimum clearance of 0.10355 m is tied to the declared 0.25 m cell and one-cell footprint abstraction and should not be interpreted as a mechanical clearance measurement.
+The compound-fault campaign showed that the timestamp-aware supervisor returned STOP_HOLD for all 500 faulted state vectors across 1,426 injected fault events. This demonstrates the behaviour of the software gate for the declared input contract. It does not demonstrate that a physical sensor or communication subsystem will detect the same faults, that an actuator will stop, or that the machine will remain stable. A valid input state would return REVIEW_REQUIRED rather than motion authorization, preserving the separation between input validation and independent operational approval.
 
-The time-expanded A* utility broadens the planning test space by allowing wait actions against a supplied dynamic-occupancy schedule. It does not solve the perception or prediction problem, and the schedule assumption can be optimistic if future obstacle motion is uncertain. The sampled joint-trajectory checker adds intermediate-configuration collision screening, but its capsule/sphere approximation and finite sampling leave possible collisions between samples. Neither tool turns the current 2D grid experiment into an integrated 3D orchard safety benchmark.
+The three campaigns should not be combined into a single safety score. The planner campaign measures dynamic-grid path collision under privileged occupancy information; the retreat campaign measures sampled geometric screening for a generic arm; and the fault campaign measures fail-closed response to synthetic state-vector faults. Their scenario spaces, units of analysis and failure definitions differ. A single aggregate score would obscure these distinctions.
 
-The scientifically relevant contribution must therefore be evaluated as a reproducible benchmark for fail-closed hazard handling, independent retreat verification, dynamic occupancy, and false-safe accounting—not as a new state machine or a claim of certified safety. Comparison with nominal planners and controlled permissive-input baselines must be executed on frozen, family-separated scenario sets. ISO 12100 and ISO 18497:2024 provide engineering context, but this software study does not establish compliance with either.
+The novelty claim must remain narrow. Dynamic path planning, collision-free orchard manipulation, risk-aware planning, fault injection and fail-closed control are established areas. The defensible contribution is a reproducible set of bounded synthetic tests that reports oracle-information assumptions, false-safe outcomes, conservative stops and explicit review/stop states. This is a software verification protocol, not a new certified safety architecture.
+
+For future work, the planner must be compared under matched information conditions and under uncertain/predicted occupancy; the retreat verifier must be evaluated with product-specific 3D CAD geometry and conservative continuous or swept-volume bounds; and the supervisor must be integrated with validated sensing, communication, actuation and stopping models. Independent safety engineering review and appropriately governed physical validation would be required before any machine-level safety claim.
 
 ## 5. Limitations
 
-The experiments use deterministic software scenarios, a 2D grid, and simplified event/fault models. They do not include a 3D orchard physics engine, realistic human/animal trajectories, validated sensing latency, real braking distances, actuator dynamics, structural flexibility, wind loading, crop detachment, falling-fruit trajectories, or a physical emergency-stop chain. The time-expanded planner receives future obstacle occupancy as an input and therefore does not validate perception or prediction. The joint-trajectory verifier uses finite joint interpolation and simplified capsule/sphere geometry; it cannot prove continuous collision freedom. No independent safety assessor has reviewed the architecture, no hardware is connected, and no functional-safety certification or field trial has been performed.
+The planner comparison uses a small 2D grid and supplies exact future occupancy to the time-expanded methods. It does not model perception, prediction uncertainty, continuous motion, robot footprint beyond grid occupancy, 3D orchard geometry or physical dynamics. The retreat verifier and reference use a generic two-link planar arm and spherical hazards; the reference is sampled at finite temporal resolution and cannot prove continuous collision freedom. The hazard trajectories are prescribed and do not arise from human/animal behaviour or a validated environmental model. The compound-fault campaign manipulates software state vectors rather than inducing physical sensor, communication or actuator faults. The supervisor has no actuator output path. The three campaigns use different scenario populations and should not be pooled into one performance estimate. No physical robot, field trial, human-factors evaluation, independent safety assessment or conformity assessment was conducted.
 
 ## 6. Conclusion
 
-The current evidence supports bounded simulation studies of dynamic-grid planning, sampled DH-arm retreat verification, and fail-closed compound-fault supervision. The planner comparison uses 50 hazard families and family-cluster intervals; the retreat reference now uses independent closed-form planar FK but remains temporally sampled. Both still use generic geometry and synthetic hazards. A defensible full paper requires matched-information planner comparisons, uncertainty-aware hazard prediction, product-specific 3D geometry, continuous or conservatively bounded collision analysis, and independent safety review. No physical safety or certification claim is made.
-
+Three synthetic software campaigns evaluated dynamic-grid planning, generic-arm retreat screening and timestamp-aware fail-closed supervision. Static A* collided with dynamic occupancy in 77/200 scenarios, while time-expanded A* recorded 0/200 collisions when given the exact future occupancy schedule. In 500 generic-arm retreat scenarios, 248 trajectories were accepted, 252 entered STOP_HOLD and zero accepted trajectories collided against a 50-subdivision sampled reference; this is not a continuous-time proof. In 500 compound-fault scenarios, all 1,426 injected events led to fail-closed STOP_HOLD decisions, with no actuator commands. The results support reproducible software testing under the declared synthetic assumptions only. They do not establish physical risk reduction, field reliability, continuous collision freedom, machine safety certification or standards compliance.
 
 ### 2.9 Equipment, computing environment, and software actually used
 
