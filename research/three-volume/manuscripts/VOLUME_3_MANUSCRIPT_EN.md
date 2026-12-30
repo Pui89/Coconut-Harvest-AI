@@ -228,6 +228,50 @@ The Discussion must answer each research question using the reported evidence, c
 
 The evidence consists of synthetic discrete-grid planning, a generic two-link DH retreat fixture, and state-vector fault-injection campaigns. Time-expanded planning receives oracle future occupancy; the retreat reference is temporally sampled rather than a continuous-time proof; and the tested arm is not the coconut-harvesting product. Zero false-safe observations are finite-sample results conditional on these abstractions, not zero physical risk, certification, or proof of safety. STOP_HOLD and conservative rejection are valid outcomes and must not be misreported as successful recovery.
 
+
+## Expanded scientific specification — C03
+
+### 1.5 Safety claim and system boundary
+
+The study evaluates software decisions in a declared synthetic environment. It does not evaluate a complete agricultural machine, a certified safety function or a physical emergency-stop circuit. The system boundary includes a scenario generator, planner, state estimator abstraction, safety supervisor, fault injector and event recorder. Mechanical braking, structural integrity, human factors, operator procedures, real sensor diagnostics and environmental dynamics are outside the demonstrated boundary unless explicitly added and independently validated.
+
+The primary estimand is the frequency of specified unsafe or unavailable decisions across held-out synthetic hazard/fault families. A secondary estimand is the proportion of injected faults that lead to a correctly classified safe state or an explicitly declared recovery outcome. These estimands are conditional on the simulated hazard taxonomy and abstraction. They are not estimates of real-world accident probability.
+
+### 1.6 Hazard taxonomy and operational states
+
+Each hazard record should specify initiating condition, observable evidence, severity rationale, exposure context, affected subsystem, detection deadline, required safe response and recovery preconditions. Hazard families should include exclusion-zone intrusion, overhead or ground obstacles, unstable support, environmental-limit exceedance, stale or contradictory target pose, sensor dropout, coordinate-frame mismatch, communication timeout, blocked primary route, blocked retreat route, actuator/joint fault and unavailable harvesting tool. These are scenario categories, not a claim that every category has been exhaustively simulated.
+
+The state machine must distinguish at least NORMAL, DEGRADED, STOP_HOLD, RECOVERY_PENDING, RECOVERY_EXECUTING and RECOVERY_FAILED. Transitions require explicit guards, input freshness checks, command acknowledgement and timeout handling. A return to NORMAL requires evidence that the initiating fault is cleared and all relevant safety conditions are re-established. A reset command alone is not sufficient evidence of recovery.
+
+### 2.15 Planner/supervisor interface contract
+
+The planner proposes a trajectory; it does not authorize its own execution. The supervisor independently checks the trajectory against the currently available safety state and declared constraints. The interface record should include trajectory identifier, timestamp, coordinate frame, predicted occupancy assumptions, clearance margin, fault state, supervisor decision, reason code and event-log sequence number. Stale or inconsistent fields must fail closed. If a planner uses oracle future occupancy, the result must be explicitly described as known-future simulation and not predictive perception.
+
+### 2.16 Fault-injection design
+
+Fault campaigns should define each fault's injection point, onset rule, duration, severity, observability, combination policy and expected safe response before execution. Single-fault tests establish basic transition coverage; compound-fault tests examine interactions and common-cause limitations. Each scenario family must be split as a whole to avoid near-identical fault traces appearing in both development and evaluation. The campaign should include negative controls, nominal scenarios and deliberately unrecoverable cases so that STOP_HOLD and rejection are evaluated as legitimate outcomes.
+
+### 2.17 Trajectory and retreat verification
+
+A sampled trajectory checker can miss collisions between samples. The manuscript must report temporal and spatial sampling resolution, geometric approximation, obstacle inflation, uncertainty margin and known blind spots. A sampled generic DH-arm retreat check is not a continuous-time proof and is not a product-arm validation. A stronger future gate would use conservative swept-volume bounds or continuous collision checking with CAD-derived geometry, then independent review of assumptions and implementation.
+
+### 3.1 Outcome taxonomy and denominator discipline
+
+Report separately: unsafe authorization, false-safe decision, correct STOP_HOLD, unnecessary stop, successful recovery under the declared simulation rule, recovery rejection, recovery timeout and unresolved state. A STOP_HOLD result is not a successful recovery. A conservative rejection may be the correct safety outcome when evidence is insufficient. Every rate must include numerator, denominator, family count and confidence interval. Zero observed false-safe cases in a finite synthetic campaign does not establish zero risk.
+
+### 4.1 Interpretation of the current evidence
+
+The current evidence supports only discrete-grid planning tests, a generic two-link DH retreat fixture with temporally sampled checks, and state-vector fault-injection campaigns. The time-expanded planner receives oracle future occupancy; the retreat reference is sampled rather than continuously proven; and the arm is not the product robot. Therefore, the evidence is a software-method feasibility study under simplified assumptions. It does not establish physical risk reduction, certified safety, continuous collision avoidance or field reliability.
+
+### 5.1 Threats to validity
+
+The scenario generator may omit important hazards or encode unrealistic event frequencies. Oracle future occupancy creates privileged information. Discrete grids and generic arm geometry omit detailed 3D kinematics and contact dynamics. Temporal sampling can miss transient collisions. Fault injection does not reproduce all hardware failure modes or common-cause dependencies. A finite number of synthetic scenarios cannot estimate real accident probabilities. Independent safety engineering review and physical validation are absent.
+
+### 6.1 Gate for stronger safety claims
+
+A stronger claim requires product-specific CAD and actuator models, validated sensor and communication fault models, conservative collision checking, stopping-distance and stability analysis, hazard-derived acceptance criteria, adversarial held-out scenario families, independent code and safety review, and appropriately governed physical testing. Standards references provide design context; they do not confer compliance. Until these gates are satisfied, describe results as synthetic software evidence only and retain journal submission NO-GO.
+
+
 ## Declarations
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual records and journal-specific rules. Do not invent affiliations, ORCID identifiers, funding, or approvals.
