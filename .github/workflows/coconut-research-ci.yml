@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - research/three-volume-parallel-plan-20261228
-      - docs/full-research-article-standard-20261231
   pull_request:
     branches:
       - main
