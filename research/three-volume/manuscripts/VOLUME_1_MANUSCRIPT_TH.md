@@ -67,7 +67,7 @@
 
 การศึกษานี้เป็น benchmark เชิงคำนวณที่ใช้ข้อมูลสังเคราะห์เท่านั้น หน่วยที่ใช้แบ่งข้อมูลและสุ่มตัวอย่างเพื่อประเมินความไม่แน่นอนคือ scene family สถานะของ simulator เป็นแหล่งกำหนดรหัสลักษณะปรากฏอ้างอิง ไม่มีการใช้การติดป้ายกำกับโดยมนุษย์ การแก้ป้ายกำกับด้วยมือ pseudo-label การทดสอบทางชีววิทยา หรือภาพจากสวนจริง รหัสของ simulator มีห้าประเภท ได้แก่ รหัสลักษณะปรากฏเชิงปฏิบัติการที่ทราบค่า 4 ประเภท (young_green, mature_green, yellow และ brown_aging) และรหัส unknown อีก 1 ประเภท ป้ายกำกับเหล่านี้อธิบายชุดสีที่ renderer กำหนด ไม่ใช่ระดับความแก่ทางสรีรวิทยา คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว
 
-การทดลองเปรียบเทียบตัวแทนคุณลักษณะ 3 รูปแบบ ภายใต้ generator seed เดียวและการแบ่งข้อมูลแบบแยก family เพียงชุดเดียว การทดลองนี้ไม่ได้ประเมินตัวตรวจจับวัตถุ โดยใช้ instance mask จาก simulator เป็น oracle fruit ROI สำหรับดึงพิกเซล ดังนั้นค่าประมาณทั้งหมดตั้งอยู่บนเงื่อนไขว่ามีการแยกบริเวณผลมะพร้าวเป้าหมายได้แล้ว
+การทดลองหลักเปรียบเทียบ feature representations 3 รูปแบบภายใต้ generator seed 20261231 และการแบ่งข้อมูลแบบแยก family ส่วนการทดลอง palette-independence ใช้การทดลองแบบ paired เพิ่มอีกสอง seed คือ 20261232 และ 20261233 โดย seed หลักสร้าง 300 families และ seed เพิ่มเติมสร้าง 180 families ต่อ seed การศึกษานี้ไม่ได้ประเมินตัวตรวจจับวัตถุ โดยใช้ instance mask จาก simulator เป็น oracle fruit ROI สำหรับดึงพิกเซล ดังนั้นค่าประมาณทั้งหมดตั้งอยู่บนเงื่อนไขว่ามีการแยกบริเวณผลมะพร้าวเป้าหมายได้แล้ว
 
 ### 2.2 การสร้าง scene family
 
@@ -97,7 +97,7 @@ standardization ของแต่ละ feature ใช้ mean และ standa
 
 ### 2.6 การ abstain สำหรับ open-set
 
-ใช้ 4 known classes สำหรับ nearest-neighbour voting แบบ supervised ส่วน unknown records เก็บไว้เฉพาะการประเมิน open-set และไม่ได้ใช้เป็นคลาส supervised ลำดับที่ห้า สำหรับ validation-known แต่ละรายการ คำนวณระยะถึง training neighbour ที่ใกล้ที่สุด แล้วใช้ percentile ที่ 95 ของระยะ validation เหล่านี้เป็น rejection threshold แยกตาม feature mode การทำนายบน test จะถูก reject (abstain) เมื่อระยะถึง nearest neighbour สูงกว่า threshold หรือเมื่อ oracle ROI ไม่มีพิกเซลของผล Threshold ถูกตรึงก่อนให้คะแนน test และไม่ได้เลือกจากผล test
+ใช้ 4 known classes สำหรับ nearest-neighbour voting แบบ supervised ส่วน unknown records เก็บไว้เฉพาะการประเมิน open-set และไม่ได้ใช้เป็นคลาส supervised ลำดับที่ห้า สำหรับ validation records คำนวณระยะถึง training neighbour ที่ใกล้ที่สุด โดย validation มีทั้ง known และ unknown labels ประเมิน candidate thresholds ด้วย balanced accuracy ซึ่งนิยามเป็นค่าเฉลี่ยของ known acceptance rate และ unknown rejection rate หากคะแนนเสมอกันเลือก threshold ที่ให้ known acceptance สูงกว่า และหากยังเสมอเลือก threshold ที่เล็กกว่า ตรึง threshold แยกตาม feature mode ก่อนให้คะแนน test และไม่เลือก threshold จากผล test
 
 known coverage คือสัดส่วน known test records ที่ได้รับการทำนายเป็น known class; accepted-known accuracy คือสัดส่วนการทำนายถูกต้องในกลุ่ม known records ที่ไม่ถูก abstain; macro-F1 คำนวณจาก 4 known classes และนับการ abstain ใน known records เป็น false negatives; unknown rejection คือสัดส่วน unknown test records ที่ถูก reject ส่วน unknown false acceptance เป็นค่าตรงข้ามของ unknown rejection
 
@@ -105,7 +105,7 @@ known coverage คือสัดส่วน known test records ที่ได
 
 ตัวชี้วัดหลักคือ four-class macro-F1 ที่ลงโทษการ abstain ตัวชี้วัดรอง ได้แก่ known coverage, accepted-known accuracy, unknown rejection และ unknown false-acceptance rate คำนวณ nuisance-slice metrics สำหรับแสงระดับต่ำ กลาง และสูง รวมถึง occlusion ระดับต่ำ/สูง โดยใช้ held-out test set เดียวกัน กลุ่มย่อยเหล่านี้เป็นข้อมูลเชิงพรรณนา ไม่ใช่ cohorts อิสระ
 
-การวิเคราะห์เริ่มต้นใช้ scene-family bootstrap 500 replicates การวิเคราะห์ซ้ำภายหลังจาก retained predictions ใช้ family-cluster bootstrap 10,000 replicates และระบุว่าเป็น post-hoc ตลอดทั้งบทความ สุ่ม family แบบ replacement โดยไม่แยก scenes ภายใน family ออกจากกัน การวิเคราะห์ threshold sensitivity ภายหลังรายงานเป็น exploratory operating-point trade-off และไม่แทนที่ threshold ที่เลือกจาก validation ไม่มีการทดลอง confirmatory แบบหลาย seeds
+การวิเคราะห์ feature ablation ของ seed หลักใช้ scene-family bootstrap 500 replicates สำหรับ paired histogram palette intervention จับคู่ retained predictions จากทั้งสองเงื่อนไขด้วย scene ID และ family ID แล้ววิเคราะห์ด้วย paired family-cluster bootstrap 10,000 replicates (seed 20261236) การทดลองเพิ่มอีกสอง seed ถือเป็น paired replications แยกกัน และรายงานเชิงพรรณนา ไม่รวมเสมือนเป็น test set อิสระชุดเดียว สุ่ม family แบบ replacement ไม่ใช่สุ่ม scenes แยกกัน การวิเคราะห์ threshold sensitivity ภายหลังรายงานเป็น exploratory operating-point trade-off และไม่แทนที่ threshold ที่เลือกจาก validation ไม่มีการทดลอง confirmatory แบบหลาย seeds
 
 ### 2.8 การทำซ้ำและการนำไปใช้
 
