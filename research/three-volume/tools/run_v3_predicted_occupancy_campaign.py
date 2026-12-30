@@ -12,22 +12,22 @@ except ImportError:
  from time_expanded_hazard_planner import plan_time_expanded
  from run_v3_planner_comparison import _scenario
 
-def _predict_from_two_observations(schedule,*,width,height,inflation_cells=1):
- if len(schedule)<3: raise ValueError("at least three occupancy frames are required")
+def _predict_from_two_observations(observations,*,horizon,width,height,inflation_cells=1):
+ if not isinstance(observations,(list,tuple)) or len(observations)!=2: raise ValueError("predictor accepts exactly two observed frames")
+ if isinstance(horizon,bool) or not isinstance(horizon,int) or horizon<1: raise ValueError("horizon must be >=1")
  def obs(frame):
   ys=[p[1] for p in frame if p[0] in (4,5)]
   if not ys: raise ValueError("required obstacle was not observed")
   return sum(ys)/len(ys)
- y0,y1=obs(schedule[0]),obs(schedule[1]); velocity=y1-y0; predicted=[]; errors=[]
- for step in range(len(schedule)-1):
+ y0,y1=obs(observations[0]),obs(observations[1]); velocity=y1-y0; predicted=[]
+ for step in range(horizon+1):
   y=max(0,min(height-1,int(round(y1+velocity*step)))); cells=[]
   for x in (4,5):
    for dy in range(-inflation_cells,inflation_cells+1):
     yy=y+dy
     if 0<=yy<height: cells.append([x,yy])
-  predicted.append(cells); errors.append(abs(y-obs(schedule[step+1])))
- return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,"estimated_velocity_cells_per_step":velocity,
-  "mean_abs_y_forecast_error_cells":sum(errors)/len(errors),"max_abs_y_forecast_error_cells":max(errors),"inflation_cells":inflation_cells}
+  predicted.append(cells)
+ return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,"estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells}
 def _collision(path,schedule):
  return any(step<len(schedule) and p in schedule[step] for step,p in enumerate(path))
 def _summary(rows,status_key,collision_key):
@@ -41,7 +41,14 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
  rows=[]; errors=[]
  for i in range(scenarios):
   grid,start,goal,full=_scenario(i,seed); actual=full[1:]; horizon=len(actual)-1
-  predicted,meta=_predict_from_two_observations(full,width=len(grid[0]),height=len(grid),inflation_cells=inflation_cells)
+  predicted,meta=_predict_from_two_observations(full[:2],horizon=len(full)-2,width=len(grid[0]),height=len(grid),inflation_cells=inflation_cells)
+  forecast_errors=[]
+  for step,frame in enumerate(predicted):
+   predicted_y=sum(p[1] for p in frame)/len(frame)
+   actual_y=sum(p[1] for p in full[step+1] if p[0] in (4,5))/2
+   forecast_errors.append(abs(predicted_y-actual_y))
+  meta["mean_abs_y_forecast_error_cells"]=sum(forecast_errors)/len(forecast_errors)
+  meta["max_abs_y_forecast_error_cells"]=max(forecast_errors)
   static=static_plan(grid,start,goal)
   oracle=plan_time_expanded(grid,start,goal,actual,horizon=horizon,allow_wait=True)
   forecast=plan_time_expanded(grid,start,goal,predicted,horizon=horizon,allow_wait=True)
