@@ -2,21 +2,23 @@
 
 # PUI89-PSP — ชุดงานวิจัยมะพร้าวสังเคราะห์ 3 เรื่อง
 
-**ชุดวิจัยหลักที่ใช้งาน · รหัสประจำเรื่องถาวร:** `PUI89-PSP-C01` · `PUI89-PSP-C02` · `PUI89-PSP-C03`
+**รหัสประจำเรื่องถาวร:** `PUI89-PSP-C01` · `PUI89-PSP-C02` · `PUI89-PSP-C03`
 
-วัตถุประสงค์: พัฒนาผลงานทางวิชาการประกอบการยื่นตำแหน่งข้าราชการพลเรือนระดับ **ชำนาญการพิเศษ** และเตรียมพิจารณาส่งวารสารนานาชาติที่เหมาะสมระดับ **Q1 / Q2 / Q3** ทั้งหมดเป็นเป้าหมาย ไม่ใช่การรับรองสิทธิ์ การจัดอันดับวารสาร การตอบรับ หรือการตีพิมพ์
+เลือกชื่อเรื่องเพื่อเปิดอ่านต้นฉบับภาษาไทย หรือเลือก English manuscript เพื่อเปิดฉบับภาษาอังกฤษ
 
-| รหัสประจำเรื่อง | ขอบเขตงานวิจัย | English | ไทย |
-|---|---|---|---|
-| **PUI89-PSP-C01** | การจำแนกลักษณะปรากฏของมะพร้าวด้วยภาพสังเคราะห์ | [Volume 1 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [เล่ม 1 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C02** | การระบุตำแหน่งทะลายมะพร้าว 3 มิติและการศึกษาการเอื้อมถึงด้วยข้อมูลสังเคราะห์ | [Volume 2 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [เล่ม 2 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C03** | การวางแผนความปลอดภัยและการฟื้นคืนการทำงานในสวนมะพร้าวจำลอง | [Volume 3 — EN](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [เล่ม 3 — TH](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_TH.md) |
+| รหัส | ชื่อเรื่อง (กดเพื่อเปิดอ่าน) | English |
+|---|---|---|
+| **PUI89-PSP-C01** | [การจำแนกลักษณะปรากฏของมะพร้าวจากภาพสังเคราะห์](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | [English manuscript](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_EN.md) |
+| **PUI89-PSP-C02** | [การระบุตำแหน่งทะลายมะพร้าว 3 มิติและความไม่แน่นอนของการวัด](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | [English manuscript](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_EN.md) |
+| **PUI89-PSP-C03** | [การวางแผนความปลอดภัยและการฟื้นคืนการทำงานของหุ่นยนต์ในสวนจำลอง](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | [English manuscript](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_EN.md) |
 
 **พื้นที่ทำงานและหลักฐาน:** [Three-volume folder](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/README.md) · [Master Completeness Audit](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](https://github.com/Pui89/Coconut-Harvest-AI/blob/research/three-volume-parallel-plan-20261228/research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [CI evidence — 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811)
 
-**ความถูกต้องทางวิจัยและสถานะ:** ใช้การทดลองข้อมูลสังเคราะห์และ label ที่สร้างอย่างกำหนดแน่นอนจาก simulator ไม่ใช้ human annotation, manual label correction หรือ pseudo-label ข้อมูล simulator ไม่ใช่ ground truth ทางชีววิทยา การตรวจสอบภาคสนาม การยืนยันความปลอดภัยทางกายภาพ หรือการรับรอง หลักฐานปัจจุบันยังเป็น exploratory research และ **สถานะส่งวารสารยังเป็น NO-GO** จนกว่าจะปิดช่องว่างทางวิทยาศาสตร์ การทำซ้ำโดยอิสระ novelty ที่มาข้อมูล/สิทธิ์ใช้งาน หลักฐานต้นฉบับ คำรับรองผู้เขียน และข้อกำหนดวารสาร
+**ความถูกต้องทางวิจัยและสถานะ:** Synthetic-only experiments with deterministic simulator-derived labels; no human annotation, manual label correction, or pseudo-labels. Simulator evidence is not biological ground truth, field validation, physical safety validation, or certification. Current evidence is exploratory; **journal submission remains NO-GO** until scientific gaps, independent reproduction, novelty, provenance/licensing, complete manuscript evidence, author declarations, and journal requirements are closed.
 
-**แหล่งพัฒนาหลักเพียงแห่งเดียว:** Continue technical work in [`research/three-volume-parallel-plan-20261228`](https://github.com/Pui89/Coconut-Harvest-AI/tree/research/three-volume-parallel-plan-20261228/research/three-volume). ห้ามสร้างสำเนาชุดวิจัยสามเรื่องนี้ใน Repository อื่น และต้องคงสารบัญนี้ไว้บนสุดของ README
+**แหล่งพัฒนาหลักเพียงแห่งเดียว:** Continue technical work in [`research/three-volume-parallel-plan-20261228`](https://github.com/Pui89/Coconut-Harvest-AI/tree/research/three-volume-parallel-plan-20261228/research/three-volume). Do not create a duplicate three-paper portfolio in another repository. Keep this index at the top of this README.
+
+---
 
 ---
 
