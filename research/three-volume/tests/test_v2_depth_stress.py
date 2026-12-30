@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v2_depth_stress import run
+from run_v2_depth_stress import run, _match
 class V2DepthStressTests(unittest.TestCase):
  def test_multiple_target_stress_is_family_disjoint_and_replayable(self):
   a=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
@@ -18,6 +18,15 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertEqual(geometry["reachability_status"],"UNKNOWN")
   self.assertFalse(geometry["reachability_computation_permitted"])
   self.assertGreaterEqual(a["test_metrics"]["uncertainty_matched_targets"],0)
+ def test_matching_finds_global_maximum_not_greedy_local_match(self):
+  candidates=[
+   {"pixel_count":100,"estimate_camera_xyz_m":[0.10,0.0,0.0]},
+   {"pixel_count":50,"estimate_camera_xyz_m":[-0.15,0.0,0.0]}]
+  truth=[[0.0,0.0,0.0],[0.25,0.0,0.0]]
+  tp,fp,fn,errors,pairs=_match(candidates,truth,0.20)
+  self.assertEqual((tp,fp,fn),(2,0,0))
+  self.assertEqual(len(pairs),2)
+  self.assertEqual(len(errors),2)
  def test_stronger_noise_is_recorded(self):
   r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
   self.assertEqual(r["sensor_model"]["dropout_probability"],.25)

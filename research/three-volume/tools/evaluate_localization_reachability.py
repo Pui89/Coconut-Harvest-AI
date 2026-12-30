@@ -28,7 +28,7 @@ def _p95(values):
 
 def evaluate(rows):
     if not rows: raise ValueError("input must contain at least one record")
-    errors=[]; axis_errors=[[],[],[]]; abstained=0
+    errors=[]; axis_errors=[[],[],[]]; abstained=0; coordinate_frames=set()
     reach_matrix={g:{p:0 for p in CLASSES} for g in CLASSES}
     families={}
     for i,row in enumerate(rows,1):
@@ -37,6 +37,8 @@ def evaluate(rows):
         if not isinstance(family,str) or not family: raise ValueError(f"record {i}: scene_family_id required")
         frame=row.get("coordinate_frame")
         if not isinstance(frame,str) or not frame: raise ValueError(f"record {i}: coordinate_frame required")
+        coordinate_frames.add(frame)
+        if len(coordinate_frames)>1: raise ValueError("all records must use the same coordinate_frame; transform coordinates before evaluation")
         truth=_vec3(row.get("ground_truth_xyz_m"),f"record {i} ground_truth_xyz_m")
         status=row.get("localization_status")
         estimate=row.get("estimate_xyz_m")
@@ -62,7 +64,7 @@ def evaluate(rows):
     unreachable_n=sum(reach_matrix["unreachable"].values())
     unknown_n=sum(reach_matrix["unknown"].values())
     return {
-      "records":total,"scene_families":len(families),
+      "records":total,"scene_families":len(families),"coordinate_frame":next(iter(coordinate_frames)),
       "localization":{"estimated":estimated,"abstained":abstained,"coverage":estimated/total,
         "euclidean_error_m":{"mean":mean(errors) if errors else None,"median":median(errors) if errors else None,"p95":_p95(errors)},
         "axis_absolute_error_m":{"x_mean":mean(axis_errors[0]) if axis_errors[0] else None,

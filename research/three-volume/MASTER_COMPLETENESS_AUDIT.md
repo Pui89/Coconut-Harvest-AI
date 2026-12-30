@@ -87,7 +87,7 @@ Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd25971
 ## Latest CI verification of research code — 2026-12-30
 
 **CI-tested source head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` on `research/three-volume-parallel-plan-20261228`.  
-**Current branch state:** subsequent commits are limited to manuscripts, status registers and evidence links; no source code or experiment scripts changed after the CI-tested commit.  
+**Current documentation-only branch head:** `cac943b6e199012009cb142f83e3099a35c2ece8` (subsequent changes are limited to manuscripts, status registers and evidence links).  
 **GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success.  
 **Tests:** 24/24 standard-library tool tests and 110/110 three-volume regression tests; **134/134 passed**.  
 **Integrated steps:** synthetic metadata/split audit, 800-scene rendering audit, V1/V2/V3 benchmark campaigns, dynamic-retreat and compound-fault campaigns; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) uploaded.  

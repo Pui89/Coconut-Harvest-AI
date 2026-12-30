@@ -51,6 +51,35 @@ def _dist(a,b): return math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))
 def _percentile(xs,p):
     xs=sorted(xs)
     return xs[min(len(xs)-1,max(0,math.ceil(p*len(xs))-1))] if xs else float("inf")
+
+def _select_ood_threshold(distances, labels):
+    """Select a known-vs-unknown distance threshold on validation data only."""
+    if len(distances) != len(labels) or not distances:
+        raise ValueError("distances and labels must be non-empty and have equal length")
+    known=[]; unknown=[]
+    for distance,label in zip(distances,labels):
+        if isinstance(distance,bool) or not isinstance(distance,(int,float)) or not math.isfinite(float(distance)) or distance < 0:
+            raise ValueError("validation distances must be finite and non-negative")
+        if label in KNOWN: known.append(float(distance))
+        elif label == "unknown": unknown.append(float(distance))
+        else: raise ValueError("validation labels must be known classes or unknown")
+    if not known or not unknown:
+        raise ValueError("validation threshold calibration requires both known and unknown examples")
+    unique=sorted(set(known+unknown))
+    candidates={math.nextafter(unique[0],-math.inf),math.nextafter(unique[-1],math.inf),*unique}
+    candidates.update((x+y)/2.0 for x,y in zip(unique,unique[1:]))
+    scored=[]
+    for threshold in candidates:
+        known_accept=sum(x <= threshold for x in known)/len(known)
+        unknown_reject=sum(x > threshold for x in unknown)/len(unknown)
+        balanced=(known_accept+unknown_reject)/2.0
+        scored.append((balanced,known_accept,-threshold,threshold,unknown_reject))
+    best=max(scored)
+    return best[3], {"method":"validation_balanced_accuracy_known_accept_unknown_reject",
+        "validation_known":len(known),"validation_unknown":len(unknown),
+        "known_acceptance_rate":best[1],"unknown_rejection_rate":best[4],
+        "balanced_accuracy":best[0],"threshold":best[3],
+        "tie_break":"higher_known_acceptance_then_smaller_threshold"}
 def _predict(train_x,train_y,x,k=7):
     ranked=sorted((_dist(x,z),label) for z,label in zip(train_x,train_y))
     votes={}
@@ -108,7 +137,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
     results={}; prediction_bundle={}
     for mode in ("histogram","moments","combined"):
         train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN]
-        val=[r for r in records if r["split"]=="validation" and r["ground_truth"] in KNOWN]
+        val=[r for r in records if r["split"]=="validation"]
         test=[r for r in records if r["split"]=="test"]
         train_raw=[_mode(feature_by_scene[r["scene_id"]],mode) for r in train]
         val_raw=[_mode(feature_by_scene[r["scene_id"]],mode) for r in val]
@@ -117,8 +146,8 @@ def run(families=200,seed=20261229,*,width=80,height=60):
         n=len(train_raw); val_x=train_x[n:n+len(val_raw)]; test_x=train_x[n+len(val_raw):]
         train_x=train_x[:n]
         train_y=[r["ground_truth"] for r in train]
-        val_dist=[_predict(train_x,train_y,x)[1] for x,r in zip(val_x,val)]
-        threshold=_percentile(val_dist,.95)
+        val_dist=[_predict(train_x,train_y,x)[1] for x in val_x]
+        threshold, validation_calibration=_select_ood_threshold(val_dist,[r["ground_truth"] for r in val])
         preds=[]
         for x,r in zip(test_x,test):
             label,distance=_predict(train_x,train_y,x)
@@ -127,7 +156,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
               "ground_truth":r["ground_truth"],"prediction":pred,"nearest_distance":distance,
               "nuisance":r["nuisance"],"ood_threshold_from_validation":threshold})
         metrics=_score(preds)
-        metrics.update({"feature_mode":mode,"validation_ood_threshold":threshold,
+        metrics.update({"feature_mode":mode,"validation_ood_threshold":threshold,"validation_ood_calibration":validation_calibration,
           "train_known":len(train),"validation_known":len(val),"test_scenes":len(test),
           "test_families":len({r["scene_family_id"] for r in test}),
           "class_prior_baseline_accuracy":max(train_y.count(c) for c in KNOWN)/len(train_y),
@@ -158,7 +187,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
         results[mode]=metrics; prediction_bundle[mode]=preds
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
-      "unknown_policy":"unknown is never forced into a known class; threshold fixed from validation known nearest-neighbour distances",
+      "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
