@@ -27,9 +27,15 @@ Pillow is explicitly excluded from the root requirements file pending an upstrea
 
 ## 3. CI actions and execution infrastructure
 
-The research workflow uses GitHub-maintained actions for checkout, Python setup and artifact upload on GitHub-hosted Ubuntu runners. The workflow is being pinned to immutable upstream action commit SHAs rather than movable tags. GitHub is the action publisher/platform operator; the runner image and its preinstalled operating-system packages are maintained outside this repository and may change between runs.
+The research workflow now pins every GitHub-maintained action to an immutable upstream commit SHA:
 
-A successful clean-checkout replay on a separate GitHub-hosted runner is a reproducibility check only. It is not an independent third-party reproduction. Runner OS release, kernel, Python patch version, action SHAs and package inventory must be captured in the run evidence before claiming complete environment provenance.
+- `actions/checkout`: `11bd71901bbe5b1630ceea73d27597364c9af683` (v4.2.2)
+- `actions/setup-python`: `a26af69be951a213d495a4c3e4e4022e16d87065` (v5.6.0)
+- `actions/upload-artifact`: `ea165f8d65b6e75b540449e92b4886f43607fa02` (v4.6.2)
+
+GitHub is the action publisher/platform operator; the runner image and its preinstalled operating-system packages are maintained outside this repository and may change between runs. The primary CI and fresh-runner replay jobs now capture `uname -a`, `/etc/os-release`, exact Python version, `pip freeze --all` and source commit into the evidence artifact. The workflow run must complete successfully before the environment-capture gate is marked PASS.
+
+A successful clean-checkout replay on a separate GitHub-hosted runner is a reproducibility check only. It is not an independent third-party reproduction.
 
 ## 4. Licence and ownership
 
@@ -48,8 +54,7 @@ For software, the active Python research code is in this repository and uses the
 
 ## 6. Remaining audit actions
 
-1. Pin every action reference to an immutable upstream SHA and record action repository/commit.
-2. Capture runner OS release, kernel, Python exact version and `pip freeze`/installed package inventory in the CI evidence artifact.
-3. Produce a machine-readable SBOM for the workflow environment and review package licences and transitive dependencies.
-4. Decide and document dataset/figure licence and copyright ownership.
-5. Complete repository-wide dependency origin/control review separately from the paper-specific standard-library pipeline.
+1. Verify the pinned-action CI run completes and that both primary and fresh-runner environment inventories are present in the artifact.
+2. Produce a machine-readable SBOM for the workflow environment and review package licences and transitive dependencies.
+3. Decide and document dataset/figure licence and copyright ownership.
+4. Complete repository-wide dependency origin/control review separately from the paper-specific standard-library pipeline.
