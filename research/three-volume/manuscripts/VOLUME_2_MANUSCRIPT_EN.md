@@ -43,13 +43,11 @@ Directly relevant coconut work has also appeared. Fu et al. (2026) report multi-
 How does a depth-only connected-component proposal method behave under controlled synthetic depth noise and dropout, and how well does a first-order pinhole covariance model represent its held-out position errors? A separate engineering question is what evidence is required before localization can be converted into a product-specific reachability decision.
 ### 1.2 Objectives
 
-1. Define unambiguous coordinate frames, units, calibration, and transform metadata.
-2. Generate exact target geometry from simulator state.
-3. Model RGB-D sensing with declared calibration and controlled noise/dropout.
-4. Evaluate 3D localization against exact simulator coordinates.
-5. Evaluate robot-specific reachability using kinematics, joint limits, collision geometry, and clearance.
-6. Measure unknown and false-safe decisions under occlusion, range, calibration perturbation, and invalid sensor conditions.
-
+1. Generate family-disjoint synthetic multi-target scenes with deterministic camera-frame target centres.
+2. Evaluate depth-component proposals under nominal and stressed noise/dropout conditions.
+3. Quantify proposal precision, recall, F1 and matched-target centre error.
+4. Audit raw marginal uncertainty coverage and a validation-only axis-wise correction.
+5. Define the missing mechanical evidence that prevents product-specific reachability from being evaluated.
 ### 1.3 Hypotheses
 
 - H1: Deterministic scene-graph truth provides repeatable reference coordinates for synthetic localization tests.
