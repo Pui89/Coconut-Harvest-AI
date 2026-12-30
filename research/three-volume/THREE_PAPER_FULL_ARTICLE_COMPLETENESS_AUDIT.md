@@ -76,3 +76,26 @@
 **Journal submission:** **NO-GO**.
 
 This audit intentionally does not convert missing evidence into prose or fabricate equipment, software versions, figures, results, citations, author statements or funding declarations.
+
+## 5. Manuscript expansion implementation — 2026-12-31
+
+All six working manuscripts (C01/C02/C03, English and Thai) were expanded in the documentation branch. Each now includes explicit subsections covering:
+- Equipment, computing environment, and software actually used.
+- Dataset provenance and data management.
+- Run-level reproducibility records and evidence traceability.
+- Statistical reporting and family-level unit of analysis.
+- Figure/table evidence register and verification requirements.
+- Supplementary-materials inventory.
+- Topic-specific interpretation and claim boundaries.
+
+**Static readback verification:** all six files were fetched again from the branch. Each contains the six required new subsection headings, a topic-specific evidence interpretation, and its existing Abstract, Results, Discussion, Limitations, Conclusion, Declarations and References sections. This confirms document structure/readback only; it is not a scientific peer review, citation audit, figure-file verification, or runtime test.
+
+**Important unresolved fields were deliberately not fabricated:**
+- Actual per-run CPU/RAM/GPU and exact runner image: **NOT VERIFIED** until the corresponding environment reports are attached and mapped to run IDs.
+- Exact package/software versions and licence/provenance inventory: **NOT VERIFIED** until the per-run lock/manifest is reconciled.
+- Physical robot, camera and field instrumentation: **NOT APPLICABLE** to the reported software-only campaigns; no physical validation is claimed.
+- Figures: Markdown references exist in the manuscripts, but the actual SVG paths, generation scripts, raw-output lineage and checksums still require verification.
+- Supplementary materials: the list is a required package specification, not a claim that every item is already attached.
+- Funding, author order/contributions, affiliation, corresponding-author details, ethics declarations and AI-use disclosure require author confirmation and journal-specific review.
+
+**Current document status:** expanded full working drafts, not submission-ready manuscripts. **Journal submission remains NO-GO.**
