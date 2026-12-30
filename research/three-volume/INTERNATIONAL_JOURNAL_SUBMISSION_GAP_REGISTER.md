@@ -1,118 +1,78 @@
 # International Journal Submission Gap Register — PUI89-PSP-C01/C02/C03
 
-**Review date:** 2026-12-31
-
-**Latest CI evidence:** [Run 52816427360 — SUCCESS](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360); [evidence artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739). See [Reproducibility CI and Statistical Audit](REPRODUCIBILITY_CI_AND_STATISTICAL_AUDIT_20261231.md).  
+**Review date:** 2026-12-31  
 **Branch:** `docs/full-research-article-standard-20261231`  
-**Purpose:** Control the transition from evidence-bounded English full-text manuscripts to journal-specific submission packages.  
-**Decision:** **NO-GO FOR SUBMISSION** for all three papers at this review.
+**Latest code/documentation commit at this register:** `9b2bd11b83af2857b46f5d144dc4e60cae95dcfd`  
+**Decision:** <strong>NO-GO FOR JOURNAL SUBMISSION</strong> for all three papers.
 
-## 1. English manuscript inventory
+The three English manuscripts are full-text, journal-neutral working papers with Thai companion drafts. They are not formatted for a selected journal. Current synthetic evidence is stronger than the previous pilot, but key scientific, provenance, authorship, reference and publication gates remain open.
 
-| ID | Journal-neutral title | English draft | Approx. words | Evidence level |
-|---|---|---|---:|---|
-| PUI89-PSP-C01 | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | 4,635 | Exploratory synthetic classification benchmark |
-| PUI89-PSP-C02 | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | 4,710 | Exploratory synthetic localization stress/failure analysis |
-| PUI89-PSP-C03 | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | 4,816 | Exploratory synthetic software-verification campaigns |
+## 1. Manuscript inventory
 
-These are full-text, journal-neutral original-research working manuscripts. They are not formatted for a selected journal, and the word counts do not include all journal-specific front matter, references or supplementary material. Author names, affiliations, ORCIDs and corresponding-author details remain placeholders pending author confirmation.
+| ID | Journal-neutral title | English / Thai draft | Current scientific status |
+|---|---|---|---|
+| PUI89-PSP-C01 | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention | [EN](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) / [TH](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | Palette-shortcut sensitivity established; robust appearance recognition NOT established |
+| PUI89-PSP-C02 | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes | [EN](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) / [TH](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | Multi-seed synthetic stress evaluation; low precision and raw depth uncertainty remain |
+| PUI89-PSP-C03 | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments | [EN](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) / [TH](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | Oracle/non-oracle planning gap and bounded planar screening documented; no physical safety evidence |
 
-## 2. Paper-specific scientific gates
+## 2. Updated paper-specific evidence
 
-### C01 — Appearance-state classification
+### C01 — appearance-state recognition
 
-**Evidence already reported**
-- 300 scene families / 1,500 scenes; family-disjoint split 1,060 / 215 / 225; latest CI histogram macro-F1 0.606 (500-resample 95% family interval 0.554–0.647).
-- 45 held-out test families; 180 known and 45 unknown records.
-- RGB-histogram 7-NN: macro-F1 0.606 (post-hoc 10,000-family-bootstrap 95% interval 0.551–0.654), known coverage 0.889, accepted-known accuracy 0.644.
-- Unknown rejection 0.556; false acceptance 0.444.
-- Histogram macro-F1 0.748 in low illumination and 0.497 in high illumination.
-- Oracle instance-mask ROI; one fruit per scene; low-fidelity 3D point-splat renderer.
+- Primary seed 20261231: 300 families / 1,500 scenes; 43 held-out test families.
+- Two additional paired seeds: 180 families each; 29 and 26 held-out test families.
+- Histogram macro-F1 with class-correlated hue: 0.507, 0.619 and 0.663.
+- Histogram macro-F1 with label-independent hue: 0.140, 0.209 and 0.247.
+- Paired family-cluster 95% intervals for the macro-F1 difference: 0.270–0.466, 0.285–0.523 and 0.303–0.526; all exclude zero.
+- Primary-seed feature ablation: RGB moments 0.575, histogram 0.507, combined 0.545.
+- The result is evidence of a strong class-correlated hue shortcut, not robust visual understanding.
 
-**Still required before a strong international submission**
-1. Palette/class intervention to quantify shortcut dependence.
-2. Multiple independent generator seeds and a frozen confirmatory test protocol.
-3. Richer fruit morphology, texture and scene/background variation.
-4. Non-oracle target proposal/detection comparison; retain oracle ROI only as an upper-bound condition.
-5. Stronger and more diverse unknown/OOD composition.
-6. Clean-checkout independent reproduction with raw predictions and figure lineage.
+**Still open:** richer and label-independent morphology/texture generation; broader unknown composition; non-oracle target proposal/detection; new confirmatory protocol after renderer redesign; independent third-party reproduction; biological or real-orchard validation if claims ever extend beyond the synthetic-only scope.
 
-**Claim boundary:** No botanical maturity, harvest readiness, fruit quality, yield, real-orchard accuracy or sim-to-real claim.
+### C02 — depth-only localization and uncertainty
 
-### C02 — Depth-only localization and uncertainty
+- Nominal and stress: 99 held-out families each across three seeds.
+- Intermediate: 70 held-out families across two seeds.
+- Pooled nominal: precision 0.260 (95% CI 0.243–0.278), recall 0.851, F1 0.399 (0.375–0.422); 472 false proposals.
+- Pooled intermediate: precision 0.195 (0.177–0.213), recall 0.849, F1 0.317 (0.291–0.343); 488 false proposals.
+- Pooled stress: precision 0.157 (0.145–0.170), recall 0.887, F1 0.267 (0.249–0.286); 926 false proposals.
+- Raw marginal z-axis 95% coverage: 0.006 nominal, 0 intermediate, 0.017 stress.
+- Validation-only axis-wise correction improves marginal coverage but does not establish joint 3D calibration.
+- Product-specific reachability was not computed and remains **UNKNOWN**.
 
-**Evidence already reported**
-- 180 synthetic scene families; 29 held-out test families per condition.
-- Nominal (5 mm noise / 5% dropout): precision 0.280, recall 0.900, F1 0.427, mean matched-centre error 0.148 m, p95 0.194 m; 139 false proposals.
-- Stress (20 mm / 25% dropout): precision 0.160, recall 0.883, F1 0.270, mean error 0.159 m, p95 0.236 m; 279 false proposals.
-- Raw marginal 95% depth-axis coverage was zero in both conditions.
-- Validation-only axis bias/scale correction improved marginal coverage but did not establish joint 3D calibration.
-- Product-specific reachability was disabled and remains UNKNOWN.
+**Still open:** proposal selectivity and operational target association; sensor-specification-grounded noise/calibration; joint 3D uncertainty; range/occlusion/calibration stress beyond current conditions; frozen product robot geometry and independently validated reachability checker.
 
-**Still required before a strong international submission**
-1. Improve proposal selectivity and define an operational target-association method.
-2. Add sensor-noise conditions grounded in a declared sensor specification or explicitly maintain the synthetic-only boundary.
-3. Evaluate joint 3D uncertainty coverage and correlated calibration errors.
-4. Add held-out range, occlusion and calibration perturbation experiments.
-5. Freeze a dimensioned product robot model: boom, joints, tool, actuators, stabilizers, mass/CoG, payload, collision geometry and soil-support assumptions.
-6. Validate the robot-specific feasibility checker independently; until then, do not report product reachability.
+### C03 — planning, collision screening and fault recovery
 
-**Claim boundary:** Localization metrics are not reachability metrics. No product reach, harvesting success, physical camera accuracy or field performance claim.
+- Static A*: 74/200 dynamic-grid collisions (37%).
+- Oracle time-expanded A*: 0/200 only when supplied exact future occupancy.
+- Non-oracle constant-velocity predictor: 148/400 collisions (37%), identical to static A*; oracle comparator 0/400. Mean forecast error 2.147 cells.
+- Adaptive interval-bounded planar two-link screening: 480 cases; 298 COLLISION, 182 CERTIFIED_CLEAR, 0 UNCERTAIN_STOP and zero false-certified-clear outcomes against a separate 1,000-step dense numerical reference.
+- Generic-arm retreat: 500 cases; 252 accepted, 248 STOP_HOLD, 75 conservative stops, zero false-safe against a sampled reference.
+- Compound-fault supervisor: 500 scenarios / 1,400 injected fault events; 500/500 STOP_HOLD, zero false-safe and no actuator commands.
 
-### C03 — Dynamic hazards, retreat screening and fail-closed supervision
+**Still open:** a calibrated predictor with uncertainty bounds and matched-information baselines; product-specific 3D CAD geometry; continuous swept-volume proof for the actual robot; validated sensor/actuator/stopping-distance/base-stability models; independent safety engineering review; physical validation. No risk-reduction, functional-safety, ISO-conformity or field-reliability claim is permitted.
 
-**Evidence already reported**
-- Dynamic-grid planner comparison: 200 scenarios / 50 families; static A* had 77/200 dynamic-occupancy collisions (0.385; family-cluster interval 0.35–0.42); time-expanded A* had 0/200 when given exact future occupancy.
-- Generic two-link retreat campaign: 500 scenarios; 166 sampled-reference collision scenarios; 248 accepted retreats; 252 STOP_HOLD; zero accepted retreats collided against the 50-subdivision sampled reference; 86 conservative stops.
-- Compound-fault campaign: 500 scenarios / 1,426 injected fault events; 500/500 STOP_HOLD; zero false-safe decisions; no actuator commands.
+## 3. Cross-cutting publication gates
 
-**Still required before a strong international submission**
-1. Compare planners under matched information conditions; add uncertain/predicted occupancy rather than only oracle schedules.
-2. Add larger/adversarial scenario families and separate nominal, hazard and recovery outcomes.
-3. Replace generic two-link fixture with product-specific 3D CAD geometry and validated kinematics.
-4. Use conservative continuous collision or formally bounded swept-volume verification; finite temporal sampling is not a proof.
-5. Add validated sensor, communication, actuator, stopping-distance and base-stability models.
-6. Independent safety-engineering review and appropriately governed physical validation before any machine-level safety claim.
-
-**Claim boundary:** Synthetic software verification only. No physical risk reduction, continuous collision freedom, safety certification, ISO conformity or field reliability claim.
-
-## 3. Cross-paper submission gates
-
-| Gate | Current status | Required closure evidence |
+| Gate | Status | Evidence / remaining action |
 |---|---|---|
-| English full-text structure | DRAFTED | Journal-specific author instructions and final editorial pass |
-| Scientific evidence | PARTIAL / EXPLORATORY | Paper-specific experiments listed above |
-| Raw evidence lineage | PARTIAL | Run-to-commit, configuration, seed, raw-output and table traceability |
-| Figure files | FILE PRESENCE VERIFIED | Generation scripts, raw-output mapping and cryptographic checksums |
-| Runner/software environment | NOT VERIFIED | Per-run OS/image, CPU/RAM/GPU, Python and package inventory |
-| Data/dependency provenance | NOT VERIFIED | Frozen manifests, licences, origin/control review and SHA-256 |
-| Independent reproduction | NOT VERIFIED | Clean-checkout rerun by an independent environment/person |
-| Literature search | TARGETED ONLY | Reproducible database search strings, screening, citation chaining and independent screening |
-| Reference metadata | FIRST-PASS DOI/TITLE AUDIT | Final author/volume/article-number/DOI and in-text citation audit |
-| Authorship and affiliation | PENDING AUTHOR CONFIRMATION | Confirmed author order, affiliation, ORCID and corresponding author |
-| Funding / conflict / ethics / AI disclosure | PENDING AUTHOR CONFIRMATION | Author-confirmed declarations and target-journal policy |
-| Journal selection | NOT SELECTED | Scope, article type, ranking category/year, indexing and editorial-policy audit |
-| Zero-cost publication route | NOT APPROVED PER PAPER | Official publisher evidence for no mandatory fees on the selected route |
-| Final submission package | NOT BUILT | Journal template, cover letter, highlights, forms, final figures and supplements |
+| Full-text English and Thai manuscripts | <badge color="success">PARTIAL PASS</badge> | Six full-text drafts revised; still require final editorial and journal-style review |
+| Software regression and synthetic CI | <badge color="warning">RUN PENDING</badge> | Latest run [52828322332](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52828322332) was in progress at last check; record final conclusion before claiming PASS |
+| Fresh-runner clean-checkout replay | <badge color="warning">RUN PENDING</badge> | Previous failure was a workflow cleanliness check that counted generated report files; guard corrected to inspect tracked source only |
+| Independent third-party reproduction | <badge color="danger">NOT PASS</badge> | No independent researcher or independently controlled environment has reproduced the results |
+| C01/C02/C03 scientific adequacy | <badge color="warning">PARTIAL</badge> | Additional experiments completed, but each paper still has the specific scientific gaps listed above |
+| Figure raw-output lineage and SHA-256 | <badge color="danger">HOLD</badge> | Six SVGs exist; deterministic source-to-SVG generation/checksum chain is not yet closed; see [figure register](FIGURE_LINEAGE_AND_CHECKSUM_REGISTER_20261231.md) |
+| Data/dependency provenance | <badge color="warning">PARTIAL</badge> | Synthetic data lineage and standard-library campaign imports documented; repo-wide dependencies, SBOM, runner inventory, artifact licence and origin/control audit remain open; see [provenance register](RESEARCH_DATA_DEPENDENCY_PROVENANCE_REGISTER_20261231.md) |
+| Licence / dataset and figure rights | <badge color="danger">HOLD</badge> | Repository MIT file identified; separate generated dataset/figure rights and author ownership declarations not confirmed |
+| COO / ownership / control | <badge color="danger">HOLD</badge> | No hardware is used in these papers; repository-wide software/transitive runner origin-control review is incomplete under ZCOR-6 |
+| DOI and reference audit | <badge color="warning">PARTIAL</badge> | 26 DOI/title records had targeted spot-checks; full publisher/Crossref metadata, citation-to-reference coverage and final bibliography sign-off remain open; see [reference audit](REFERENCE_AUDIT_LOG.md) |
+| Author declarations | <badge color="danger">HOLD</badge> | Author names/order, affiliations, ORCIDs, corresponding author, funding, conflicts, ethics and AI-use declarations require author confirmation |
+| Journal selection and fee route | <badge color="danger">NOT STARTED</badge> | No journal selected; verify current scope, article type, indexing/category/year and a no-mandatory-fee subscription route consistent with PUI89 zero-cost policy |
+| Journal-specific submission package | <badge color="danger">NOT STARTED</badge> | Formatting, cover letters, highlights, supplementary files and submission checklists depend on journal selection |
 
-## 4. International journal and zero-cost policy
+## 4. Submission decision
 
-The three English manuscripts remain journal-neutral. No target journal is selected in this revision. A journal must be chosen independently for each paper after checking the exact article scope, current indexing and ranking category/year, official author instructions, and all mandatory charges. The project’s zero-cost policy excludes any submission or publication route with a mandatory fee unless the author explicitly changes that policy. Optional paid open access must not be selected.
+**NO-GO for all three papers.** Passing software tests and synthetic campaigns does not equal scientific validation or journal readiness. Do not submit until the relevant scientific experiments, independent reproduction, figure lineage, provenance/licence review, references, author declarations and journal-specific requirements are closed with evidence.
 
-A journal with a free subscription route is not automatically a good scientific fit. The manuscript must meet the journal's novelty, validation and evidence expectations. Quartiles must be stated with the ranking database, subject category and year; no journal rank or acceptance is guaranteed.
-
-## 5. Repository validation status
-
-- The three English manuscripts were rewritten from the verified synthetic campaign descriptions and evidence summaries.
-- Methods sections were synchronized to the actual experiment implementations rather than retaining obsolete planned-method text.
-- Internal revision logs and editorial checklists were removed from the article body.
-- Six linked SVG files were confirmed to exist in the repository and were read back as SVG documents with title metadata. Their plotted-value lineage and checksums remain unverified.
-- The manuscript branch is `docs/full-research-article-standard-20261231`; PR #449 is OPEN / DRAFT / NOT MERGED.
-- Latest `Coconut Research CI` run 52816427360 completed SUCCESS on commit `1965980cc681722a88abc0e4480170b8df749a19`: 24 + 110 = 134 unit/regression tests passed; 5,000-record split audit, 800-scene render audit, and C01/C02/C03 integrated campaigns completed; artifact SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61`.
-- On manuscript commit `6a1532fd5b12b67733135ad6eabc72ca0dcd957b`, five PR checks completed SUCCESS and one duplicate Automated Verification run was CANCELLED. Subsequent documentation-only edits corrected article word counts and synchronized current CI results; no new physical or independent experiment is claimed. The green checks are documentation/security verification, not a scientific reproduction and do not close paper-specific experimental gates.
-
-## 6. Release decision
-
-**Current release: INTERNATIONAL-JOURNAL FULL-TEXT WORKING DRAFT — NOT SUBMISSION READY.**
-
-Do not upload these drafts to a journal system until all mandatory gates for that individual paper are closed and the actual authors approve the exact final manuscript.
+No journal acceptance, Q1 readiness, field performance, botanical maturity accuracy, physical safety or standards compliance is claimed.
