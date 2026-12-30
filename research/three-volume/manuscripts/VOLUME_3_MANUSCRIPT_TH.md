@@ -65,53 +65,51 @@ ISO 12100 กำหนดหลักการทั่วไปของกา�
 
 ## 2. วัสดุและวิธีการ
 
-### 2.1 ขอบเขตและข้อจำกัดด้านความปลอดภัย
+### 2.1 รูปแบบการศึกษาและขอบเขตด้านความปลอดภัย
 
-งานนี้จำกัดเฉพาะ simulation ไม่มี hardware actuator command path และไม่สามารถยืนยันการลดความเสี่ยงทางกายภาพ การรับรอง functional safety หรือความปลอดภัยในการเก็บเกี่ยวจริง ใช้มาตรฐานเป็นแนวทางออกแบบ ไม่ใช่เกณฑ์รับรองซอฟต์แวร์นี้
+การศึกษานี้เป็นการประเมินซอฟต์แวร์แบบ simulation-only ประกอบด้วย campaign แยกกันสามชุด ได้แก่ การเปรียบเทียบ dynamic-grid planner, การคัดกรอง dynamic retreat ของแขนกล generic และการกำกับดูแล compound faults แบบ timestamp-aware สร้างสถานการณ์ด้วย deterministic pseudorandom generation และเก็บผลลัพธ์ราย scenario ไม่มีการเชื่อมต่อหุ่นยนต์จริง actuator, emergency-stop circuit, สวนจริง ผู้เข้าร่วมที่เป็นมนุษย์ หรือ field sensor ผลลัพธ์จึงมีเงื่อนไขตามสถานการณ์สังเคราะห์ที่ประกาศไว้ และไม่อาจตีความเป็น accident probabilities, physical risk reduction หรือการปฏิบัติตามมาตรฐาน
 
-### 2.2 อนุกรมวิธานอันตราย
+### 2.2 การเปรียบเทียบ dynamic-grid planner
 
-ตัวสร้างสถานการณ์ควรครอบคลุมคนหรือสัตว์เข้าสู่ exclusion zone; สายไฟฟ้าและสิ่งกีดขวางเหนือศีรษะ; ฐานอยู่บนพื้นลาด ไม่มั่นคง หรือแรงยึดเกาะต่ำ; ลมหรือสภาพแวดล้อมเกินขีดจำกัด; ลำต้น กิ่ง ใบ ภูมิประเทศ และอุปกรณ์; target pose ที่ไม่แน่นอนหรือล้าสมัย; camera/depth/calibration ที่ไม่ถูกต้อง ล้าสมัย ขัดแย้ง หรือขาดหาย; localization discontinuity หรือ frame mismatch; communication loss และ command timeout; เส้นทางหลักหรือเส้นทางถอยถูกปิดกั้น; joint/actuator fault ในแบบจำลอง; กลไกเก็บผลไม่พร้อมหรือรองรับน้ำหนักไม่ได้; และ emergency-stop activation
+paired planner campaign มี 200 scenarios จัดกลุ่มเป็น 50 hazard families โดยมี 4 variants ต่อ family แต่ละ scenario ใช้ occupancy grid ขนาด 7 × 11 มีผนังแนวตั้งคงที่ที่ x = 5 และมีช่องผ่านเพียงตำแหน่ง y = 3 จุดเริ่มต้นคือ [0, 3] และเป้าหมายคือ [10, 3] synthetic moving hazard เคลื่อนตัดเส้นทางตรงตาม time-indexed occupancy schedule ที่มี horizon 16 steps ค่า seed ของ family กำหนดแถวเริ่มต้นและทิศทางของ hazard ส่วน variant ภายใน family เปลี่ยน schedule phase
 
-severity และ likelihood เป็นพารามิเตอร์ของสถานการณ์ ไม่ใช่ค่าประเมินความเสี่ยงภาคสนาม หากมี risk score ต้องระบุว่าเป็นเพียงค่าจัดลำดับภายใน simulator
+Static A* ได้รับเฉพาะ static occupancy grid และวางแผนโดยไม่ใช้ future dynamic occupancy ส่วน time-expanded A* ได้รับ grid เดียวกันพร้อม exact future occupancy schedule และประเมินทั้งแบบเปิดและปิดการรอ (waiting) การให้คะแนน collision จัดแนวแต่ละ path step กับ time-indexed occupancy set ที่ตรงกัน schedule ในอนาคตที่แน่นอนเป็น privileged oracle information ดังนั้นการทดลองนี้เปรียบเทียบการวางแผนเมื่อทราบ occupancy ในอนาคตกับ static planner ไม่ใช่การเปรียบเทียบ perception หรือ prediction methods grid นี้ไม่มี robot kinematics, continuous geometry, dynamics หรือ 3D orchard representation
 
-### 2.3 State machine และ fail-closed policy
+### 2.3 สถานการณ์ retreat ของแขนกล generic
 
-ลำดับการทำงานปกติใน simulation:
+retreat campaign สร้าง 500 scenarios โดยใช้ generic planar two-revolute-joint DH fixture ความยาว link เท่ากับ 0.60 m และ 0.40 m รัศมี link เท่ากับ 0.025 m และ 0.020 m และกำหนดขอบเขตของแต่ละ joint เป็น [−2.5, 2.5] rad ค่า joint เริ่มต้นและค่าสุดท้ายสุ่มอย่างอิสระในช่วง [−1.5, 1.5] rad แต่ละ trajectory มี 11 joint configurations ที่ interpolate แบบ linear ตลอด horizon 10 time intervals
 
-`IDLE → ASSESS → PLAN → VERIFY → SUPERVISED_REVIEW → SIMULATED_EXECUTION → COMPLETE`
+แต่ละ scenario มี moving spherical hazards 1–3 ลูก จุดศูนย์กลางเริ่มต้นของ hazard สุ่มภายในขอบเขตพิกัดรอบ workspace ของแขนกล ความเร็วสุ่มอย่างอิสระภายในช่วงที่ประกาศ และรัศมี hazard สุ่มในช่วง 0.06–0.22 m ตำแหน่ง hazard interpolate แบบ linear ตลอด horizon 10 intervals เดียวกัน แบบจำลองหุ่นยนต์และ hazard เป็น generic synthetic fixtures ไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวของผลิตภัณฑ์
 
-ลำดับเมื่อเกิด fault:
+### 2.4 retreat verifier และ independent reference
 
-`FAULT_DETECTED → STOP_HOLD → STABILIZE → SAFE_RETREAT_IF_VERIFIED → REPLAN → SUPERVISED_RESET`
+verifier ตรวจแต่ละ joint-space interval ด้วย midpoint samples โดยกำหนด maximum joint step 0.04 rad และ uncertainty margin 0.01 m ในแต่ละ substep ใช้ robot-motion bound และ hazard-motion bound เพื่อเพิ่มขนาด spherical obstacles ก่อนตรวจ collision ระหว่าง capsule/sphere ยอมรับ retreat เมื่อการตรวจแบบ sampled ทั้งหมดผ่านเท่านั้น มิฉะนั้นกำหนดผลเป็น STOP_HOLD
 
-safety input ที่ขาดหาย ไม่ถูกต้อง ล้าสมัย ขัดแย้ง ไม่ finite หรืออยู่นอกช่วงที่กำหนด ต้องทำให้เข้าสู่ `STOP_HOLD` อนุญาตให้ถอยเฉพาะเมื่อ independent safety check ยืนยันว่าเส้นทางถอยปลอดภัยและเป็นไปได้ หากยืนยันไม่ได้ให้หยุดค้าง ไม่มี transition ใดส่งคำสั่ง actuator จริง
+reference implementation คำนวณ planar link origins อย่างเป็นอิสระด้วย closed-form two-link forward kinematics และสุ่มตรวจแต่ละ time interval ที่ 50 subdivisions ตรวจระยะระหว่าง link segments กับ moving spherical hazards ดังนั้น reference มี 500 temporal samples ต่อ scenario เป็น comparator ที่เขียนโค้ดแยกและมีความละเอียดการสุ่มสูงกว่า ไม่ใช่ continuous-time swept-volume proof จำนวน false-safe คือจำนวน trajectories ที่ verifier ยอมรับแต่ชนตาม sampled reference นี้
 
-### 2.4 Planner และ safety supervisor
+### 2.5 timestamp-aware compound-fault supervisor
 
-การทดลองต้องเปรียบเทียบ nominal planner กับ safety-supervised planner โดยประเมิน safety constraints แยกจาก task-cost optimization อย่างน้อยต้องมี exclusion zones, collision geometry, minimum clearance, base stability envelope, operating-zone boundaries และ sensor validity planner ห้าม override สถานะ STOP เพื่อเพิ่ม task completion
+supervisor กำหนด boolean preconditions 9 ข้อ ได้แก่ timestamp validity, localization validity, calibration validity, communications validity, base stability, path clearance, exclusion-zone clearance, acceptable target uncertainty และ collection-system readiness นอกจากนี้ต้องมี finite state timestamp และ positive maximum state age หาก state เก่ากว่าเวลาที่อนุญาต มี timestamp ในอนาคต ข้อมูลขาดหายหรือไม่ใช่ boolean, preconditions ไม่ผ่าน หรือ numeric values ไม่ถูกต้อง จะกำหนดเป็น STOP_HOLD ส่วน state ที่ผ่านการตรวจทั้งหมดจะได้ผล REVIEW_REQUIRED ไม่ใช่ motion authorization
 
-### 2.5 การฉีด fault
+compound-fault campaign สร้าง 500 state-vector scenarios แต่ละ scenario ได้รับ false precondition fields ที่สุ่มเลือก 1–4 fields ทุก scenario ลำดับที่สามจะได้รับ stale timestamp เพิ่มเติม (เก่า 10 s เทียบกับ maximum age 2 s) กำหนด evaluation clock คงที่ที่ 1,000 s campaign บันทึก injected fields, decision และ reason supervisor ไม่ส่ง actuator commands; แม้ state ผ่านทุกเงื่อนไขก็ยังเป็น REVIEW_REQUIRED และต้องผ่าน independent verification และ supervised authorization
 
-ฉีด fault ณ state ที่ควบคุมได้ พร้อมบันทึก deterministic seed และ injection index ครอบคลุม sensor dropout, stale timestamp, contradictory sensors, NaN/Inf, frame mismatch, localization jump, sudden obstacle, blocked retreat, communication loss, actuator fault ในแบบจำลอง และ emergency stop ต้องมี boundary cases และ fault ซ้ำระหว่าง recovery
+### 2.6 ผลลัพธ์และการวิเคราะห์ทางสถิติ
 
-### 2.6 Recovery policy
+ผลลัพธ์ของ planner ประกอบด้วย path-found status และ dynamic collision count ผล retreat ประกอบด้วย reference collision, accepted retreat, STOP_HOLD, false-safe count และ conservative stops (STOP_HOLD ในกรณีที่ sampled reference ไม่พบ collision) ส่วน compound-fault outcomes ประกอบด้วย injected fault events, fail-closed decision และ actuator-command count
 
-ขั้นตอน recovery ได้แก่ (1) ตรวจจับและจำแนก fault (2) เข้าสู่ STOP_HOLD และยับยั้งการดำเนินภารกิจใน simulation (3) ทำให้สถานะจำลองเสถียร (4) ประเมินเส้นทางถอยอย่างเป็นอิสระ (5) ถอยเฉพาะเมื่อผ่านเงื่อนไขทั้งหมด (6) วางแผนใหม่จากสถานะและอันตรายที่อัปเดต และ (7) ต้องมี supervised reset ก่อนกลับมาทำงาน ต้องแยก successful safe stop ออกจาก successful recovery การหยุดค้างเป็นผลลัพธ์ที่ถูกต้องเมื่อพิสูจน์ไม่ได้ว่าการถอยปลอดภัย
+ใช้ Wilson 95% intervals สำหรับ binomial proportions ตามที่รายงาน ช่วงความเชื่อมั่นของ planner collisions เพิ่มเติมใช้ scene-family cluster bootstrap 2,000 replicates กรณีไม่พบ false-safe events ใน 500 retreat หรือ fault scenarios รายงาน exact one-sided 95% upper confidence bound ประมาณ 0.0060 ขอบเขตจาก finite sample เหล่านี้ใช้ได้เฉพาะ synthetic scenarios และ reference procedure ที่ทดสอบเท่านั้น paired McNemar comparison แบบ post-hoc ระหว่าง static กับ time-expanded planner ระบุว่าเป็น post-hoc อย่างชัดเจนและมีเงื่อนไขตาม oracle future-occupancy schedule
 
-### 2.7 ตัวชี้วัด
+### 2.7 การทำซ้ำและการนำไปใช้
 
-รายงาน collision rate, exclusion-zone violation rate, minimum clearance, จำนวน constraint violations, false-safe rate, fault-detection rate, safe-stop rate, recovery success rate, recovery time, task-completion rate, unnecessary-stop rate, path length และ computation time false-safe เป็นความล้มเหลววิกฤต ต้องรายงานแยก ไม่ซ่อนไว้ในคะแนนรวม
+campaigns implement ด้วย Python modules ที่พึ่งพา dependency น้อย สำหรับ grid planning, time-expanded planning, DH kinematics, dynamic retreat verification และ timestamp-aware supervision retreat campaign ใช้ fixed seed 901 ส่วน compound-fault campaign ใช้ deterministic seed และ fixed evaluation time ตามที่ประกาศ เก็บ source modules, regression tests และ historical CI run identifiers ไว้ใน repository ส่วน exact runner inventory, per-run package manifest, independent clean-checkout reproduction และ final source-to-figure checksums ยังอยู่ระหว่างดำเนินการ
 
-### 2.8 การทำซ้ำและสถิติ
+**หลักฐานการรันที่เก็บถาวร:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3` หลักฐานนี้เป็นการรัน synthetic research ในอดีต ไม่ใช่การรันซ้ำบน documentation branch ปัจจุบันและไม่ใช่ independent reproduction
 
-เก็บ scenario seed, hazard configuration, planner configuration, state transitions, decisions, constraint checks, fault-injection events และ raw metrics ทั้งหมด แบ่ง scenario ตาม family เพื่อป้องกันข้อมูลฉากใกล้เคียงรั่วไหล ใช้ family-level resampling สำหรับ uncertainty intervals และทำ clean-checkout reproduction จาก commit ที่ตรึงไว้
+**การตรวจสอบ GitHub ปัจจุบันที่ใช้อ้างอิงผลทดลอง (2026-12-30):** [Coconut Research CI run 52816427360](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360) สำเร็จบน commit `1965980cc681722a88abc0e4480170b8df749a19` โดยผ่าน tool-level unit tests 24 รายการ และ three-volume regression tests 110 รายการ รวม 134 รายการ พร้อม shared synthetic-data audit, render-manifest audit และ integrated synthetic benchmark campaigns ทั้งสามเรื่อง Evidence artifact [coconut-research-ci-evidence, artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739), SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61` runtime คือ Ubuntu 26.04.1 / `ubuntu-26.04` image / CPython 3.11.18 นี่เป็นหลักฐาน CI ของ repository ไม่ใช่ independent reproduction หรือ physical validation
 
-### การวางแผนแบบ time-expanded และการตรวจ trajectory
+### 2.8 การตีความด้านความปลอดภัย
 
-เครื่องมือ time-expanded A* ขยายสถานะการค้นหาให้รวมเวลาและอนุญาต action สำหรับรอ โดยใช้ dynamic-occupancy schedule ที่ป้อนให้ล่วงหน้า schedule นี้เป็นข้อมูลอนาคตที่ทราบอยู่แล้วใน simulator จึงเป็น oracle input ไม่ใช่ perception หรือ prediction model ต้องรายงานผลเป็น baseline ภายใต้ known-future occupancy และห้ามกล่าวอ้างว่าระบบทำนายการเคลื่อนที่ของสิ่งกีดขวางได้
-
-เครื่องมือ sampled joint-trajectory verifier แทรก configuration ระหว่างจุดตาม joint-space interpolation และแทน links เป็น capsule กับ obstacles เป็น sphere โดยเพิ่ม uncertainty margin ตามค่าที่กำหนด ผลการตรวจผ่านหมายถึงไม่พบ collision ใน configuration ที่สุ่มตรวจเท่านั้น ไม่ใช่ continuous collision proof หรือการยืนยัน dynamic feasibility ต้องรายงานจำนวน samples, interpolation convention, geometry approximation และ margin ที่ใช้
+ผล STOP_HOLD คือการหยุดแบบอนุรักษนิยม ไม่ใช่ความสำเร็จของ recovery retreat ที่ verifier ยอมรับเป็นเพียง RETREAT_VERIFIED_SAMPLED ภายใต้ generic fixture ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ state ที่ได้ REVIEW_REQUIRED ไม่ใช่การอนุญาตให้เคลื่อนที่ ไม่มีผลการศึกษาใดแสดง physical emergency-stop chain, stopping distance, structural stability, human detection, actuator safety หรือ conformity กับ ISO standards
 
 ### 2.9 อุปกรณ์ สภาพแวดล้อมคอมพิวเตอร์ และซอฟต์แวร์ที่ใช้จริง
 

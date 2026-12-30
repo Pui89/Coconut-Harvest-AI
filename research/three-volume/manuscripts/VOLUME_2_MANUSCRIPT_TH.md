@@ -12,11 +12,11 @@
 เสนอ benchmark สังเคราะห์ที่สร้างเรขาคณิตเป้าหมายที่แน่นอนจาก scene graph ของ simulator และประเมินความคลาดเคลื่อนการระบุตำแหน่งสามมิติแยกจากความสามารถในการเข้าถึงของหุ่นยนต์
 
 ### วิธีการ
-กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และประเมินหุ่นยนต์รุ่นที่ระบุชัดด้วย joint limits, inverse kinematics, collision geometry, workspace constraints และ clearance margins ป้ายกำกับ reachability จำกัดเป็น reachable, unreachable หรือ unknown
+กำหนด coordinate frames ของ world, tree, base, camera และ tool รวมถึงหน่วย SI รูปแบบ transform การสอบเทียบ RGB-D และสถานะ depth ที่ใช้ไม่ได้ ใช้ scene seeds แบบ deterministic สร้างพิกัดและเรขาคณิตจริงของเป้าหมายจากสถานะฉากโดยตรง จากนั้นเปรียบเทียบค่าประมาณตำแหน่งกับพิกัด simulator และกำหนดประตูตรวจ reachability เฉพาะหุ่นยนต์ โดยยังไม่คำนวณ reachability ของผลิตภัณฑ์ เนื่องจากแบบจำลองกลไกยังไม่ครบถ้วน ป้ายกำกับ reachable, unreachable หรือ unknown เป็นกรอบสำหรับการประเมินในอนาคต ไม่ใช่ผลที่คำนวณได้จาก campaign นี้
 
 ### ผลการศึกษา
 
-**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.159) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ mean error 0.159 ม. (0.152–0.174) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มี preliminary base-envelope study เชื่อมแล้ว แต่ boom, tool, load-bearing stabilizer, mass, COG และ payload geometry ยังขาด จึงคง reachability เป็น UNKNOWN
+**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง family-cluster 95% 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.159) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ mean error 0.159 ม. (0.152–0.174) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มีข้อมูล base-envelope เบื้องต้น แต่ยังขาด boom, tool, load-bearing stabilizer, mass, COG และ payload geometry จึงปิด solver และคง reachability เป็น UNKNOWN
 
 ### สรุป
 ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
@@ -62,56 +62,52 @@ simulator สวนมะพร้าวเชิง procedural สามาร�
 
 ## 2. วัสดุและวิธีการ
 
-### 2.1 ขอบเขต benchmark
+### 2.1 รูปแบบการศึกษาและขอบเขตของหลักฐาน
 
-benchmark นี้เป็น simulation-only ไม่ได้ยืนยัน localization accuracy ในภาคสนาม ระยะเอื้อมทางกายภาพ ความสำเร็จในการเก็บเกี่ยว หรือการรับรองความปลอดภัย ground truth ทางเรขาคณิตถูกต้องเฉพาะภายใน simulator และ coordinate conventions ที่ประกาศไว้
+การศึกษานี้เป็นการประเมิน stress test แบบ simulation-only สำหรับการสร้างข้อเสนอเป้าหมายจาก depth และความไม่แน่นอนของตำแหน่งแบบ first-order ไม่ได้ใช้กล้อง RGB-D จริง หุ่นยนต์จริง หรือการวัดจากสวนจริง เรขาคณิตจาก simulator ใช้เป็น ground truth ของจุดศูนย์กลางเป้าหมายเพื่อการให้คะแนนเท่านั้น pipeline localization สร้าง candidate จากภาพ depth ที่ถูกรบกวน และไม่ได้ใช้ simulator instance mask เพื่อสร้าง candidate ส่วน product-specific reachability ถูกปิดการทำงานโดยตั้งใจ เนื่องจากยังไม่มีแบบจำลองเรขาคณิตและข้อจำกัดทางกลของหุ่นยนต์ที่ครบถ้วน มีมิติชัดเจน และตรึงเวอร์ชันแล้ว
 
-### 2.2 ข้อตกลง coordinate frame
+### 2.2 การสร้าง scene family และแบบจำลองกล้อง
 
-implementation ต้องประกาศ world frame และ handedness, หน่วย SI และทิศแรงโน้มถ่วง, frame ของต้นไม้/ลำต้น ฐานเคลื่อนที่ กล้อง ฐานแขนกล และ tool, ทิศทางและรูปแบบการประกอบ homogeneous transform, camera intrinsic matrix, distortion model, extrinsic transform, depth scale, valid range และ calibration version ตลอดจนลำดับ joint, joint types/limits, link geometry, footprint ฐาน, stabilizer และ tool reference point
+benchmark สร้าง 180 scene families แต่ละ family มีผลมะพร้าวเป้าหมาย 1, 2 หรือ 3 ผล โดยจำนวนผลกำหนดจาก family index จุดศูนย์กลางผลสุ่มในพิกัดกล้อง โดยจัดตำแหน่ง x รอบลำดับด้านข้างที่กำหนด มีการรบกวนด้านข้าง/แนวตั้งภายในขอบเขต และระยะ depth ประมาณ 3.3–4.5 m รัศมีผลทั้งสามแกนสุ่มอย่างอิสระในช่วง 0.15–0.23 m, 0.19–0.28 m และ 0.14–0.22 m ตามลำดับ appearance codes หมุนเวียนตาม known operational labels ทั้งสี่ประเภท โดยงานนี้ไม่ได้ใช้การจำแนกลักษณะปรากฏเป็น endpoint
 
-แต่ละระเบียนต้องเก็บ transform chain และ version identifiers ทั้งหมด พิกัดที่ไม่ finite, depth ไม่ถูกต้อง, calibration ล้าสมัย หรือ frame mismatch ต้องให้ผลเป็น NOT_EVALUABLE ห้ามแทนด้วยพิกัดศูนย์ที่สร้างขึ้นเอง
+ภาพ raster มีขนาด 96 × 72 pixels และ pinhole intrinsics fx = fy = 85 pixels, cx = 47.5 pixels และ cy = 35.5 pixels ระยะอ้างอิงของลำต้นเท่ากับ 5.2 m deterministic 3D point-splat renderer สร้าง RGB, depth และ instance buffers ขั้นตอน nuisance ใช้ illumination level คงที่ 0.75, texture strength 0.05 และ foreground-occlusion fraction ราย family ที่สุ่มในช่วง 0–0.12 กำหนดพิกัดกล้องเป็น x ไปทางขวา, y ลงด้านล่าง และ z ไปข้างหน้า โดยใช้หน่วยเมตร
 
-### 2.3 ฉากและ ground truth แบบ deterministic
+### 2.3 การรบกวน depth sensor
 
-สร้างฉากเชิง procedural ที่ปรับความหลากหลายของต้นปาล์ม ลำต้น พุ่ม ตำแหน่งทะลาย เรขาคณิตกลุ่มผล การบดบังจากใบไม้ ภูมิประเทศ ระยะเป้าหมาย และตำแหน่งกล้อง ส่งออก target centre, surface geometry, bounding volume, visible mask และ scene-graph object ID ที่แน่นอน พร้อม scene-family IDs และ fixed seeds เพื่อใช้แบ่งชุดข้อมูลโดยป้องกัน leakage
+ประเมินสองเงื่อนไขแยกจากกันบน protocol การสร้าง family เดียวกัน ได้แก่
 
-### 2.4 แบบจำลองเซนเซอร์เสมือน
+- **Nominal:** เพิ่ม Gaussian depth noise โดยมี standard deviation 0.005 m และ independent per-pixel dropout probability 0.05
+- **Stress:** เพิ่ม Gaussian depth noise โดยมี standard deviation 0.020 m และ independent per-pixel dropout probability 0.25
 
-แบบจำลอง RGB-D ที่สอบเทียบแล้วต้องระบุ projection, intrinsics/extrinsics, depth units, quantization, noise distribution, dropout, invalid-pixel codes และ range limits แยกการทดลอง ideal-depth และ perturbed-depth ออกจากกัน renderer 2 มิติที่ใช้ depth คงที่ต่อผลในปัจจุบันไม่เพียงพอสำหรับขั้นตอนนี้ และห้ามอธิบายว่าเป็น RGB-D ground truth
+สำหรับ depth pixels ที่ valid จะเพิ่ม noise และจำกัดค่าต่ำสุดไว้ที่ 0.05 m ส่วน invalid/background pixels คงค่าเป็นศูนย์ พารามิเตอร์เหล่านี้เป็นการรบกวนสังเคราะห์ ไม่ใช่ค่าที่วัดจาก commercial depth camera หรือแบบจำลอง noise ของ sensor ที่ผ่านการสอบเทียบ
 
-### 2.5 วิธีระบุตำแหน่ง
+### 2.4 การสร้างข้อเสนอเป้าหมายจาก depth เพียงอย่างเดียว
 
-อย่างน้อยต้องประเมิน (1) ideal-depth geometric reference baseline (2) depth-based centroid หรือ surface estimator ที่ระบุ masking ชัดเจน และ (3) point-cloud หรือ geometric fitting หากทำได้บน CPU ทุกวิธีต้องส่งออกพิกัดใน frame เดียวกัน หากประมาณไม่ได้ต้อง abstain พร้อม reason code และเก็บ raw estimates กับ error vectors รายเป้าหมาย
+localizer แบ่งภาพ depth เป็น connected components โดยใช้ absolute depth-jump threshold เท่ากับ max(0.025 m, 4σ), relative depth-jump threshold 0.02, ขนาด component ต่ำสุด 6 pixels, สูงสุด 1,200 pixels และ accepted depth range 2.5–5.5 m จากนั้นจำกัด candidate components ไว้ที่ 8–900 pixels ตำแหน่ง candidate ประมาณจากขอบเขตภาพของ component และ median depth โดยใช้ pinhole intrinsics ที่ประกาศไว้ โครงสร้างลำต้นและทางใบไม่ได้ถูกจำแนกเชิงความหมาย จึงอาจสร้าง false proposals ได้
 
-### 2.6 Reachability เฉพาะหุ่นยนต์
+ระหว่างสร้าง proposal ไม่มีการใช้ simulator mask หรือ target identity หลัง inference จะเรียง candidates ตามจำนวน pixels และจับคู่แบบ greedy ทีละหนึ่งกับ simulator target centre ที่เหลือซึ่งใกล้ที่สุด หากระยะ Euclidean centre ไม่เกิน 0.35 m กฎการจับคู่นี้ใช้เพื่อคำนวณ true positives, false positives, false negatives และ localization errors เท่านั้น ไม่ใช่ operational target-association algorithm
 
-ต้องคำนวณ reachability จากแบบจำลองหุ่นยนต์หนึ่งรุ่นที่ระบุครบ หลักฐานประกอบต้องมี link dimensions, joint axes/limits, tool geometry, base pose, collision meshes และสมมติฐาน stabilizer/การรองรับน้ำหนัก solver ต้องตรวจ inverse-kinematic feasibility พร้อม collision และ clearance constraints ห้ามใช้ความสูงต้นไม้เป็นตัวแทน reachability
+### 2.5 การแพร่กระจายความไม่แน่นอนแบบ first-order
 
-ป้ายกำกับประกอบด้วย:
-- **reachable:** พบ configuration ที่เป็นไปได้และผ่าน collision/margin checks ทั้งหมด
-- **unreachable:** solver แสดงความเป็นไปไม่ได้ภายใน model/search envelope ที่ระบุครบ
-- **unknown:** แบบจำลอง solver calibration หรือหลักฐานไม่เพียงพอ
+covariance utility แพร่กระจาย variance ที่กำหนดของ image coordinates, depth และ camera intrinsics ผ่าน Jacobian ของ pinhole projection input variances สำหรับ matched proposals คือ 0.25 pixel² สำหรับ u และ v, σ² สำหรับ depth และ 0.04 สำหรับ fx, fy, cx และ cy แต่ละค่า วิธีนี้ตั้งอยู่บนสมมติฐานว่า input errors เป็นอิสระต่อกันและมี local linearity ไม่ได้จำลอง correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty หรือ non-Gaussian tails
 
-ห้ามนับ unknown เป็น reachable ต้องรายงาน false-safe rate คือสัดส่วนกรณีที่ unreachable หรือ unknown แต่ระบบกลับประกาศว่า reachable โดยแยกองค์ประกอบทั้งสอง
+สำหรับ matched validation targets แต่ละรายการ เก็บ residual ระหว่าง estimated camera-frame position กับ simulator centre แยกตามแกน จากนั้น fit validation-only correction แยกสำหรับ x, y และ z โดย bias คือ median residual และ scale factor คือค่าที่มากกว่าระหว่าง 1 กับ percentile ที่ 95 ของ absolute bias-corrected standardized residual หารด้วย 1.96 แล้วนำ correction เดิมไปใช้กับ held-out test matches โดยไม่ปรับอีกครั้ง corrected marginal axis coverage ไม่ใช่ joint 3D coverage และไม่ยืนยัน calibrated multivariate confidence region
 
-### 2.7 ตัวชี้วัดและการวิเคราะห์
+### 2.6 ตัวชี้วัด localization และการวิเคราะห์ทางสถิติ
 
-Localization metrics ได้แก่ 3D Euclidean error, signed axis-wise error, median, 95th percentile, valid-depth coverage, abstention rate และ error แยกตาม range/occlusion/calibration condition
+candidate จะนับเป็น true positive เฉพาะเมื่อจับคู่กับ simulator target ที่ไม่ซ้ำกันภายในระยะ 0.35 m คำนวณ precision, recall และ F1 จากยอดรวม TP/FP/FN ส่วน mean และ 95th-percentile Euclidean centre error คำนวณเฉพาะ matched targets จึงไม่รวม localization errors ของเป้าหมายที่พลาดหรือ false proposals รายงาน raw และ validation-corrected marginal 95% coverage แยกตามแกนพิกัด ชุด held-out test มี 29 scene families ต่อเงื่อนไข ช่วงความเชื่อมั่นคำนวณด้วยการสุ่ม test scene families แบบ replacement (500 replicates ในการวิเคราะห์ดั้งเดิม และ 10,000 replicates ใน retained-prediction post-hoc audit) โดยคง targets ภายใน family เดียวกันไว้ด้วยกันระหว่าง resampling
 
-Reachability metrics ได้แก่ confusion matrix ของ reachable/unreachable/unknown, precision/recall สำหรับเป้าหมายที่ reachable, false-safe rate, false-unreachable rate, unknown rate, minimum clearance, workspace margin, solver runtime และ failure reasons
+### 2.7 ประตูตรวจ reachability เฉพาะหุ่นยนต์
 
-ช่วงความเชื่อมั่นต้อง resample ที่ระดับ scene family ส่วน calibration perturbations และ noise settings ต้องประกาศก่อนประเมิน test
+ไม่ได้ประเมิน reachability มีเพียงข้อมูลอ้างอิง base-envelope เบื้องต้น ได้แก่ stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m และ ground clearance 0.35–0.50 m ข้อมูล envelope นี้ระบุชัดว่าเป็น preliminary ยังไม่ตรึงแบบ และห้ามใช้เพื่อการผลิต ยังขาด boom sections, joints, tool และ actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model ดังนั้นจึงปิด solver และคง product reachability เป็น **UNKNOWN** ไม่มีการนำผลจาก generic arm fixture มาใช้แทนหุ่นยนต์ผลิตภัณฑ์
 
-### 2.8 Baselines และ ablations
+### 2.8 การทำซ้ำและการนำไปใช้
 
-เปรียบเทียบ ideal depth กับ noisy/dropout depth; RGB-only กับ RGB-D; calibration ปกติกับค่าที่ถูกรบกวน; point estimate กับ uncertainty-aware conservative decision; workspace-only กับ workspace ที่รวม collision/clearance checks; และ reachability แบบไม่มี unknown กับแบบมี unknown
+การทดลองใช้ Python modules ที่พึ่งพา dependency น้อย สำหรับ deterministic 3D scene generation, nuisance rendering, depth connected-component localization และ pinhole covariance propagation แต่ละเงื่อนไขใช้ master seed คงที่และ deterministic family split (70% training, 15% validation และ 15% test ด้วย hash) ใช้เฉพาะ validation-family matches เพื่อ fit uncertainty correction หลักฐาน historical research CI และ source ของ benchmark ระบุไว้ใน repository audit ส่วน per-run runner inventory, exact package versions, full environment provenance และ clean-checkout independent reproduction ยังอยู่ระหว่างดำเนินการ
 
-### การประมาณความไม่แน่นอนและการประเมิน workspace
+**หลักฐานการรันที่เก็บถาวร:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3` หลักฐานนี้เป็นการรัน synthetic research ในอดีต ไม่ใช่การรันซ้ำบน documentation branch ปัจจุบันและไม่ใช่ independent reproduction
 
-เครื่องมือ pose-uncertainty ใช้ Jacobian ของ pinhole projection/unprojection เพื่อแพร่กระจายความแปรปรวนที่กำหนดให้ของ pixel, depth และ intrinsic parameters ไปยัง covariance ของตำแหน่งสามมิติ โดยอาจหมุน covariance จาก camera frame ไปยัง world frame ได้ ผลดังกล่าวเป็น first-order approximation และตั้งอยู่บนสมมติฐานความแปรปรวนขาเข้าที่กำหนด รวมถึงความเป็นอิสระของ error ตาม implementation ไม่ได้ครอบคลุม segmentation uncertainty, calibration correlations หรือ outliers ที่ไม่เป็น Gaussian โดยอัตโนมัติ จึงห้ามเรียกว่า empirically calibrated uncertainty
-
-เครื่องมือ sampled workspace ทำ voxelization จากการสุ่ม/ไล่ค่าข้อต่อของ DH model และกรองตัวอย่างที่ชน sphere obstacles เป็นการประมาณแบบ finite sample ไม่ใช่ขอบเขต workspace ที่สมบูรณ์ และอาจพลาดบริเวณ feasible ที่แคบ ส่วน trajectory verifier ตรวจ configuration ระหว่างจุดตัวอย่างโดยประมาณ link เป็น capsule และ obstacle เป็น sphere พร้อม inflation margin ที่ประกาศไว้ ผล sampled-clear ไม่ใช่หลักฐานว่าทุกจุดบน continuous trajectory ปลอดการชน ต้องรายงาน sampling resolution และสมมติฐาน geometry ทุกครั้ง
+**การตรวจสอบ GitHub ปัจจุบันที่ใช้อ้างอิงผลทดลอง (2026-12-30):** [Coconut Research CI run 52816427360](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360) สำเร็จบน commit `1965980cc681722a88abc0e4480170b8df749a19` โดยผ่าน tool-level unit tests 24 รายการ และ three-volume regression tests 110 รายการ รวม 134 รายการ พร้อม shared synthetic-data audit, render-manifest audit และ integrated synthetic benchmark campaigns ทั้งสามเรื่อง Evidence artifact [coconut-research-ci-evidence, artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739), SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61` runtime คือ Ubuntu 26.04.1 / `ubuntu-26.04` image / CPython 3.11.18 นี่เป็นหลักฐาน CI ของ repository ไม่ใช่ independent reproduction หรือ physical validation
 
 ### 2.9 อุปกรณ์ สภาพแวดล้อมคอมพิวเตอร์ และซอฟต์แวร์ที่ใช้จริง
 
