@@ -1,4 +1,7 @@
-# Volume 2 — Full Manuscript Working Draft (English)
+# PUI89-PSP-C02 — Volume 2 — Full Manuscript Working Draft (English)
+
+**Permanent Research ID:** `PUI89-PSP-C02`  
+**Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
