@@ -170,7 +170,7 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 ![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*ภาพที่ 2–3. ผลรวมหลาย seed; marginal coverage ไม่ใช่ joint 3D coverage*
+*ภาพที่ 2. Precision, recall และ F1 แบบ pooled พร้อม family-cluster intervals ภาพที่ 3. Raw เทียบกับ validation-only corrected marginal z-axis coverage ซึ่งไม่ใช่ joint 3D coverage*
 
 ### 3.1 การรวมผลหลาย seed และ uncertainty
 

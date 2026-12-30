@@ -175,7 +175,7 @@ baseline class-prior มี accuracy 0.25 สำหรับ histogram มี un
 
 ![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
 
-*ภาพที่ 1. Macro-F1 เมื่อคิด abstention และช่วง family-cluster 95% ของ seed หลัก*
+*ภาพที่ 1. ผลต่าง paired histogram macro-F1 ระหว่าง palette ที่ hue ผูกกับ class และ label-independent palette ในสาม seeds พร้อมช่วง family-cluster 95%*
 
 ### 3.1 Paired palette-independence counterfactual สาม seed
 

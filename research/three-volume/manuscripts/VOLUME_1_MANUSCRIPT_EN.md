@@ -180,7 +180,7 @@ The class-prior reference accuracy was 0.25. For the histogram mode, 15 of 43 un
 
 ![Figure 1. V1 macro-F1 and family-cluster intervals](../figures/v1_macro_f1_ci.svg)
 
-*Figure 1. Primary-seed macro-F1 with abstention penalty and 95% family-cluster intervals.*
+*Figure 1. Paired histogram macro-F1 difference between class-correlated and label-independent palettes across three seeds, with family-cluster 95% intervals.*
 
 ### 3.1 Paired palette-independence counterfactual across three seeds
 

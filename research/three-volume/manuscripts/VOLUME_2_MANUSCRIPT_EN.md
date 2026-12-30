@@ -177,7 +177,7 @@ The combined held-out false-proposal counts were 472 nominal, 488 intermediate a
 
 ![Figure 3. V2 marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*Figures 2–3. Results are pooled across synthetic seeds. Marginal coverage is not joint 3D coverage.*
+*Figure 2. Precision, recall and F1 pooled across seeds with family-cluster intervals. Figure 3. Raw versus validation-only corrected marginal z-axis coverage; this is not joint 3D coverage.*
 
 ### 3.1 Multi-seed aggregation and uncertainty
 
