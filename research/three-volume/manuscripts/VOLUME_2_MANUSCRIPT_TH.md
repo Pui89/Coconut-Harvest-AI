@@ -204,17 +204,6 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 งานปัจจุบันมี protocol และ software fixtures ที่แยก simulator truth, sensor-estimated position และ robot reachability ออกจากกัน ผล depth-only จาก 29 held-out families ให้ F1 0.427 nominal และ 0.270 stress พร้อม false proposals จำนวนมากและ raw depth-axis coverage เป็นศูนย์ การปรับ marginal coverage ยังไม่ทำให้ estimator เหมาะกับการตัดสินใจเก็บเกี่ยว ต้องปรับ segmentation/association ใช้ error model ที่สมจริง และมี robot model ผลิตภัณฑ์ครบถ้วน reachability ยังคง UNKNOWN
 
-
-## รายการตรวจอภิปรายผลและสรุปอย่างเป็นระบบ
-
-ส่วนอภิปรายผลต้องตอบคำถามวิจัยจากหลักฐานที่รายงาน เปรียบเทียบเฉพาะงานเดิมที่ตรวจสอบแล้ว อธิบายผลลบและ failure modes และแยก exploratory ออกจาก confirmatory ห้ามเพิ่มผลใหม่ที่ไม่รายงาน ส่วนข้อจำกัดต้องระบุ fidelity ของ simulator, sampling, ความเสี่ยง leakage, oracle/privileged inputs, การขาด independent reproduction และการไม่ผ่าน physical validation ส่วนสรุปต้องกล่าวเฉพาะสิ่งที่ผลจำลองรองรับและระบุสิ่งที่ยังไม่ทราบ รายการนี้เป็นข้อกำหนดด้านบรรณาธิการ ไม่ใช่ผลการทดลองใหม่
-
-
-### การตีความหลักฐานเฉพาะหัวข้อ — C02
-
-งานนี้แยกการระบุตำแหน่งเป้าหมายออกจากความสามารถเชิงกลในการเข้าถึง ผลนำร่อง depth-only มี precision/F1 ต่ำ จำนวน false proposals สูง และ raw marginal 95% coverage บนแกน depth เป็นศูนย์ การปรับด้วย validation ช่วย marginal axis coverage แต่ไม่ได้ยืนยัน joint 3D calibration ค่า base envelope เบื้องต้นยังไม่ใช่แบบจำลองหุ่นยนต์เก็บเกี่ยวที่สมบูรณ์ เนื่องจาก boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload, soil interaction และ collision geometry ยังไม่ครบ จึงต้องคงสถานะ product-specific reachability เป็น **UNKNOWN** ห้ามนำ metric localization ไปแทนอัตราความสำเร็จในการเข้าถึง
-
-
 ## คำประกาศ
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องยืนยันจากข้อมูลจริงและนโยบายวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือพันธมิตรตรวจสอบ

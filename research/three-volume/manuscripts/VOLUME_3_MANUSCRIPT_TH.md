@@ -207,17 +207,6 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 
 หลักฐานปัจจุบันรองรับได้เฉพาะ simulation ที่มีขอบเขตชัดเจนสำหรับ dynamic-grid planning, sampled DH-arm retreat verification และ fail-closed compound-fault supervision มี family-cluster intervals และ Wilson intervals แล้ว และ dense reference ใช้ independent planar FK แต่ยังเป็น sampling ภายใต้ generic geometry และ oracle schedule งานฉบับสมบูรณ์ต้องเปรียบเทียบ planner ภายใต้ข้อมูลเดียวกัน เพิ่ม hazard prediction uncertainty ใช้ geometry 3D ของผลิตภัณฑ์ และทำ collision analysis แบบ continuous หรือ conservative bound พร้อม independent safety review ไม่มีข้อกล่าวอ้างด้านความปลอดภัยทางกายภาพหรือการรับรองมาตรฐาน
 
-
-## รายการตรวจอภิปรายผลและสรุปอย่างเป็นระบบ
-
-ส่วนอภิปรายผลต้องตอบคำถามวิจัยจากหลักฐานที่รายงาน เปรียบเทียบเฉพาะงานเดิมที่ตรวจสอบแล้ว อธิบายผลลบและ failure modes และแยก exploratory ออกจาก confirmatory ห้ามเพิ่มผลใหม่ที่ไม่รายงาน ส่วนข้อจำกัดต้องระบุ fidelity ของ simulator, sampling, ความเสี่ยง leakage, oracle/privileged inputs, การขาด independent reproduction และการไม่ผ่าน physical validation ส่วนสรุปต้องกล่าวเฉพาะสิ่งที่ผลจำลองรองรับและระบุสิ่งที่ยังไม่ทราบ รายการนี้เป็นข้อกำหนดด้านบรรณาธิการ ไม่ใช่ผลการทดลองใหม่
-
-
-### การตีความหลักฐานเฉพาะหัวข้อ — C03
-
-หลักฐานประกอบด้วยการวางแผนบน discrete grid สังเคราะห์ ชุดทดสอบ retreat ด้วย DH arm สองข้อต่อทั่วไป และการฉีด fault ใน state vector โดย time-expanded planner ได้รับ oracle future occupancy ตัวตรวจ retreat ใช้ temporal sampling ไม่ใช่ proof แบบ continuous-time และแขนกลที่ทดสอบไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวของผลิตภัณฑ์ การไม่พบ false-safe เป็นผลจากตัวอย่างจำนวนจำกัดภายใต้ abstraction เหล่านี้ ไม่ใช่ความเสี่ยงทางกายภาพเป็นศูนย์ การรับรอง หรือหลักฐานพิสูจน์ความปลอดภัย STOP_HOLD และการปฏิเสธแบบ conservative เป็นผลลัพธ์ที่ถูกต้องเมื่อยืนยันความปลอดภัยไม่ได้ ห้ามรายงานเป็น successful recovery
-
-
 ## คำประกาศ
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องกรอกตามข้อเท็จจริงและกฎวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือการอนุมัติ

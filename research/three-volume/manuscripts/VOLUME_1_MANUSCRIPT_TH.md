@@ -194,17 +194,6 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 หลักฐานปัจจุบันรองรับได้เพียง synthetic benchmark prototype ที่ทำซ้ำได้ ไม่ใช่ benchmark วิสัยทัศน์ทางการเกษตรที่ผ่านการยืนยัน จาก 45 held-out families histogram macro-F1 สูงสุด 0.606 แต่ unknown false acceptance ยัง 0.444 และแสงสูงทำให้ประสิทธิภาพลดลง การใช้ oracle ROI และ renderer ความละเอียดต่ำไม่รองรับข้อกล่าวอ้าง end-to-end หรือภาคสนาม งานต่อไปต้องเพิ่ม non-oracle detection baseline ความหลากหลายด้าน morphology/texture/background ปรับ open-set rejection และทำ independent reproduction
 
-
-## รายการตรวจอภิปรายผลและสรุปอย่างเป็นระบบ
-
-ส่วนอภิปรายผลต้องตอบคำถามวิจัยจากหลักฐานที่รายงาน เปรียบเทียบเฉพาะงานเดิมที่ตรวจสอบแล้ว อธิบายผลลบและ failure modes และแยก exploratory ออกจาก confirmatory ห้ามเพิ่มผลใหม่ที่ไม่รายงาน ส่วนข้อจำกัดต้องระบุ fidelity ของ simulator, sampling, ความเสี่ยง leakage, oracle/privileged inputs, การขาด independent reproduction และการไม่ผ่าน physical validation ส่วนสรุปต้องกล่าวเฉพาะสิ่งที่ผลจำลองรองรับและระบุสิ่งที่ยังไม่ทราบ รายการนี้เป็นข้อกำหนดด้านบรรณาธิการ ไม่ใช่ผลการทดลองใหม่
-
-
-### การตีความหลักฐานเฉพาะหัวข้อ — C01
-
-ตัวแปรเป้าหมายคือ appearance code ที่ simulator กำหนด ไม่ใช่ระยะความแก่ทางพฤกษศาสตร์ ชื่อคลาสทั้งสี่เป็นหมวดสี/ลักษณะปรากฏเชิงปฏิบัติการเท่านั้น ผลนำร่อง 1,500 ฉากและ 45 held-out families รองรับเพียงการวิเคราะห์การจำแนกภายใน renderer แบบ exploratory การใช้ instance-mask ROI จาก simulator เป็น oracle ทำให้การทดลองนี้ไม่ได้ประเมิน detection/localization อัตรา unknown false acceptance 0.444 และความไวต่อ illumination เป็นผลลบสำคัญ ต้องคงไว้ในบทคัดย่อ ผล และอภิปรายผล ไม่มีหลักฐานรองรับข้อกล่าวอ้างเรื่องระยะเก็บเกี่ยว คุณภาพผลผลิต ผลผลิตต่อไร่ หรือการใช้งานในสวนจริง
-
-
 ## คำประกาศ
 
 - **ทุนวิจัย:** ผู้เขียนต้องยืนยันตามข้อเท็จจริง ห้ามอนุมานว่ามีทุนภายนอก
