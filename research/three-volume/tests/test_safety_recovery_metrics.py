@@ -38,6 +38,14 @@ class SafetyRecoveryMetricTests(unittest.TestCase):
         self.assertEqual(result["unsafe_outcome_scenarios"],1)
         self.assertEqual(result["unsafe_outcome_rate"],1.0)
 
+    def test_unsafe_collision_is_counted_even_without_declared_hazard(self):
+        row={"scenario_id":"s","scene_family_id":"f","hazard_present":False,
+             "decision":"STOP_HOLD","collision":True}
+        result=evaluate([row])
+        self.assertEqual(result["false_safe_decisions"],0)
+        self.assertEqual(result["unsafe_outcome_scenarios"],1)
+        self.assertEqual(result["unsafe_outcome_rate"],1.0)
+
     def test_rejects_inconsistent_fault_and_recovery_flags(self):
         with self.assertRaises(ValueError):
             evaluate([{"scenario_id":"s","scene_family_id":"f","decision":"STOP_HOLD",
