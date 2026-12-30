@@ -105,6 +105,49 @@ Reachability was not evaluated. A preliminary base-envelope reference contained 
 
 The experiment used dependency-light Python modules for deterministic 3D scene generation, nuisance rendering, depth connected-component localization and pinhole covariance propagation. Each condition used a fixed master seed and a deterministic family split (70% training, 15% validation and 15% test by hash); only validation-family matches were used for uncertainty correction. The historical research CI evidence and exact benchmark source are recorded in the repository audit. Per-run runner inventory, exact package versions, full environment provenance and clean-checkout independent reproduction remain pending.
 
+### 2.9 Equipment, computing environment, and software actually used
+
+This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
+
+| Item | Evidence-backed statement | Status |
+|---|---|---|
+| Physical robot / harvesting mechanism | No product-specific physical robot was used in the reported campaigns | NOT APPLICABLE to these software-only campaigns |
+| Physical camera / depth sensor | No physical camera or depth sensor measurement is claimed | NOT APPLICABLE |
+| Execution CPU / RAM / GPU | Per-run runner inventory must be taken from the archived CI environment report; not stated here without that report | NOT VERIFIED |
+| Operating system / architecture | CI workflow environment is runner-managed; exact per-run image/version must be linked to the run artifact | NOT VERIFIED |
+| Python / runtime version | Must be taken from the run's environment report and dependency manifest; do not infer from workflow defaults | NOT VERIFIED |
+| Simulator / renderer / libraries | Exact versions and commit-to-run mapping must be listed in the supplementary software manifest | NOT VERIFIED |
+| CAD / physical engineering software | Not used to produce the reported computational benchmark results | NOT APPLICABLE |
+
+A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
+
+### 2.10 Dataset, provenance, and data management
+
+The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
+
+### 2.11 Experimental protocol and reproducibility record
+
+The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
+
+### 2.12 Statistical reporting and unit of analysis
+
+Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
+
+### 2.13 Figure and table evidence register
+
+| Item | Content | Evidence requirement |
+|---|---|---|
+| Figures | Figures 2 and 3 are SVG files present in the repository at `../figures/v2_localization_precision_recall.svg` and `../figures/v2_uncertainty_coverage.svg`. Their presence and SVG title metadata were checked. The raw-output-to-figure generation lineage and cryptographic checksums are not yet verified. | Confirmed file presence; raw-output lineage and checksums remain NOT VERIFIED |
+| Result tables | Metrics reproduced in Section 3 | Reconcile every value and denominator with raw run outputs and analysis scripts |
+| Workflow / architecture diagrams | Conceptual diagrams, if added | Label as design diagrams, not empirical results |
+| Synthetic examples | Generated image samples, if added | Label clearly as synthetic and include generator/seed provenance |
+
+Figures 2 and 3 are SVG files present in the repository at `../figures/v2_localization_precision_recall.svg` and `../figures/v2_uncertainty_coverage.svg`. Their presence and SVG title metadata were checked. The raw-output-to-figure generation lineage and cryptographic checksums are not yet verified.
+
+### 2.14 Supplementary materials and reproducibility package
+
+The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
+
 ## 3. Results
 
 The depth-only multi-target pilot used 180 synthetic scene families, with 29 held-out test families per condition. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space. Family-cluster bootstrap intervals used 500 resamples of the 29 test families.
@@ -152,102 +195,6 @@ The scene generator and virtual depth process are simplified synthetic approxima
 
 A depth-only connected-component localizer was evaluated on 180 synthetic scene families under nominal and stressed depth-noise/dropout conditions. It achieved high recall but low precision: F1 was 0.427 nominally and 0.270 under stress, with 139 and 279 false proposals, respectively. Raw marginal 95% depth-axis uncertainty coverage was zero in both conditions. Validation-only axis-wise correction improved marginal coverage but required large bias and scale adjustments and did not establish joint 3D calibration. Product-specific reachability was not computed and remains UNKNOWN because the robot model is incomplete. The results identify failure modes in a simple synthetic localization baseline; they do not demonstrate accurate field localization, harvesting capability or physical reachability.
 
-### 2.9 Equipment, computing environment, and software actually used
-
-This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
-
-| Item | Evidence-backed statement | Status |
-|---|---|---|
-| Physical robot / harvesting mechanism | No product-specific physical robot was used in the reported campaigns | NOT APPLICABLE to these software-only campaigns |
-| Physical camera / depth sensor | No physical camera or depth sensor measurement is claimed | NOT APPLICABLE |
-| Execution CPU / RAM / GPU | Per-run runner inventory must be taken from the archived CI environment report; not stated here without that report | NOT VERIFIED |
-| Operating system / architecture | CI workflow environment is runner-managed; exact per-run image/version must be linked to the run artifact | NOT VERIFIED |
-| Python / runtime version | Must be taken from the run's environment report and dependency manifest; do not infer from workflow defaults | NOT VERIFIED |
-| Simulator / renderer / libraries | Exact versions and commit-to-run mapping must be listed in the supplementary software manifest | NOT VERIFIED |
-| CAD / physical engineering software | Not used to produce the reported computational benchmark results | NOT APPLICABLE |
-
-A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
-
-### 2.10 Dataset, provenance, and data management
-
-The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
-
-### 2.11 Experimental protocol and reproducibility record
-
-The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
-
-### 2.12 Statistical reporting and unit of analysis
-
-Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
-
-### 2.13 Figure and table evidence register
-
-| Item | Content | Evidence requirement |
-|---|---|---|
-| Figure 1–6 (where present) | Existing manuscript-linked SVG result plots | Verify each SVG exists at the linked path, is generated from the cited run's raw outputs, and has a recorded checksum |
-| Result tables | Metrics reproduced in Section 3 | Reconcile every value and denominator with raw run outputs and analysis scripts |
-| Workflow / architecture diagrams | Conceptual diagrams, if added | Label as design diagrams, not empirical results |
-| Synthetic examples | Generated image samples, if added | Label clearly as synthetic and include generator/seed provenance |
-
-At this stage, the manuscript-linked figures are **NOT VERIFIED by this document-only audit**. A Markdown image reference is not proof that the file exists, is current, or matches the reported run. Missing plots must not be replaced with illustrative or fabricated data.
-
-### 2.14 Supplementary materials and reproducibility package
-
-The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
-
-## Structured discussion and conclusion checklist
-
-The Discussion must answer each research question using the reported evidence, compare only with verified prior work, explain negative results and failure modes, and distinguish exploratory from confirmatory analysis. It must not introduce new unreported results. The Limitations section must identify simulator fidelity, sampling, leakage risks, oracle/privileged inputs, missing independent reproduction, and absent physical validation. The Conclusion must state only what the synthetic experiments support and list what remains unknown. These are editorial requirements, not additional experimental findings.
-
-
-### Topic-specific evidence interpretation — C02
-
-The study separates target localization from mechanical reachability. The reported depth-only pilot has low precision and F1, high false-proposal counts, and zero raw marginal 95% coverage on the depth axis. Validation-only correction improves marginal axis coverage but does not establish joint 3D calibration. A preliminary base envelope is not a complete harvesting robot model. Because boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload, soil interaction, and collision geometry are incomplete, product-specific reachability must remain **UNKNOWN**. Do not convert target localization metrics into a reachability success rate.
-
-
-## Expanded scientific specification — C02
-
-### 1.5 Research construct and estimands
-
-This study separates two questions that are often conflated: where the target is estimated to be, and whether a particular machine can physically reach it. Localization error is an estimator-performance quantity. Reachability is a feasibility predicate defined by a specific robot geometry, joint limits, tool envelope, collision model, base pose, stabilizer state, payload and environmental constraints. A low localization error cannot establish reachability, and a reachable target under one robot configuration cannot establish reachability for another.
-
-The primary localization estimand is the distribution of target-position error on held-out synthetic scene families under the declared sensor and coordinate-frame model. Reachability is reported only for a fully specified robot configuration and a separately validated feasibility checker. Because the present product-specific geometry and mechanical parameters are incomplete, product-level reachability remains UNKNOWN rather than being inferred from the generic simulator.
-
-### 1.6 Coordinate-frame and measurement contract
-
-Every position must declare its frame, units, axis directions, handedness, timestamp and transform provenance. The manuscript should distinguish orchard/world, robot base, sensor optical, target and tool frames. Transform composition must be explicit and testable; a numerically plausible point in the wrong frame is an invalid estimate. Ground-truth target coordinates are generated from deterministic scene geometry. Sensor observations are derived through the declared virtual-sensor model and must not be confused with ground truth.
-
-The data record should include scene-family and scene identifiers, target identifier, world-frame truth, sensor-frame observation, estimated pose, transform chain, sensor noise parameters, occlusion state, range, timestamp, robot configuration identifier and validity flags. Invalid, missing or stale measurements must be retained as explicit failure cases rather than silently removed.
-
-### 2.15 Localization pipeline and baseline fairness
-
-All methods must receive the same sensor observations, coordinate conventions, target definitions and train/validation/test partitions. The baseline set should include a simple geometric or depth-only estimator, a robust estimator with declared outlier handling, and a clearly specified oracle upper bound only when it is labelled as such. Parameter tuning occurs on validation families. The test set is not used to choose thresholds, filter sizes, depth corrections or model variants. Report the full error distribution and failure rate, not only mean error.
-
-### 2.16 Robot-specific reachability formulation
-
-For a robot configuration q, target pose x, tool geometry G, environment obstacles O and operational constraints C, define reachability as a conjunction of: inverse-kinematic feasibility; joint-limit compliance; collision-free swept volume; tool approach and retreat feasibility; base/stabilizer support; payload and torque limits; and safety-zone compliance. If any required term is unknown, the overall product-level result is UNKNOWN. A generic two-link or abstract arm may be used for algorithmic unit tests, but its result must be labelled generic-fixture feasibility and cannot be transferred to the coconut harvester product.
-
-### 2.17 Evaluation metrics and statistical interpretation
-
-Localization reporting should include axis-wise bias and absolute error, Euclidean position error, median and upper quantiles, failure-to-estimate rate, outlier rate, and marginal as well as joint coverage for uncertainty intervals. Marginal 95% coverage on each axis does not imply 95% joint 3D coverage. Report precision/recall/F1 for any target-proposal stage with the exact matching tolerance. Reachability metrics, if later eligible, must include false-reachable and false-unreachable rates, collision-check assumptions and the proportion of UNKNOWN decisions. Family-level resampling is required when scenes share a generated orchard family.
-
-### 3.1 Reading the current pilot
-
-The depth-only pilot's low precision/F1 and high false-proposal count indicate that the current proposal stage is not sufficiently selective. Zero raw marginal 95% depth-axis coverage is a calibration failure under the evaluated configuration. A validation-only correction that improves marginal coverage does not demonstrate joint 3D calibration and must not be described as a general solution. These findings motivate improved sensor modelling and calibration analysis; they do not support claims about a real depth camera or a functioning harvest arm.
-
-### 4.1 Error propagation and engineering implications
-
-The next analysis should propagate target-position uncertainty through the transform chain and into a robot-specific workspace boundary. It should distinguish perception uncertainty from geometric-model uncertainty and mechanical uncertainty. A target near a workspace boundary should not be labelled reachable merely because its point estimate lies inside the boundary. Conservative margins must be justified by measured or bounded uncertainty sources. Where those bounds are unavailable, the system should abstain or return UNKNOWN.
-
-### 5.1 Threats to validity
-
-The virtual sensor may omit real depth failure modes, reflective surfaces, sunlight interference, motion blur, calibration drift and occlusion complexity. Generic geometry cannot represent product link dimensions, joint limits, boom flex, tool envelope, base stability, soil interaction or payload. Oracle target truth and simplified proposals may create optimistic estimates. Family-level sample sizes may be insufficient for narrow uncertainty claims. These limitations preclude physical reachability and field-performance conclusions.
-
-### 6.1 Gate for product-level reachability claims
-
-Before any product-level reachability result is reported, the project must freeze a traceable CAD-derived robot model; joint and actuator limits; tool and payload geometry; base and stabilizer constraints; mass, centre-of-gravity and soil-support assumptions; collision geometry; sensor calibration; and an independently tested feasibility checker. The complete model and its provenance must be versioned. Until then, product-specific reachability is UNKNOWN and journal submission remains NO-GO.
-
-
 ## Declarations
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual project records and journal policies. Do not invent affiliations, ORCID identifiers, funding, or validation partners.
@@ -269,33 +216,8 @@ The 2026 review by Gao et al. organizes harvesting perception into detection/seg
 7. Zheng, H., Fu, Y., Wang, Z., Yin, X., Xia, Y., & Fu, W. (2024). Design and experiment of coconut picking robot with climbing. *Smart Agricultural Technology, 9*, 100617. https://doi.org/10.1016/j.atech.2024.100617
 8. Gao, L., Wang, P., Liu, L., Liu, H., Li, J., Wu, J., & Yang, X. (2026). From visual perception to actionable information for autonomous harvesting robots: A review. *Computers and Electronics in Agriculture, 254*, 112552. https://doi.org/10.1016/j.compag.2026.112552
 
-
 9. Bhattacharya, S., Arunachalam, C., Zhang, K., Li, J., Lu, R., & Li, Z. (2025). Detect, segment, cluster: Apple localization for robotic harvesting in complex orchards. *Smart Agricultural Technology, 12*, 101642. https://doi.org/10.1016/j.atech.2025.101642
 10. Hossain, T., Shi, P., & Kovacs, L. (2026). Dual-detector vision and depth-aware back-projection for accurate apple detection and 3D localisation for robotic harvesting. *Robotics, 15*(2), 47. https://doi.org/10.3390/robotics15020047
 11. Hu, S., Sun, M., Zhao, C., & Xiong, Y. (2026). Calibration-enhanced multi-view RGB-D vision for robust recognition and 3D localization of strawberries under occlusions. *Computers and Electronics in Agriculture, 241*, 111221. https://doi.org/10.1016/j.compag.2025.111221
 
 **Reference verification:** Author lists, titles, publication years, volume/article numbers, and DOI identifiers were checked against publisher/index records during this revision. Recheck the journal's citation style before submission.
-
-
-## Revision B — additional implementation and evidence boundary
-
-This revision incorporates the CPU-first tools added to the research branch: scene-family cluster bootstrap and calibration metrics (Volume 1); sampled joint-grid workspace estimation and first-order pose covariance propagation (Volume 2); time-expanded dynamic-occupancy A* and sampled joint-trajectory collision screening (Volume 3). The focused regression tests are included in the repository's three-volume suite. On commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b`, the automatically triggered Coconut Research CI passed 95/95 tests (24 existing tool tests plus 71 three-volume tests) on both push and pull-request events. A subsequent README-only correction is present at commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3`; its repository-wide workflow rerun must be checked separately. Passing software tests verifies tested code paths and invariants, not the scientific hypotheses or the validity of the simulator as a model of real orchards.
-
-
-## Revision B2 — experiment protocol and Thai manuscript harmonization — 2026-12-29
-
-The repository now includes the prospective [Three-Volume Experiment Preregistration and Evaluation Matrix](../EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md). It specifies family-level split isolation, deterministic run identity, cluster-aware uncertainty analysis, raw evidence retention, volume-specific factors/baselines/metrics, negative controls and stop/go gates. It is a protocol document; no new confirmatory experiment is claimed.
-
-The Thai companion manuscripts were harmonized to this Draft B evidence boundary in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. All six manuscripts are working drafts. Full scientific benchmark execution, novelty validation, independent reproduction and journal approval remain open. **Submission status: NO-GO.**
-
-
-## Documentation closeout — 2026-12-29
-
-**GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
-
-- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
-- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
-- Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
-- Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
-
-**Submission remains NO-GO.** Remaining gates require new scientific evidence or author/journal decisions: volume-specific experiments, independent clean-checkout reproduction, complete provenance/licence/origin review, systematic literature screening, final reference audit, target-journal scope/ranking/fee/template checks, and author-confirmed declarations. Do not invent affiliations, funding, ethics approvals, ORCIDs or conflicts.
