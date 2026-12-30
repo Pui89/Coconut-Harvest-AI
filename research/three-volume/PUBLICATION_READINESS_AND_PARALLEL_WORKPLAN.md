@@ -1,6 +1,6 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
-**Review date:** 2026-12-29  
+**Review date:** 2026-12-31  
 **Status:** All six English/Thai full-text working manuscripts are Draft C and have been harmonized to the current integrated synthetic benchmark evidence. GPT-side documentation pass is complete for the current evidence baseline. This is not a submission approval; all three remain NO-GO for submission.
 
 ## 1. Manuscript inventory
@@ -116,7 +116,7 @@ A volume can be marked **submission-ready** only when every mandatory scientific
 
 ## Executed smoke evidence — 2026-12-28
 
-Latest full run: [CI 52333402010](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010). All 59 tests passed (24 tool tests + 35 three-volume tests). Machine-readable evidence is retained in [CI artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592), SHA-256 `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`.
+Earlier full run (historical): [CI 52333402010](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010). All 59 tests passed (24 tool tests + 35 three-volume tests). Machine-readable evidence is retained in [CI artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592), SHA-256 `675db612de908d522450820ec0ca5d781d8b7e4aac3f02173096161e63938eaf`.
 
 | Volume | Executed smoke evidence | Interpretation / limits |
 |---|---|---|
@@ -169,7 +169,7 @@ These are diagnostic pilots, not confirmatory manuscript results. Do not promote
 
 The GPT-authored documentation pass for the current evidence baseline is complete. The six full-text manuscripts, three volume protocols (EN/TH), experiment preregistration/evaluation matrix, shared synthetic-data contract, renderer documentation, literature/novelty register, journal zero-cost screening policy, figures, research README and master audit are linked in the [Documentation Completion Register](DOCUMENTATION_COMPLETION_REGISTER.md).
 
-Latest current-head evidence: [Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`; 134/134 research regression tests passed and integrated evidence-generation steps completed. The full PR workflow set also passed.
+Latest verified branch-head evidence (2026-12-30): [Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) on commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run passed 24/24 standard-library tests and 110/110 three-volume regression tests (134/134 total) and completed integrated synthetic campaigns. The artifact ZIP SHA-256 was not recalculated; the previous checksum applies only to the earlier artifact.
 
 **No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, all three papers remain **NO-GO for submission**.
 

@@ -56,7 +56,7 @@
 
 Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tools/cluster_bootstrap_metrics.py). The new calibration evaluator reports Brier score, fixed-bin ECE and selective risk/coverage. Volume 2 covariance propagation is a first-order independent-error approximation. Volume 3 trajectory checking samples interpolated configurations and inflates obstacle spheres by a declared margin. All tools are CPU-first and simulation-only. The 2D renderer is not calibrated RGB-D; the DH arm is a generic fixture, not a selected product robot; the A* planner is a 2D grid prototype, not an orchard physics or certified safety system.
 
-## Latest reproducibility evidence
+## Earlier reproducibility evidence — 2026-12-28 snapshot
 
 - [Full CPU-only three-volume CI run — 59 tests passed](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010)
 - [Machine-readable experiment artifact](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52333402010/artifacts/18065747592)
@@ -69,7 +69,7 @@ Volume 1 additionally includes [scene-family cluster bootstrap uncertainty](tool
 - See [dependency security status](../../docs/DEPENDENCY_SECURITY_STATUS.md). The updated core manifest passed pip-audit and Bandit in [CI run 52334458036](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52334458036).
 
 
-## Manuscript revision status — 2026-12-29
+## Historical manuscript revision status — 2026-12-29 (Draft B snapshot)
 
 - [Experiment preregistration and evaluation matrix](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
 - Thai Draft B harmonization commit: `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`
@@ -138,7 +138,7 @@ Figures are generated from the recorded exploratory CI artifact and are not inde
 See [Literature and Novelty Gap Register](LITERATURE_NOVELTY_GAP_REGISTER.md). These titles and contributions are deliberately narrower than state-of-the-art or certification claims.
 
 
-## Current-head evidence lock — 2026-12-29
+## Historical current-head evidence lock — 2026-12-29
 
 The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), with [artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. The research job passed 24/24 tool tests and 110/110 three-volume tests and completed the integrated evidence-generation steps. All 12 PR checks for the source/documentation commit completed successfully. This is not physical validation or submission approval.
 
@@ -152,3 +152,14 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 - [Systematic review protocol and evidence map](SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md) — reproducible search strings and first-pass map; independent screening and database exports remain open.
 - [Journal positioning and target matrix](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) — scope, SJR 2025 categories and fee routes.
 - [Author confirmation and declarations checklist](AUTHOR_CONFIRMATION_AND_DECLARATION_CHECKLIST.md) — author-only details remain pending.
+
+
+## Latest verified branch-head run — 2026-12-30
+
+**Repository:** [Pui89/Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI)  
+**Branch:** `research/three-volume-parallel-plan-20261228`  
+**Verified PR/branch head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` (Draft PR #439 remains open and unmerged).  
+**GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435).  
+**Regression tests:** 24/24 standard-library tests + 110/110 three-volume tests = **134/134 passed**.  
+**Executed campaigns:** shared synthetic metadata and split audit; 800-scene render audit; V1 appearance, V2 nominal/stress depth, V3 planner comparison, dynamic retreat and compound-fault campaigns.  
+**Evidence boundary:** this is a successful software/simulator rerun on the current branch head. It is not independent clean-checkout reproduction, real-orchard validation, physical robot safety evidence or journal approval. All three manuscripts remain **NO-GO for submission**.

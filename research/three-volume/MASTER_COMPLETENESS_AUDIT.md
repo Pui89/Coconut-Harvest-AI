@@ -2,7 +2,7 @@
 
 ## Expanded integrated benchmark evidence — 2026-12-29
 
-**Latest successful run:** [Coconut Research CI #276 / run 52484556852](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52484556852)  
+**Latest successful run:** [Coconut Research CI / run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714)  
 **PR source head:** `83884cd7c3b7bdf22d7601d540f86599fbed4da4`  
 **Workflow checkout/merge commit:** `1572c3dc864290438840656313c4a756f2d7651b`  
 **Artifact:** `coconut-research-ci-evidence`, ID `18130110556`, SHA-256 `8a824ce62126227c5671c7ae1cfbf12f6bec0e87eb4cde9ac0a5f01e6bda8afe`.
@@ -23,7 +23,7 @@ All regression, legacy smoke, expanded integrated benchmark, dynamic retreat, co
 
 V2 intervals use 500 family-cluster bootstrap replicates; V3 planner intervals use 2,000 family-cluster replicates plus Wilson intervals. These quantify only generated synthetic family/scenario variation and are not field-risk estimates.
 
-All six manuscripts have been repositioned to evidence-bounded titles and now include the expanded results, tables and six SVG figures. The papers remain Draft B / **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.
+All six manuscripts have been repositioned to evidence-bounded titles and now include the expanded results, tables and six SVG figures. The papers remain Draft C / **NOT APPROVED FOR SUBMISSION**: V1 still has weak OOD and illumination sensitivity; V2 precision and depth uncertainty remain inadequate; V3 still lacks product geometry and formal continuous collision proof.
 
 
 ## Literature and novelty repositioning update — 2026-12-29
@@ -34,7 +34,7 @@ The six EN/TH manuscripts now include a focused related-work/novelty-positioning
 - V3: uncertainty-aware obstacle planning, dynamic action shielding and agricultural safety standards already exist. Contribution is narrowed to scenario/fault reproducibility, fail-closed state supervision, explicit false-safe accounting and an independently coded planar FK reference; no safety certification or continuous proof.
 The latest DOI records and exact novelty boundaries are in `LITERATURE_NOVELTY_GAP_REGISTER.md`. The search is targeted, not exhaustive; systematic search strings, screening, citation chaining and final Crossref/publisher checks remain required before submission.
 
-## Latest current-head verification and evidence lock — 2026-12-29
+## Historical current-head verification and evidence lock — 2026-12-29
 
 **PR:** [Draft PR #439](https://github.com/Pui89/Coconut-Harvest-AI/pull/439)  
 **Verified source head:** `849015ba837eb320e71aebbb8a73b960c821333b`  
@@ -62,7 +62,7 @@ The three English full-text working manuscripts are present in `research/three-v
 
 
 
-## Documentation closeout and latest PR-head verification — 2026-12-29
+## Prior documentation closeout and PR-head verification — 2026-12-29
 
 **Source/documentation baseline:** `3ef88522eac78d930a4249b40dbca12c0812e819`  
 **Latest Research CI:** [run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811) — success.  
@@ -82,3 +82,13 @@ First-pass DOI/title matching: 26 unique records checked; duplicate reference nu
 ## Post-hoc statistical audit — 2026-12-29
 
 Retained CI artifact 18131602879 (SHA-256 `319635e19b14e28c3b260c2afec20abd2597101a663596dd691df3302a1d5016`) was reanalysed with 10,000 family-cluster bootstrap replicates. V1 histogram macro-F1 0.606 (95% interval 0.551–0.654), unknown false acceptance 0.444 and clear illumination sensitivity. V2 precision 0.280 nominal / 0.160 stress, raw depth-axis uncertainty coverage 0/54 and 0/53; reachability remains UNKNOWN. V3 static A* had 77/200 collisions versus 0/200 for time-expanded A* under oracle future occupancy; compound-fault supervisor entered STOP_HOLD in all 500/500 declared synthetic scenarios with no actuator commands. Full details: [POSTHOC_REANALYSIS_REPORT.md](POSTHOC_REANALYSIS_REPORT.md). This is post-hoc reanalysis, not new confirmatory or independent replication.
+
+
+## Latest branch-head verification — 2026-12-30
+
+**Verified branch head:** `642d2b22c8a03da8b7390173b395a6d20d34ac81` on `research/three-volume-parallel-plan-20261228`.  
+**GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success.  
+**Tests:** 24/24 standard-library tool tests and 110/110 three-volume regression tests; **134/134 passed**.  
+**Integrated steps:** synthetic metadata/split audit, 800-scene rendering audit, V1/V2/V3 benchmark campaigns, dynamic-retreat and compound-fault campaigns; [artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) uploaded.  
+
+This verifies the configured software paths and synthetic simulator campaigns on the branch head. It does not establish independent reproduction, field validity, physical safety, product readiness or journal acceptance. All three papers remain **NO-GO for submission**.
