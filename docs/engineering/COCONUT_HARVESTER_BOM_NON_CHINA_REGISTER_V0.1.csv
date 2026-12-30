@@ -1,0 +1,26 @@
+item_id,subsystem,description,quantity,manufacturer,exact_part_number,manufacturing_country,origin_evidence,datasheet_url,price,currency,commercial_rights_status,verification_status,notes
+CH-001,Base,Mobile chassis frame,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Design loads and envelope not frozen
+CH-002,Base,Wheel and tyre assemblies,4,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Terrain and ground pressure requirements not frozen
+CH-003,Drive,Traction motors and gearboxes,4,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Torque speed duty and braking calculations required
+CH-004,Drive,Service brake and fail-safe holding brake,4,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Fail-safe brake requirements and test protocol required
+CH-005,Stability,Deployable outriggers and feet,4,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Soil bearing and overturning design required
+CH-006,Reach,Telescopic boom or mast stages,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Architecture trade study and structural sizing not closed
+CH-007,Reach,Linear actuators or hydraulic cylinders,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Loads speed duty and safe holding requirements unknown
+CH-008,Reach,Joint bearings pins and locking devices,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Joint geometry and load cases unknown
+CH-009,End effector,Non-cutting dummy bunch support cradle,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Prototype first phase; no blade
+CH-010,End effector,Load retention and lowering mechanism,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Redundant retention and controlled lowering design required
+CH-011,Power,Prime power source and distribution,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Power budget and safe isolation unknown
+CH-012,Power,Electrical protection and enclosure,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Environmental/IP and fault requirements unknown
+CH-013,Control,Deterministic safety controller,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Independent safety architecture and certification strategy required
+CH-014,Control,Hardwired emergency-stop chain,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Stop category and validation required
+CH-015,Control,Limit switches and mechanical end stops,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Axis count and safe travel envelope unknown
+CH-016,Control,Watchdog and safe-state relays,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Failure-mode analysis required
+CH-017,Sensing,RGB camera and lens,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Field of view and environmental tests required
+CH-018,Sensing,Depth camera or ranging sensor,optional,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Outdoor range/sunlight calibration required
+CH-019,Sensing,IMU and boom inclination sensing,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Accuracy and safety integrity requirements unknown
+CH-020,Sensing,Joint and extension encoders,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Absolute/relative feedback and redundancy required
+CH-021,Sensing,Load cells or force sensing,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Overload and retention sensing requirements unknown
+CH-022,Communications,Local wired control and data harness,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Cable routing and EMC design required
+CH-023,Operator,Local operator console and enable device,1,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Line-of-sight and emergency control requirements required
+CH-024,Guarding,Pinch/crush guards and warning devices,as designed,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Hazard analysis and access review required
+CH-025,Service,Lockout/tagout and maintenance supports,1 set,TBD,TBD,TBD,TBD,TBD,TBD,THB,NOT_APPLICABLE,HOLD,Safe maintenance and recovery design required

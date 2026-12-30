@@ -1,0 +1,67 @@
+{
+  "schema": "pui89-coconut-file-rights-audit-v1",
+  "manifest": "data/coconut_real_image_test_set_v1.csv",
+  "rows": 5,
+  "approved_for_training_count": 0,
+  "metadata_gate_pass_count": 0,
+  "missing_required_columns": [],
+  "items": [
+    {
+      "candidate_id": "0032",
+      "status": "HOLD",
+      "blockers": [
+        "original_bytes_missing",
+        "rights_decision_not_approved",
+        "training_not_approved",
+        "split_group_missing"
+      ]
+    },
+    {
+      "candidate_id": "WMC-02",
+      "status": "HOLD",
+      "blockers": [
+        "no_local_filename",
+        "rights_decision_not_approved",
+        "training_not_approved",
+        "split_group_missing"
+      ]
+    },
+    {
+      "candidate_id": "WMC-03",
+      "status": "HOLD",
+      "blockers": [
+        "original_bytes_missing",
+        "licence_not_allowlisted_or_needs_review",
+        "license_url_missing",
+        "rights_decision_not_approved",
+        "training_not_approved",
+        "split_group_missing"
+      ]
+    },
+    {
+      "candidate_id": "WMC-04",
+      "status": "HOLD",
+      "blockers": [
+        "original_bytes_missing",
+        "rights_decision_not_approved",
+        "training_not_approved",
+        "split_group_missing"
+      ]
+    },
+    {
+      "candidate_id": "WMC-05",
+      "status": "HOLD",
+      "blockers": [
+        "original_bytes_missing",
+        "rights_decision_not_approved",
+        "training_not_approved",
+        "split_group_missing"
+      ]
+    }
+  ],
+  "limitations": [
+    "Metadata checks do not verify legal interpretation or embedded third-party rights.",
+    "Metadata pass is not training approval; independent rights review remains required.",
+    "No image bytes are downloaded."
+  ]
+}

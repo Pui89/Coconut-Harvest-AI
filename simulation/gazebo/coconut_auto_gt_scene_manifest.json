@@ -1,0 +1,91 @@
+{
+  "schema": "pui89-gazebo-coconut-c02-scene-gt-v1",
+  "world": "coconut_auto_gt_orchard.sdf",
+  "coordinate_frame": "world; x forward, y left, z up; metres; radians",
+  "scene_id": "gazebo-c02-static-orchard-001",
+  "models": {
+    "palm_tree_001": {
+      "pose_xyz_rpy": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "crown_001": {
+      "pose_xyz_rpy": [
+        5,
+        0,
+        7.2,
+        0,
+        0,
+        0
+      ]
+    },
+    "bunch_001": {
+      "pose_xyz_rpy": [
+        5.55,
+        0.15,
+        6.2,
+        0,
+        0.2,
+        0
+      ]
+    },
+    "fruit_001": {
+      "pose_xyz_rpy": [
+        5.35,
+        0.05,
+        6.05,
+        0,
+        0,
+        0
+      ],
+      "radius_m": 0.16
+    },
+    "fruit_002": {
+      "pose_xyz_rpy": [
+        5.62,
+        0.18,
+        6,
+        0,
+        0,
+        0
+      ],
+      "radius_m": 0.16
+    },
+    "fruit_003": {
+      "pose_xyz_rpy": [
+        5.55,
+        -0.12,
+        6.34,
+        0,
+        0,
+        0
+      ],
+      "radius_m": 0.16
+    }
+  },
+  "camera": {
+    "model": "camera_rig_001",
+    "pose_xyz_rpy": [
+      0,
+      0,
+      1.6,
+      0,
+      0,
+      0
+    ],
+    "image_width_px": 1280,
+    "image_height_px": 720,
+    "horizontal_fov_rad": 1.04719755,
+    "fx_px_derived": 1108.5,
+    "fy_px_derived": 1108.5,
+    "calibration_status": "SIMULATOR_PARAMETER_ONLY_NOT_REAL_CAMERA_CALIBRATION"
+  },
+  "ground_truth": "Exact SDF model poses; only valid for this static simulator scene.",
+  "reachability": "NOT_EVALUATED_NO_VERIFIED_ROBOT_WORKSPACE",
+  "status": "SCENE_SOURCE_PREPARED_NOT_RUN_IN_GAZEBO"
+}

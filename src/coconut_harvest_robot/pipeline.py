@@ -62,17 +62,16 @@ class HarvestPipeline(torch.nn.Module):
 
         action_plan = {
             "task": "approach_upper_coconut",
-            "status": "planned",
+            "status": "BLOCKED_RESEARCH_ONLY_NO_VALIDATED_PERCEPTION_KINEMATICS_OR_SAFETY_CHAIN",
             "confidence": float(torch.softmax(action_logits, dim=-1).max().item()),
             "instruction": instruction,
+            "actuation_authorized": False,
         }
 
         harvest_pose = {
-            "x_m": 2.1,
-            "y_m": 1.4,
-            "z_m": 6.8,
-            "yaw_deg": 18.0,
-            "gripper": "open",
+            "status": "UNKNOWN",
+            "reason": "No validated calibration, workspace, inverse kinematics, collision model, or safety authorization.",
+            "actuation_authorized": False,
         }
 
         # Generate trajectory
@@ -81,10 +80,7 @@ class HarvestPipeline(torch.nn.Module):
         obstacle_map = torch.zeros(256, 256)
 
         traj_result = self.trajectory_planner(start_pose, target_pose, obstacle_map)
-        trajectory_waypoints = [
-            {"index": i, "pose": wp.tolist()}
-            for i, wp in enumerate(traj_result["waypoints"])
-        ]
+        trajectory_waypoints = []  # Planner currently fails closed; no motion path is released.
 
         return HarvestResult(
             scene_repr=scene_repr,

@@ -1,3 +1,19 @@
+> **Engineering update — 29 December 2026:** A GPT-prepared improvement package is being developed on branch `gpt/coconut-harvest-ai-engineering-improvements`. See [Engineering Improvement Package](docs/engineering/PUI89_COCONUT_HARVEST_AI_GPT_ENGINEERING_IMPROVEMENT_PACKAGE_20261229.md) and [12-workstream tracker](docs/engineering/COCONUT_HARVEST_AI_GPT_WORKSTREAM_TRACKER_20261229.csv). This is a proposed implementation baseline, not evidence of tests run, AI accuracy, a built robot or manufacturing readiness. The 20 m reach objective is a feasibility target only; 0–30 m image strata do not imply machine reach. C01 remains appearance-only with automatic labels/pseudo-labels and `UNKNOWN`; human review is for rights/safety governance, not class annotation or correction.
+>
+## GPT execution evidence — 29 December 2026
+
+- Real-image learning: [rights-gated self-supervised pipeline](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V1.0.md) and [training implementation](tools/coconut_real_image_ssl.py). This is representation pretraining only; the current five candidates remain HOLD (0 approved), so no real-image training run or maturity accuracy is claimed.
+
+- C01/C02 research specifications: [research spec v1.0](docs/C01_C02_RESEARCH_SPECIFICATIONS_V1.0.md).
+- Synthetic Auto-GT: [generator](tools/coconut_auto_gt.py); 320 C01 synthetic crops and 120 C02 geometric scenes were generated locally. C01 metrics are synthetic-only and are not real-orchard accuracy.
+- Dataset rights: [audit tool](tools/coconut_rights_audit.py) and [five-candidate audit](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json); all five remain HOLD, zero training-approved.
+- 20 m reach: [first-order screening](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) failed for the illustrative mobile cantilever assumptions; no rated reach or payload.
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad), [2D elevation SVG](cad/coconut_harvester_concept_elevation.svg) and [editable DXF](cad/coconut_harvester_concept_elevation.dxf); concept only, not fabrication geometry.
+- [Non-China BOM register](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) contains 25 HOLD lines with no verified manufacturer/origin/price.
+- [Prototype release package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) is HOLD, not manufacturing authorisation.
+- Motion planning/IK are intentionally fail-closed until exact-geometry collision checking and FK/IK are validated. The legacy URDF cutter joint was removed.
+- [Gazebo SDF orchard scene](simulation/gazebo/coconut_auto_gt_orchard.sdf) and [static pose GT manifest](simulation/gazebo/coconut_auto_gt_scene_manifest.json) are prepared and XML-parsed; ROS 2/Gazebo runtime and FreeCAD were unavailable, so no simulation run or native FreeCAD/STEP release is claimed.
+
 # Coconut Harvest AI
 
 ## 360° Engineering — Seven Mandatory Gates
@@ -110,7 +126,7 @@ The local operator panel has exactly five selection commands for the four visual
 
 ### Current work
 1. **Dataset evidence:** identify candidate coconut image sources and verify file-level provenance, licence/permission and permitted use before accepting images.
-2. **Human-reviewed labels:** define and review the four visible classes — young green, mature green, yellow and brown — while separating visible appearance from biological maturity and harvest suitability.
+2. **Label-free representation learning:** after rights approval, run self-supervised contrastive pretraining on real images without human class annotation, pseudo-label supervision, or pretrained weights. This does not establish maturity classes or accuracy.
 3. **Dataset quality:** check annotation geometry, duplicates and leakage-safe splits grouped by orchard/tree/capture session.
 4. **First reproducible AI baseline:** after the data gate passes, evaluate a suitable open-source vision model locally on CPU; publish per-class precision, recall, F1, confusion counts, sample sizes, failure cases, runtime and RAM. Until then, model metrics remain NOT MEASURED.
 5. **Harvest decision support:** keep target-stage selection, uncertainty handling, safety checks and human approval as advisory software. No actuator command or automatic cut is enabled.
@@ -123,7 +139,7 @@ A mixed-maturity bunch must be assessed fruit by fruit. The five operator comman
 ### Robotics research direction
 The longer-term concept is a mobile orchard vehicle with perception sensors, navigation, a robotic arm and a guarded cutting/retention mechanism. The **0–30 m** palm-height range is a long-term research challenge: seeing a bunch, reaching it mechanically and safely harvesting it are separate problems requiring separate evidence. No height range, autonomous cutting, basket handling or field operation is currently validated.
 
-**Immediate next gate:** complete image-rights/provenance review and human annotation QA, freeze leakage-safe dataset splits, then run and publish the first reproducible CPU vision benchmark. Do not advance to physical harvesting trials until a separate mission definition, engineering design, hazard analysis and supervised test plan are approved.
+**Immediate next gate:** obtain rights-cleared real image bytes, verify SHA-256 and grouped train/validation/test splits, then run the self-supervised pipeline. A supervised maturity benchmark remains blocked unless independent biological ground truth is separately authorized and established. Do not advance to physical harvesting trials until a separate mission definition, engineering design, hazard analysis and supervised test plan are approved.
 
 ## Latest verified progress — 24 November 2026
 
@@ -626,3 +642,19 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 ## Engineering CAD Standard
 
 The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
+
+## Extended GPT engineering work — 29 December 2026
+
+- [Dataset provenance and duplicate/leakage forensics](docs/engineering/COCONUT_DATASET_FORENSICS_AND_PROVENANCE_V1.0.md): `tools/coconut_dataset_forensics.py` checks rights metadata, local bytes, SHA-256, decoding, exact duplicates, perceptual near-duplicates and split-group leakage. Implemented; not yet executed on approved image bytes.
+- [Resumable real-image SSL v2](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V2.0.md): `tools/coconut_real_image_ssl_v2.py` adds epoch checkpoints, resume guards and encoder-only PyTorch/optional ONNX export. Not run; 0/5 candidates approved.
+- [CPU/edge benchmark](docs/engineering/COCONUT_CPU_EDGE_BENCHMARK_V1.0.md): `tools/coconut_edge_benchmark.py` measures host CPU latency, process RSS and model size. No checkpoint exists; no measurements claimed.
+- [C02 3D localisation and uncertainty](docs/engineering/COCONUT_C02_3D_LOCALISATION_UNCERTAINTY_V1.0.md): calibrated RGB-D projection, world transform, covariance propagation and fail-closed UNKNOWN states; [synthetic C02 Auto-GT](tools/coconut_c02_synthetic_localisation.py) adds deterministic camera projection and sensor fault cases. Source and tests added; not executed on hardware.
+- [20 m architecture trade study](docs/engineering/COCONUT_20M_ARCHITECTURE_TRADE_STUDY_V0.1.md): mobile cantilever is not released; guyed/anchored, staged-support, fixed infrastructure and shorter-reach workflows remain research concepts.
+- [Non-cutting test stand CAD](cad/coconut_noncutting_test_stand_v0.1.scad) and [design limitations](docs/engineering/COCONUT_NONCUTTING_TEST_STAND_CAD_V0.1.md): visual envelope only, not structural/fabrication approval.
+- [Factory handover responsibility package draft](docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md): GPT/PUI89 retains engineering ownership; one prime contractor is limited to released fabrication, assembly and physical tests. Package remains HOLD.
+
+**Evidence boundary:** new tests have been committed but not run. No real-image training, CPU benchmark, physical calibration, structural validation, released STEP drawings, verified Non-China BOM, prototype build, factory RFQ or field test is claimed.
+
+- [Local real-image ingestion](docs/engineering/COCONUT_REAL_IMAGE_INGESTION_V1.0.md): `tools/coconut_image_ingest.py` preserves original bytes, computes SHA-256, records source/licence/creator/dimensions and defaults to PENDING; it never downloads or approves rights automatically.
+
+- [Non-cutting prototype test plan](docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md) and [Non-China BOM evidence rules](docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md) define the pre-factory verification and COO evidence gates; all remain HOLD until measured evidence exists.

@@ -1,0 +1,18 @@
+{
+  "schema": "pui89-c02-synthetic-geometry-auto-gt-v1",
+  "seed": 8902,
+  "scene_count": 120,
+  "sensor_fault_counts": {
+    "none": 104,
+    "depth_dropout": 7,
+    "stale_timestamp": 5,
+    "calibration_missing": 4
+  },
+  "robot_reachability": "NOT_EVALUATED_NO_VERIFIED_ROBOT_WORKSPACE",
+  "limitations": [
+    "No real camera calibration",
+    "No real orchard geometry",
+    "No verified robot kinematics or reachability",
+    "No physical validation"
+  ]
+}

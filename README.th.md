@@ -1,3 +1,19 @@
+> **อัปเดตวิศวกรรม — 29 ธันวาคม 2026:** GPT จัดทำชุดปรับปรุงวิศวกรรมไว้บน branch `gpt/coconut-harvest-ai-engineering-improvements` ดู [ชุดปรับปรุงวิศวกรรม](docs/engineering/PUI89_COCONUT_HARVEST_AI_GPT_ENGINEERING_IMPROVEMENT_PACKAGE_20261229.md) และ [ทะเบียนติดตาม 12 workstreams](docs/engineering/COCONUT_HARVEST_AI_GPT_WORKSTREAM_TRACKER_20261229.csv) เอกสารนี้เป็นแนวทางดำเนินงาน ไม่ใช่หลักฐานว่ารันการทดสอบแล้ว มี AI accuracy มีเครื่องต้นแบบ หรือพร้อมผลิต ระยะเอื้อม 20 เมตรเป็นเพียงเป้าหมายเพื่อศึกษาความเป็นไปได้ และช่วงภาพ 0–30 เมตรไม่ได้หมายถึงระยะเอื้อมของเครื่อง C01 จำกัดเฉพาะการจำแนกลักษณะปรากฏ ใช้ pseudo-label อัตโนมัติและ `UNKNOWN`; การตรวจสอบโดยมนุษย์ใช้กับสิทธิ์ข้อมูลและความปลอดภัย ไม่ใช่การกำหนดหรือแก้ label
+>
+## หลักฐานการดำเนินงานโดย GPT — 29 ธันวาคม 2026
+
+- การเรียนรู้จากภาพจริง: เพิ่ม [pipeline แบบ self-supervised ที่ตรวจสิทธิ์ก่อนฝึก](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V1.0.md) และ [โค้ดฝึกโมเดล](tools/coconut_real_image_ssl.py) เป็นการเรียนรู้ visual representation เท่านั้น ผู้สมัครภาพเดิมทั้ง 5 รายการยัง HOLD (อนุมัติ 0 รายการ) จึงยังไม่มีการรันฝึกภาพจริงและไม่มีผล accuracy ของความแก่
+
+- ปิดข้อกำหนดวิจัย C01/C02: [Research Specification v1.0](docs/C01_C02_RESEARCH_SPECIFICATIONS_V1.0.md)
+- Auto-GT แบบ synthetic: [ตัวสร้างข้อมูลและทดสอบ](tools/coconut_auto_gt.py) สร้างภาพ C01 320 ภาพ และฉาก geometry C02 จำนวน 120 ฉาก ผล C01 เป็น synthetic-only ไม่ใช่ความแม่นยำในสวนจริง
+- ตรวจสิทธิ์ข้อมูล: [เครื่องมือตรวจสิทธิ์](tools/coconut_rights_audit.py) และ [รายงานผู้สมัคร 5 รายการ](reports/COCONUT_REAL_IMAGE_RIGHTS_AUDIT_20261229.json) — HOLD ทั้ง 5 รายการ ไม่มีรายการอนุมัติ training
+- ระยะ 20 เมตร: [ผลคำนวณ feasibility เบื้องต้น](docs/engineering/COCONUT_HARVESTER_20M_FEASIBILITY_SCREENING_20261229.md) ไม่ผ่านภายใต้สมมติฐาน cantilever ที่ระบุ ยังไม่มี reach/payload rating
+- CAD: [3D OpenSCAD concept](cad/coconut_harvester_concept.scad), [ภาพร่าง 2D SVG](cad/coconut_harvester_concept_elevation.svg) และ [ไฟล์ DXF แก้ไขได้](cad/coconut_harvester_concept_elevation.dxf) เป็นเพียง concept ไม่ใช่แบบผลิต
+- [Non-China BOM](docs/engineering/COCONUT_HARVESTER_BOM_NON_CHINA_REGISTER_V0.1.csv) มี 25 รายการ ทุกบรรทัดยัง HOLD และยังไม่มีหลักฐานผู้ผลิต/ประเทศผลิต/ราคา
+- [Prototype Release Package](docs/engineering/COCONUT_HARVEST_AI_PROTOTYPE_RELEASE_PACKAGE_DRAFT_20261229.md) ยัง HOLD ไม่ใช่อนุมัติผลิต
+- ปิดการทำงาน planner/IK แบบ fail-closed จนกว่าจะตรวจสอบ collision model และ FK/IK กับ geometry จริงได้ และนำ cutter joint ออกจาก legacy URDF
+- เพิ่ม [Gazebo SDF orchard scene](simulation/gazebo/coconut_auto_gt_orchard.sdf) และ [manifest พิกัด GT](simulation/gazebo/coconut_auto_gt_scene_manifest.json) พร้อมตรวจ XML แล้ว แต่ runtime นี้ไม่มี ROS 2/Gazebo และ FreeCAD จึงยังไม่อ้างว่ารัน simulation หรือปล่อย native FreeCAD/STEP แล้ว
+
 # Coconut Harvest AI
 
 **การประเมินลักษณะความแก่ของมะพร้าวด้วยภาพ และสนับสนุนการวางแผนเก็บเกี่ยวโดยมีมนุษย์ตรวจสอบ**
@@ -16,7 +32,7 @@
 
 **การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา**
 
-ใช้การวิเคราะห์ลักษณะภายนอกที่วัดได้จากภาพและข้อมูลตามเวลาเท่านั้น ไม่ใช้คนติดป้ายกำกับหรือผู้เชี่ยวชาญกำหนด/แก้ label ไม่อ้างว่าเป็นความสุกทางชีวภาพ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว ระบบสร้าง machine-generated pseudo-labels และกรณีไม่แน่ใจให้เป็น `UNKNOWN` ไม่บังคับจำแนก
+ใช้การวิเคราะห์ลักษณะภายนอกจากภาพจริง โดยไม่ใช้ Human Annotation หรือ pseudo-labels เป็น Ground Truth เพิ่ม pipeline self-supervised สำหรับเรียนรู้ visual representation จากภาพจริงที่ผ่านสิทธิ์แล้ว ทั้งนี้ยังไม่ใช่โมเดลจำแนกความแก่ และไม่อ้างว่าเป็นความสุกทางชีวภาพ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว กรณีไม่มั่นใจให้เป็น `UNKNOWN`
 
 ## มาตรฐานภาพ หลักฐาน และใบอนุญาต
 
@@ -449,3 +465,19 @@ BOM และต้นทุนต้นแบบที่ตรวจสอบ�
 ## การตรวจสอบหลังติดตั้งแพตช์และการกู้คืนจากการบุกรุก
 
 [การประเมินการบุกรุกคงค้างหลังแพตช์](POST_PATCH_COMPROMISE_ASSESSMENT.md) — ตรวจบัญชีผู้ดูแลและช่องทางคงอยู่ หมุนเวียนข้อมูลลับ ตรวจระบบปลายทาง และยืนยันความถูกต้องก่อนคืนระบบใช้งาน เอกสารนี้เป็น baseline; ยังไม่ใช่หลักฐานการทดสอบจริง
+
+## งานวิศวกรรมเพิ่มเติมโดย GPT — 29 ธันวาคม 2026
+
+- [ระบบตรวจ provenance / duplicate / leakage](docs/engineering/COCONUT_DATASET_FORENSICS_AND_PROVENANCE_V1.0.md): เพิ่มเครื่องมือตรวจสิทธิ์ metadata, ไฟล์จริง, SHA-256, การอ่านภาพ, exact duplicate, near-duplicate และการรั่วไหลระหว่างกลุ่มสวน — เพิ่ม source แล้ว แต่ยังไม่ได้รันกับภาพที่อนุมัติ
+- [Real-image SSL v2 ที่ฝึกต่อได้](docs/engineering/COCONUT_REAL_IMAGE_TRAINING_PIPELINE_V2.0.md): เพิ่ม checkpoint ราย epoch, resume และ export encoder เป็น PyTorch/ONNX (เมื่อมี dependency) — ยังไม่ได้ฝึกและภาพผ่านสิทธิ์ 0/5
+- [CPU/edge benchmark](docs/engineering/COCONUT_CPU_EDGE_BENCHMARK_V1.0.md): เพิ่มเครื่องมือวัด latency, RAM และขนาดโมเดลบน CPU — ยังไม่มี checkpoint จึงไม่มีตัวเลข benchmark
+- [C02 3D localisation และ uncertainty](docs/engineering/COCONUT_C02_3D_LOCALISATION_UNCERTAINTY_V1.0.md): เพิ่มการแปลงพิกัด RGB-D, world transform, covariance และ fail-closed UNKNOWN พร้อม [synthetic Auto-GT](tools/coconut_c02_synthetic_localisation.py) — ยังไม่มีผล calibration จากกล้องจริง
+- [Trade study ระยะ 20 เมตร](docs/engineering/COCONUT_20M_ARCHITECTURE_TRADE_STUDY_V0.1.md): ไม่ปล่อย mobile cantilever ที่ไม่ผ่าน screening; แนวทาง guyed/anchored, staged support และ workflow ระยะเอื้อมสั้นยังเป็นงานวิจัย
+- [CAD แท่นทดสอบแบบไม่ตัด](cad/coconut_noncutting_test_stand_v0.1.scad) และ [ข้อจำกัดแบบ](docs/engineering/COCONUT_NONCUTTING_TEST_STAND_CAD_V0.1.md): เป็นภาพแนวคิด ยังไม่ผ่านโครงสร้างหรือพร้อมผลิต
+- [ร่างเอกสารส่งโรงงาน](docs/engineering/COCONUT_FACTORY_HANDOVER_PACKAGE_DRAFT_V0.2.md): GPT/PUI89 รับผิดชอบงานวิศวกรรม โรงงาน/prime contractor รับเฉพาะการผลิต ประกอบ และทดสอบทางกายภาพตามแบบที่อนุมัติ — สถานะ HOLD
+
+**ขอบเขตหลักฐาน:** เพิ่มไฟล์ทดสอบแล้วแต่ยังไม่ได้รัน ไม่มีการกล่าวอ้างว่าฝึกภาพจริงแล้ว มี benchmark แล้ว calibrate กล้องจริงแล้ว ผ่านการคำนวณโครงสร้าง มี STEP/แบบผลิต BOM Non-China ที่ตรวจสอบครบ สร้างต้นแบบ หรือส่ง RFQ แล้ว
+
+- [ระบบนำเข้าภาพจริงจากไฟล์ในเครื่อง](docs/engineering/COCONUT_REAL_IMAGE_INGESTION_V1.0.md): `tools/coconut_image_ingest.py` เก็บ original bytes, SHA-256, แหล่งที่มา/ใบอนุญาต/ผู้สร้าง/ขนาดภาพ และตั้งค่าเริ่มต้นเป็น PENDING โดยไม่ดาวน์โหลดหรืออนุมัติสิทธิ์ให้อัตโนมัติ
+
+- [แผนทดสอบต้นแบบแบบไม่ตัด](docs/engineering/COCONUT_NONCUTTING_PROTOTYPE_TEST_PLAN_V0.1.md) และ [หลักฐาน BOM/ประเทศกำเนิดที่ไม่ใช่จีน](docs/engineering/COCONUT_NON_CHINA_BOM_EVIDENCE_RULES_V1.0.md) ระบุเงื่อนไขตรวจสอบก่อนส่งโรงงาน โดยทุกข้อยัง HOLD จนกว่าจะมีหลักฐานจริง

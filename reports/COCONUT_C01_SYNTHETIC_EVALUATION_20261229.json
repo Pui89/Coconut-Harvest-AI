@@ -1,0 +1,55 @@
+{
+  "schema": "pui89-c01-synthetic-auto-gt-v1",
+  "seed": 8901,
+  "samples_per_class": 80,
+  "total_generated": 320,
+  "held_out_samples": 64,
+  "metrics": {
+    "accuracy_including_unknown_as_error": 0.75,
+    "macro_average": {
+      "precision": 0.890476,
+      "recall": 0.75,
+      "f1": 0.786729
+    },
+    "micro_average": {
+      "precision": 0.872727,
+      "recall": 0.75,
+      "f1": 0.806723
+    },
+    "unknown_count": 9,
+    "unknown_rate": 0.140625,
+    "confusion_matrix": {
+      "young_green": {
+        "young_green": 8,
+        "mature_green": 5,
+        "yellow": 0,
+        "brown_aging": 0,
+        "UNKNOWN": 3
+      },
+      "mature_green": {
+        "young_green": 0,
+        "mature_green": 16,
+        "yellow": 0,
+        "brown_aging": 0,
+        "UNKNOWN": 0
+      },
+      "yellow": {
+        "young_green": 2,
+        "mature_green": 0,
+        "yellow": 8,
+        "brown_aging": 0,
+        "UNKNOWN": 6
+      },
+      "brown_aging": {
+        "young_green": 0,
+        "mature_green": 0,
+        "yellow": 0,
+        "brown_aging": 16,
+        "UNKNOWN": 0
+      }
+    }
+  },
+  "real_image_training_approved": 0,
+  "model_training_performed": false,
+  "warning": "Synthetic appearance simulator only; not biological maturity or real-orchard performance."
+}
