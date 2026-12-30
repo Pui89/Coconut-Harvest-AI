@@ -1,4 +1,7 @@
-# Volume 3 — Full Manuscript Working Draft (English)
+# PUI89-PSP-C03 — Volume 3 — Full Manuscript Working Draft (English)
+
+**Permanent Research ID:** `PUI89-PSP-C03`  
+**Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on current synthetic planner, retreat and compound-fault campaigns. Oracle occupancy, generic geometry and sampled verification remain limitations. **Not approved for submission.**
