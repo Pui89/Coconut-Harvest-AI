@@ -115,6 +115,49 @@ The initial analysis used 500 scene-family bootstrap replicates. A post-hoc rean
 
 The implementation is dependency-light Python and uses deterministic pseudorandom seeds, explicit feature extraction and serialisable experiment outputs. The relevant source modules are the 3D scene renderer, nuisance renderer, benchmark runner and family-cluster bootstrap utility in `research/three-volume/tools/`. The historical research CI evidence is identified in the manuscript evidence register and repository audit. Exact runner hardware, operating-system image, runtime/package versions and complete per-run provenance are not yet verified in the manuscript package and must not be inferred from the developer's laptop. A clean-checkout independent reproduction remains pending.
 
+### 2.9 Equipment, computing environment, and software actually used
+
+This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
+
+| Item | Evidence-backed statement | Status |
+|---|---|---|
+| Physical robot / harvesting mechanism | No product-specific physical robot was used in the reported campaigns | NOT APPLICABLE to these software-only campaigns |
+| Physical camera / depth sensor | No physical camera or depth sensor measurement is claimed | NOT APPLICABLE |
+| Execution CPU / RAM / GPU | Per-run runner inventory must be taken from the archived CI environment report; not stated here without that report | NOT VERIFIED |
+| Operating system / architecture | CI workflow environment is runner-managed; exact per-run image/version must be linked to the run artifact | NOT VERIFIED |
+| Python / runtime version | Must be taken from the run's environment report and dependency manifest; do not infer from workflow defaults | NOT VERIFIED |
+| Simulator / renderer / libraries | Exact versions and commit-to-run mapping must be listed in the supplementary software manifest | NOT VERIFIED |
+| CAD / physical engineering software | Not used to produce the reported computational benchmark results | NOT APPLICABLE |
+
+A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
+
+### 2.10 Dataset, provenance, and data management
+
+The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
+
+### 2.11 Experimental protocol and reproducibility record
+
+The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
+
+### 2.12 Statistical reporting and unit of analysis
+
+Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
+
+### 2.13 Figure and table evidence register
+
+| Item | Content | Evidence requirement |
+|---|---|---|
+| Figures | Figure 1 is an SVG file present in the repository at `../figures/v1_macro_f1_ci.svg`. Its presence and SVG title metadata were checked. The raw-prediction-to-figure generation lineage and cryptographic checksum are not yet verified. | Confirmed file presence; raw-output lineage and checksums remain NOT VERIFIED |
+| Result tables | Metrics reproduced in Section 3 | Reconcile every value and denominator with raw run outputs and analysis scripts |
+| Workflow / architecture diagrams | Conceptual diagrams, if added | Label as design diagrams, not empirical results |
+| Synthetic examples | Generated image samples, if added | Label clearly as synthetic and include generator/seed provenance |
+
+Figure 1 is an SVG file present in the repository at `../figures/v1_macro_f1_ci.svg`. Its presence and SVG title metadata were checked. The raw-prediction-to-figure generation lineage and cryptographic checksum are not yet verified.
+
+### 2.14 Supplementary materials and reproducibility package
+
+The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
+
 ## 3. Results
 
 The integrated 3D pilot generated 300 scene families and 1,500 scenes. The deterministic family split yielded 1,060 training, 215 validation and 225 test scenes, with 45 independent held-out test families (180 known and 45 unknown records). The 7-nearest-neighbour classifier used train-only standardization; the open-set threshold was selected from validation-known nearest-neighbour distances. The simulator instance mask supplied an oracle ROI, so the experiment isolates appearance features rather than end-to-end detection. Five hundred family-cluster bootstrap replicates were used.
@@ -161,100 +204,6 @@ The historical CI evidence demonstrates execution of the configured synthetic be
 
 This study evaluated a deterministic, family-disjoint synthetic benchmark for four operational coconut appearance codes with an explicit unknown state. Across 225 held-out scenes from 45 families, RGB histograms achieved the highest abstention-penalised macro-F1 (0.606), but unknown false acceptance remained 0.444 and performance declined under high illumination. These findings expose limitations in open-set rejection and nuisance robustness rather than establish a reliable coconut maturity classifier. Because the experiment used simulator labels and an oracle instance-mask ROI, its conclusions are restricted to the declared synthetic domain. Future work should test palette-independent cues, richer morphology and image formation, non-oracle target proposals, stronger unknown evaluation and independent reproduction. No claim about botanical maturity, harvest readiness, fruit quality, yield or orchard deployment is supported.
 
-### 2.9 Equipment, computing environment, and software actually used
-
-This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
-
-| Item | Evidence-backed statement | Status |
-|---|---|---|
-| Physical robot / harvesting mechanism | No product-specific physical robot was used in the reported campaigns | NOT APPLICABLE to these software-only campaigns |
-| Physical camera / depth sensor | No physical camera or depth sensor measurement is claimed | NOT APPLICABLE |
-| Execution CPU / RAM / GPU | Per-run runner inventory must be taken from the archived CI environment report; not stated here without that report | NOT VERIFIED |
-| Operating system / architecture | CI workflow environment is runner-managed; exact per-run image/version must be linked to the run artifact | NOT VERIFIED |
-| Python / runtime version | Must be taken from the run's environment report and dependency manifest; do not infer from workflow defaults | NOT VERIFIED |
-| Simulator / renderer / libraries | Exact versions and commit-to-run mapping must be listed in the supplementary software manifest | NOT VERIFIED |
-| CAD / physical engineering software | Not used to produce the reported computational benchmark results | NOT APPLICABLE |
-
-A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
-
-### 2.10 Dataset, provenance, and data management
-
-The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
-
-### 2.11 Experimental protocol and reproducibility record
-
-The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
-
-### 2.12 Statistical reporting and unit of analysis
-
-Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
-
-### 2.13 Figure and table evidence register
-
-| Item | Content | Evidence requirement |
-|---|---|---|
-| Figure 1–6 (where present) | Existing manuscript-linked SVG result plots | Verify each SVG exists at the linked path, is generated from the cited run's raw outputs, and has a recorded checksum |
-| Result tables | Metrics reproduced in Section 3 | Reconcile every value and denominator with raw run outputs and analysis scripts |
-| Workflow / architecture diagrams | Conceptual diagrams, if added | Label as design diagrams, not empirical results |
-| Synthetic examples | Generated image samples, if added | Label clearly as synthetic and include generator/seed provenance |
-
-At this stage, the manuscript-linked figures are **NOT VERIFIED by this document-only audit**. A Markdown image reference is not proof that the file exists, is current, or matches the reported run. Missing plots must not be replaced with illustrative or fabricated data.
-
-### 2.14 Supplementary materials and reproducibility package
-
-The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
-
-## Structured discussion and conclusion checklist
-
-The Discussion must answer each research question using the reported evidence, compare only with verified prior work, explain negative results and failure modes, and distinguish exploratory from confirmatory analysis. It must not introduce new unreported results. The Limitations section must identify simulator fidelity, sampling, leakage risks, oracle/privileged inputs, missing independent reproduction, and absent physical validation. The Conclusion must state only what the synthetic experiments support and list what remains unknown. These are editorial requirements, not additional experimental findings.
-
-
-### Topic-specific evidence interpretation — C01
-
-The target variable is a simulator-defined visible appearance code, not botanical maturity. The four class names are operational palette categories. The reported 1,500-scene pilot and 45 held-out families support only exploratory within-renderer classification analysis. The oracle instance-mask ROI removes the detection/localization problem from this experiment. The observed unknown false-acceptance rate (0.444) and illumination sensitivity are central negative findings and must remain prominent in the abstract, results, and discussion. No claim about harvest maturity, fruit quality, yield, or orchard deployment is supported.
-
-
-## Expanded scientific specification — C01
-
-### 1.5 Operational construct and estimand
-
-The construct measured in this study is a simulator-assigned visible-appearance code. It is not a latent biological state. The estimand is the expected classification performance of a specified model and decision rule on previously unseen scene families drawn from the declared generator distribution. It is conditional on the generator version, renderer, camera abstraction, class palette, nuisance-factor ranges, split policy and evaluation protocol. A change to any of these elements defines a changed benchmark and must be versioned rather than silently pooled with the current pilot.
-
-The four known labels are mutually exclusive operational categories. The unknown label represents records outside the supported known-label set; it is not a fifth appearance class with a guaranteed visual signature. The data contract must reject contradictory records, missing object identifiers, non-finite coordinates and class codes that do not map to the declared label-rule version. A record is eligible for the known-class denominator only when its simulator state explicitly assigns one of the four known codes. Unknown detection is evaluated separately against the unknown subset.
-
-### 1.6 Causal and measurement boundary
-
-The simulator controls the assigned class and nuisance variables. The rendered pixels are downstream observations generated by the renderer. A classifier can exploit any stable pixel-level shortcut, including palette, object size, mask geometry or renderer artifacts. Consequently, performance alone cannot establish that the model has learned a biologically meaningful visual concept. The study should report controlled ablations that remove or perturb colour information, vary texture independently of class, and test whether performance collapses when the class-to-palette mapping is changed. Such tests diagnose shortcut dependence; they do not create biological validity.
-
-### 2.15 Formal data and split specification
-
-Let each scene record be represented as r=(f,s,o,y,u,v), where f is the scene-family identifier, s the scene identifier, o the object identifier, y the simulator-native class code, u the nuisance-variable vector and v the generator/label-rule version. The split function must map all records with the same f to exactly one partition. The family mapping is frozen before fitting. Duplicate detection is performed at record and rendered-file levels; near-duplicate thresholds, if used, are selected without examining test labels or model errors. Any excluded record remains in an exclusion ledger with a reason code and source hash.
-
-### 2.16 Model fitting and decision protocol
-
-All preprocessing parameters are fitted on training data only. Hyperparameters and any abstention threshold are selected using validation data only. The test partition is opened once for the predeclared comparison. The paper must identify the exact feature vector, distance metric, neighbour count, scaling rule, tie-breaking rule, missing-value handling and threshold selection rule for each baseline. The reported 7-nearest-neighbour result is an exploratory pilot result; it is not a universal best model and must not be presented as such. If multiple candidate models are compared, the primary model and primary metric must be declared before confirmatory evaluation.
-
-### 2.17 Required robustness and diagnostic experiments
-
-The next experiment set should include: (i) colour-only, texture-only and combined features; (ii) class-palette permutation to expose direct colour shortcuts; (iii) held-out illumination and camera-range bands; (iv) controlled occlusion and scale shifts; (v) renderer-seed and scene-family replication; (vi) unknown cases drawn from deliberately unsupported appearance combinations; and (vii) a mask-oracle versus predicted-ROI comparison if an end-to-end detector is later implemented. These are proposed gates, not completed experiments. Each should specify a primary outcome and sample-size rationale before test execution.
-
-### 3.1 Interpretation of the pilot and denominator discipline
-
-The pilot's 225 test scenes contain 180 known and 45 unknown records. Known-class coverage, accepted-known accuracy and unknown rejection have different denominators and must always be reported with their numerators. Macro-F1 with abstention penalty is a project-defined aggregate and must be accompanied by its exact calculation. The family-cluster bootstrap resamples scene families, not individual images; the number of resamples and random seed must be stated consistently. Post-hoc threshold changes are sensitivity analyses and cannot replace the originally reported operating point.
-
-### 4.1 What the results do and do not establish
-
-The results establish only that, under the current low-resolution synthetic renderer and oracle instance-mask crop, simple colour features separate some simulator-defined palette classes. The weak unknown rejection and illumination sensitivity are central findings, not secondary caveats. A meaningful next contribution would be to demonstrate that the benchmark remains informative after palette shortcuts are reduced and scene morphology, occlusion and illumination become more challenging. No claim about coconut maturity, harvest timing, quality grading or orchard deployment follows from the current data.
-
-### 5.1 Threats to validity
-
-Construct validity is limited because appearance codes are not independently measured botanical states. Internal validity depends on correct split isolation, preprocessing fit boundaries and artifact lineage. Statistical conclusion validity is limited by the small number of independent test families and correlated scenes. External validity is intentionally untested because the project excludes real-image labels and field validation. Reproducibility is incomplete until exact run environments, dependency versions, raw predictions, figure scripts and checksums are linked to the manuscript.
-
-### 6.1 Decision gate for a confirmatory version
-
-A confirmatory version requires a frozen generator and split manifest; a documented class/palette intervention; stronger unknown evaluation; independent clean-checkout reproduction; complete per-run environment and provenance records; figure files regenerated from raw predictions; and a predeclared analysis plan. Until those gates are met, retain the status exploratory working manuscript and journal submission NO-GO.
-
-
 ## Declarations
 
 - **Funding:** To be confirmed by the author; do not infer external funding.
@@ -280,30 +229,4 @@ Prior work has already applied deep learning to coconut maturity-level identific
 6. Mandava, R. K., Mittal, H., & Hemalatha, N. (2024). Identifying the maturity level of coconuts using deep learning algorithms. *Materials Today: Proceedings, 103*, 410–414. https://doi.org/10.1016/j.matpr.2023.09.071
 7. Fu, Y., Zheng, H., Wang, Z., Huang, J., & Fu, W. (2025). Detection of multi-class coconut clusters for robotic picking under occlusion conditions. *International Journal of Agricultural and Biological Engineering, 18*(1), 267–278. https://doi.org/10.25165/j.ijabe.20251801.9031
 
-**Reference verification note:** bibliographic metadata was checked against publisher/index pages during drafting; recheck full author list, page/article number, access rights, and citation style before submission.
-
-
 8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology, 14*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
-
-## Revision B — additional implementation and evidence boundary
-
-This revision incorporates the CPU-first tools added to the research branch: scene-family cluster bootstrap and calibration metrics (Volume 1); sampled joint-grid workspace estimation and first-order pose covariance propagation (Volume 2); time-expanded dynamic-occupancy A* and sampled joint-trajectory collision screening (Volume 3). The focused regression tests are included in the repository's three-volume suite. On commit `7905f7a1f3d6c99b3bec1456fe980acd1e3e744b`, the automatically triggered Coconut Research CI passed 95/95 tests (24 existing tool tests plus 71 three-volume tests) on both push and pull-request events. A subsequent README-only correction is present at commit `cab4ef2e22947a47d7e2fab2d1700828256fb0b3`; its repository-wide workflow rerun must be checked separately. Passing software tests verifies tested code paths and invariants, not the scientific hypotheses or the validity of the simulator as a model of real orchards.
-
-
-## Revision B2 — experiment protocol and Thai manuscript harmonization — 2026-12-29
-
-The repository now includes the prospective [Three-Volume Experiment Preregistration and Evaluation Matrix](../EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md). It specifies family-level split isolation, deterministic run identity, cluster-aware uncertainty analysis, raw evidence retention, volume-specific factors/baselines/metrics, negative controls and stop/go gates. It is a protocol document; no new confirmatory experiment is claimed.
-
-The Thai companion manuscripts were harmonized to this Draft B evidence boundary in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. All six manuscripts are working drafts. Full scientific benchmark execution, novelty validation, independent reproduction and journal approval remain open. **Submission status: NO-GO.**
-
-
-## Documentation closeout — 2026-12-29
-
-**GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
-
-- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
-- The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
-- Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
-- Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
-
-**Submission remains NO-GO.** Remaining gates require new scientific evidence or author/journal decisions: volume-specific experiments, independent clean-checkout reproduction, complete provenance/licence/origin review, systematic literature screening, final reference audit, target-journal scope/ranking/fee/template checks, and author-confirmed declarations. Do not invent affiliations, funding, ethics approvals, ORCIDs or conflicts.
