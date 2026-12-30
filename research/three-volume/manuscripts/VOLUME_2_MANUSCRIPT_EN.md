@@ -139,7 +139,7 @@ The preliminary base-envelope geometry reference remains incomplete: boom sectio
 
 ### 3.1 Evaluation and calibration boundary
 
-The global one-to-one assignment correction changes the matching contract; prior greedy-matcher metrics are historical and are not pooled with this rerun. The held-out results still show high false-proposal counts and weak precision. Validation calibration improves marginal coverage but requires substantial axis-specific scale inflation and does not establish joint 3D uncertainty calibration. Reachability remains UNKNOWN.
+The global one-to-one assignment correction changes the matching contract; prior greedy-matcher metrics are historical and are not pooled with this rerun. The source commit implements exact maximum-cardinality one-to-one assignment followed by minimum total distance, and the regression test exercises the greedy-counterexample case. **Artifact metadata caveat:** the V2 JSON descriptor emitted by this run still contained the stale string “greedy one-to-one”; the implementation in the tested source commit was already the exact matcher. The descriptor string has since been corrected in the branch, but this correction did not regenerate a new benchmark artifact. The held-out results still show high false-proposal counts and weak precision. Validation calibration improves marginal coverage but requires substantial axis-specific scale inflation and does not establish joint 3D uncertainty calibration. Reachability remains UNKNOWN.
 
 ## 4. Discussion
 

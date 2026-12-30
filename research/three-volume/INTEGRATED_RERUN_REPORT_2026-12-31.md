@@ -4,6 +4,7 @@
 **Branch:** `research/three-volume-parallel-plan-20261228`  
 **CI run:** [Coconut Research CI #52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589)  
 **Tested source commit:** `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`  
+**Current branch head after documentation/metadata synchronization:** `7ae83aa139e7eaaf56940ccfada53310457975f9`  
 **Evidence artifact:** [18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114)  
 **Artifact ZIP SHA-256:** `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`
 
@@ -69,7 +70,7 @@ Validation-only bias/scale correction:
 
 These are marginal axis-wise intervals, not joint 3D calibration. The large scale corrections and depth-axis bias show that raw uncertainty is poorly specified.
 
-**Still not passed:** precision remains low (0.266 nominal / 0.152 stress); false proposals remain high (135 / 280); raw depth-axis coverage remains 0.020 / 0.000; calibrated marginal coverage is not joint 3D calibration; product-specific reachability remains **UNKNOWN** because the complete robot/tool/stabilizer/mass/CoG/payload/soil model is absent. C02 remains **NO-GO for submission**.
+**Artifact metadata caveat:** the V2 JSON descriptor's matcher label is stale; inspect the tested source commit and regression test for the actual exact assignment implementation. The branch metadata string is corrected, but the run artifact was not regenerated. **Still not passed:** precision remains low (0.266 nominal / 0.152 stress); false proposals remain high (135 / 280); raw depth-axis coverage remains 0.020 / 0.000; calibrated marginal coverage is not joint 3D calibration; product-specific reachability remains **UNKNOWN** because the complete robot/tool/stabilizer/mass/CoG/payload/soil model is absent. C02 remains **NO-GO for submission**.
 
 ## 5. Volume 3 — dynamic hazards, retreat and fail-closed supervision
 

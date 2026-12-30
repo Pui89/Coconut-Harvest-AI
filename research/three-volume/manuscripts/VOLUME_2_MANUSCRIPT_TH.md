@@ -133,7 +133,7 @@ preliminary base-envelope geometry reference ยังขาด boom sections/jo
 
 ### 3.1 ขอบเขตของการประเมินและ calibration
 
-การแก้ global one-to-one assignment เปลี่ยน matching contract ดังนั้น metrics จาก greedy matcher เดิมเป็นข้อมูลประวัติและไม่นำมารวมกับผลรอบนี้ ผล held-out ยังแสดง false proposals สูงและ precision ต่ำ การ calibration จาก validation ช่วย marginal coverage แต่ต้องเพิ่ม scale แยกตามแกนอย่างมาก และยังไม่ยืนยัน joint 3D uncertainty calibration โดย reachability ยังคง UNKNOWN
+การแก้ global one-to-one assignment เปลี่ยน matching contract ดังนั้น metrics จาก greedy matcher เดิมเป็นข้อมูลประวัติและไม่นำมารวมกับผลรอบนี้ source commit ที่ทดสอบใช้ exact maximum-cardinality one-to-one assignment แล้วเลือกผลรวมระยะต่ำสุด และ regression test มีกรณีตัวอย่างที่ greedy matcher จับคู่ผิดโดยตรง **ข้อควรทราบเรื่อง metadata:** V2 JSON descriptor ที่สร้างใน run นี้ยังแสดงข้อความเก่า “greedy one-to-one” ทั้งที่ implementation ใน source commit ที่ทดสอบเป็น exact matcher อยู่แล้ว ได้แก้ข้อความ descriptor ใน branch ภายหลัง แต่ไม่ได้สร้าง benchmark artifact ใหม่จากการแก้ข้อความนี้ ผล held-out ยังแสดง false proposals สูงและ precision ต่ำ การ calibration จาก validation ช่วย marginal coverage แต่ต้องเพิ่ม scale แยกตามแกนอย่างมาก และยังไม่ยืนยัน joint 3D uncertainty calibration โดย reachability ยังคง UNKNOWN
 
 ## 4. อภิปรายผล
 
