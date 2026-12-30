@@ -208,6 +208,50 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 งานนี้แยกการระบุตำแหน่งเป้าหมายออกจากความสามารถเชิงกลในการเข้าถึง ผลนำร่อง depth-only มี precision/F1 ต่ำ จำนวน false proposals สูง และ raw marginal 95% coverage บนแกน depth เป็นศูนย์ การปรับด้วย validation ช่วย marginal axis coverage แต่ไม่ได้ยืนยัน joint 3D calibration ค่า base envelope เบื้องต้นยังไม่ใช่แบบจำลองหุ่นยนต์เก็บเกี่ยวที่สมบูรณ์ เนื่องจาก boom, joints, tool, actuators, stabilizer load path, mass, centre of gravity, payload, soil interaction และ collision geometry ยังไม่ครบ จึงต้องคงสถานะ product-specific reachability เป็น **UNKNOWN** ห้ามนำ metric localization ไปแทนอัตราความสำเร็จในการเข้าถึง
 
+
+## การขยายกรอบวิทยาศาสตร์และระเบียบวิธี — C02
+
+### 1.5 สิ่งที่ศึกษาและค่าประมาณเป้าหมาย
+
+งานนี้แยกคำถามสองข้อออกจากกัน ได้แก่ ระบบประมาณตำแหน่งเป้าหมายได้ที่ใด และเครื่องจักรแบบใดสามารถเข้าถึงเป้าหมายนั้นได้จริง ความคลาดเคลื่อนตำแหน่งเป็นตัวชี้วัดของ estimator ส่วน reachability เป็นเงื่อนไขความเป็นไปได้ที่ขึ้นกับ geometry ของหุ่นยนต์ ขีดจำกัดข้อต่อ tool envelope แบบจำลองการชน ตำแหน่งฐาน สถานะ stabilizer น้ำหนักบรรทุก และข้อจำกัดสภาพแวดล้อม ความคลาดเคลื่อนต่ำไม่ได้พิสูจน์ว่าเข้าถึงได้ และผล reachability ของหุ่นยนต์หนึ่งแบบไม่สามารถนำไปใช้กับอีกแบบได้
+
+ค่าประมาณหลักด้าน localization คือการกระจายของ position error ใน scene families ที่กันไว้ทดสอบ ภายใต้ sensor model และ coordinate-frame contract ที่ประกาศไว้ ส่วน reachability จะรายงานได้เมื่อมี robot configuration ที่ระบุครบและ feasibility checker ที่ผ่านการตรวจแยกต่างหาก เนื่องจาก geometry และพารามิเตอร์เชิงกลของผลิตภัณฑ์ยังไม่ครบ สถานะ product-level reachability จึงต้องเป็น UNKNOWN ไม่ใช่อนุมานจาก simulator ทั่วไป
+
+### 1.6 สัญญาพิกัดและการวัด
+
+ทุกตำแหน่งต้องระบุ frame, หน่วย, ทิศแกน, handedness, timestamp และที่มาของ transform อย่างชัดเจน ต้นฉบับต้องแยก orchard/world, robot base, sensor optical, target และ tool frames การประกอบ transform ต้องตรวจสอบได้ จุดที่มีค่าตัวเลขสมเหตุสมผลแต่ใช้ frame ผิดถือว่าไม่ถูกต้อง ground truth ของเป้าหมายมาจาก geometry ที่กำหนดแน่นอนใน simulator ส่วน sensor observation เกิดจาก virtual-sensor model และห้ามใช้แทน ground truth
+
+ระเบียนข้อมูลควรมี scene-family/scene IDs, target ID, world-frame truth, sensor-frame observation, estimated pose, transform chain, sensor-noise parameters, occlusion, range, timestamp, robot configuration ID และ validity flags ค่าที่ขาดหาย ล้าสมัย หรือไม่ถูกต้องต้องเก็บเป็น failure cases อย่างชัดเจน ไม่ลบทิ้งโดยไม่มีรายงาน
+
+### 2.15 Pipeline localization และความเป็นธรรมของ baseline
+
+ทุกวิธีต้องรับ sensor observations, coordinate conventions, target definitions และ train/validation/test partitions ชุดเดียวกัน baseline ควรมี estimator เชิงเรขาคณิตหรือ depth-only, estimator ที่จัดการ outlier อย่างระบุวิธี และ oracle upper bound เฉพาะเมื่อทำเครื่องหมายชัดเจน การปรับพารามิเตอร์ทำจาก validation families เท่านั้น ห้ามใช้ test เลือก threshold, filter size, depth correction หรือ model variant ต้องรายงานการกระจาย error และ failure rate ไม่ใช่เฉพาะค่าเฉลี่ย
+
+### 2.16 นิยาม reachability เฉพาะหุ่นยนต์
+
+สำหรับ robot configuration q, target pose x, tool geometry G, obstacles O และ operational constraints C ให้ reachability เป็น conjunction ของ inverse-kinematic feasibility, joint-limit compliance, collision-free swept volume, ความเป็นไปได้ของ approach/retreat, base/stabilizer support, payload/torque limits และ safety-zone compliance หากองค์ประกอบที่จำเป็นข้อใดไม่ทราบ ผลรวมระดับผลิตภัณฑ์ต้องเป็น UNKNOWN แขนกลสองข้อต่อทั่วไปใช้ทดสอบ unit tests ของ algorithm ได้ แต่ต้องระบุว่าเป็น generic-fixture feasibility และห้ามถ่ายโอนผลไปยังผลิตภัณฑ์เก็บเกี่ยวมะพร้าว
+
+### 2.17 ตัวชี้วัดและการตีความทางสถิติ
+
+การประเมิน localization ควรรายงาน axis-wise bias และ absolute error, Euclidean position error, median และ upper quantiles, failure-to-estimate, outlier rate และ coverage ทั้ง marginal และ joint สำหรับ uncertainty intervals ค่า coverage 95% แยกแต่ละแกนไม่ได้หมายความว่า joint 3D coverage เท่ากับ 95% หากมีขั้นตอน target proposal ให้รายงาน precision/recall/F1 พร้อม matching tolerance ที่แน่นอน ตัวชี้วัด reachability ในอนาคตต้องมี false-reachable และ false-unreachable rates สมมติฐาน collision checker และสัดส่วน UNKNOWN การ resampling ต้องทำระดับ family เมื่อ scenes มีแหล่งกำเนิดร่วมกัน
+
+### 3.1 การอ่านผล pilot ปัจจุบัน
+
+ผล depth-only pilot ที่มี precision/F1 ต่ำและ false proposals สูง แสดงว่าขั้นตอน proposal ยังเลือกเป้าหมายได้ไม่ดีพอ ค่า raw marginal 95% depth-axis coverage ที่เป็นศูนย์เป็นสัญญาณ calibration failure ภายใต้ configuration ที่ประเมิน การแก้ไขที่เลือกจาก validation แล้วทำให้ marginal coverage ดีขึ้น ไม่ได้พิสูจน์ joint 3D calibration และห้ามอธิบายว่าเป็นวิธีแก้ทั่วไป ผลนี้ชี้ให้เห็นความจำเป็นของ sensor modelling และ calibration analysis ที่ดีขึ้น แต่ไม่ใช่หลักฐานเกี่ยวกับกล้อง depth จริงหรือแขนเก็บเกี่ยวที่ทำงานได้
+
+### 4.1 การส่งผ่านความไม่แน่นอนไปสู่ข้อจำกัดเชิงวิศวกรรม
+
+การวิเคราะห์ต่อไปควรส่งผ่าน target-position uncertainty ผ่าน transform chain ไปยังขอบเขต workspace เฉพาะหุ่นยนต์ และแยก perception uncertainty ออกจาก geometric-model และ mechanical uncertainty เป้าหมายที่อยู่ใกล้ขอบเขต workspace ไม่ควรถูกระบุว่าเข้าถึงได้เพียงเพราะ point estimate อยู่ด้านใน ต้องมีเหตุผลรองรับ conservative margins จากแหล่งความไม่แน่นอนที่วัดหรือจำกัดขอบเขตได้ หากยังไม่มี bounds ระบบควร abstain หรือส่งผล UNKNOWN
+
+### 5.1 ภัยคุกคามต่อความเที่ยงตรง
+
+Virtual sensor อาจไม่ครอบคลุม depth failure จากพื้นผิวสะท้อน แสงแดด motion blur calibration drift และ occlusion จริง geometry ทั่วไปไม่แทน link dimensions, joint limits, boom flex, tool envelope, base stability, soil interaction หรือ payload ของผลิตภัณฑ์ oracle target truth และ proposal แบบง่ายอาจทำให้ผลดูดีเกินจริง จำนวน family อาจไม่พอสำหรับข้อสรุปด้าน uncertainty ที่แคบ ข้อจำกัดเหล่านี้ห้ามสรุป physical reachability หรือ field performance
+
+### 6.1 เกณฑ์ก่อนกล่าวอ้าง reachability ของผลิตภัณฑ์
+
+ก่อนรายงานผลระดับผลิตภัณฑ์ ต้องตรึง robot model ที่ traceable จาก CAD, joint/actuator limits, tool และ payload geometry, base/stabilizer constraints, mass และ centre of gravity, soil-support assumptions, collision geometry, sensor calibration และ feasibility checker ที่ทดสอบแยกต่างหาก โมเดลทั้งหมดต้องมี version และ provenance จนกว่าจะครบ สถานะ product-specific reachability คือ UNKNOWN และ journal submission ยังคง NO-GO
+
+
 ## คำประกาศ
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องยืนยันจากข้อมูลจริงและนโยบายวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือพันธมิตรตรวจสอบ
