@@ -177,3 +177,18 @@ Latest current-head evidence: [Research CI run 52487767811](https://github.com/P
 ## 2026-12-29 journal positioning update
 
 A candidate matrix is now maintained in [JOURNAL_POSITIONING_AND_TARGET_MATRIX.md](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md). Candidates include Smart Agricultural Technology / Computers and Electronics in Agriculture for V1, Robotics and Autonomous Systems / Computers and Electronics in Agriculture for V2, and Safety Science / Robotics and Autonomous Systems for V3. Q1 labels refer to SCImago SJR 2025 categories, not a guaranteed JCR quartile. Subscription publication may avoid author APCs at selected Elsevier journals; Smart Agricultural Technology is fully open access and lists an APC. No journal has been selected and all three remain NO-GO.
+
+## 11. International journal full-text revision — 2026-12-31
+
+This dated update supersedes earlier manuscript-length and method-status notes above where they conflict.
+
+The three English manuscripts have now been restructured as journal-neutral full-text working papers. Their Methods sections describe the actual executed synthetic campaigns; Results, Discussion, Limitations and Conclusions have been aligned to the recorded evidence. The current English titles and paper-specific gaps are maintained in [INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md](INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md).
+
+Important corrections to earlier planning notes:
+- Volume 1 now has an executed 3D point-splat synthetic appearance pilot with 300 families / 1,500 scenes; the older 64×64 orthographic renderer is not the experiment underlying the current headline classification results.
+- Volume 2 now has an executed depth-component localization stress campaign and first-order uncertainty analysis. Product-specific reachability remains UNKNOWN and was not computed.
+- Volume 3 now has executed dynamic-grid, generic-arm retreat and compound-fault software campaigns. The planner's exact future-occupancy input is oracle information; the retreat reference is sampled; no physical safety validation exists.
+- Six linked SVG figures are present in the repository. Their raw-output lineage and cryptographic checksums remain NOT VERIFIED.
+- The English manuscripts are journal-neutral; no target journal or journal-specific template has been approved. The Thai companion drafts have not yet been fully harmonized to every latest English revision.
+
+**Submission decision remains NO-GO** until the paper-specific experiments, independent reproduction, provenance, final references, figure lineage, author declarations, target-journal scope and zero-cost publication route are verified.
