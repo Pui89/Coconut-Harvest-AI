@@ -102,7 +102,7 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 เปรียบเทียบ ideal depth กับ noisy/dropout depth; RGB-only กับ RGB-D; calibration ปกติกับค่าที่ถูกรบกวน; point estimate กับ uncertainty-aware conservative decision; workspace-only กับ workspace ที่รวม collision/clearance checks; และ reachability แบบไม่มี unknown กับแบบมี unknown
 
-### 2.7 การประมาณความไม่แน่นอนและการประเมิน workspace
+### 2.9 การประมาณความไม่แน่นอนและการประเมิน workspace
 
 เครื่องมือ pose-uncertainty ใช้ Jacobian ของ pinhole projection/unprojection เพื่อแพร่กระจายความแปรปรวนที่กำหนดให้ของ pixel, depth และ intrinsic parameters ไปยัง covariance ของตำแหน่งสามมิติ โดยอาจหมุน covariance จาก camera frame ไปยัง world frame ได้ ผลดังกล่าวเป็น first-order approximation และตั้งอยู่บนสมมติฐานความแปรปรวนขาเข้าที่กำหนด รวมถึงความเป็นอิสระของ error ตาม implementation ไม่ได้ครอบคลุม segmentation uncertainty, calibration correlations หรือ outliers ที่ไม่เป็น Gaussian โดยอัตโนมัติ จึงห้ามเรียกว่า empirically calibrated uncertainty
 
@@ -111,6 +111,8 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 ## 3. ผลการศึกษา
 
 การทดลอง depth-only multi-target ใช้ 180 synthetic scene families และ 29 held-out test families ต่อเงื่อนไข ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. ทำ family-cluster bootstrap 500 รอบจาก 29 test families
+
+**ตารางที่ 1 ผลการระบุตำแหน่งแบบ depth-only ภายใต้เงื่อนไข nominal และ stress**
 
 | เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
 |---|---:|---:|---:|---:|---:|
@@ -129,7 +131,7 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 *ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
 
-### 3.x การตรวจสถิติภายหลังแบบ family-level
+### 3.1 การตรวจสถิติภายหลังแบบ family-level
 
 นำผลทดสอบที่เก็บไว้กลับมาวิเคราะห์ด้วย family-cluster bootstrap จำนวน 10,000 ครั้ง โดยจำกัดการประเมิน localization ไว้ที่ test set ซึ่งมี 29 held-out families ต่อเงื่อนไข ภาวะ nominal มี precision 0.280 (ช่วง 95%: 0.238–0.323), recall 0.900 (0.814–0.979), F1 0.427 (0.372–0.481) และ false proposals 139 รายการ (เฉลี่ย 4.79 ต่อ test family) ช่วง bootstrap ของ matched 3D error เท่ากับ 0.141–0.159 เมตร ภาวะ stress มี precision 0.160 (0.139–0.181), recall 0.883 (0.800–0.963), F1 0.270 (0.239–0.302) และ false proposals 279 รายการ (เฉลี่ย 9.62 ต่อ test family) โดยช่วงของ matched error เท่ากับ 0.152–0.174 เมตร raw depth-axis 95% marginal coverage ยังคงเป็น 0/54 ใน nominal และ 0/53 ใน stress ส่วน validation-calibrated marginal coverage เท่ากับ 54/54, 53/54 และ 54/54 สำหรับแกน x/y/z ใน nominal และ 52/53, 52/53 และ 48/53 ใน stress ผลเหล่านี้เป็น marginal รายแกนจากตัวอย่างขนาดเล็ก ไม่ใช่ joint 3D calibration และ reachability ยังคงเป็น UNKNOWN
 
@@ -194,7 +196,7 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 
 **สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
 
-- หลักฐานการทำซ้ำ: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
 - CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
 - ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
 - ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref

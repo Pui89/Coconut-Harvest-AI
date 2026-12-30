@@ -95,7 +95,7 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 
 แต่ละ run ต้องบันทึก commit SHA, environment, dependency versions, seed, hash ของ split manifest, model configuration, raw predictions และ metrics ต้องทำ clean-checkout reproduction อย่างน้อยหนึ่งครั้ง การเปรียบเทียบทางสถิติต้องระบุหน่วย resampling และการจัดการ multiple comparisons ตามความเหมาะสม ต้องรายงานข้อมูลหายและ run ที่ล้มเหลว ไม่ลบออกโดยไม่มีคำอธิบาย
 
-### 2.7 การประเมิน calibration, selective prediction และความไม่แน่นอนระดับ family
+### 2.9 การประเมิน calibration, selective prediction และความไม่แน่นอนระดับ family
 
 เครื่องมือประเมินเพิ่มเติมรองรับ multiclass Brier score, fixed-bin Expected Calibration Error (ECE), reliability bins และ risk–coverage curve โดยต้องบันทึกนิยาม bin, จำนวนตัวอย่างในแต่ละ bin และตัวหารของทุก metric การเลือก confidence threshold ต้องทำจาก validation set ที่ตรึงไว้เท่านั้น ห้ามเลือก threshold จาก held-out test set การประมาณช่วงความเชื่อมั่นใช้ scene family เป็นหน่วย resampling ไม่ใช่ภาพแต่ละภาพ เพื่อหลีกเลี่ยงการนับภาพที่สัมพันธ์กันเป็นตัวอย่างอิสระ
 
@@ -104,6 +104,8 @@ renderer ปัจจุบันสร้างภาพ RGB แบบ ASCII PP
 ## 3. ผลการศึกษา
 
 การทดลองนำร่อง 3D สร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic family split ได้ train 1,060, validation 215 และ test 225 ฉาก โดยมี test อิสระ 45 families (known 180 records และ unknown 45 records) ตัวจำแนก 7-nearest-neighbour ใช้การปรับมาตรฐานจาก train เท่านั้น และเลือก open-set threshold จากระยะ nearest-neighbour ของ validation-known เท่านั้น ใช้ simulator instance mask เป็น oracle ROI จึงแยกการทดลองเฉพาะ feature ของ appearance ไม่ใช่ end-to-end detection ทำ family-cluster bootstrap 500 รอบ
+
+**ตารางที่ 1 ผลการจำแนกลักษณะปรากฏและการปฏิเสธข้อมูลนอกกลุ่มในชุดทดสอบ แยกตาม feature ablation**
 
 | Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
@@ -119,7 +121,7 @@ baseline class-prior มี accuracy 0.25 สำหรับ feature histogram �
 
 *ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 45 families*
 
-### 3.x การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
+### 3.1 การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
 
 การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.551–0.654), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.602–0.861) ในกลุ่มแสงต่ำ และ 0.497 (0.385–0.584) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 แต่ลด known coverage เหลือ 0.806 และ macro-F1 เหลือ 0.579 ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
 
@@ -186,7 +188,7 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 
 **สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
 
-- หลักฐานการทำซ้ำ: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — สำเร็จบน branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 110 รายการ (รวม 134/134) พร้อมขั้นตอน synthetic benchmark ตาม workflow.
 - CI รอบ source commit ล่าสุดรัน standard-library tool tests 24 รายการ และ three-volume regression tests 110 รายการ รวมผ่าน 134/134 พร้อมขั้นตอนสร้าง/ตรวจข้อมูลสังเคราะห์ การเรนเดอร์ benchmark ทั้งสามเล่ม dynamic-retreat, compound-fault และ artifact
 - ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
 - ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref

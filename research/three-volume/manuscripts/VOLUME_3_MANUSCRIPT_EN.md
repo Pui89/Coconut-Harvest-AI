@@ -137,6 +137,8 @@ Three complementary exploratory campaigns were executed from the same source rev
 
 **Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD (Wilson 95% interval 0.992–1.000), yielding zero false-safe decisions (exact one-sided 95% upper bound 0.0060). No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
 
+**Table 1. Summary of the three synthetic safety and recovery campaigns.**
+
 | Campaign | Scenarios | Main result | Boundary |
 |---|---:|---|---|
 | Static vs time-expanded A* | 200 / 50 families | 77/200 static collisions (0.385; family CI 0.35–0.42); 0/200 time-expanded | Exact future occupancy supplied; discrete grid |
@@ -151,7 +153,7 @@ Three complementary exploratory campaigns were executed from the same source rev
 
 *Figures 4–6. Results are conditional on declared synthetic scenarios, oracle occupancy and generic arm geometry.*
 
-### 3.x Post-hoc paired and exact-binomial audit
+### 3.1 Post-hoc paired and exact-binomial audit
 
 A paired reanalysis of the 200 planner scenarios (50 hazard families) found 77 dynamic-occupancy collisions for static A* and zero for both time-expanded variants; the exact paired McNemar test gave p = 1.32 × 10⁻²³. This comparison is conditional on time-expanded planners receiving the exact future-occupancy schedule, so it does not demonstrate performance under uncertain or predicted occupancy. Waiting and no-wait variants produced identical outcomes in this scenario set. In the 500-scenario dynamic-retreat campaign, 248 retreats were accepted, 252 entered STOP_HOLD, and zero false-safe decisions occurred against the 50-subdivision sampled reference; the exact one-sided 95% upper bound for the finite-sample event rate is 0.0060. In the 500-scenario compound-fault campaign, 1,426 fault events produced STOP_HOLD in all 500 scenarios, zero false-safe outcomes, and no actuator commands; the corresponding upper bound is also 0.0060. These bounds apply only to the declared synthetic scenarios and sampled reference, not continuous-time physical safety.
 
@@ -223,7 +225,7 @@ The Thai companion manuscripts were harmonized to this Draft B evidence boundary
 
 **GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
 
-- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- Latest verified GitHub Actions evidence: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — successful on branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [uploaded evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run completed 24 standard-library tests and 110 three-volume regression tests (134/134 total), plus the configured synthetic benchmark campaigns.
 - The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
 - Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
 - Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.

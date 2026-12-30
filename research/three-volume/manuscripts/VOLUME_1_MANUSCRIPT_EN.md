@@ -108,6 +108,8 @@ Every run must record commit SHA, environment, dependency versions, seed, split-
 
 The integrated 3D pilot generated 300 scene families and 1,500 scenes. The deterministic family split yielded 1,060 training, 215 validation and 225 test scenes, with 45 independent held-out test families (180 known and 45 unknown records). The 7-nearest-neighbour classifier used train-only standardization; the open-set threshold was selected from validation-known nearest-neighbour distances. The simulator instance mask supplied an oracle ROI, so the experiment isolates appearance features rather than end-to-end detection. Five hundred family-cluster bootstrap replicates were used.
 
+**Table 1. Held-out appearance classification and open-set metrics by feature ablation.**
+
 | Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty | 95% family-cluster interval | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
 | RGB histogram | 0.889 | 0.644 | 0.606 | 0.551–0.654 | 0.556 |
@@ -122,7 +124,7 @@ Nuisance-slice analysis exposed sensitivity. For RGB histograms, macro-F1 was 0.
 
 *Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 45 held-out scene families.*
 
-### 3.x Post-hoc analysis of retained test predictions
+### 3.1 Post-hoc analysis of retained test predictions
 
 A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family bootstrap resamples; it did not generate new scenes or an independent test set. The histogram ablation retained macro-F1 0.606 (95% interval 0.551–0.654), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 and unknown false acceptance 0.444. Performance varied with illumination: macro-F1 was 0.748 (0.602–0.861) in the low-illumination slice and 0.497 (0.385–0.584) in the high-illumination slice. Tightening the validation-derived OOD threshold to 0.70 of its original value increased unknown rejection to 0.644 but reduced known coverage to 0.806 and macro-F1 to 0.579. This is an exploratory operating-point trade-off, not a newly selected confirmatory threshold. These results do not validate botanical maturity or field generalization.
 
@@ -192,7 +194,7 @@ The Thai companion manuscripts were harmonized to this Draft B evidence boundary
 
 **GPT documentation status:** complete for the evidence currently available in the repository. This is a full-text, evidence-bounded working manuscript, not a journal-ready or accepted paper.
 
-- Reproducibility evidence: [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811); [archived evidence artifact 18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513); artifact SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`.
+- Latest verified GitHub Actions evidence: [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — successful on branch-head commit `642d2b22c8a03da8b7390173b395a6d20d34ac81`; [uploaded evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435). The run completed 24 standard-library tests and 110 three-volume regression tests (134/134 total), plus the configured synthetic benchmark campaigns.
 - The current-head run executed 24 standard-library tool tests and 110 three-volume regression tests (134/134 passed), plus integrated synthetic-data, rendering, benchmark, dynamic-retreat, compound-fault and artifact-generation steps.
 - Numerical claims are limited to the declared synthetic pilot and logged denominators. CI success verifies tested software paths and recorded simulator runs; it does not establish external validity, biological truth, real-orchard performance or physical safety.
 - Literature positioning is linked from the research README. The search is focused, not systematic/exhaustive, and not every reference has completed a final publisher/Crossref metadata audit.
