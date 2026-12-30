@@ -71,7 +71,7 @@ Therefore, this paper does not claim novelty for generic obstacle avoidance, dyn
 
 ### 2.1 Study design and safety boundary
 
-This was a simulation-only software evaluation comprising three separate campaigns: dynamic-grid planner comparison, generic-arm dynamic retreat screening and timestamp-aware compound-fault supervision. The campaigns used deterministic pseudorandom scenario generation and retained per-scenario outcomes. No physical robot, actuator, emergency-stop circuit, orchard, human participant or field sensor was connected. The outcomes are conditional on the declared synthetic scenarios and cannot be interpreted as accident probabilities, physical risk reduction or standards compliance.
+This was a simulation-only software evaluation comprising five separate campaigns: dynamic-grid planner comparison, non-oracle occupancy prediction, interval-bounded swept-volume screening, generic-arm dynamic retreat screening and timestamp-aware compound-fault supervision. The five campaigns used deterministic pseudorandom scenario generation and retained per-scenario outcomes. No physical robot, actuator, emergency-stop circuit, orchard, human participant or field sensor was connected. The outcomes are conditional on the declared synthetic scenarios and cannot be interpreted as accident probabilities, physical risk reduction or standards compliance.
 
 ### 2.2 Dynamic-grid planner comparison
 
@@ -79,33 +79,43 @@ The paired planner campaign contained 200 scenarios grouped into 50 hazard famil
 
 Static A* received the static occupancy grid and planned without future dynamic occupancy. Time-expanded A* received the same grid plus the exact future occupancy schedule and was evaluated with waiting enabled and disabled. Collision scoring aligned each path step with the corresponding time-indexed occupancy set. The exact future schedule is privileged oracle information: the experiment compares planning with known future occupancy against a static planner, not perception or prediction methods. The grid has no robot kinematics, continuous geometry, dynamics or 3D orchard representation.
 
-### 2.3 Generic-arm retreat scenarios
+### 2.3 Non-oracle occupancy prediction
+
+A separate two-seed campaign evaluated 200 scenarios per seed. The predictor received only obstacle positions observed at t=0 and t=1, estimated a constant vertical velocity and extrapolated occupancy over the remaining planning horizon. A fixed one-cell spatial inflation was applied. Planning began at t=1; the actual future occupancy schedule was withheld from the predictor and used only for collision scoring. The predicted time-expanded planner was compared with static A* and an oracle time-expanded planner supplied with the actual future schedule. The predictor was not trained or calibrated, and the one-cell margin was not a probabilistic confidence bound.
+
+### 2.4 Adaptive interval-bounded swept-volume screening
+
+A separate two-seed campaign evaluated 240 joint/hazard intervals per seed using a generic planar two-link arm (link lengths 0.60 m and 0.40 m; link radii 0.025 m and 0.020 m) and spherical hazards of radius 0.10 m. Joint angles and hazard centres were assumed to interpolate linearly over each interval. At each recursive interval midpoint, the checker calculated the minimum distance between the arm's link segments and the hazard sphere. It then bounded the maximum displacement of any arm point and the hazard centre over that interval. The interval was certified clear only when midpoint clearance exceeded the sum of these displacement bounds; a midpoint intersection returned COLLISION, while an interval that could not be certified within depth 18 returned UNCERTAIN_STOP.
+
+An independently coded dense numerical reference evaluated 1,000 equally spaced time samples per interval. The comparison checked for false-certified-clear outcomes. This is a finite numerical cross-check under the declared two-link geometry and linear interpolation assumptions; it is not a general continuous-time proof for a physical robot.
+
+### 2.5 Generic-arm retreat scenarios
 
 The retreat campaign generated 500 scenarios using a generic planar two-revolute-joint DH fixture. Link lengths were 0.60 m and 0.40 m, link radii were 0.025 m and 0.020 m, and each joint was bounded to [−2.5, 2.5] rad. Initial and final joint values were sampled independently from [−1.5, 1.5] rad. Each trajectory contained 11 linearly interpolated joint configurations over a horizon of ten time intervals.
 
 Each scenario contained one to three moving spherical hazards. Initial hazard centres were sampled within bounded coordinates around the arm workspace, velocities were sampled independently within the declared ranges, and hazard radii were sampled from 0.06 to 0.22 m. Hazard positions were linearly interpolated over the same ten-interval horizon. The robot model and hazards are generic synthetic fixtures, not the coconut-harvester product.
 
-### 2.4 Retreat verifier and independent reference
+### 2.6 Retreat verifier and independent reference
 
 The verifier checked each joint-space interval using midpoint samples. The maximum joint step was 0.04 rad and the declared uncertainty margin was 0.01 m. For each substep, a robot-motion bound and hazard-motion bound were used to inflate spherical obstacles before capsule/sphere collision screening. A retreat was accepted only when all sampled checks passed; otherwise the outcome was STOP_HOLD.
 
 The reference implementation independently calculated planar link origins using closed-form two-link forward kinematics and sampled each time interval at 50 subdivisions. It checked link-segment distances to the moving spherical hazards. The reference therefore comprised 500 temporal samples per scenario. It is an independently coded, higher-resolution sampled comparator, not a continuous-time swept-volume proof. The false-safe count was the number of verifier-accepted trajectories that collided under this sampled reference.
 
-### 2.5 Timestamp-aware compound-fault supervisor
+### 2.7 Timestamp-aware compound-fault supervisor
 
 The supervisor required nine boolean preconditions: timestamp validity, localization validity, calibration validity, communications validity, base stability, path clearance, exclusion-zone clearance, acceptable target uncertainty and collection-system readiness. It additionally required a finite state timestamp and a positive maximum state age. A state older than the allowed age, a future timestamp, missing or non-boolean inputs, failed preconditions or invalid numeric values caused STOP_HOLD. A state satisfying all checks returned REVIEW_REQUIRED, not motion authorization.
 
 The compound-fault campaign generated 500 state-vector scenarios. Each scenario received between one and four randomly selected false precondition fields. Every third scenario also received a stale timestamp (10 s old against a 2 s maximum age). The evaluation clock was fixed at 1,000 s. The campaign recorded injected fields, decision and reason. The supervisor did not emit actuator commands; a passing state remained REVIEW_REQUIRED and still required independent verification and supervised authorization.
 
-### 2.6 Outcomes and statistical analysis
+### 2.8 Outcomes and statistical analysis
 
 Planner outcomes included path-found status and dynamic collision count. Retreat outcomes included reference collision, accepted retreat, STOP_HOLD, false-safe count and conservative stops (STOP_HOLD where the sampled reference found no collision). Compound-fault outcomes included injected fault events, fail-closed decision and actuator-command count.
 
-Wilson 95% intervals were used for binomial proportions where reported. Planner collision intervals additionally used 2,000 scene-family cluster bootstrap replicates. For zero false-safe events in 500 retreat or fault scenarios, the exact one-sided 95% upper confidence bound was reported as approximately 0.0060. These finite-sample bounds apply only to the tested synthetic scenarios and reference procedure. The post-hoc paired McNemar comparison of static versus time-expanded planner outcomes is explicitly labelled post-hoc and conditional on the oracle future-occupancy schedule.
+Wilson 95% intervals were used for binomial proportions where reported. Planner collision intervals additionally used 2,000 scene-family cluster bootstrap replicates. For zero false-safe events in 500 retreat or fault scenarios, the exact one-sided 95% upper confidence bound was approximately 0.00597. For the interval campaign, zero false-certified-clear outcomes were observed against the 1,000-step numerical reference in 480 cases; this is a finite regression comparison, not a physical safety guarantee. These finite-sample bounds apply only to the tested synthetic scenarios and reference procedure. The exact paired McNemar comparison of static versus oracle time-expanded planner outcomes is conditional on the oracle future-occupancy schedule. The non-oracle predictor and interval-screening campaigns are reported separately and are not pooled with the oracle planner result.
 
-### 2.7 Reproducibility and implementation
+### 2.9 Reproducibility and implementation
 
-The campaigns were implemented in dependency-light Python modules for grid planning, time-expanded planning, DH kinematics, dynamic retreat verification and timestamp-aware supervision. The retreat campaign used a fixed seed of 901; the compound-fault campaign used its declared deterministic seed and fixed evaluation time. Source modules, regression tests and historical CI run identifiers are retained in the repository. Exact runner inventory, per-run package manifest, independent clean-checkout reproduction and final source-to-figure checksums remain pending.
+The campaigns were implemented in dependency-light Python modules for grid planning, time-expanded planning, constant-velocity occupancy forecasting, interval-bounded two-link collision screening, DH kinematics, dynamic retreat verification and timestamp-aware supervision. The retreat campaign used a fixed seed of 901; the compound-fault campaign used its declared deterministic seed and fixed evaluation time. Source modules, regression tests and historical CI run identifiers are retained in the repository. Exact runner inventory, per-run package manifest, independent clean-checkout reproduction and final source-to-figure checksums remain pending.
 
 **Archived execution evidence:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. This is a historical successful synthetic research run, not a rerun of the current documentation branch and not independent reproduction.
 

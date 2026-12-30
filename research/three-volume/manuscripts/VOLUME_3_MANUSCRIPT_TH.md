@@ -66,7 +66,7 @@ ISO 12100 กำหนดหลักการทั่วไปของกา�
 
 ### 2.1 รูปแบบการศึกษาและขอบเขตด้านความปลอดภัย
 
-การศึกษานี้เป็นการประเมินซอฟต์แวร์แบบ simulation-only ประกอบด้วย campaign แยกกันสามชุด ได้แก่ การเปรียบเทียบ dynamic-grid planner, การคัดกรอง dynamic retreat ของแขนกล generic และการกำกับดูแล compound faults แบบ timestamp-aware สร้างสถานการณ์ด้วย deterministic pseudorandom generation และเก็บผลลัพธ์ราย scenario ไม่มีการเชื่อมต่อหุ่นยนต์จริง actuator, emergency-stop circuit, สวนจริง ผู้เข้าร่วมที่เป็นมนุษย์ หรือ field sensor ผลลัพธ์จึงมีเงื่อนไขตามสถานการณ์สังเคราะห์ที่ประกาศไว้ และไม่อาจตีความเป็น accident probabilities, physical risk reduction หรือการปฏิบัติตามมาตรฐาน
+การศึกษานี้เป็นการประเมินซอฟต์แวร์แบบ simulation-only ประกอบด้วย campaign แยกกันห้าชุด ได้แก่ dynamic-grid planner, non-oracle occupancy prediction, interval-bounded swept-volume screening, generic-arm dynamic retreat และ timestamp-aware compound-fault supervision สร้างสถานการณ์ด้วย deterministic pseudorandom generation และเก็บผลลัพธ์ราย scenario ไม่มีการเชื่อมต่อหุ่นยนต์จริง actuator, emergency-stop circuit, สวนจริง ผู้เข้าร่วมที่เป็นมนุษย์ หรือ field sensor ผลลัพธ์จึงมีเงื่อนไขตามสถานการณ์สังเคราะห์ที่ประกาศไว้ และไม่อาจตีความเป็น accident probabilities, physical risk reduction หรือการปฏิบัติตามมาตรฐาน
 
 ### 2.2 การเปรียบเทียบ dynamic-grid planner
 
@@ -74,31 +74,41 @@ paired planner campaign มี 200 scenarios จัดกลุ่มเป็�
 
 Static A* ได้รับเฉพาะ static occupancy grid และวางแผนโดยไม่ใช้ future dynamic occupancy ส่วน time-expanded A* ได้รับ grid เดียวกันพร้อม exact future occupancy schedule และประเมินทั้งแบบเปิดและปิดการรอ (waiting) การให้คะแนน collision จัดแนวแต่ละ path step กับ time-indexed occupancy set ที่ตรงกัน schedule ในอนาคตที่แน่นอนเป็น privileged oracle information ดังนั้นการทดลองนี้เปรียบเทียบการวางแผนเมื่อทราบ occupancy ในอนาคตกับ static planner ไม่ใช่การเปรียบเทียบ perception หรือ prediction methods grid นี้ไม่มี robot kinematics, continuous geometry, dynamics หรือ 3D orchard representation
 
-### 2.3 สถานการณ์ retreat ของแขนกล generic
+### 2.3 การพยากรณ์ occupancy แบบ non-oracle
+
+campaign แยกต่างหากจากสอง seeds ประเมิน 200 scenarios ต่อ seed predictor ได้รับเฉพาะตำแหน่ง obstacle ที่สังเกต ณ t=0 และ t=1 ประมาณ constant vertical velocity แล้ว extrapolate occupancy ตลอด planning horizon ที่เหลือ พร้อม spatial inflation คงที่หนึ่ง cell การวางแผนเริ่มที่ t=1 โดยไม่ส่ง actual future occupancy schedule ให้ predictor และใช้ schedule จริงเฉพาะตอน scoring เปรียบเทียบ predicted time-expanded planner กับ static A* และ oracle time-expanded planner ที่ได้รับ actual future schedule predictor ไม่ได้ train หรือ calibrate และ one-cell margin ไม่ใช่ probabilistic confidence bound
+
+### 2.4 การตรวจ swept-volume แบบ adaptive interval-bounded
+
+campaign แยกต่างหากจากสอง seeds ประเมิน 240 joint/hazard intervals ต่อ seed โดยใช้ generic planar two-link arm (link lengths 0.60 และ 0.40 m; link radii 0.025 และ 0.020 m) และ spherical hazards รัศมี 0.10 m สมมติให้ joint angles และ hazard centres interpolate แบบ linear ในแต่ละ interval ที่ midpoint ของ recursive interval ตัวตรวจคำนวณระยะต่ำสุดระหว่าง link segments กับ hazard sphere จากนั้นคำนวณ upper bound ของ displacement สูงสุดของทุกจุดบนแขนและ hazard centre จะให้สถานะ certified clear เฉพาะเมื่อ midpoint clearance มากกว่าผลรวม displacement bounds; midpoint intersection เป็น COLLISION และ interval ที่ยังพิสูจน์ไม่ได้ภายใน depth 18 เป็น UNCERTAIN_STOP
+
+independent dense numerical reference ที่เขียนแยกประเมิน 1,000 time samples ต่อ interval การเปรียบเทียบตรวจ false-certified-clear ผลนี้เป็น finite numerical cross-check ภายใต้ two-link geometry และ linear interpolation ที่ประกาศไว้ ไม่ใช่ continuous-time proof ทั่วไปสำหรับหุ่นยนต์จริง
+
+### 2.5 สถานการณ์ retreat ของแขนกล generic
 
 retreat campaign สร้าง 500 scenarios โดยใช้ generic planar two-revolute-joint DH fixture ความยาว link เท่ากับ 0.60 m และ 0.40 m รัศมี link เท่ากับ 0.025 m และ 0.020 m และกำหนดขอบเขตของแต่ละ joint เป็น [−2.5, 2.5] rad ค่า joint เริ่มต้นและค่าสุดท้ายสุ่มอย่างอิสระในช่วง [−1.5, 1.5] rad แต่ละ trajectory มี 11 joint configurations ที่ interpolate แบบ linear ตลอด horizon 10 time intervals
 
 แต่ละ scenario มี moving spherical hazards 1–3 ลูก จุดศูนย์กลางเริ่มต้นของ hazard สุ่มภายในขอบเขตพิกัดรอบ workspace ของแขนกล ความเร็วสุ่มอย่างอิสระภายในช่วงที่ประกาศ และรัศมี hazard สุ่มในช่วง 0.06–0.22 m ตำแหน่ง hazard interpolate แบบ linear ตลอด horizon 10 intervals เดียวกัน แบบจำลองหุ่นยนต์และ hazard เป็น generic synthetic fixtures ไม่ใช่หุ่นยนต์เก็บเกี่ยวมะพร้าวของผลิตภัณฑ์
 
-### 2.4 retreat verifier และ independent reference
+### 2.6 retreat verifier และ independent reference
 
 verifier ตรวจแต่ละ joint-space interval ด้วย midpoint samples โดยกำหนด maximum joint step 0.04 rad และ uncertainty margin 0.01 m ในแต่ละ substep ใช้ robot-motion bound และ hazard-motion bound เพื่อเพิ่มขนาด spherical obstacles ก่อนตรวจ collision ระหว่าง capsule/sphere ยอมรับ retreat เมื่อการตรวจแบบ sampled ทั้งหมดผ่านเท่านั้น มิฉะนั้นกำหนดผลเป็น STOP_HOLD
 
 reference implementation คำนวณ planar link origins อย่างเป็นอิสระด้วย closed-form two-link forward kinematics และสุ่มตรวจแต่ละ time interval ที่ 50 subdivisions ตรวจระยะระหว่าง link segments กับ moving spherical hazards ดังนั้น reference มี 500 temporal samples ต่อ scenario เป็น comparator ที่เขียนโค้ดแยกและมีความละเอียดการสุ่มสูงกว่า ไม่ใช่ continuous-time swept-volume proof จำนวน false-safe คือจำนวน trajectories ที่ verifier ยอมรับแต่ชนตาม sampled reference นี้
 
-### 2.5 timestamp-aware compound-fault supervisor
+### 2.7 timestamp-aware compound-fault supervisor
 
 supervisor กำหนด boolean preconditions 9 ข้อ ได้แก่ timestamp validity, localization validity, calibration validity, communications validity, base stability, path clearance, exclusion-zone clearance, acceptable target uncertainty และ collection-system readiness นอกจากนี้ต้องมี finite state timestamp และ positive maximum state age หาก state เก่ากว่าเวลาที่อนุญาต มี timestamp ในอนาคต ข้อมูลขาดหายหรือไม่ใช่ boolean, preconditions ไม่ผ่าน หรือ numeric values ไม่ถูกต้อง จะกำหนดเป็น STOP_HOLD ส่วน state ที่ผ่านการตรวจทั้งหมดจะได้ผล REVIEW_REQUIRED ไม่ใช่ motion authorization
 
 compound-fault campaign สร้าง 500 state-vector scenarios แต่ละ scenario ได้รับ false precondition fields ที่สุ่มเลือก 1–4 fields ทุก scenario ลำดับที่สามจะได้รับ stale timestamp เพิ่มเติม (เก่า 10 s เทียบกับ maximum age 2 s) กำหนด evaluation clock คงที่ที่ 1,000 s campaign บันทึก injected fields, decision และ reason supervisor ไม่ส่ง actuator commands; แม้ state ผ่านทุกเงื่อนไขก็ยังเป็น REVIEW_REQUIRED และต้องผ่าน independent verification และ supervised authorization
 
-### 2.6 ผลลัพธ์และการวิเคราะห์ทางสถิติ
+### 2.8 ผลลัพธ์และการวิเคราะห์ทางสถิติ
 
 ผลลัพธ์ของ planner ประกอบด้วย path-found status และ dynamic collision count ผล retreat ประกอบด้วย reference collision, accepted retreat, STOP_HOLD, false-safe count และ conservative stops (STOP_HOLD ในกรณีที่ sampled reference ไม่พบ collision) ส่วน compound-fault outcomes ประกอบด้วย injected fault events, fail-closed decision และ actuator-command count
 
-ใช้ Wilson 95% intervals สำหรับ binomial proportions ตามที่รายงาน ช่วงความเชื่อมั่นของ planner collisions เพิ่มเติมใช้ scene-family cluster bootstrap 2,000 replicates กรณีไม่พบ false-safe events ใน 500 retreat หรือ fault scenarios รายงาน exact one-sided 95% upper confidence bound ประมาณ 0.0060 ขอบเขตจาก finite sample เหล่านี้ใช้ได้เฉพาะ synthetic scenarios และ reference procedure ที่ทดสอบเท่านั้น paired McNemar comparison แบบ post-hoc ระหว่าง static กับ time-expanded planner ระบุว่าเป็น post-hoc อย่างชัดเจนและมีเงื่อนไขตาม oracle future-occupancy schedule
+ใช้ Wilson 95% intervals สำหรับ binomial proportions ตามที่รายงาน ช่วงความเชื่อมั่นของ planner collisions เพิ่มเติมใช้ scene-family cluster bootstrap 2,000 replicates กรณีไม่พบ false-safe events ใน 500 retreat หรือ fault scenarios รายงาน exact one-sided 95% upper confidence bound ประมาณ 0.00597 ส่วน interval campaign ไม่พบ false-certified-clear เทียบ 1,000-step numerical reference ใน 480 cases ซึ่งเป็น finite regression comparison ไม่ใช่ physical safety guarantee ขอบเขตจาก finite sample เหล่านี้ใช้ได้เฉพาะ synthetic scenarios และ reference procedure ที่ทดสอบเท่านั้น paired McNemar comparison แบบ post-hoc ระหว่าง static กับ time-expanded planner ระบุว่าเป็น post-hoc อย่างชัดเจนและมีเงื่อนไขตาม oracle future-occupancy schedule
 
-### 2.7 การทำซ้ำและการนำไปใช้
+### 2.9 การทำซ้ำและการนำไปใช้
 
 campaigns implement ด้วย Python modules ที่พึ่งพา dependency น้อย สำหรับ grid planning, time-expanded planning, DH kinematics, dynamic retreat verification และ timestamp-aware supervision retreat campaign ใช้ fixed seed 901 ส่วน compound-fault campaign ใช้ deterministic seed และ fixed evaluation time ตามที่ประกาศ เก็บ source modules, regression tests และ historical CI run identifiers ไว้ใน repository ส่วน exact runner inventory, per-run package manifest, independent clean-checkout reproduction และ final source-to-figure checksums ยังอยู่ระหว่างดำเนินการ
 
