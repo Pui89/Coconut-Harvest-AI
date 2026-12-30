@@ -26,6 +26,11 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 
+## Repository concept visuals
+
+- [Coconut Harvest AI full-stage robot concept (SVG)](docs/images/coconut-harvest-realistic-all-stage-concept.svg) — concept illustration only; not a built or field-validated robot.
+- [Coconut Harvest AI system overview (SVG)](docs/images/coconut-harvest-ai-overview.svg) — architecture overview; not proof of operating capability.
+
 ## Image Evidence & Licensing Standard
 
 **Real-world reference:** use genuine coconut-palm/orchard photographs, harvesting practices, coconut bunches at different visible stages, agricultural cameras/sensors and existing robotic components. References show real crops, environments or third-party technology; they do not prove PUI89 harvesting capability.
