@@ -40,8 +40,7 @@ Directly relevant coconut work has also appeared. Fu et al. (2026) report multi-
 
 ### 1.1 Research question
 
-Can a procedural orchard simulator generate exact, reproducible 3D target truth and robot-workspace truth so that localization error and collision-checked mechanical reachability can be evaluated independently?
-
+How does a depth-only connected-component proposal method behave under controlled synthetic depth noise and dropout, and how well does a first-order pinhole covariance model represent its held-out position errors? A separate engineering question is what evidence is required before localization can be converted into a product-specific reachability decision.
 ### 1.2 Objectives
 
 1. Define unambiguous coordinate frames, units, calibration, and transform metadata.
