@@ -152,3 +152,14 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 - [Systematic review protocol and evidence map](SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md) — reproducible search strings and first-pass map; independent screening and database exports remain open.
 - [Journal positioning and target matrix](JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) — scope, SJR 2025 categories and fee routes.
 - [Author confirmation and declarations checklist](AUTHOR_CONFIRMATION_AND_DECLARATION_CHECKLIST.md) — author-only details remain pending.
+
+## PUI89 Full Research Article Standard
+
+ใช้มาตรฐานเดียวกันสำหรับบทความวิจัยทั้งสามเล่ม โดยปรับรูปแบบขั้นสุดท้ายตาม Author Guidelines ของวารสารเป้าหมาย
+
+- [PUI89 Full Research Article Standard (FRAS) v1.0](PUI89_FULL_RESEARCH_ARTICLE_STANDARD.md)
+- [Three-paper full article completeness audit](THREE_PAPER_FULL_ARTICLE_COMPLETENESS_AUDIT.md)
+
+มาตรฐานครอบคลุม Title, Authors/Affiliations, Abstract, Keywords, Introduction, Literature Review, Research Gap, Objectives/Hypotheses, Materials and Methods, Equipment/Hardware, Computer Environment, Software/Versions, Dataset/Ground Truth, Experimental Design, Evaluation Metrics, Statistical Analysis, Results, Figures/Tables, Discussion, Limitations, Conclusion/Future Work, Declarations, References และ Supplementary Materials
+
+การมีหัวข้อครบไม่เท่ากับมีหลักฐานครบ: ห้ามแต่งผลทดลอง รุ่นเครื่อง/โปรแกรมที่ไม่ได้ใช้ เอกสารอ้างอิง หรือคำประกาศของผู้เขียน สถานะการส่งวารสารยังคง NO-GO จนกว่าจะผ่าน evidence และ journal-specific gates.
