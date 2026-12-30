@@ -78,10 +78,13 @@ The raster was 96 × 72 pixels with pinhole intrinsics fx = fy = 85 pixels, cx =
 
 ### 2.3 Depth sensor perturbation
 
-Two experimental conditions were evaluated independently on the same family-generation protocol:
+Three experimental conditions were evaluated using 180 generated families per seed:
 
 - **Nominal:** additive Gaussian depth noise with standard deviation 0.005 m and independent per-pixel dropout probability 0.05.
+- **Intermediate:** additive Gaussian depth noise with standard deviation 0.010 m and independent per-pixel dropout probability 0.15.
 - **Stress:** additive Gaussian depth noise with standard deviation 0.020 m and independent per-pixel dropout probability 0.25.
+
+Nominal and stress conditions were evaluated for seeds 20261231, 20261232 and 20261233. The intermediate condition was evaluated for seeds 20261232 and 20261233. Family identifiers include the seed to keep clusters distinct across replications.
 
 For valid depth pixels, noise was added and values were lower-bounded at 0.05 m. Invalid/background pixels remained zero. These parameters define synthetic perturbations; they are not measurements of a commercial depth camera or a calibrated sensor noise model.
 
@@ -99,7 +102,7 @@ For each matched validation target, the residual between the estimated camera-fr
 
 ### 2.6 Localization metrics and statistical analysis
 
-A candidate was a true positive only when matched within 0.35 m of a unique simulator target. Precision, recall and F1 were calculated from aggregate TP/FP/FN counts. Mean and 95th-percentile Euclidean centre error were calculated over matched targets only; they therefore do not include localization errors for missed targets or false proposals. Raw and validation-corrected marginal 95% coverage were reported separately for each coordinate axis. The held-out test set contained 29 scene families per condition. Confidence intervals were obtained by resampling test scene families with replacement (500 replicates in the original analysis; the retained-prediction post-hoc audit used 10,000 replicates). Targets within a family were kept together during resampling.
+A candidate was a true positive only when matched within 0.35 m of a unique simulator target. Precision, recall and F1 were calculated from aggregate TP/FP/FN counts. Mean and 95th-percentile Euclidean centre error were calculated over matched targets only; they therefore do not include localization errors for missed targets or false proposals. Raw and validation-corrected marginal 95% coverage were reported separately for each coordinate axis. The held-out test set contained 99 families pooled across three seeds for nominal and stress, and 70 families pooled across two seeds for intermediate. Pooled confidence intervals were obtained from 10,000 bootstrap replicates by resampling the (seed, scene-family) cluster and retaining all target/proposal records within each selected family. The pooled estimates combine held-out families from independent synthetic seeds; they do not represent real-orchard population uncertainty.
 
 ### 2.7 Robot-specific reachability gate
 
@@ -107,7 +110,7 @@ Reachability was not evaluated. A preliminary base-envelope reference contained 
 
 ### 2.8 Reproducibility and implementation
 
-The experiment used dependency-light Python modules for deterministic 3D scene generation, nuisance rendering, depth connected-component localization and pinhole covariance propagation. Each condition used a fixed master seed and a deterministic family split (70% training, 15% validation and 15% test by hash); only validation-family matches were used for uncertainty correction. The historical research CI evidence and exact benchmark source are recorded in the repository audit. Per-run runner inventory, exact package versions, full environment provenance and clean-checkout independent reproduction remain pending.
+The experiment used dependency-light Python modules for deterministic 3D scene generation, nuisance rendering, depth connected-component localization and pinhole covariance propagation. Each seed used a deterministic family split (70% training, 15% validation and 15% test by hash); only validation-family matches were used for uncertainty correction. The multi-seed pooled analysis resampled the held-out family clusters across seeds. The historical research CI evidence and exact benchmark source are recorded in the repository audit. Per-run runner inventory, exact package versions, full environment provenance and clean-checkout independent reproduction remain pending.
 
 **Archived execution evidence:** [Coconut Research CI run 52487767811](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811), source commit `3ef88522eac78d930a4249b40dbca12c0812e819`; evidence artifact [18129828513](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811/artifacts/18129828513), SHA-256 `c4a25f6eb7a662ce8ae9bc6051acdd6584481faba34e74dbd96f1c025330d2f3`. This is a historical successful synthetic research run, not a rerun of the current documentation branch and not independent reproduction.
 

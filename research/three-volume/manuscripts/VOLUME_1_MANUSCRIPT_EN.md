@@ -73,7 +73,7 @@ Accordingly, this paper does not claim novelty in synthetic data generation, aut
 
 This was a computational, synthetic-only benchmark study. The unit of partitioning and uncertainty resampling was the scene family. The simulator state defined the reference appearance code; no human annotation, manual correction, pseudo-labeling, biological assay or real-orchard image was used. The five simulator codes comprised four operational appearance categories (young_green, mature_green, yellow and brown_aging) and an explicit unknown code. These labels describe the renderer's assigned appearance palette and must not be interpreted as physiological maturity, internal quality or harvest readiness.
 
-The experiment tested three feature representations under one fixed generator seed and one family-disjoint split. It did not evaluate a detector: the simulator instance mask supplied an oracle fruit ROI when extracting pixels. All estimates therefore condition on successful target isolation.
+The primary experiment tested three feature representations under seed 20261231 and a family-disjoint split; two additional paired seeds (20261232 and 20261233) were used for the palette-independence intervention. The primary seed generated 300 families and the two additional seeds generated 180 families each. It did not evaluate a detector: the simulator instance mask supplied an oracle fruit ROI when extracting pixels. All estimates therefore condition on successful target isolation.
 
 ### 2.2 Scene-family generation
 
@@ -81,7 +81,7 @@ The benchmark generated 300 scene families with five scenes per family, yielding
 
 The image raster was 80 × 60 pixels. The pinhole projection parameters were fx = fy = 72 pixels, cx = 39.5 pixels and cy = 29.5 pixels. The camera coordinate convention was x-right, y-down and z-forward, with distances in metres. The trunk reference depth was 5.0 m. Fruit centres were sampled over x ∈ [−0.22, 0.22] m, y ∈ [−0.16, 0.16] m and z ∈ [3.2, 4.2] m. The three fruit radii were sampled independently from [0.18, 0.29] m, [0.22, 0.34] m and [0.17, 0.27] m, respectively; orientation was sampled over bounded Euler-angle ranges.
 
-Each fruit surface was represented by 420 approximately uniform Fibonacci-sphere samples, transformed by its assigned orientation and projected through the pinhole model. A z-buffer selected the visible sample at each pixel. Class appearance was encoded through a class-dependent hue centre with bounded random hue, saturation, value and per-sample variation. The scene included a procedural trunk and seven frond-like context structures. This is a low-fidelity point-splat renderer, not a physically based renderer or calibrated camera model.
+Each fruit surface was represented by 420 approximately uniform Fibonacci-sphere samples, transformed by its assigned orientation and projected through the pinhole model. A z-buffer selected the visible sample at each pixel. In the class-correlated condition, class appearance was encoded through a class-dependent hue centre with bounded random hue, saturation, value and per-sample variation. In the label-independent counterfactual, hue centres were sampled independently of the appearance label while retaining the same seed, family identifiers, split, geometry and nuisance-generation protocol. The scene included a procedural trunk and seven frond-like context structures. This is a low-fidelity point-splat renderer, not a physically based renderer or calibrated camera model.
 
 ### 2.3 Nuisance rendering
 
@@ -103,7 +103,7 @@ Each feature was standardised using the training-set mean and standard deviation
 
 ### 2.6 Open-set abstention
 
-The four known classes were used for supervised nearest-neighbour voting. Unknown records were retained exclusively for open-set evaluation and were not treated as a fifth supervised class. For each validation-known record, the distance to its nearest training neighbour was computed. The 95th percentile of these validation distances defined the mode-specific rejection threshold. A test prediction was rejected (abstained) when its nearest-neighbour distance exceeded that threshold or when the oracle ROI contained no fruit pixels. The threshold was fixed before test scoring. No threshold was selected from test outcomes.
+The four known classes were used for supervised nearest-neighbour voting. Unknown records were retained exclusively for open-set evaluation and were not treated as a fifth supervised class. For each validation record, the distance to its nearest training neighbour was computed. Validation records included both known and unknown labels. Candidate thresholds were evaluated by balanced accuracy, defined as the mean of known acceptance and unknown rejection rates; ties preferred higher known acceptance and then the smaller threshold. The selected mode-specific threshold was fixed before test scoring. No threshold was selected from test outcomes.
 
 Known coverage was the fraction of known test records receiving a known-class prediction. Accepted-known accuracy was the proportion of correct predictions among accepted known records. Macro-F1 used the four known classes and counted abstentions on known records as false negatives. Unknown rejection was the proportion of unknown test records rejected; unknown false acceptance was its complement.
 
@@ -111,7 +111,7 @@ Known coverage was the fraction of known test records receiving a known-class pr
 
 The primary metric was four-class macro-F1 with abstention penalty. Secondary metrics were known coverage, accepted-known accuracy, unknown rejection and unknown false-acceptance rate. Nuisance-slice metrics were calculated for low, medium and high illumination and for low/high occlusion using the same held-out test set; these slices are descriptive and are not independent cohorts.
 
-The initial analysis used 500 scene-family bootstrap replicates. A post-hoc reanalysis of retained predictions used 10,000 family-cluster bootstrap replicates and is labelled post-hoc throughout. Families, not individual scenes, were sampled with replacement. The post-hoc threshold sensitivity analysis is reported as an exploratory operating-point trade-off and does not replace the validation-selected threshold. No multiple-seed confirmatory experiment was performed.
+Each primary-seed feature ablation used 500 scene-family bootstrap replicates. For the paired histogram palette intervention, retained predictions from both conditions were matched by scene ID and family ID and analysed with 10,000 paired family-cluster bootstrap resamples (seed 20261236). The additional seeds were treated as separate paired replications; their descriptive results were not pooled as if they were one independent test set. Families, not individual scenes, were sampled with replacement. The post-hoc threshold sensitivity analysis is reported as an exploratory operating-point trade-off and does not replace the validation-selected threshold. No multiple-seed confirmatory experiment was performed.
 
 ### 2.8 Reproducibility and implementation
 
