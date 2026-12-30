@@ -2,7 +2,7 @@
 
 # PUI89-PSP — Coconut Synthetic Research Portfolio (3 Papers)
 
-<badge>ACTIVE RESEARCH PORTFOLIO</badge> **Canonical portfolio IDs:** `PUI89-PSP-C01`, `PUI89-PSP-C02`, and `PUI89-PSP-C03`. These identifiers uniquely distinguish this three-paper, synthetic-only research programme from other PUI89 product/research work. Use these IDs in manuscript files, experiments, datasets, evidence records, figures, citations, and future revisions. Do not create duplicate or competing copies in another repository.
+**ACTIVE RESEARCH PORTFOLIO — Canonical portfolio IDs:** `PUI89-PSP-C01`, `PUI89-PSP-C02`, and `PUI89-PSP-C03`. These identifiers uniquely distinguish this three-paper, synthetic-only research programme from other PUI89 product/research work. Use these IDs in manuscript files, experiments, datasets, evidence records, figures, citations, and future revisions. Do not create duplicate or competing copies in another repository.
 
 **Primary source of truth:** this repository and the dedicated [three-volume research workspace](research/three-volume/README.md). The three English and three Thai working manuscripts are indexed below.
 
