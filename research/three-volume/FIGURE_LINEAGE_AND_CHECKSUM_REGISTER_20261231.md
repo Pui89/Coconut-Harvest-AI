@@ -1,7 +1,7 @@
 # Figure Raw-Output Lineage and Checksum Register — 2026-12-31
 
 **Scope:** six publication figures referenced by C01/C02/C03.  
-**Status:** <strong>LOCAL REGENERATION PASS; CI BYTE-FOR-BYTE CHECK PENDING</strong>.
+**Status:** LOCAL REGENERATION PASS; CI BYTE-FOR-BYTE CHECK PENDING.
 
 ## Reproducible generation chain
 

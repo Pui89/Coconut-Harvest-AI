@@ -57,19 +57,19 @@ The three English manuscripts are full-text, journal-neutral working papers with
 
 | Gate | Status | Evidence / remaining action |
 |---|---|---|
-| Full-text English and Thai manuscripts | <badge color="success">PARTIAL PASS</badge> | Six full-text drafts revised; still require final editorial and journal-style review |
-| Software regression and synthetic CI | <badge color="warning">RUN PENDING</badge> | Latest run [52828322332](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52828322332) was in progress at last check; record final conclusion before claiming PASS |
-| Fresh-runner clean-checkout replay | <badge color="warning">RUN PENDING</badge> | Previous failure was a workflow cleanliness check that counted generated report files; guard corrected to inspect tracked source only |
-| Independent third-party reproduction | <badge color="danger">NOT PASS</badge> | No independent researcher or independently controlled environment has reproduced the results |
-| C01/C02/C03 scientific adequacy | <badge color="warning">PARTIAL</badge> | Additional experiments completed, but each paper still has the specific scientific gaps listed above |
-| Figure raw-output lineage and SHA-256 | <badge color="danger">HOLD</badge> | Six SVGs exist; deterministic source-to-SVG generation/checksum chain is not yet closed; see [figure register](FIGURE_LINEAGE_AND_CHECKSUM_REGISTER_20261231.md) |
-| Data/dependency provenance | <badge color="warning">PARTIAL</badge> | Synthetic data lineage and standard-library campaign imports documented; repo-wide dependencies, SBOM, runner inventory, artifact licence and origin/control audit remain open; see [provenance register](RESEARCH_DATA_DEPENDENCY_PROVENANCE_REGISTER_20261231.md) |
-| Licence / dataset and figure rights | <badge color="danger">HOLD</badge> | Repository MIT file identified; separate generated dataset/figure rights and author ownership declarations not confirmed |
-| COO / ownership / control | <badge color="danger">HOLD</badge> | No hardware is used in these papers; repository-wide software/transitive runner origin-control review is incomplete under ZCOR-6 |
-| DOI and reference audit | <badge color="warning">PARTIAL</badge> | 26 DOI/title records had targeted spot-checks; full publisher/Crossref metadata, citation-to-reference coverage and final bibliography sign-off remain open; see [reference audit](REFERENCE_AUDIT_LOG.md) |
-| Author declarations | <badge color="danger">HOLD</badge> | Author names/order, affiliations, ORCIDs, corresponding author, funding, conflicts, ethics and AI-use declarations require author confirmation |
-| Journal selection and fee route | <badge color="danger">NOT STARTED</badge> | No journal selected; verify current scope, article type, indexing/category/year and a no-mandatory-fee subscription route consistent with PUI89 zero-cost policy |
-| Journal-specific submission package | <badge color="danger">NOT STARTED</badge> | Formatting, cover letters, highlights, supplementary files and submission checklists depend on journal selection |
+| Full-text English and Thai manuscripts | **PARTIAL PASS** | Six full-text drafts revised; still require final editorial and journal-style review |
+| Software regression and synthetic CI | **RUN PENDING** | Latest run [52828322332](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52828322332) was in progress at last check; record final conclusion before claiming PASS |
+| Fresh-runner clean-checkout replay | **RUN PENDING** | Previous failure was a workflow cleanliness check that counted generated report files; guard corrected to inspect tracked source only |
+| Independent third-party reproduction | **NOT PASS** | No independent researcher or independently controlled environment has reproduced the results |
+| C01/C02/C03 scientific adequacy | **PARTIAL** | Additional experiments completed, but each paper still has the specific scientific gaps listed above |
+| Figure raw-output lineage and SHA-256 | **HOLD** | Six SVGs exist; deterministic source-to-SVG generation/checksum chain is not yet closed; see [figure register](FIGURE_LINEAGE_AND_CHECKSUM_REGISTER_20261231.md) |
+| Data/dependency provenance | **PARTIAL** | Synthetic data lineage and standard-library campaign imports documented; repo-wide dependencies, SBOM, runner inventory, artifact licence and origin/control audit remain open; see [provenance register](RESEARCH_DATA_DEPENDENCY_PROVENANCE_REGISTER_20261231.md) |
+| Licence / dataset and figure rights | **HOLD** | Repository MIT file identified; separate generated dataset/figure rights and author ownership declarations not confirmed |
+| COO / ownership / control | **HOLD** | No hardware is used in these papers; repository-wide software/transitive runner origin-control review is incomplete under ZCOR-6 |
+| DOI and reference audit | **PARTIAL** | 26 DOI/title records had targeted spot-checks; full publisher/Crossref metadata, citation-to-reference coverage and final bibliography sign-off remain open; see [reference audit](REFERENCE_AUDIT_LOG.md) |
+| Author declarations | **HOLD** | Author names/order, affiliations, ORCIDs, corresponding author, funding, conflicts, ethics and AI-use declarations require author confirmation |
+| Journal selection and fee route | **NOT STARTED** | No journal selected; verify current scope, article type, indexing/category/year and a no-mandatory-fee subscription route consistent with PUI89 zero-cost policy |
+| Journal-specific submission package | **NOT STARTED** | Formatting, cover letters, highlights, supplementary files and submission checklists depend on journal selection |
 
 ## 4. Submission decision
 
