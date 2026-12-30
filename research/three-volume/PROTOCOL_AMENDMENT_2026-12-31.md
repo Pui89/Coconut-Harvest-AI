@@ -22,3 +22,16 @@
 - If the new test metrics remain below useful levels, retain the negative result and revise the scientific hypothesis/design; do not tune against the held-out test partition.
 
 **Status before execution:** proposed/frozen amendment; no new campaign result is claimed in this file.
+
+
+
+## Protocol version 1.2 — C01 label-independent palette counterfactual
+
+**Status:** frozen for the next CI campaign. Any palette-mode run that began before this amendment was committed is exploratory and must not be described as pre-registered under v1.2.
+
+1. **Paired intervention:** run C01 twice with the same 300 family IDs, master seed `20261231`, renderer, nuisance parameters, family split, feature modes and validation-only threshold selection. The control uses `palette_mode=class_correlated`; the intervention uses `palette_mode=label_independent`, in which hue centres are drawn independently of the appearance label for all classes, including unknown.
+2. **Interpretation:** this intervention isolates dependence on the class-correlated hue prior under the declared renderer. It does not remove all possible simulator shortcuts, establish morphology/texture realism, or validate real-orchard recognition.
+3. **Reporting:** report every feature ablation, known coverage, accepted-known accuracy, macro-F1 with abstention penalty, unknown rejection/false acceptance, validation calibration, and family-cluster confidence intervals for both modes. Report the paired difference descriptively; do not select a new model or threshold from held-out test results.
+4. **Decision rule:** if performance collapses under label-independent hue, retain this as evidence of palette dependence and redesign the renderer/representation. Do not tune against the held-out test partition. The primary paper must disclose the result even if unfavourable.
+
+The CLI must pass `--palette-mode` through to the benchmark runner, the test suite must verify both valid modes and deterministic replay, and the Research CI must archive the paired output files. The intervention remains synthetic-only and diagnostic, not confirmatory field evidence.
