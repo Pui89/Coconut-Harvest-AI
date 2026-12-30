@@ -46,12 +46,10 @@ Can a procedural synthetic orchard pipeline with deterministic simulator-native 
 
 ### 1.2 Objectives
 
-1. Specify a deterministic data contract for synthetic coconut scene records.
-2. Generate reproducible scene families with explicit appearance codes and provenance.
-3. Render RGB and instance-mask outputs with file-level integrity records.
-4. Compare transparent feature baselines and CPU-feasible classifiers.
-5. Evaluate generalization across held-out scene families and stress conditions.
-6. Report abstention, failure modes, compute cost, and limitations without extrapolating to biological or field performance.
+1. Evaluate three transparent RGB feature representations on a family-disjoint synthetic benchmark.
+2. Quantify known-class coverage, accepted-known accuracy, abstention-penalised macro-F1 and unknown rejection.
+3. Measure descriptive performance differences across the generated illumination and occlusion slices.
+4. State the limits imposed by the point-splat renderer, simulator-assigned appearance codes and oracle instance-mask ROI.
 
 ### 1.3 Testable hypotheses
 
