@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Audit six full-text manuscript structures
+        run: python research/three-volume/tools/audit_manuscript_structure.py
       - name: Run all three-volume regression suites
         run: |
           (cd research/three-volume/tools && python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py test_render_manifest_audit.py)
