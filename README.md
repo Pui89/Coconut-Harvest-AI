@@ -18,27 +18,6 @@
 >
 > ---
 
-# PUI89-PSP — Coconut Synthetic Research Portfolio (3 Papers)
-
-**ACTIVE RESEARCH PORTFOLIO — Canonical portfolio IDs:** `PUI89-PSP-C01`, `PUI89-PSP-C02`, and `PUI89-PSP-C03`. These identifiers uniquely distinguish this three-paper, synthetic-only research programme from other PUI89 product/research work. Use these IDs in manuscript files, experiments, datasets, evidence records, figures, citations, and future revisions. Do not create duplicate or competing copies in another repository.
-
-**Primary source of truth:** this repository and the dedicated [three-volume research workspace](research/three-volume/README.md). The three English and three Thai working manuscripts are indexed below.
-
-| Canonical ID | Paper | English working manuscript | Thai working manuscript |
-|---|---|---|---|
-| **PUI89-PSP-C01** | Synthetic coconut appearance-state recognition with family-disjoint evaluation and open-set abstention | [Volume 1 — English](research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [เล่ม 1 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_1_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C02** | Depth-only 3D coconut-bunch localization and pinhole uncertainty under synthetic orchard stress | [Volume 2 — English](research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [เล่ม 2 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_2_MANUSCRIPT_TH.md) |
-| **PUI89-PSP-C03** | Fail-closed dynamic-hazard planning and recovery for robotic coconut harvesting in synthetic orchards | [Volume 3 — English](research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [เล่ม 3 — ภาษาไทย](research/three-volume/manuscripts/VOLUME_3_MANUSCRIPT_TH.md) |
-
-**Purpose:** develop these three distinct research papers as supporting academic outputs for the user's intended application for the Thai civil-service academic rank of **ชำนาญการพิเศษ**, and prepare each for independent screening by international journals in **Q1, Q2, or Q3** where scope, novelty, evidence, indexing and zero-fee requirements are satisfied. This is a research objective, **not** a claim of promotion eligibility, journal quartile, acceptance, publication, or guaranteed outcome. The applicable agency/OCSC criteria and journal status/fees must be verified at the relevant time.
-
-**Research integrity and status:** synthetic-only experiments; simulator-derived deterministic ground truth; no human annotation, manual label correction, or pseudo-labels. Simulator truth is not biological ground truth or field validation. The current manuscripts are Draft C working manuscripts and the integrated benchmark is exploratory. **Submission status: NO-GO** until the open scientific, independent-reproduction, novelty, provenance/licensing, complete-figure/table, author and journal gates are closed. Passing software tests does not establish field performance, physical safety, product reachability or certification.
-
-**Evidence and control links:** [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Experiment preregistration and evaluation matrix](research/three-volume/EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md) · [CI evidence — 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52487767811).
-
-**Repository rule:** continue and maintain this portfolio in `Pui89/Coconut-Harvest-AI` on branch `research/three-volume-parallel-plan-20261228` until the research and publication gates are complete. Do not maintain a parallel copy of these three papers in `Pui89/PUI89-Research`.
-
----
 
 # Coconut Harvest AI
 
