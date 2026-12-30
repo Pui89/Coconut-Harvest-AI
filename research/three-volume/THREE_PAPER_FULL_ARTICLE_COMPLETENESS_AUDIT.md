@@ -112,3 +112,11 @@ A topic-specific scientific expansion was inserted into all six language manuscr
 | C03 English/Thai | Safety system boundary; hazard/state definitions; planner-supervisor contract; fault campaign; trajectory/retreat verification; outcome taxonomy | Synthetic software evidence only; no physical safety or certification claim |
 
 Static readback verified the added section exists in all six files, appears before Declarations, and each manuscript remains readable from the target branch. This is a document-structure/readback check only. It is not a scientific peer review, citation verification, runtime experiment, independent reproduction, or journal-readiness approval. Journal submission remains NO-GO pending the evidence gates already listed in this audit.
+
+## 7. International journal full-text review — 2026-12-31
+
+The three English manuscripts were restructured as journal-neutral full-text working papers. Each now has a structured abstract, research questions/objectives, related-work positioning, experiment-specific Materials and Methods, evidence-backed Results, Discussion, Limitations, Conclusion, Declarations and References. The 2.9–2.14 equipment/environment, provenance, reproducibility, statistics, figure register and supplement sections were moved into the Methods sequence. Internal revision logs and editorial checklists were removed from the article body.
+
+Static readback confirms the section hierarchy and that each manuscript's Results, Discussion, Limitations, Conclusion, Declarations and References remain present. Six linked SVG files exist in the repository and were read back as SVG documents with title metadata. The raw-output-to-figure lineage and cryptographic checksums remain NOT VERIFIED.
+
+The English manuscripts are journal-neutral and not submission-ready. The Thai companion manuscripts remain working drafts and require harmonization with the latest English versions. Author names, affiliations, ORCIDs, corresponding author, author order, funding, conflicts, ethics and journal-specific AI-use declarations remain subject to author confirmation. See [International Journal Submission Gap Register](INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md) for the per-paper gates.
