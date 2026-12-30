@@ -29,7 +29,11 @@ def check(path: Path, language: str) -> None:
     if positions != sorted(positions):
         fail(f"{path.name}: IMRaD/declarations/references order is invalid")
     methods, results, references = positions[2], positions[3], positions[-1]
-    for number in range(1, 15):
+    max_methods = 16 if path.name.startswith("VOLUME_3_") else 14
+    method_headings = [line for line in lines if re.match(r"^### 2\.\d+(?:\s|$)", line)]
+    if len(method_headings) != max_methods:
+        fail(f"{path.name}: expected exactly {max_methods} Methods subsections, found {len(method_headings)}")
+    for number in range(1, max_methods + 1):
         pattern = re.compile(rf"^### 2\.{number}(?:\s|$)")
         matches = [i for i, line in enumerate(lines) if pattern.match(line)]
         if len(matches) != 1:
@@ -54,4 +58,4 @@ def check(path: Path, language: str) -> None:
 for volume in (1, 2, 3):
     for language in ("TH", "EN"):
         check(MANUSCRIPTS / f"VOLUME_{volume}_MANUSCRIPT_{language}.md", language)
-print("PASS: all six manuscript structures, Methods 2.1-2.14, numbered post-hoc sections and Table 1 captions")
+print("PASS: all six manuscript structures, Methods 2.1-2.14 (Volumes 1-2), 2.1-2.16 (Volume 3), numbered post-hoc sections and Table 1 captions")
