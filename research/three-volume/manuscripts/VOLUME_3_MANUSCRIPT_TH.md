@@ -6,21 +6,21 @@
 ## บทคัดย่อ
 
 ### ที่มาและความสำคัญ
-เครื่องจักรเกษตรอัตโนมัติทำงานใกล้คน สัตว์ โครงสร้างเหนือศีรษะ พื้นที่ลาดเอียง และอันตรายจากสภาพแวดล้อม ระบบวางแผนที่สร้างเส้นทางสั้นไม่ได้หมายความว่าปลอดภัย โดยเฉพาะเมื่อข้อมูลเซนเซอร์ขาดหาย ล้าสมัย ขัดแย้ง หรือไม่ถูกต้อง
+การวางแผนหุ่นยนต์เกษตรต้องคำนึงถึงสิ่งกีดขวางเคลื่อนที่และ fault ที่อาจทำให้ sensor data, target pose หรือ retreat route ใช้ไม่ได้ planner ที่ได้รับ future occupancy ที่ทราบแน่นอนไม่เทียบเท่ากับ planner ที่ทำงานภายใต้ prediction uncertainty
 
 ### วัตถุประสงค์
-ประเมินพฤติกรรมของ dynamic-grid planners, retreat verifier และ fail-closed compound-fault supervisor ในชุดสถานการณ์สังเคราะห์ที่กำหนดแน่นอน โดยแยกผล planner, geometric retreat screening และ state-vector fault handling ออกจากกัน
+ประเมิน static/time-expanded planning, ตัวพยากรณ์ occupancy ที่ไม่รู้อนาคต, swept-volume screening แบบ interval สำหรับแขนกล generic, sampled retreat verification และ timestamp-aware compound-fault supervisor ใน software campaigns แบบสังเคราะห์
 
 ### วิธีการ
-ประเมิน deterministic software campaigns แยกกันสามชุด ได้แก่ paired dynamic-grid planner 200 scenarios ใน 50 hazard families เปรียบเทียบ static A* กับ time-expanded A* ที่ได้รับ exact future occupancy schedule; generic two-link DH retreat 500 scenarios เทียบ verifier กับ independent planar forward-kinematics reference ที่สุ่มตรวจ 50 subdivisions ต่อช่วง; และ compound-fault supervisor 500 scenarios ที่ฉีด fault รวม 1,426 events การทดสอบ supervisor ใช้ state vectors และไม่ส่ง actuator commands ไม่มีการเชื่อมต่อหุ่นยนต์หรืออุปกรณ์จริง
-### ผลการศึกษา
+ประกอบด้วย planner comparison 200 scenarios, non-oracle constant-velocity prediction 400 scenarios จากสอง seed โดยใช้เพียงข้อมูลย้อนหลังสอง observations, adaptive interval-bounded planar two-link collision campaign 480 cases เทียบ dense numerical reference, generic-arm retreat 500 scenarios และ compound-fault 500 scenarios โดย oracle planner ได้รับ exact future occupancy แต่ predictor ไม่ได้รับ
 
-**ผลการทดลองจำลองนำร่อง (ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉาก แบ่งเป็น 50 hazard families static A* เกิด collision 77/200 (0.385; family-cluster 95% interval 0.35–0.42) ขณะที่ time-expanded A* ทั้งแบบ allow-wait และ no-wait เกิด collision 0/200 เมื่อได้รับ future occupancy schedule ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของแขนกล DH สองข้อต่อแบบ generic ใช้ independent closed-form planar kinematics และ dense sampler 50 subdivisions ต่อช่วง พบฉากชน 166 ฉาก verifier อนุมัติ retreat 248 ฉาก เข้า STOP_HOLD 252 ฉาก และไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) มี conservative stops 86 ฉาก ส่วน compound-fault campaign 500 ฉากฉีด fault 1,426 events และเข้า STOP_HOLD ครบ 500 ฉาก ไม่พบ false-safe และไม่มี actuator commands future schedule เป็น oracle และ dense reference ยังเป็น sampling ไม่ใช่ continuous-time proof
+### ผลการศึกษา
+Static A* ชน 74/200 scenarios ขณะที่ oracle time-expanded planner ไม่ชน 0/200 ใน non-oracle campaign ทั้ง static A* และ constant-velocity predictor ชน 148/400 scenarios เท่ากัน จึงยังไม่ดีขึ้นจาก baseline interval verifier พบ collision 298 cases และ certified-clear 182 cases โดยไม่มี false-certified-clear เทียบ dense reference ใน 480 cases retreat verifier แบบ sampled ยืนยัน 252/500 cases และเข้า STOP_HOLD 248 cases ส่วน compound-fault supervisor เข้า STOP_HOLD ครบ 500 scenarios หลังฉีด fault 1,400 events
 
 ### สรุป
-ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
+ผลชี้ให้เห็นช่องว่างระหว่าง oracle planning กับ prediction ภายใต้ occupancy ที่ไม่แน่นอน interval-bounded screening เข้มกว่า waypoint sampling ภายใน planar model ที่กำหนด แต่ยังไม่มีผลทดลองใดพิสูจน์ physical safety, product-specific collision freedom หรือ field reliability
 
-**คำสำคัญ:** หุ่นยนต์เกษตร; เครื่องจักรอัตโนมัติ; safety supervision; fail-closed control; fault injection; recovery planning; สวนจำลอง; risk assessment
+**คำสำคัญ:** หุ่นยนต์เกษตร; dynamic obstacle planning; occupancy prediction; fail-closed supervision; fault injection; swept-volume screening; synthetic orchard; reproducibility
 
 ## 1. บทนำ
 
@@ -156,21 +156,27 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 ## 3. ผลการศึกษา
 
-ดำเนินการทดลองจำลองนำร่อง 3 ชุด โดยใช้ source revision เดียวกัน
+ประเมิน software campaigns แบบสังเคราะห์ 5 ชุด ผลทุกชุดขึ้นกับ simulator และ geometric model ที่ประกาศไว้
 
-**การเปรียบเทียบ dynamic-grid planner แบบ paired.** ประเมิน 200 scenarios แบ่งเป็น 50 hazard families โดยมี 4 variants ต่อ family static A* พบ collision 77/200 เส้นทาง (rate 0.385; Wilson 95% CI 0.320–0.454; family-cluster bootstrap interval 0.35–0.42) ส่วน time-expanded A* พบ 0/200 ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% 0.0188; family-cluster interval 0–0) ทุกวิธีหาเส้นทางได้ครบ 200 ฉาก อย่างไรก็ตาม time-expanded planners ได้รับ future occupancy schedule ที่ถูกต้องแน่นอน จึงเป็นการเปรียบเทียบภายใต้ข้อมูล oracle ไม่ใช่ perception/prediction
+**Static planner เทียบกับ oracle time-expanded planner.** ใน 200 scenarios จาก 50 hazard families static A* หา path ได้ 200 เส้นและชน dynamic occupancy 74 เส้น (0.370; Wilson 95% CI 0.306–0.439; family-cluster bootstrap 0.335–0.405) time-expanded A* หา path ได้ 200 เส้นและไม่พบ collision ทั้งแบบ allow-wait และ no-wait (Wilson upper 95% 0.0188; family-cluster interval 0–0) planner เหล่านี้ได้รับ exact future occupancy จึงเป็น oracle-information upper-bound comparison
 
-**Dynamic retreat verifier.** ประเมิน 500 scenarios ด้วย generic two-revolute-joint DH arm เทียบ dense temporal reference ที่ใช้ independent closed-form planar forward kinematics และแบ่ง 50 subdivisions ต่อช่วง (500 reference samples ต่อ scenario) พบฉากชน 166 ฉาก (rate 0.332; Wilson 95% CI 0.292–0.374) verifier ยืนยัน retreat 248 ฉาก (verified fraction 0.496; Wilson 95% CI 0.452–0.540) และเข้า STOP_HOLD 252 ฉาก ไม่พบ false-safe เทียบกับ sampled reference (exact one-sided 95% upper bound 0.00597) และมี conservative stops 86 ฉาก รวมตรวจ hazard pairs 22,723 คู่ independent planar FK ผ่าน regression cross-check กับ DH implementation แต่ temporal reference ยังเป็น high-resolution sampling ไม่ใช่ formal continuous-time proof
+**Non-oracle occupancy prediction.** สอง seed ประเมิน 400 scenarios ด้วย constant-velocity forecast ที่ใช้เพียงตำแหน่ง obstacle ณ t=0 และ t=1 พร้อม inflation หนึ่ง cell โดยไม่ส่ง future schedule ให้ predictor และใช้ future schedule เฉพาะตอน scoring planner ที่ใช้ prediction ชน 148/400 scenarios (0.370) เท่ากับ static A* ที่ชน 148/400 ส่วน oracle planner ไม่ชน 0/400 ค่า forecast error เฉลี่ย 2.147 grid cells (สูงสุด 3.906) predictor แบบง่ายนี้ยังไม่ดีขึ้นจาก static baseline และไม่เหมาะเป็น safety mechanism
 
-**Compound-fault supervisor.** 500 scenarios มี fault events รวม 1,426 events ทุก scenario เข้า fail-closed STOP_HOLD ทั้ง 500 ฉาก (Wilson 95% CI 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) และไม่มีการส่ง actuator commands การทดลองนี้ทดสอบ supervisor logic เท่านั้น ไม่ได้พิสูจน์การตรวจจับ fault หรือการตอบสนองของเครื่องจักรจริง
-**ตารางที่ 1 สรุปผลการทดลองจำลองด้านความปลอดภัยและการกู้คืนทั้งสามชุด**
+**Adaptive interval-bounded swept-volume screening.** ตัวตรวจ planar two-link capsule/sphere ประเมิน 480 joint/hazard intervals จากสอง seeds พบ collision 298 cases และ certified-clear 182 cases ไม่มี UNCERTAIN_STOP และไม่มี false-certified-clear เมื่อเทียบกับ independent dense numerical reference ที่สุ่ม 1,000 steps ตัวตรวจจะยืนยัน clearance เมื่อ midpoint clearance มากกว่า Lipschitz bound ของ arm-point และ hazard motion; ช่วงที่พิสูจน์ไม่ได้ต้อง fail-closed ผลนี้ตรวจสอบ implementation ภายใต้ linear interpolation และ geometry ที่ประกาศไว้ ไม่ใช่หุ่นยนต์จริงหรือ trajectory 3D ทั่วไป
 
+**Generic-arm dynamic retreat.** ประเมิน 500 scenarios ของ generic two-revolute-joint DH arm เทียบ independent planar forward-kinematics reference ที่แบ่ง 50 subdivisions ต่อ interval พบ reference collision 173 scenarios (rate 0.346; Wilson 95% CI 0.306–0.389) verifier ยืนยัน retreat 252 scenarios (verified fraction 0.504; Wilson 95% CI 0.460–0.548) เข้า STOP_HOLD 248 scenarios และไม่พบ false-safe เทียบ sampled reference (exact one-sided 95% upper bound 0.00597) มี conservative stops 75 scenarios วิธีนี้ยังเป็น sampled verification แยกจาก interval-bounded campaign ข้างต้น
 
-| Campaign | จำนวนฉาก | ผลหลัก | ขอบเขต |
+**Compound-fault supervisor.** 500 scenarios ฉีด fault events 1,400 events ทุก scenario เข้า fail-closed STOP_HOLD (Wilson 95% CI 0.992–1.000) ไม่พบ false-safe (exact one-sided 95% upper bound 0.00597) และไม่มี actuator commands
+
+**ตารางที่ 1 สรุปผล planning, prediction, collision screening และ fault campaigns**
+
+| Campaign | จำนวนฉาก | ผลหลัก | ขอบเขตหลักฐาน |
 |---|---:|---|---|
-| Static vs time-expanded A* | 200 / 50 families | Static 77/200 collisions (0.385; family CI 0.35–0.42); time-expanded 0/200 | ได้รับ future occupancy แบบ oracle; discrete grid |
-| Dynamic retreat verifier | 500 | verified 248; STOP_HOLD 252; false-safe 0; conservative stops 86 | Generic DH arm; independent planar FK + sampled temporal reference |
-| Compound-fault supervisor | 500 | 1,426 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
+| Static vs oracle time-expanded A* | 200 / 50 families | static ชน 74/200; oracle ไม่ชน 0/200 | ได้รับ exact future occupancy; discrete grid |
+| Non-oracle constant-velocity prediction | 400 / 100 families | predicted ชน 148/400 เท่ากับ static; oracle 0/400 | ใช้เพียงสอง past observations; inflation หนึ่ง cell |
+| Interval-bounded swept-volume screening | 480 | collision 298; certified clear 182; false-certified-clear 0 เทียบ dense reference | generic planar 2R arm และ spherical hazard |
+| Dynamic retreat sampled verifier | 500 | verified 252; STOP_HOLD 248; false-safe 0; conservative stops 75 | generic DH arm; sampled temporal reference |
+| Compound-fault supervisor | 500 | fault events 1,400; STOP_HOLD 500/500; false-safe 0 | synthetic state vector; ไม่มี actuator output |
 
 ![Figure 4. อัตรา collision ของ dynamic-grid planner ใน Paper 3](../figures/v3_planner_collision_rate.svg)
 
@@ -178,11 +184,15 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 ![Figure 6. ผลลัพธ์ compound-fault supervisor](../figures/v3_compound_fault_outcomes.svg)
 
-*ภาพที่ 4–6. ผลขึ้นกับสถานการณ์สังเคราะห์, oracle occupancy และ generic arm geometry*
+*ภาพที่ 4–6. ผลขึ้นกับ synthetic scenarios, oracle information ตามที่ระบุ และ generic geometry*
 
-### 3.1 การตรวจแบบจับคู่และ exact-binomial ภายหลัง
+### 3.1 การวิเคราะห์ planner แบบ paired
 
-การวิเคราะห์แบบจับคู่ของ planner scenarios 200 รายการ (50 hazard families) พบ dynamic-occupancy collisions 77/200 สำหรับ static A* และ 0/200 สำหรับ time-expanded ทั้งสองแบบ โดย exact paired McNemar test ได้ p = 1.32 × 10⁻²³ อย่างไรก็ตาม ผลนี้เกิดภายใต้เงื่อนไขที่ time-expanded planners ได้รับตาราง future occupancy ที่ทราบแน่นอนล่วงหน้า จึงยังไม่แสดงสมรรถนะเมื่อ occupancy มีความไม่แน่นอนหรือมาจากการพยากรณ์ ทั้งแบบ wait และ no-wait ให้ผลเหมือนกันในชุดสถานการณ์นี้ ใน dynamic-retreat campaign 500 สถานการณ์ ยอมรับ retreat 248 สถานการณ์ เข้าสู่ STOP_HOLD 252 สถานการณ์ และไม่พบ false-safe เมื่อเทียบกับ sampled reference ที่แบ่ง 50 ช่วงต่อ interval โดย exact one-sided 95% upper bound ของอัตราเหตุการณ์ในตัวอย่างนี้เท่ากับ 0.0060 ใน compound-fault campaign 500 สถานการณ์ มี fault events 1,426 รายการ และเข้าสู่ STOP_HOLD ครบ 500 สถานการณ์ ไม่พบ false-safe และไม่มี actuator command โดย upper bound เท่ากับ 0.0060 เช่นกัน ขอบเขตเหล่านี้ใช้ได้เฉพาะสถานการณ์สังเคราะห์ที่กำหนดและ sampled reference เท่านั้น ไม่ใช่หลักฐานความปลอดภัยทางกายภาพแบบ continuous-time
+การเปรียบเทียบ static/oracle planner 200 scenarios มี 74 cases ที่ static A* ชนแต่ oracle time-expanded A* ไม่ชน และไม่มี discordant cases ในทิศทางกลับกัน exact two-sided McNemar probability เท่ากับ 1.06 × 10⁻²² ผลนี้มีเงื่อนไขว่า planner ได้รับ future occupancy ที่ทราบแน่นอน จึงไม่ใช่ค่าประมาณสมรรถนะของ predictor จริง
+
+### 3.2 การตีความ prediction และ interval screening
+
+constant-velocity predictor แบบ non-oracle ให้ collision rate เท่ากับ static A* แสดงว่าวิธี prediction ปัจจุบันยังปิดช่องว่างระหว่าง oracle กับการใช้งานจริงไม่ได้ interval-bounded verifier เพิ่มการตรวจ geometric clearance แบบ fail-closed ภายใต้ planar two-link model ที่จำกัด ทั้งสองผลยังไม่รองรับข้อกล่าวอ้างความปลอดภัยของผลิตภัณฑ์ continuous 3D collision freedom, actuator safety หรือ standards conformity
 
 ## 4. อภิปรายผล
 

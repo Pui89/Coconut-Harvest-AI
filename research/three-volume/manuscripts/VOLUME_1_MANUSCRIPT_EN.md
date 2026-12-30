@@ -14,21 +14,21 @@
 ## Abstract
 
 ### Background
-Synthetic imagery can provide deterministic labels for agricultural vision experiments, but performance on a simplified renderer may reflect palette shortcuts rather than robust visual recognition. The distinction is particularly important when appearance labels are not independently validated biological states.
+Synthetic imagery can provide deterministic labels for agricultural vision experiments, but performance on a simplified renderer may reflect palette shortcuts rather than robust visual recognition. This distinction is important when appearance labels are operational simulator codes rather than independently validated biological states.
 
 ### Objective
-To quantify the behaviour of a family-disjoint, simulator-grounded benchmark for four operational coconut-fruit appearance codes, including unknown rejection and sensitivity to illumination and occlusion.
+To quantify family-disjoint recognition and open-set behaviour under a paired intervention that removes the renderer's class-correlated hue prior.
 
 ### Methods
-We generated 1,500 low-fidelity 3D point-splat scenes from 300 scene families. Each scene contained one procedurally modelled fruit, simulator-derived instance masks and one of five appearance codes (four known operational codes plus unknown). A deterministic nuisance renderer varied illumination, texture and foreground occlusion. Scene families were assigned to training, validation and test partitions by a deterministic hash. RGB-histogram, RGB-moment and combined features were evaluated using a 7-nearest-neighbour classifier with training-only standardisation. An open-set distance threshold was selected using validation-known records. The simulator instance mask was used as an oracle region of interest (ROI); therefore, the experiment evaluated appearance classification, not object detection. Uncertainty was estimated by family-cluster bootstrap.
+We generated 1,500 low-fidelity 3D point-splat scenes from 300 scene families for the primary seed. RGB-histogram, RGB-moment and combined features were evaluated with a 7-nearest-neighbour classifier and family-disjoint splits. The open-set threshold was selected using both known and unknown validation records by balanced accuracy. A paired label-independent palette counterfactual was run with the same seed, scene families and split. Two additional paired seeds used 180 families each. The simulator instance mask remained an oracle ROI; the experiment did not evaluate end-to-end detection.
 
 ### Results
-The test partition contained 225 scenes from 45 held-out families (180 known and 45 unknown records). RGB histograms achieved the highest abstention-penalised macro-F1 (0.606; post-hoc 10,000-resample family-cluster 95% interval 0.551–0.654), known coverage of 0.889 and accepted-known accuracy of 0.644. Unknown rejection was 0.556, corresponding to a false-acceptance rate of 0.444. Histogram macro-F1 decreased from 0.748 under low illumination to 0.497 under high illumination. RGB moments and combined features achieved macro-F1 values of 0.569 and 0.562, respectively.
+In the primary seed, histogram macro-F1 was 0.507 with the class-correlated palette and 0.140 after hue was made independent of class. Two additional paired seeds yielded 0.619 versus 0.209 and 0.663 versus 0.247. Across all three seeds, paired family-cluster bootstrap intervals for the histogram macro-F1 difference were positive (0.270–0.466, 0.285–0.523 and 0.303–0.526). RGB moments achieved the highest primary-seed class-correlated macro-F1 (0.575), but all feature modes degraded strongly under the palette counterfactual.
 
 ### Conclusions
-The benchmark exposes substantial open-set and illumination weaknesses in a deliberately bounded synthetic domain. It supports reproducible within-simulator evaluation only. The operational appearance codes are not validated botanical maturity classes, and the oracle ROI precludes an end-to-end detection claim. Stronger nuisance interventions, non-oracle localization and independent reproduction are required before confirmatory or field-generalisation claims can be made.
+The benchmark exposes substantial dependence on class-correlated hue and weak open-set behaviour. It does not establish robust appearance recognition, botanical maturity classification or field generalization. Renderer redesign and independent biological/field validation remain necessary.
 
-**Keywords:** coconut; agricultural computer vision; synthetic data; deterministic ground truth; open-set recognition; selective prediction; family-disjoint evaluation; reproducibility
+**Keywords:** coconut; agricultural computer vision; synthetic data; deterministic ground truth; palette shortcut; open-set recognition; family-disjoint evaluation; reproducibility
 
 ## 1. Introduction
 
@@ -166,27 +166,39 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 
 ## 3. Results
 
-The integrated 3D pilot generated 300 scene families and 1,500 scenes. The deterministic family split yielded 1,060 training, 215 validation and 225 test scenes, with 45 independent held-out test families (180 known and 45 unknown records). The 7-nearest-neighbour classifier used train-only standardization; the open-set threshold was selected from validation-known nearest-neighbour distances. The simulator instance mask supplied an oracle ROI, so the experiment isolates appearance features rather than end-to-end detection. Five hundred family-cluster bootstrap replicates were used.
-**Table 1. Held-out appearance classification and open-set metrics by feature ablation.**
+The primary paired experiment generated 300 scene families and 1,500 scenes. The deterministic split contained 1,060 training, 215 validation and 225 test scenes, with 43 held-out test families (180 known and 45 unknown records). The validation-only threshold was selected using both known and unknown validation examples by balanced accuracy; the test partition was not used for threshold selection. The simulator instance mask remained an oracle ROI.
 
+**Table 1. Primary-seed held-out appearance metrics by feature ablation (class-correlated palette).**
 
 | Feature ablation | Known coverage | Accepted-known accuracy | Macro-F1 with abstention penalty | 95% family-cluster interval | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.554–0.647 | 0.556 |
-| RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
-| Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
+| RGB histogram | 0.785 | 0.578 | 0.507 | 0.436–0.584 | 0.651 |
+| RGB moments | 0.820 | 0.638 | 0.575 | 0.494–0.658 | 0.628 |
+| Combined | 0.785 | 0.622 | 0.545 | 0.461–0.621 | 0.651 |
 
-The class-prior reference accuracy was 0.25. For the best macro-F1 feature mode, 20 of 45 unknown records were falsely accepted as known (false-acceptance rate 0.444). Thus, the open-set rejection mechanism remains weak despite outperforming the class-prior reference on known appearance codes.
-
-Nuisance-slice analysis exposed sensitivity. For RGB histograms, macro-F1 was 0.748 in low illumination, 0.572 in mid illumination, and 0.497 in high illumination. High-occlusion and low-occlusion slices achieved 0.597 and 0.616, respectively. These are descriptive slices of the same held-out set, not independent test cohorts. The renderer uses per-object overlapping hue centres, random illumination, multiplicative texture and a foreground-bar occluder; these controls are not calibrated natural orchard image formation.
+The class-prior reference accuracy was 0.25. For the histogram mode, 15 of 43 unknown records were falsely accepted as known (false-acceptance rate 0.349). Histogram macro-F1 was 0.626, 0.515 and 0.305 in low-, mid- and high-illumination slices, respectively. These slices are descriptive subsets of the same held-out partition.
 
 ![Figure 1. V1 macro-F1 and family-cluster intervals](../figures/v1_macro_f1_ci.svg)
 
-*Figure 1. Macro-F1 with abstention penalty and 95% family-cluster intervals across 45 held-out scene families.*
+*Figure 1. Primary-seed macro-F1 with abstention penalty and 95% family-cluster intervals.*
 
-### 3.1 Post-hoc analysis of retained test predictions
+### 3.1 Paired palette-independence counterfactual across three seeds
 
-A post-hoc reanalysis of the retained CI artifact used 10,000 scene-family bootstrap resamples with deterministic seed 20261236 and nearest-rank percentile limits; it did not generate new scenes or an independent test set. The histogram ablation retained macro-F1 0.606 (95% interval 0.553–0.653), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 and unknown false acceptance 0.444. Performance varied with illumination: macro-F1 was 0.748 (0.604–0.858) in the low-illumination slice and 0.497 (0.390–0.583) in the high-illumination slice. Tightening the validation-derived OOD threshold to 0.70 of its original value increased unknown rejection to 0.644, reduced known coverage to 0.806 and yielded macro-F1 0.579 (accepted-known accuracy 0.648). This is an exploratory operating-point trade-off, not a newly selected confirmatory threshold. These results do not validate botanical maturity or field generalization.
+The label-independent condition retained the same generated family IDs, labels, split, renderer geometry and nuisance settings for each seed; hue centres were sampled independently of appearance labels. The primary seed used 300 families; two additional paired seeds used 180 families each. The histogram feature mode was evaluated on the same held-out scene records in each pair.
+
+| Seed | Generated families | Held-out test families | Class-correlated macro-F1 | Label-independent macro-F1 | Paired difference | Paired family-cluster 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| 20261231 | 300 | 43 | 0.507 | 0.140 | 0.367 | 0.270–0.466 |
+| 20261232 | 180 | 29 | 0.619 | 0.209 | 0.410 | 0.285–0.523 |
+| 20261233 | 180 | 26 | 0.663 | 0.247 | 0.416 | 0.303–0.526 |
+
+Each interval used 10,000 paired scene-family bootstrap resamples (seed 20261236). Across seeds, median histogram macro-F1 was 0.619 with the class-correlated palette and 0.209 with label-independent hue. Unknown rejection under the class-correlated palette was 0.651, 0.793 and 0.577; under the counterfactual it was 0.488, 0.207 and 0.000. The paired macro-F1 difference was positive in every seed, and every family-cluster interval excluded zero.
+
+The negative-control result indicates that the classifier relies strongly on the class-correlated hue prior. The counterfactual is diagnostic evidence of a simulator shortcut, not proof that all colour or texture information is invalid and not a test of real orchard appearance. It does, however, invalidate a broad visual-understanding interpretation of the current benchmark.
+
+### 3.2 Evidence boundary
+
+All labels remain simulator-defined operational appearance codes. No botanical maturity reference, cultivar/site/season sample, real-camera dataset, non-oracle object detection or field evaluation was used. The result therefore supports a reproducible shortcut-sensitivity study only; it does not establish maturity classification or field-generalizable recognition.
 
 ## 4. Discussion
 

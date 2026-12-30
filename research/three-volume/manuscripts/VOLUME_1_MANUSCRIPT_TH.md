@@ -6,21 +6,21 @@
 ## บทคัดย่อ
 
 ### ที่มาและความสำคัญ
-งานด้านคอมพิวเตอร์วิทัศน์ทางการเกษตรมีข้อจำกัดจากต้นทุนการเก็บภาพและการสร้างป้ายกำกับที่สม่ำเสมอ ข้อมูลสังเคราะห์สามารถสร้างป้ายกำกับซ้ำได้จากสถานะของฉากจำลอง แต่ประโยชน์ของข้อมูลดังกล่าวขึ้นอยู่กับการกำหนดการกระจายของลักษณะภาพและการจำกัดข้อกล่าวอ้างให้อยู่ภายในขอบเขตของแบบจำลอง
+ภาพสังเคราะห์ช่วยสร้าง ground truth ที่ทำซ้ำได้ แต่คะแนนจำแนกที่ดีใน renderer อาจเกิดจาก shortcut ของสีที่ผูกกับ class แทนการเรียนรู้ลักษณะปรากฏที่ทนทาน โดยเฉพาะเมื่อ label เป็นรหัสเชิงปฏิบัติการจาก simulator ไม่ใช่สถานะทางชีววิทยาที่ตรวจสอบอิสระ
 
 ### วัตถุประสงค์
-งานนี้มุ่งพัฒนาชุดทดสอบที่ทำซ้ำได้สำหรับจำแนกลักษณะปรากฏของผลมะพร้าว 4 กลุ่มเชิงปฏิบัติการ จากภาพที่สร้างด้วยกระบวนการเชิงขั้นตอน โดยใช้ป้ายกำกับจาก simulator การแยกชุดข้อมูลตามกลุ่มฉาก การจัดการสถานะไม่ทราบค่า และการประเมินความทนทาน
+ประเมินการจำแนกแบบ family-disjoint และ open-set พร้อมทดสอบ counterfactual ที่ตัดความสัมพันธ์ระหว่าง hue กับ class
 
 ### วิธีการ
-สร้างฉาก 3D point-splat แบบ low-fidelity จำนวน 1,500 ฉากจาก 300 scene families โดยแต่ละฉากมีผลมะพร้าวหนึ่งผลและรหัสลักษณะปรากฏจาก simulator แบ่งข้อมูลแบบ deterministic ตาม family เป็น training/validation/test จำนวน 1,060/215/225 ฉาก ใช้ simulator instance mask เป็น oracle ROI แล้วเปรียบเทียบ RGB histogram, RGB moments และ combined features ด้วย Euclidean 7-nearest-neighbour โดย fit standardization จาก training set เท่านั้น กำหนด open-set rejection threshold จาก percentile ที่ 95 ของระยะ nearest-neighbour ใน validation-known records วิเคราะห์ความไม่แน่นอนด้วย family-cluster bootstrap
-### ผลการศึกษา
+สร้างฉาก 3D point-splat ความละเอียดต่ำ 1,500 ฉากจาก 300 scene families ใน seed หลัก ประเมิน RGB histogram, RGB moments และ combined features ด้วย 7-nearest-neighbour และแบ่งข้อมูลตาม family เลือก open-set threshold จาก validation ทั้ง known และ unknown ด้วย balanced accuracy จากนั้นทำ paired label-independent palette counterfactual ด้วย seed, scene families และ split เดียวกัน และทำซ้ำอีกสอง seed โดยใช้ 180 families ต่อ seed ใช้ simulator instance mask เป็น oracle ROI จึงไม่ใช่ end-to-end detection
 
-**ผลนำร่อง 3D สังเคราะห์ (ยังไม่ใช่การทดลองยืนยันผล).** สร้าง 300 scene families รวม 1,500 ฉาก 3D แบบ point-splat แบ่ง train/validation/test แบบแยก family เป็น 1,060/215/225 ฉาก และมี test อิสระ 45 families ตัวจำแนก 7-nearest-neighbour แบบ RGB histogram ให้ macro-F1 สูงสุด 0.606 (ช่วง family-cluster bootstrap 95% จาก 500 resamples เท่ากับ 0.554–0.647), known-class coverage 0.889 และ accepted-known accuracy 0.644 แต่ unknown rejection มีเพียง 0.556 (false acceptance 0.444) ส่วน RGB moments และ combined ได้ macro-F1 0.569 และ 0.562 ตามลำดับ baseline class-prior มี accuracy 0.25 ผลแยกตามแสงแสดงความไวชัดเจน (histogram macro-F1 0.748 ในแสงต่ำ เทียบกับ 0.497 ในแสงสูง) การประเมินยังใช้ simulator instance mask เป็น oracle ROI และ label จาก simulator จึงไม่ยืนยันระยะความแก่ทางพฤกษศาสตร์ สมรรถนะภาคสนาม หรือ sim-to-real
+### ผลการศึกษา
+ใน seed หลัก histogram macro-F1 เท่ากับ 0.507 เมื่อใช้ palette ที่ hue ผูกกับ class และลดเหลือ 0.140 เมื่อทำให้ hue เป็นอิสระจาก class อีกสอง paired seeds ได้ 0.619 เทียบกับ 0.209 และ 0.663 เทียบกับ 0.247 ช่วง paired family-cluster bootstrap 95% ของผลต่าง macro-F1 เป็นบวกทั้งสาม seed (0.270–0.466, 0.285–0.523 และ 0.303–0.526) RGB moments ให้ macro-F1 สูงสุด 0.575 ใน seed หลักภายใต้ palette เดิม แต่ทุก feature mode ลดลงมากเมื่อทำ counterfactual
 
 ### สรุป
-งานนี้อาจพัฒนาเป็น benchmark ลักษณะปรากฏภายใน simulator ที่ทำซ้ำได้ หากพัฒนา generator, renderer, การป้องกันข้อมูลรั่วไหล, baseline, การทดสอบ และการทำซ้ำได้ครบถ้วน ไม่สามารถใช้ยืนยันความแก่ทางพฤกษสรีรวิทยา คุณภาพภายใน ความพร้อมเก็บเกี่ยว หรือความแม่นยำในสวนจริงได้
+ผลแสดงการพึ่งพา hue prior ที่ผูกกับ class และข้อจำกัดด้าน open-set อย่างชัดเจน ยังไม่ยืนยันการจำแนกลักษณะปรากฏที่ robust การจำแนกความสุกทางชีววิทยา หรือการใช้งานภาคสนาม
 
-**คำสำคัญ:** มะพร้าว; คอมพิวเตอร์วิทัศน์ทางการเกษตร; ข้อมูลสังเคราะห์; ข้อมูลอ้างอิงความจริงแบบกำหนดแน่นอน; domain randomization; การจำแนกลักษณะปรากฏ; abstention; การทำซ้ำผลวิจัย
+**คำสำคัญ:** มะพร้าว; computer vision เกษตร; ข้อมูลสังเคราะห์; ground truth จาก simulator; palette shortcut; open-set recognition; family-disjoint evaluation; reproducibility
 
 ## 1. บทนำ
 
@@ -161,27 +161,39 @@ known coverage คือสัดส่วน known test records ที่ได
 
 ## 3. ผลการศึกษา
 
-การทดลองนำร่อง 3D สร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic family split ได้ train 1,060, validation 215 และ test 225 ฉาก โดยมี test อิสระ 45 families (known 180 records และ unknown 45 records) ตัวจำแนก 7-nearest-neighbour ใช้การปรับมาตรฐานจาก train เท่านั้น และเลือก open-set threshold จากระยะ nearest-neighbour ของ validation-known เท่านั้น ใช้ simulator instance mask เป็น oracle ROI จึงแยกการทดลองเฉพาะ feature ของ appearance ไม่ใช่ end-to-end detection ทำ family-cluster bootstrap 500 รอบ
-**ตารางที่ 1 ผลการจำแนกลักษณะปรากฏและการปฏิเสธข้อมูลนอกกลุ่มในชุดทดสอบ แยกตาม feature ablation**
+การทดลอง paired หลักสร้าง 300 scene families รวม 1,500 ฉาก การแบ่งแบบ deterministic ได้ train 1,060, validation 215 และ test 225 ฉาก มี held-out test 43 families (known 180 และ unknown 45 records) เลือก threshold จาก validation ทั้ง known และ unknown ด้วย balanced accuracy โดยไม่ใช้ test set ระหว่างเลือกค่า simulator instance mask ยังคงเป็น oracle ROI
 
+**ตารางที่ 1 ผลการจำแนกใน seed หลัก แยกตาม feature ablation (class-correlated palette)**
 
 | Feature ablation | Known coverage | Accuracy ของ known ที่ไม่ abstain | Macro-F1 เมื่อคิด abstention | ช่วง family-cluster 95% | Unknown rejection |
 |---|---:|---:|---:|---:|---:|
-| RGB histogram | 0.889 | 0.644 | 0.606 | 0.554–0.647 | 0.556 |
-| RGB moments | 0.956 | 0.581 | 0.569 | 0.490–0.640 | 0.556 |
-| Combined | 0.894 | 0.596 | 0.562 | 0.495–0.630 | 0.556 |
+| RGB histogram | 0.785 | 0.578 | 0.507 | 0.436–0.584 | 0.651 |
+| RGB moments | 0.820 | 0.638 | 0.575 | 0.494–0.658 | 0.628 |
+| Combined | 0.785 | 0.622 | 0.545 | 0.461–0.621 | 0.651 |
 
-baseline class-prior มี accuracy 0.25 สำหรับ feature histogram ที่มี macro-F1 สูงสุด ยังมี unknown 20 จาก 45 records ที่ถูกยอมรับผิดเป็น known (false-acceptance rate 0.444) จึงยังมีข้อจำกัดด้าน open-set rejection แม้จะดีกว่า baseline class-prior สำหรับ known appearance codes
-
-การวิเคราะห์ nuisance slices พบความไวต่อแสง สำหรับ RGB histogram ค่า macro-F1 เท่ากับ 0.748 ในแสงต่ำ, 0.572 ในแสงกลาง และ 0.497 ในแสงสูง ส่วน high-occlusion และ low-occlusion ได้ 0.597 และ 0.616 ตามลำดับ เป็น descriptive slices ของ test set เดียวกัน ไม่ใช่ independent test cohorts renderer ใช้ hue centre รายวัตถุที่ซ้อนทับกัน สุ่มแสง multiplicative texture และ foreground-bar occluder ซึ่งยังไม่ใช่แบบจำลองภาพสวนธรรมชาติที่สอบเทียบแล้ว
+baseline class-prior มี accuracy 0.25 สำหรับ histogram มี unknown 15 จาก 43 records ที่ถูกยอมรับผิดเป็น known (false-acceptance rate 0.349) histogram macro-F1 ในกลุ่มแสงต่ำ กลาง และสูงเท่ากับ 0.626, 0.515 และ 0.305 ตามลำดับ ส่วน high-occlusion และ low-occlusion ได้ 0.533 และ 0.458 เป็น descriptive slices ของ held-out partition เดียวกัน
 
 ![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
 
-*ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 45 families*
+*ภาพที่ 1. Macro-F1 เมื่อคิด abstention และช่วง family-cluster 95% ของ seed หลัก*
 
-### 3.1 การวิเคราะห์ภายหลังจากผลทดสอบที่เก็บไว้
+### 3.1 Paired palette-independence counterfactual สาม seed
 
-การวิเคราะห์ภายหลังนี้ใช้การสุ่มซ้ำแบบ cluster ระดับ scene-family จำนวน 10,000 ครั้งจาก CI artifact เดิม ด้วย seed 20261236 และ nearest-rank percentile limits ไม่ได้สร้างฉากใหม่หรือชุดทดสอบอิสระเพิ่ม ผล histogram ablation มี macro-F1 เท่ากับ 0.606 (ช่วงความเชื่อมั่น 95%: 0.553–0.653), known-class coverage 0.889, accepted-known accuracy 0.644, unknown rejection 0.556 และ unknown false acceptance 0.444 เมื่อแยกตามแสง macro-F1 เท่ากับ 0.748 (0.604–0.858) ในกลุ่มแสงต่ำ และ 0.497 (0.390–0.583) ในกลุ่มแสงสูง การลด OOD threshold ที่ได้จาก validation เหลือ 0.70 เท่าของค่าเดิมเพิ่ม unknown rejection เป็น 0.644 ลด known coverage เหลือ 0.806 และให้ macro-F1 0.579 (accepted-known accuracy 0.648) ผลนี้เป็น trade-off เชิงสำรวจ ไม่ใช่ threshold ยืนยันผลที่เลือกใหม่ และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานในสวนจริง
+เงื่อนไข label-independent ใช้ scene family IDs, labels, split, renderer geometry และ nuisance settings เดียวกันในแต่ละ seed แต่สุ่ม hue centre โดยไม่ขึ้นกับ appearance label seed หลักใช้ 300 families ส่วนอีกสอง seed ใช้ 180 families ต่อ seed ประเมิน histogram feature บน test scene records เดียวกันในแต่ละคู่
+
+| Seed | Generated families | Held-out test families | Macro-F1 palette ผูกกับ class | Macro-F1 label-independent | ผลต่างแบบ paired | ช่วง paired family-cluster 95% |
+|---|---:|---:|---:|---:|---:|---:|
+| 20261231 | 300 | 43 | 0.507 | 0.140 | 0.367 | 0.270–0.466 |
+| 20261232 | 180 | 29 | 0.619 | 0.209 | 0.410 | 0.285–0.523 |
+| 20261233 | 180 | 26 | 0.663 | 0.247 | 0.416 | 0.303–0.526 |
+
+แต่ละช่วงความเชื่อมั่นคำนวณจาก paired scene-family bootstrap 10,000 รอบ (seed 20261236) median histogram macro-F1 เท่ากับ 0.619 เมื่อใช้ palette ที่ hue ผูกกับ class และ 0.209 เมื่อทำ hue ให้เป็นอิสระจาก class ค่า unknown rejection ของ palette เดิมเท่ากับ 0.651, 0.793 และ 0.577 ส่วน counterfactual เท่ากับ 0.488, 0.207 และ 0.000 ผลต่าง macro-F1 เป็นบวกทุก seed และช่วง family-cluster ไม่คร่อมศูนย์ทุก seed
+
+ผล negative control ชี้ว่า classifier พึ่งพา hue prior ที่ผูกกับ class อย่างมาก เป็นหลักฐานวินิจฉัย shortcut ใน simulator ไม่ใช่หลักฐานว่าสีหรือ texture ทุกชนิดใช้ไม่ได้ และไม่ใช่การทดสอบภาพสวนจริง แต่ทำให้ไม่สามารถตีความ benchmark ปัจจุบันว่าเป็น visual understanding ที่ robust ได้
+
+### 3.2 ขอบเขตของหลักฐาน
+
+label ทั้งหมดยังคงเป็น operational appearance codes จาก simulator ไม่มี biological maturity reference, cultivar/site/season sample, real-camera dataset, non-oracle object detection หรือ field evaluation ผลจึงรองรับเพียงการศึกษาความไวต่อ shortcut ที่ทำซ้ำได้ ไม่ได้ยืนยันการจำแนกความสุกหรือการ generalize สู่สวนจริง
 
 ## 4. อภิปรายผล
 

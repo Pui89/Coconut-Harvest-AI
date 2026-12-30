@@ -14,21 +14,21 @@
 ## Abstract
 
 ### Background
-Agricultural robot planning must account for dynamic obstacles and faults that can invalidate sensor data, target poses or retreat routes. A planner's path feasibility under known obstacle schedules is not equivalent to safe operation under uncertain perception or physical machine dynamics.
+Agricultural robot planning must account for dynamic obstacles and faults that can invalidate sensor data, target poses or retreat routes. A path planner supplied with exact future occupancy is not equivalent to one operating under uncertain prediction.
 
 ### Objective
-To evaluate, in synthetic software campaigns, (i) static versus time-expanded grid planning under dynamic occupancy, (ii) a fail-closed retreat verifier against an independently implemented sampled reference, and (iii) a timestamp-aware supervisor under compound input faults.
+To evaluate static and time-expanded planning, a non-oracle occupancy predictor, a bounded swept-volume screening method for a generic arm, sampled retreat verification and a timestamp-aware compound-fault supervisor in synthetic software campaigns.
 
 ### Methods
-Three deterministic campaigns were evaluated. The planner comparison used 200 scenarios grouped into 50 families on a 7 × 11 grid; static A* was compared with time-expanded A* with and without waiting. The time-expanded planners received the exact future occupancy schedule. The retreat campaign evaluated 500 trajectories for a generic two-revolute-joint Denavit–Hartenberg arm (link lengths 0.60 and 0.40 m) against moving spherical hazards. The verifier used midpoint sampling with motion-inflated hazard radii and was compared with an independently implemented planar forward-kinematics reference sampled at 50 subdivisions per interval. A separate 500-scenario compound-fault campaign injected 1,426 faults into timestamped safety-state vectors. No actuator commands were available or emitted.
+The study included a 200-scenario static/oracle planner comparison, a two-seed 400-scenario constant-velocity occupancy-prediction campaign using only two past observations, a 480-case adaptive interval-bounded planar two-link collision campaign checked against a dense numerical reference, a 500-scenario generic-arm retreat campaign and a 500-scenario compound-fault campaign. The oracle planner received exact future occupancy; the predictor did not.
 
 ### Results
-Static A* produced 77/200 dynamic-occupancy collisions (0.385; family-cluster 95% interval 0.35–0.42), whereas both time-expanded variants produced 0/200 under the supplied oracle schedule. In the retreat campaign, the reference identified 166/500 collision scenarios; 248 retreats were accepted, 252 entered STOP_HOLD and zero accepted retreats collided against the sampled reference. The verifier also generated 86 conservative stops. In the compound-fault campaign, all 500 scenarios entered STOP_HOLD after 1,426 injected fault events, with zero false-safe decisions and no actuator commands.
+Static A* collided in 74/200 scenarios, while the oracle time-expanded planner had 0/200 collisions. In the non-oracle campaign, both static A* and the constant-velocity predictor collided in 148/400 scenarios; the predictor did not improve the baseline. The interval verifier reported 298 collisions and 182 certified-clear cases, with zero false-certified-clear results against the dense reference in 480 cases. The sampled retreat verifier accepted 252/500 cases and entered STOP_HOLD in 248; the compound-fault supervisor entered STOP_HOLD in all 500 scenarios after 1,400 injected events.
 
 ### Conclusions
-The campaigns demonstrate bounded software behaviour under declared synthetic scenarios: dynamic occupancy can invalidate static-grid paths, and the supervisor rejects the tested invalid/faulted state vectors. However, oracle future occupancy, generic arm geometry and finite temporal sampling limit the claims. The results do not establish continuous collision freedom, physical risk reduction, functional-safety compliance or field reliability.
+The experiments expose the gap between oracle planning and prediction under uncertain occupancy. Interval-bounded screening is stronger than finite waypoint sampling within its declared planar model, but none of these synthetic campaigns establishes physical safety, product-specific collision freedom or field reliability.
 
-**Keywords:** agricultural robotics; dynamic obstacle planning; fail-closed supervision; fault injection; recovery planning; synthetic orchard; collision screening; reproducibility
+**Keywords:** agricultural robotics; dynamic obstacle planning; occupancy prediction; fail-closed supervision; fault injection; swept-volume screening; synthetic orchard; reproducibility
 
 ## 1. Introduction
 
@@ -160,21 +160,27 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 
 ## 3. Results
 
-Three complementary exploratory campaigns were executed from the same source revision.
+Five synthetic software campaigns were evaluated. Each result is conditional on the declared simulator and geometric model.
 
-**Paired dynamic-grid planner comparison.** Two hundred scenarios were grouped into 50 hazard families, with four variants per family. Static A* found 200 paths and 77 collided with time-indexed hazards (rate 0.385; Wilson 95% interval 0.320–0.454; family-cluster bootstrap interval 0.35–0.42). Time-expanded A* found 200 paths with zero recorded dynamic collisions, both with waiting enabled and disabled (Wilson upper 95% bound 0.0188; family-cluster bootstrap interval 0–0). The time-expanded planners received the exact future occupancy schedule; this is an oracle-information comparison, not a perception/prediction comparison.
+**Paired static versus oracle time-expanded planner.** In 200 scenarios grouped into 50 hazard families, static A* found 200 paths and 74 collided with dynamic occupancy (0.370; Wilson 95% interval 0.306–0.439; family-cluster bootstrap interval 0.335–0.405). Time-expanded A* found 200 paths with zero recorded collisions, both with waiting enabled and disabled (Wilson upper 95% bound 0.0188; family-cluster bootstrap interval 0–0). These planners received the exact future occupancy schedule; this is an oracle-information upper-bound comparison.
 
-**Dynamic retreat verifier.** Five hundred generic two-revolute-joint DH scenarios were evaluated against a dense temporal reference using an independently implemented closed-form planar forward-kinematics calculation and 50 subdivisions per interval (500 reference samples per scenario). The reference flagged 166 collision scenarios (rate 0.332; Wilson 95% interval 0.292–0.374). The verifier accepted 248 retreats (verified fraction 0.496; Wilson 95% interval 0.452–0.540), entered STOP_HOLD in 252 scenarios, and recorded zero false-safe decisions against the sampled reference (exact one-sided 95% upper bound 0.0060). It also produced 86 conservative stops where the dense reference found no collision. The campaign checked 22,723 hazard pairs. The independent planar FK is cross-checked against the DH implementation in regression tests; the temporal reference is still a high-resolution sampler, not a formal continuous-time proof.
+**Non-oracle occupancy prediction.** Two seeds evaluated 400 scenarios using a constant-velocity forecast based only on obstacle positions at t=0 and t=1, with one-cell spatial inflation. The future schedule was withheld from the predictor and used only for scoring. The predicted planner collided in 148/400 scenarios (0.370), exactly matching static A* at 148/400; the oracle planner had 0/400 collisions. Mean forecast error was 2.147 grid cells (maximum 3.906). This simple predictor did not improve on the static baseline and is not suitable as a safety mechanism.
 
-**Compound-fault supervisor.** Five hundred state-vector scenarios injected 1,426 fault events. All 500 scenarios resulted in fail-closed STOP_HOLD (Wilson 95% interval 0.992–1.000), yielding zero false-safe decisions (exact one-sided 95% upper bound 0.0060). No actuator commands were emitted. This tests supervisor logic only; it does not demonstrate physical fault detection or safe machine response.
-**Table 1. Summary of the three synthetic safety and recovery campaigns.**
+**Adaptive interval-bounded swept-volume screening.** A planar two-link capsule/sphere checker evaluated 480 joint/hazard intervals across two seeds. It reported 298 collisions and 182 certified-clear intervals, with zero UNCERTAIN_STOP cases and zero false-certified-clear outcomes against an independently coded 1,000-step dense numerical reference. The checker certifies clearance only when midpoint clearance exceeds a Lipschitz bound on arm-point and hazard motion; unresolved intervals fail closed. This finite campaign validates the implementation against a dense numerical cross-check under linear interpolation and declared geometry, not a physical robot or arbitrary 3D trajectories.
 
+**Generic-arm dynamic retreat.** Five hundred generic two-revolute-joint DH scenarios were compared with an independently implemented planar forward-kinematics reference sampled at 50 subdivisions per interval. The reference flagged 173 collision scenarios (rate 0.346; Wilson 95% interval 0.306–0.389). The verifier accepted 252 retreats (verified fraction 0.504; Wilson 95% interval 0.460–0.548), entered STOP_HOLD in 248 scenarios and recorded zero false-safe decisions against the sampled reference (exact one-sided 95% upper bound 0.00597). It produced 75 conservative stops without reference collision. This remains sampled verification, distinct from the interval-bounded planar campaign above.
 
-| Campaign | Scenarios | Main result | Boundary |
+**Compound-fault supervisor.** Five hundred scenarios injected 1,400 fault events. All 500 entered fail-closed STOP_HOLD (Wilson 95% interval 0.992–1.000), with zero false-safe decisions (exact one-sided 95% upper bound 0.00597) and no actuator commands.
+
+**Table 1. Summary of the synthetic planning, prediction, collision-screening and fault campaigns.**
+
+| Campaign | Scenarios | Main result | Evidence boundary |
 |---|---:|---|---|
-| Static vs time-expanded A* | 200 / 50 families | 77/200 static collisions (0.385; family CI 0.35–0.42); 0/200 time-expanded | Exact future occupancy supplied; discrete grid |
-| Dynamic retreat verifier | 500 | 248 verified; 252 STOP_HOLD; 0 false-safe vs sampled reference; 86 conservative stops | Generic DH arm; independent planar FK + sampled temporal reference |
-| Compound-fault supervisor | 500 | 1,426 injected events; 500/500 STOP_HOLD; 0 false-safe | Synthetic state vector; no actuator output |
+| Static vs oracle time-expanded A* | 200 / 50 families | 74/200 static collisions; 0/200 oracle collisions | Exact future occupancy supplied; discrete grid |
+| Non-oracle constant-velocity prediction | 400 / 100 families | 148/400 predicted collisions, same as static; 0/400 oracle | Only two past observations; fixed one-cell inflation |
+| Interval-bounded swept-volume screening | 480 | 298 collision; 182 certified clear; 0 false-certified-clear vs dense reference | Generic planar 2R arm and spherical hazard |
+| Dynamic retreat sampled verifier | 500 | 252 verified; 248 STOP_HOLD; 0 false-safe; 75 conservative stops | Generic DH arm; sampled temporal reference |
+| Compound-fault supervisor | 500 | 1,400 fault events; 500/500 STOP_HOLD; 0 false-safe | Synthetic state vector; no actuator output |
 
 ![Figure 4. V3 paired dynamic-grid planner collision rates](../figures/v3_planner_collision_rate.svg)
 
@@ -182,11 +188,15 @@ Three complementary exploratory campaigns were executed from the same source rev
 
 ![Figure 6. V3 compound-fault supervisor outcomes](../figures/v3_compound_fault_outcomes.svg)
 
-*Figures 4–6. Results are conditional on declared synthetic scenarios, oracle occupancy and generic arm geometry.*
+*Figures 4–6. Results are conditional on synthetic scenarios, oracle information where specified and generic geometry.*
 
-### 3.1 Post-hoc paired and exact-binomial audit
+### 3.1 Paired planner analysis
 
-A paired reanalysis of the 200 planner scenarios (50 hazard families) found 77 dynamic-occupancy collisions for static A* and zero for both time-expanded variants; the exact paired McNemar test gave p = 1.32 × 10⁻²³. This comparison is conditional on time-expanded planners receiving the exact future-occupancy schedule, so it does not demonstrate performance under uncertain or predicted occupancy. Waiting and no-wait variants produced identical outcomes in this scenario set. In the 500-scenario dynamic-retreat campaign, 248 retreats were accepted, 252 entered STOP_HOLD, and zero false-safe decisions occurred against the 50-subdivision sampled reference; the exact one-sided 95% upper bound for the finite-sample event rate is 0.0060. In the 500-scenario compound-fault campaign, 1,426 fault events produced STOP_HOLD in all 500 scenarios, zero false-safe outcomes, and no actuator commands; the corresponding upper bound is also 0.0060. These bounds apply only to the declared synthetic scenarios and sampled reference, not continuous-time physical safety.
+The 200-scenario static/oracle comparison contained 74 discordant cases in which static A* collided and oracle time-expanded A* did not, with no reverse discordances. The exact two-sided McNemar probability is 1.06 × 10⁻²². This result is conditional on exact future occupancy and does not estimate the performance of a real predictor.
+
+### 3.2 Interpretation of prediction and interval screening
+
+The non-oracle constant-velocity predictor produced the same collision rate as static A*, showing that the current prediction baseline does not close the oracle-to-deployment gap. The interval-bounded verifier adds a fail-closed geometric clearance test under a restricted two-link planar model. Neither result supports a product-level safety claim, continuous 3D collision freedom, actuator safety or standards conformity.
 
 ## 4. Discussion
 

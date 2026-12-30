@@ -6,21 +6,21 @@
 ## บทคัดย่อ
 
 ### ที่มาและความสำคัญ
-การเก็บเกี่ยวด้วยหุ่นยนต์ต้องทำมากกว่าตรวจพบผลไม้ในภาพ การตรวจจับในภาพ การระบุตำแหน่งสามมิติ และความสามารถในการเข้าถึงทางกลเป็นปัญหาคนละส่วน เป้าหมายที่มองเห็นได้อาจอยู่นอก workspace ที่หุ่นยนต์เข้าถึงได้โดยไม่ชนสิ่งกีดขวาง
+การเก็บเกี่ยวด้วยหุ่นยนต์ต้องแยกการระบุตำแหน่งเป้าหมายออกจาก reachability เฉพาะหุ่นยนต์ ข้อเสนอจาก depth อาจระบุตำแหน่งที่เป็นไปได้แต่ยังมี false proposals จำนวนมาก ความคลาดเคลื่อนสูง หรือ uncertainty ที่ไม่ calibrated
 
 ### วัตถุประสงค์
-เสนอ benchmark สังเคราะห์ที่สร้างเรขาคณิตเป้าหมายที่แน่นอนจาก scene graph ของ simulator และประเมินความคลาดเคลื่อนการระบุตำแหน่งสามมิติแยกจากความสามารถในการเข้าถึงของหุ่นยนต์
+ประเมิน depth-only multi-target localization ภายใต้ระดับ depth noise และ dropout หลายระดับ วิเคราะห์ความไม่ calibrated ของ pinhole uncertainty และกำหนดขอบเขตหลักฐานสำหรับ product-specific reachability
 
 ### วิธีการ
-สร้าง 180 synthetic scene families แต่ละ family มีผลมะพร้าว 1–3 ผล และเรนเดอร์ RGB/depth/instance buffers ด้วย 3D point-splat renderer ประเมิน depth perturbation สองเงื่อนไข ได้แก่ nominal noise σ=0.005 m/dropout 5% และ stress noise σ=0.020 m/dropout 25% localizer สร้าง connected-component proposals จากภาพ depth โดยไม่ใช้ simulator mask ระหว่าง inference จับคู่ candidate กับ target centre ภายใน 0.35 m เพื่อให้คะแนนเท่านั้น ประเมิน first-order pinhole covariance และ fit bias/scale correction จาก validation matches เท่านั้น ส่วน product-specific reachability ปิดการคำนวณไว้เพราะแบบจำลองหุ่นยนต์ยังไม่ครบถ้วน
-### ผลการศึกษา
+สร้าง synthetic orchard 180 scene families ต่อ seed มีผล 1–3 ผลต่อฉาก ทดสอบ nominal (5 มม., dropout 5%), intermediate (10 มม., 15%) และ stress (20 มม., 25%) ใช้ depth connected components สร้าง proposals โดยไม่ใช้ simulator mask ระหว่าง inference และใช้ geometry จาก simulator เฉพาะตอนให้คะแนนแบบ one-to-one ภายใน tolerance 0.35 ม. เพิ่มอีกสอง seed สำหรับทั้งสามเงื่อนไข และใช้ family-cluster bootstrap จาก held-out families
 
-**ผลนำร่อง depth-only stress test (ยังไม่ใช่การทดลองยืนยันผล).** ใช้ 180 scene families และ 29 held-out test families ต่อเงื่อนไข ภายใต้ depth noise ปกติ (σ=5 มม.; dropout 5%) ระบบได้ precision 0.280 (ช่วง 500-resample family-cluster 95% 0.238–0.323), recall 0.900 (0.803–0.967), F1 0.427 (0.373–0.481) และ mean matched-centre error 0.148 ม. (0.141–0.156) ใน stress (σ=20 มม.; dropout 25%) ได้ precision 0.160 (0.138–0.182), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302) และ mean error 0.159 ม. (0.150–0.169) raw covariance มี marginal 95% coverage บนแกน depth เท่ากับศูนย์ การปรับ bias/scale จาก validation-only เพิ่ม marginal coverage แต่ใช้ matched validation 37 และ 44 targets ต่อแกนและมี depth bias สูง มีข้อมูล base-envelope เบื้องต้น แต่ยังขาด boom, tool, load-bearing stabilizer, mass, COG และ payload geometry จึงปิด solver และคง reachability เป็น UNKNOWN
+### ผลการศึกษา
+ผลรวม nominal จาก 99 held-out families ได้ precision 0.260 (family interval 95% 0.243–0.278), recall 0.851 และ F1 0.399 (0.375–0.422) intermediate จาก 70 families ได้ F1 0.317 (0.291–0.343) และ stress จาก 99 families ได้ F1 0.267 (0.249–0.286) raw marginal 95% coverage บนแกน depth ยังคงใกล้ศูนย์ (0.006, 0 และ 0.017 ตามลำดับ) การ calibration จาก validation ช่วยเพิ่ม marginal z-axis coverage แต่ยังไม่ยืนยัน joint 3D calibration และยังไม่ได้คำนวณ product-specific reachability
 
 ### สรุป
-ผลงานที่ตั้งใจพัฒนาคือ benchmark ที่ตรวจสอบย้อนกลับได้ โดยแยก perception/localization ออกจาก mechanical feasibility และวัด false-safe reachability decisions อย่างชัดเจน ต้องมี simulator สามมิติและแบบจำลองหุ่นยนต์ที่ระบุได้ก่อนจึงจะรองรับการส่งวารสาร
+ระบบมี false proposals จำนวนมากและ raw depth uncertainty ที่ยังไม่ calibrated ภายใต้เงื่อนไขสังเคราะห์ ผลรองรับการวิเคราะห์ข้อจำกัดและ stress test ไม่ใช่ข้อกล่าวอ้าง localization accuracy สูงหรือ reachability ของผลิตภัณฑ์
 
-**คำสำคัญ:** หุ่นยนต์เกษตร; การเก็บเกี่ยวมะพร้าว; การระบุตำแหน่งสามมิติ; ground truth; RGB-D; inverse kinematics; reachability; collision checking; synthetic benchmark
+**คำสำคัญ:** หุ่นยนต์เก็บเกี่ยวมะพร้าว; 3D localization; depth sensing; synthetic orchard; pinhole camera; uncertainty calibration; family-disjoint evaluation; robotic reachability
 
 ## 1. บทนำ
 
@@ -154,30 +154,31 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 ## 3. ผลการศึกษา
 
-การทดลอง depth-only multi-target ใช้ 180 synthetic scene families และ 29 held-out test families ต่อเงื่อนไข ระหว่าง inference สร้าง candidate จาก connected components ของ depth เท่านั้น ส่วน geometry จาก simulator ใช้เพื่อให้คะแนนแบบ one-to-one ภายใน tolerance ของ centre 0.35 ม. ทำ family-cluster bootstrap 500 รอบจาก 29 test families
-**ตารางที่ 1 ผลการระบุตำแหน่งแบบ depth-only ภายใต้เงื่อนไข nominal และ stress**
+การทดลอง depth-only localization ใช้ 180 scene families ต่อ seed และประเมินสามระดับ sensor condition โดย nominal และ stress ทำสาม seeds ส่วน intermediate ทำสอง additional seeds proposals สร้างจาก depth connected components และใช้ geometry จาก simulator เฉพาะเพื่อ scoring ผลด้านล่าง pool held-out families ข้าม seed และใช้ family-cluster bootstrap 10,000 รอบ โดย cluster คือคู่ seed/family
 
+**ตารางที่ 1 ผล depth-only localization และ uncertainty แบบ pooled จาก held-out families**
 
-| เงื่อนไข | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
-|---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 มม., dropout 5% | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 ม. (0.141–0.156) | 0.194 ม. |
-| Stress, σ=20 มม., dropout 25% | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 ม. (0.150–0.169) | 0.236 ม. |
+| เงื่อนไข | Depth noise / dropout | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | Raw z-axis 95% coverage |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Nominal | 5 มม. / 5% | 99 | 0.260 (0.243–0.278) | 0.851 (0.807–0.898) | 0.399 (0.375–0.422) | 0.152 ม. (0.147–0.156) | 0.223 ม. | 0.006 |
+| Intermediate | 10 มม. / 15% | 70 | 0.195 (0.177–0.213) | 0.849 (0.787–0.908) | 0.317 (0.291–0.343) | 0.151 ม. (0.143–0.159) | 0.249 ม. | 0.000 |
+| Stress | 20 มม. / 25% | 99 | 0.157 (0.145–0.170) | 0.887 (0.847–0.927) | 0.267 (0.249–0.286) | 0.153 ม. (0.148–0.159) | 0.241 ม. | 0.017 |
 
-แม้ recall สูง แต่มี false proposals จำนวนมาก (139 nominal และ 279 stress) ทำให้ precision และ F1 ยังไม่เพียงพอสำหรับระบบเก็บเกี่ยว covariance แบบ pinhole first-order เดิมมี raw marginal 95% coverage [0.833, 0.981, 0.000] บนแกน x/y/z สำหรับ nominal และ [0.679, 0.849, 0.000] สำหรับ stress แสดง bias อย่างมากบนแกน depth
+จำนวน false proposals รวมเท่ากับ 472 ใน nominal, 488 ใน intermediate และ 926 ใน stress แม้ recall ค่อนข้างสูง แต่ precision และ F1 ยังต่ำ การ calibration ด้วย validation-only bias/scale เพิ่ม pooled marginal z-axis coverage เป็น 0.928, 0.949 และ 0.983 ตามลำดับ อย่างไรก็ตามค่านี้เป็น marginal รายแกน ไม่ใช่ joint 3D coverage และ correction factor ที่สูงไม่ควรถูกตีความว่าเป็นความเชื่อมั่นตำแหน่ง 3D ที่ calibrated แล้ว
 
-ปรับ bias และ scale โดยใช้ validation families เท่านั้น nominal validation มี matched targets 37 ตัวอย่างต่อแกน ให้ bias [0.010, −0.005, −0.133] ม. และ scale [5.53, 1.00, 7.90] ทำให้ held-out marginal coverage เป็น [1.000, 0.981, 1.000] ส่วน stress validation มี matched targets 44 ตัวอย่างต่อแกน ให้ bias [−0.003, −0.001, −0.132] ม. และ scale [4.99, 2.20, 1.21] ทำให้ held-out coverage เป็น [0.981, 0.981, 0.906] ค่านี้เป็นช่วงรายแกน ไม่ใช่ joint 3D coverage และ bias/scale ที่สูงแสดงว่า covariance model เดิมยังไม่ calibrated
-
-เชื่อม preliminary base-envelope geometry reference จาก PUI89 coconut-crawler study แล้ว ได้แก่ stowed length 2.4–2.8 ม., width 1.35–1.60 ม., height 1.65–1.95 ม., deployed stabilizer width 2.8–3.6 ม. และ ground clearance 0.35–0.50 ม. อย่างไรก็ตาม boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model ยังขาด แหล่งข้อมูลยังเป็น preliminary และไม่ frozen for manufacture จึงปิดการคำนวณ reachability และคงสถานะ UNKNOWN
-
-![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../figures/v2_localization_precision_recall.svg)
+![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise หลายระดับ](../figures/v2_localization_precision_recall.svg)
 
 ![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
+*ภาพที่ 2–3. ผลรวมหลาย seed; marginal coverage ไม่ใช่ joint 3D coverage*
 
-### 3.1 การตรวจสถิติภายหลังแบบ family-level
+### 3.1 การรวมผลหลาย seed และ uncertainty
 
-นำผลทดสอบที่เก็บไว้กลับมาวิเคราะห์ด้วย family-cluster bootstrap จำนวน 10,000 ครั้ง โดยใช้ seed 20261236 และ nearest-rank percentile limits จำกัดการประเมินไว้ที่ 29 held-out test families ต่อเงื่อนไข ภาวะ nominal มี precision 0.280 (ช่วง 95%: 0.238–0.322), recall 0.900 (0.814–0.980), F1 0.427 (0.372–0.481) และ false proposals 139 รายการ (เฉลี่ย 4.79 ต่อ test family) ช่วง bootstrap ของ matched 3D error เท่ากับ 0.141–0.156 เมตร ภาวะ stress มี precision 0.160 (0.138–0.181), recall 0.883 (0.797–0.964), F1 0.270 (0.238–0.302) และ false proposals 279 รายการ (เฉลี่ย 9.62 ต่อ test family) โดยช่วงของ matched error เท่ากับ 0.150–0.169 เมตร raw depth-axis 95% marginal coverage ยังคงเป็น 0/54 ใน nominal และ 0/53 ใน stress ส่วน validation-calibrated marginal coverage เท่ากับ 54/54, 53/54 และ 54/54 สำหรับแกน x/y/z ใน nominal และ 52/53, 52/53 และ 48/53 ใน stress ผลเหล่านี้เป็น marginal รายแกนจากตัวอย่างขนาดเล็ก ไม่ใช่ joint 3D calibration และ reachability ยังคงเป็น UNKNOWN
+การ bootstrap แบบ pooled สุ่ม held-out scene families ภายในแต่ละ condition โดยรักษา seed/family เป็น cluster ช่วง F1 95% ของ nominal, intermediate และ stress เท่ากับ 0.375–0.422, 0.291–0.343 และ 0.249–0.286 ช่วง mean matched-centre-error เท่ากับ 0.147–0.156 ม., 0.143–0.159 ม. และ 0.148–0.159 ม. ตามลำดับ ค่าประมาณ pooled คำนวณจาก proposals ที่ match และไม่ match ทั้งหมด โดยไม่มีการปรับแต่งบน test set
+
+### 3.2 Product-specific reachability ยังไม่พร้อม
+
+ข้อมูลเรขาคณิตของหุ่นยนต์ยังเป็น preliminary และไม่ครบทั้ง boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model จึงยังไม่คำนวณ product-specific reachability และคงสถานะ UNKNOWN
 
 ## 4. อภิปรายผล
 

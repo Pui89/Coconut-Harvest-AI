@@ -14,19 +14,19 @@
 ## Abstract
 
 ### Background
-Robotic harvesting requires target localization and robot-specific reachability assessment, but these are distinct problems. A depth-based proposal may identify a plausible target location while still producing large errors, poorly calibrated uncertainty or an infeasible manipulation target.
+Robotic harvesting requires target localization and robot-specific reachability assessment, but these are distinct problems. A depth-based proposal may identify a plausible target while still producing false proposals, large errors or poorly calibrated uncertainty.
 
 ### Objective
-To evaluate a depth-only multi-target localization component under controlled synthetic depth noise and dropout, quantify first-order pinhole uncertainty miscalibration, and define an evidence-gated boundary for product-specific reachability.
+To evaluate depth-only multi-target localization across synthetic depth-noise and dropout levels, quantify pinhole uncertainty miscalibration, and define the evidence boundary for product-specific reachability.
 
 ### Methods
-We generated 180 synthetic orchard scene families, each containing one to three procedurally modelled fruits, and evaluated two depth conditions: nominal noise (5 mm standard deviation, 5% dropout) and stress noise (20 mm, 25% dropout). A depth connected-component localizer generated proposals without using simulator masks during inference. Proposals were matched one-to-one to simulator target centres within a 0.35 m tolerance only for scoring. A first-order pinhole covariance model propagated pixel, depth and intrinsic uncertainty. Axis-wise bias and scale corrections were fitted on validation-family matches only. Precision, recall, F1, matched-centre error and marginal 95% axis coverage were evaluated on held-out families using family-cluster bootstrap intervals.
+We generated 180 synthetic orchard scene families per seed, with one to three procedurally modelled fruits. Nominal (5 mm, 5% dropout), intermediate (10 mm, 15%) and stress (20 mm, 25%) depth conditions were tested. A depth connected-component localizer generated proposals without simulator masks during inference; simulator geometry was used only for one-to-one scoring within a 0.35 m tolerance. Two additional seeds were evaluated for all three conditions, supplementing the nominal/stress primary seed. Family-cluster bootstrap intervals were calculated from held-out families.
 
 ### Results
-There were 29 held-out test families per condition. Nominal performance was precision 0.280, recall 0.900 and F1 0.427, with mean matched-centre error 0.148 m and p95 error 0.194 m. Under stress, precision was 0.160, recall 0.883 and F1 0.270, with mean error 0.159 m and p95 error 0.236 m. The raw marginal 95% depth-axis coverage was zero in both conditions. Validation-only bias/scale correction improved marginal axis coverage, but did not establish joint 3D calibration. Product-specific reachability was not computed because the robot geometry and load-bearing model were incomplete.
+Pooled nominal performance across 99 held-out families was precision 0.260 (95% family interval 0.243–0.278), recall 0.851 and F1 0.399 (0.375–0.422). Intermediate performance across 70 families was F1 0.317 (0.291–0.343), and stress performance across 99 families was F1 0.267 (0.249–0.286). Raw marginal 95% depth-axis coverage remained near zero (0.006, 0 and 0.017, respectively). Validation-only calibration improved marginal z-axis coverage but did not establish joint 3D calibration. Product-specific reachability was not computed.
 
 ### Conclusions
-The depth-only component produced many false proposals and poorly calibrated raw depth uncertainty under the tested synthetic conditions. The results support a bounded stress/failure analysis, not a high-accuracy localization claim. Product reachability remains unknown until a dimensioned robot model and independently validated feasibility checker are available.
+The component produces many false proposals and poorly calibrated raw depth uncertainty under the tested synthetic conditions. These results support a bounded stress/failure analysis, not a high-accuracy localization or product reachability claim.
 
 **Keywords:** coconut harvesting; 3D localization; depth sensing; synthetic orchard; pinhole camera; uncertainty calibration; family-disjoint evaluation; robotic reachability
 
@@ -158,30 +158,31 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 
 ## 3. Results
 
-The depth-only multi-target pilot used 180 synthetic scene families, with 29 held-out test families per condition. At inference, proposals were generated from depth connected components; simulator geometry was used only for one-to-one scoring within a fixed 0.35 m centre tolerance. Trunk/frond clutter remained in the proposal space. Primary campaign output retained 500 family-cluster bootstrap resamples of the 29 test families; the table reports these 500-resample intervals.
-**Table 1. Depth-only localization performance under nominal and stress conditions.**
+The depth-only localization experiment used 180 scene families per seed and evaluated three sensor conditions. The nominal and stress conditions were evaluated across three seeds; the intermediate condition was evaluated across two additional seeds. Proposals were generated from depth connected components, with simulator geometry used only for scoring. Results below pool held-out families across seeds and use 10,000 family-cluster bootstrap resamples; seed/family pairs are the resampling clusters.
 
+**Table 1. Pooled held-out depth-only localization and uncertainty results.**
 
-| Condition | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error |
-|---|---:|---:|---:|---:|---:|
-| Nominal, σ=5 mm, 5% dropout | 0.280 (0.238–0.323) | 0.900 (0.803–0.967) | 0.427 (0.373–0.481) | 0.148 m (0.141–0.156) | 0.194 m |
-| Stress, σ=20 mm, 25% dropout | 0.160 (0.138–0.182) | 0.883 (0.797–0.964) | 0.270 (0.238–0.302) | 0.159 m (0.150–0.169) | 0.236 m |
+| Condition | Depth noise / dropout | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | Raw z-axis 95% coverage |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Nominal | 5 mm / 5% | 99 | 0.260 (0.243–0.278) | 0.851 (0.807–0.898) | 0.399 (0.375–0.422) | 0.152 m (0.147–0.156) | 0.223 m | 0.006 |
+| Intermediate | 10 mm / 15% | 70 | 0.195 (0.177–0.213) | 0.849 (0.787–0.908) | 0.317 (0.291–0.343) | 0.151 m (0.143–0.159) | 0.249 m | 0.000 |
+| Stress | 20 mm / 25% | 99 | 0.157 (0.145–0.170) | 0.887 (0.847–0.927) | 0.267 (0.249–0.286) | 0.153 m (0.148–0.159) | 0.241 m | 0.017 |
 
-High recall is accompanied by many false proposals (139 nominal and 279 stress), so precision and F1 remain inadequate for a harvesting system. The first-order pinhole covariance model initially showed raw marginal 95% coverage of [0.833, 0.981, 0.000] on x/y/z for nominal data and [0.679, 0.849, 0.000] for stress data. This exposes a large systematic depth-axis bias.
+The combined held-out false-proposal counts were 472 nominal, 488 intermediate and 926 stress. Recall remained relatively high, but precision and F1 were low. Validation-only bias/scale calibration increased pooled marginal z-axis coverage to 0.928, 0.949 and 0.983, respectively. These are marginal axis-wise intervals; the large correction factors and absence of joint calibration mean they must not be interpreted as calibrated 3D position confidence.
 
-A bias and scale correction was fit using validation families only. Nominal validation contained 37 matched targets per axis and produced bias [0.010, −0.005, −0.133] m with scale factors [5.53, 1.00, 7.90]; held-out marginal coverage was [1.000, 0.981, 1.000]. Stress validation contained 44 matched targets per axis and produced bias [−0.003, −0.001, −0.132] m with scale factors [4.99, 2.20, 1.21]; held-out coverage was [0.981, 0.981, 0.906]. These are marginal axis-wise intervals, not joint 3D coverage. The large depth-axis bias and scale factors show that the original covariance model is not calibrated.
-
-A preliminary base-envelope geometry reference has been connected from the PUI89 coconut-crawler study: stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m, and ground clearance 0.35–0.50 m. However, boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are missing. The source is preliminary and not frozen for manufacture. Reachability computation is explicitly disabled and product reachability remains UNKNOWN.
-
-![Figure 2. V2 localization precision, recall and F1 under nominal and stress depth conditions](../figures/v2_localization_precision_recall.svg)
+![Figure 2. V2 localization precision, recall and F1 across depth conditions](../figures/v2_localization_precision_recall.svg)
 
 ![Figure 3. V2 marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
+*Figures 2–3. Results are pooled across synthetic seeds. Marginal coverage is not joint 3D coverage.*
 
-### 3.1 Post-hoc family-level statistical audit
+### 3.1 Multi-seed aggregation and uncertainty
 
-The retained test predictions were independently reanalysed with 10,000 family-cluster bootstrap replicates using deterministic seed 20261236, restricting estimates to the 29 held-out test families in each condition. Nominal precision was 0.280 (95% interval 0.238–0.322), recall 0.900 (0.814–0.980), and F1 0.427 (0.372–0.481), with 139 false proposals (mean 4.79 per test family); the matched 3D error interval was 0.141–0.156 m. Under stress, precision was 0.160 (0.138–0.181), recall 0.883 (0.797–0.964), and F1 0.270 (0.238–0.302), with 279 false proposals (mean 9.62 per test family); the matched-error interval was 0.150–0.169 m. Raw depth-axis 95% marginal coverage remained 0/54 nominal and 0/53 stress. Validation-calibrated marginal coverage was 54/54, 53/54 and 54/54 for x/y/z nominal, and 52/53, 52/53 and 48/53 under stress. These are marginal axis-wise results from small samples, not joint 3D calibration. Reachability remains UNKNOWN.
+The pooled bootstrap resampled held-out scene families within condition, preserving the seed/family cluster. Nominal, intermediate and stress F1 intervals were 0.375–0.422, 0.291–0.343 and 0.249–0.286. Mean matched-centre-error intervals were 0.147–0.156 m, 0.143–0.159 m and 0.148–0.159 m. The pooled point estimates were calculated from all held-out matched and unmatched proposals; no test-set tuning was performed.
+
+### 3.2 Robot-specific reachability remains unavailable
+
+The robot geometry reference remains preliminary and incomplete. Boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are not frozen. Product-specific reachability was therefore not computed and remains UNKNOWN.
 
 ## 4. Discussion
 
