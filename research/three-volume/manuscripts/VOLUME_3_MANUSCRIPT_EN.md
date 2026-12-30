@@ -54,12 +54,13 @@ A 2026 review by Wu, Tian, and Ma surveys harvesting-manipulator structures and 
 3. Inject compound faults into a timestamped software safety-state vector and record supervisor decisions.
 4. Report false-safe events, conservative stops, confidence bounds and the limits of each synthetic campaign.
 5. Maintain a strict boundary between software verification evidence and physical machinery safety claims.
-### 1.3 Hypotheses
+### 1.3 Pre-specified expectations and interpretation
 
-- H1: Explicit precondition checks and conservative margins reduce simulated constraint violations relative to a nominal planner.
-- H2: A guarded recovery state machine improves safe-stop and recovery outcomes under controlled faults.
-- H3: Treating missing, invalid, stale, contradictory, or non-finite safety inputs as STOP reduces false-safe outputs compared with permissive defaults.
+- E1: Static planning may intersect a moving hazard when future occupancy is not represented in its planning state.
+- E2: A conservative sampled retreat verifier may reject some trajectories that the sampled reference finds collision-free; this is reported as conservative stopping, not automatically as a defect.
+- E3: Missing, stale, invalid or false required state inputs should result in STOP_HOLD, while a fully passing state should remain REVIEW_REQUIRED rather than authorize motion.
 
+These expectations describe software-level behaviours in the declared campaigns. They are not hypotheses about real-world accident rates or physical safety.
 ### 1.4 Related work and novelty positioning
 
 Obstacle-aware agricultural harvesting and uncertainty-aware planning are active research areas. Fu et al. (2026) proposed Push-or-Avoid, combining semantic 3D Gaussian-splatting scene representations, uncertainty propagation and dynamic action shielding for orchard harvesting. Zhao et al. (2026) reviewed manipulator path planning under environmental uncertainty, including multi-objective, contact-aware and learning-based methods. ISO 18497-1/-2/-3/-4:2024 separately addresses machine design principles, obstacle-protection systems, autonomous operating zones, and verification/validation principles. Aby et al. (2024) also cautioned that standards compliance alone does not guarantee safe operation of autonomous agricultural machinery. Therefore, this paper does not claim novelty for generic obstacle avoidance, dynamic planning, STOP/HOLD logic, or safety certification. Its narrow contribution hypothesis is a reproducible fail-closed scenario/fault campaign with explicit false-safe accounting and a separately implemented planar-kinematics reference. The current evidence remains synthetic, uses oracle future occupancy in planner comparisons, and relies on a sampled temporal reference; it is not a continuous safety proof or conformity assessment.
