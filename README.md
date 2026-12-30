@@ -12,7 +12,7 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 **Local-first automatic coconut appearance-stage classification and harvest-planning support.**
 
-**C01 research title:** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.
+**Legacy product overview:** Product-level scope notes below are separate from the canonical three-paper research portfolio listed at the top of this README.
 
 **Approved scope:** appearance-only classification from measurable visual features and temporal observations. No human image annotation, expert-assigned labels or manual label correction. Machine-generated labels are pseudo-labels, not independent ground truth; uncertain cases return `UNKNOWN`. No claim of biological maturity, internal quality or harvest readiness.
 
