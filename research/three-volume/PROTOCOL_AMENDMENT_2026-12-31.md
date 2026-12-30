@@ -35,3 +35,39 @@
 4. **Decision rule:** if performance collapses under label-independent hue, retain this as evidence of palette dependence and redesign the renderer/representation. Do not tune against the held-out test partition. The primary paper must disclose the result even if unfavourable.
 
 The CLI must pass `--palette-mode` through to the benchmark runner, the test suite must verify both valid modes and deterministic replay, and the Research CI must archive the paired output files. The intervention remains synthetic-only and diagnostic, not confirmatory field evidence.
+
+
+## Protocol version 1.3 — multi-seed depth sensitivity and non-oracle safety screening
+
+**Configuration freeze:** the matrix below was encoded in workflow commit `9e5ecd3dee54a207aa60801e15a29aa75fd58edc` before the corresponding push-triggered CI campaign. This amendment records that frozen configuration; it does not claim external registration or retroactively relabel prior pilots as confirmatory.
+
+### C02 — multi-seed depth noise/dropout matrix
+
+1. Use 180 generated families per seed.
+2. Nominal: depth sigma 0.005 m / dropout 0.05.
+3. Intermediate: depth sigma 0.010 m / dropout 0.15.
+4. Stress: depth sigma 0.020 m / dropout 0.25.
+5. Seeds 20261231, 20261232 and 20261233 are included for nominal and stress; seeds 20261232 and 20261233 are included for intermediate.
+6. Preserve family-disjoint train/validation/test splits. Do not tune the localizer or 0.35 m matching tolerance against held-out test outcomes.
+7. Pool held-out families by the composite cluster key (seed, scene_family_id) and use 10,000 family-cluster bootstrap replicates for the pooled metrics. Report precision, recall, F1, matched-centre error and raw/corrected marginal axis coverage separately.
+
+### C03 — non-oracle occupancy prediction
+
+1. Evaluate 200 scenarios per seed for seeds 20261231 and 20261232.
+2. Predictor inputs are restricted to obstacle positions observed at t=0 and t=1. Future occupancy must not be supplied to the prediction function.
+3. Forecast by constant vertical velocity and apply a fixed one-cell occupancy inflation. This is a baseline predictor, not a calibrated uncertainty model.
+4. Planning begins at t=1. The actual future schedule is withheld from the predictor and used only for scoring.
+5. Compare static A*, predicted time-expanded A*, and oracle time-expanded A*. Report the oracle result only as an upper-bound comparator.
+
+### C03 — adaptive interval-bounded swept-volume screening
+
+1. Evaluate 240 joint/hazard intervals per seed for seeds 20261231 and 20261232.
+2. Use the declared planar two-link fixture (link lengths 0.60/0.40 m; radii 0.025/0.020 m), spherical hazard radius 0.10 m, linear joint/hazard interpolation and maximum subdivision depth 18.
+3. Return COLLISION for a midpoint intersection, CERTIFIED_CLEAR only when midpoint clearance exceeds the combined arm/hazard displacement bound, and UNCERTAIN_STOP when the interval cannot be certified within the depth budget.
+4. Compare with a separately implemented 1,000-step dense numerical reference. Report false-certified-clear outcomes; do not describe this finite comparison as physical validation or a general 3D proof.
+
+### Interpretation lock
+
+- A predictor that performs no better than static A* is a negative result and must remain visible.
+- Zero false-certified-clear outcomes in a finite planar campaign are limited to the declared model and numerical reference.
+- The two campaigns are software experiments; they do not establish product-level safety, actuator safety, field reliability or standards conformity.
