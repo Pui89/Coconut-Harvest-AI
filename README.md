@@ -1,4 +1,22 @@
-<!-- PUI89-PSP THREE-PAPER RESEARCH PORTFOLIO — KEEP THIS INDEX AT THE TOP OF README -->
+# Coconut Harvest AI
+
+> **CANONICAL RESEARCH PORTFOLIO — 3 DISTINCT PAPERS**
+>
+> This branch is the single canonical development source for the three synthetic-only coconut research papers. Use the permanent paper IDs below in manuscripts, experiments, datasets, reports, citations and submission records. Do not create duplicate copies under another PUI89 research repository.
+>
+> | Permanent ID | Canonical English title |
+> |---|---|
+> | **PUI89-PSP-C01** | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention |
+> | **PUI89-PSP-C02** | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes |
+> | **PUI89-PSP-C03** | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments |
+>
+> **Primary objective:** develop these three distinct research works as evidence for consideration in the Thai civil-service academic promotion process to **ชำนาญการพิเศษ**, and prepare each for an appropriate international journal target in **Q1, Q2 or Q3**, based on verified novelty, methodological strength, reproducibility, journal scope and acceptance criteria. These are targets—not claims of eligibility, quartile placement, submission, acceptance or publication.
+>
+> **Current publication gate: NOT APPROVED FOR SUBMISSION.** Current results are exploratory synthetic/simulation evidence. Independent reproduction, stronger non-oracle methods, robustness and calibration improvements, product-specific geometry, complete literature/novelty review, final author declarations and journal-specific checks remain required.
+>
+> **Research navigation:** [All six EN/TH manuscripts](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [CI evidence: 134/134 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52486481434)
+>
+> ---
 
 # PUI89-PSP — Coconut Synthetic Research Portfolio (3 Papers)
 
