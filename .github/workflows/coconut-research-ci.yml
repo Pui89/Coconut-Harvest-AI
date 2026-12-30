@@ -58,6 +58,7 @@ jobs:
         run: |
           mkdir -p /tmp/coconut-ci/integrated
           python research/three-volume/tools/run_v1_3d_benchmark.py --families 300 --seed 20261231 --output /tmp/coconut-ci/integrated/v1-3d.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 300 --seed 20261231 --palette-mode label_independent --output /tmp/coconut-ci/integrated/v1-3d-palette-independent.json
           python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.005 --dropout 0.05 --output /tmp/coconut-ci/integrated/v2-nominal.json
           python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.020 --dropout 0.25 --output /tmp/coconut-ci/integrated/v2-stress.json
           python research/three-volume/tools/run_v3_planner_comparison.py --scenarios 200 --seed 20261231 --output /tmp/coconut-ci/integrated/v3-planner-comparison.json
