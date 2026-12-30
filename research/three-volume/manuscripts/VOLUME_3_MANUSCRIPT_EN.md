@@ -121,11 +121,11 @@ The campaigns were implemented in dependency-light Python modules for grid plann
 
 **Current GitHub verification (2026-12-30):** [Coconut Research CI run 52816427360](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360) completed with SUCCESS on commit `1965980cc681722a88abc0e4480170b8df749a19`. The run passed 24 tool-level unit tests and 110 three-volume regression tests (134 total), shared synthetic-data and render-manifest audits, and all three integrated synthetic benchmark campaigns. Evidence artifact [coconut-research-ci-evidence, artifact 18266864739](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52816427360/artifacts/18266864739), SHA-256 `8a7d38f6993cde18a5375971b6bbdfdf0ffbc83b68b42eb214845574d8b62d61`. Runtime: Ubuntu 26.04.1 / `ubuntu-26.04` image / CPython 3.11.18. This is repository CI evidence, not independent reproduction or physical validation.
 
-### 2.8 Safety interpretation
+### 2.10 Safety interpretation
 
 A STOP_HOLD outcome is a conservative stop, not a successful recovery. A retreat accepted by the sampled verifier is only RETREAT_VERIFIED_SAMPLED under the generic fixture; it is not proof of physical safety. A state returning REVIEW_REQUIRED is not an authorization to move. No result in this study demonstrates a physical emergency-stop chain, stopping distance, structural stability, human detection, actuator safety or conformity with ISO standards.
 
-### 2.9 Equipment, computing environment, and software actually used
+### 2.11 Equipment, computing environment, and software actually used
 
 This is a computational/simulation study. No physical coconut-harvesting robot, orchard deployment, laboratory sensor rig, or calibrated field instrument is claimed as having been used in the reported experiments. The exact GitHub-hosted runner hardware (CPU model, RAM, GPU model/VRAM and storage) for each cited run is **NOT VERIFIED in the manuscript evidence currently retained**. The repository owner's development laptop specification is not substituted for the machine that executed a particular CI job.
 
@@ -141,19 +141,19 @@ This is a computational/simulation study. No physical coconut-harvesting robot, 
 
 A submission-grade software inventory must provide package name, exact version, licence, provenance/origin review, and the experiment/run IDs in which each package was used. Software merely available in the repository or on a developer's computer is not evidence of use.
 
-### 2.10 Dataset, provenance, and data management
+### 2.12 Dataset, provenance, and data management
 
 The evaluated records are synthetic and simulator-generated. The source-of-truth boundary is the declared simulator state and the versioned generation rules. The manuscript does not claim a licensed real-orchard image collection, biological reference measurements, or human-labelled ground truth. A final dataset manifest must identify generator version, scene-family IDs, seeds, split assignment, record counts, schema version, hashes, excluded records, and rights/provenance review for every external asset or dependency. Until the complete file-level review and frozen manifest are attached, dataset provenance and release completeness remain **NOT VERIFIED**.
 
-### 2.11 Experimental protocol and reproducibility record
+### 2.13 Experimental protocol and reproducibility record
 
 The reported pilot results are exploratory and must be interpreted only within the stated synthetic scenario distribution. The final reproducibility package must link each table and figure to: (i) source commit SHA, (ii) workflow/run ID, (iii) command and configuration, (iv) seed list, (v) input/split manifest hash, (vi) raw prediction or event log, (vii) analysis script, and (viii) generated artifact checksum. The run-specific records are the authority; prose values must be reconciled against them before submission. No unrecorded rerun, hardware execution, or independent reproduction is implied.
 
-### 2.12 Statistical reporting and unit of analysis
+### 2.14 Statistical reporting and unit of analysis
 
 Scene family / hazard family is the clustering unit where family-level resampling is reported. Images, targets, or repeated scenario variants within one family must not be treated as independent experimental units. Confidence intervals and p-values are conditional on the sampled synthetic benchmark and the specified analysis; they do not establish external validity. Post-hoc analyses must remain labelled post-hoc. Any changed threshold, metric, exclusion rule, or analysis after inspecting test results must be disclosed.
 
-### 2.13 Figure and table evidence register
+### 2.15 Figure and table evidence register
 
 | Item | Content | Evidence requirement |
 |---|---|---|
@@ -164,7 +164,7 @@ Scene family / hazard family is the clustering unit where family-level resamplin
 
 Figures 4–6 are SVG files present in the repository at `../figures/v3_planner_collision_rate.svg`, `../figures/v3_dynamic_retreat_outcomes.svg` and `../figures/v3_compound_fault_outcomes.svg`. Their presence and SVG title metadata were checked. The raw-output-to-figure generation lineage and cryptographic checksums are not yet verified.
 
-### 2.14 Supplementary materials and reproducibility package
+### 2.16 Supplementary materials and reproducibility package
 
 The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
 
