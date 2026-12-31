@@ -33,7 +33,7 @@ The research workflow pins its GitHub-maintained actions to immutable upstream c
 - `actions/setup-python`: `a26af69be951a213d495a4c3e4e4022e16d87065` (v5.6.0)
 - `actions/upload-artifact`: `ea165f8d65b6e75b540449e92b4886f43607fa02` (v4.6.2)
 
-Captured by successful primary CI run [52832901588](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588), source commit `86e868c54d5026d4957b460bc746328acde99d3d`:
+Captured by successful exact-PR-head CI run [52925257707](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52925257707), source commit `e5dcffa7de3d0ecc297df83f68756a5633df0535`: The primary job passed 24 research-tool tests + 125 three-volume regression tests (149 total); the fresh-runner clean-checkout replay also succeeded. This replay is not independent third-party reproduction.
 
 - Ubuntu 26.04.1 LTS;
 - Linux `7.0.0-1024-azure`, x86_64;
