@@ -9,6 +9,10 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   self.assertEqual(set(r["ablations"]),{"histogram","moments","combined"})
   self.assertIn("non_oracle_proposal_metrics",r)
   self.assertIn("scope",r["non_oracle_proposal_metrics"])
+  for result in r["ablations"].values():
+   self.assertEqual(result["classifier_input_source"],"largest_non_oracle_depth_proposal_crop")
+   self.assertEqual(result["training_proposal_iou_label_threshold"],0.10)
+   self.assertIn("test_proposal_coverage",result)
   self.assertGreater(r["split_counts"]["train"],0); self.assertGreater(r["split_counts"]["test"],0)
   self.assertTrue(all(v["test_families"]>0 for v in r["ablations"].values()))
   for result in r["ablations"].values():

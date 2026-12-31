@@ -18,7 +18,7 @@
 - Added tests/test_observed_motion_forecast.py for velocity, horizon progression, uncertainty inflation, missing history, duplicate timestamps, and invalid parameters.
 - Added tools/run_v3_observed_forecast_campaign.py: paired static, observation-only forecast, and explicitly labelled oracle upper-bound benchmark.
 - Added tests/test_v3_observed_forecast_campaign.py and wired the new campaign into Coconut Research CI.
-- C01: added a depth-only, fixed-geometry proposal stage to the 3D benchmark. It reports held-out proposal precision/recall/IoU separately; classifier ablations remain explicitly labelled oracle-ROI upper bounds.
+- C01: replaced oracle instance-mask feature extraction in the primary classifier path with RGB/depth crops from the largest depth-only proposal, selected without ground-truth access. Ground-truth IoU >= 0.10 is used only to assign positive supervised training examples; validation/test crop selection remains non-oracle. Added test assertions for the proposal-crop classifier input contract. End-to-end metrics still require fresh CI and full multi-seed analysis.
 - C02: added a fixed geometry-only depth-component proposal filter and changed the stress runner to report raw unfiltered baseline metrics alongside filtered metrics; test-family scores remain held out.
 - Added regression assertions for the new C01/C02 outputs.
 - Follow-up CI run 53015095265 failed 1 of 127 regression tests: forecast rasterization omitted a cell when a hazard disk intersected a cell corner but not its centre. Corrected the implementation by conservatively expanding the rasterized radius by half the cell diagonal. A fresh CI run is triggered by this fix; not yet verified.
@@ -61,7 +61,8 @@
 - First exact-head regression run exposed a coordinate-axis indexing defect in the new motion regression (x/y means indexed as 1/2 into a two-element vector). Fixed by mapping point axes 1/2 to mean indices 0/1.
 - The next run exposed a test expectation error: the expected occupied cells were calculated from the first observation rather than the last observed position. Corrected the expected cells using the recorded track.
 - The Volume 2 test also assumed the first scenario log row belonged to the test split. Corrected the assertion to check all split rows and made raw/filtered candidate counts available in every split.
-- A later CI run (53015095265) still failed the forecast-cell assertion (1 failure / 127 tests). Root cause: centre-only cell inclusion under-approximated the occupied cell area. Fixed in commit b12e4b30a7cb33a821133de14d0dcde9293defc5 by adding a conservative half-cell-diagonal coverage margin. This correction awaits a fresh CI result.
+- A later CI run (53015095265) still failed the forecast-cell assertion (1 failure / 127 tests). Root cause: centre-only cell inclusion under-approximated the occupied cell area. Fixed in commit b12e4b30a7cb33a821133de14d0dcde9293defc5 by adding a conservative half-cell-diagonal coverage margin.
+- Follow-up CI run 53016050381 passed all 127 regression tests and completed shared synthetic metadata audit, Volume 1 render/evaluation, Volume 2 geometry smoke, Volume 3 fault campaign, and integrated three-volume benchmark smoke campaigns. At the last check, artifact upload/job finalization was still running; inspect final run conclusion and artifacts before calling workflow PASS.
 - These are recorded as FAIL-then-FIX events; no failed run is erased or represented as PASS. The latest recovery head still requires a fresh CI result after these fixes.
 
 ## Current decision

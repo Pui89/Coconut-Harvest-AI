@@ -25,8 +25,18 @@ KNOWN=tuple(c for c in CLASSES if c!="unknown")
 def _split(family):
     bucket=int(hashlib.sha256(family.encode()).hexdigest()[:8],16)%100
     return "train" if bucket<70 else ("validation" if bucket<85 else "test")
-def _features(scene):
-    pixels=[rgb for row,maskrow in zip(scene["rgb"],scene["instance_id"]) for rgb,iid in zip(row,maskrow) if iid==1]
+def _features(scene,bbox_xyxy=None):
+    """Extract appearance only from a sensor-derived proposal crop; never read instance masks."""
+    if bbox_xyxy is None: return [0.0]*30,0
+    x0,y0,x1,y1=bbox_xyxy
+    height=len(scene["rgb"]); width=len(scene["rgb"][0]) if height else 0
+    x0=max(0,min(width-1,int(x0))); x1=max(0,min(width-1,int(x1)))
+    y0=max(0,min(height-1,int(y0))); y1=max(0,min(height-1,int(y1)))
+    pixels=[]
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):
+            if scene["depth_m"][y][x]>0:
+                pixels.append(scene["rgb"][y][x])
     if not pixels: return [0.0]*30,0
     feats=[]
     for channel in range(3):
@@ -147,20 +157,29 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             proposal_filter=filter_depth_components(proposal_result["candidates"],min_pixels=8,max_pixels=900,
                 min_fill_ratio=.08,max_aspect_ratio=4.0)
             gt_bbox=scene["ground_truth"]["objects"][0]["bbox_xyxy_pixels"]
+            # Proposal choice is inference-safe: largest depth component, deterministic tie-break.
+            selected=max(proposal_filter["accepted"],
+                key=lambda p:(p["pixel_count"],tuple(-v for v in p["bbox_xyxy"])),default=None)
+            selected_bbox=selected["bbox_xyxy"] if selected else None
+            selected_iou=_bbox_iou(selected_bbox,gt_bbox)
             proposal_ious=[_bbox_iou(p["bbox_xyxy"],gt_bbox) for p in proposal_filter["accepted"]]
             best_iou=max(proposal_ious,default=0.0)
             proposal_rows.append({"scene_id":sid,"scene_family_id":family,"split":split,
                 "ground_truth_class":label,"proposal_count":len(proposal_filter["accepted"]),
-                "best_iou":best_iou,"target_visible":gt_bbox is not None})
-            feat,npix=_features(scene)
+                "selected_proposal_iou":selected_iou,"best_iou":best_iou,"target_visible":gt_bbox is not None})
+            feat,npix=_features(scene,selected_bbox)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
-              "nuisance":nuisance,"roi_pixels":npix,"seed":scene_seed})
+              "nuisance":nuisance,"roi_pixels":npix,"proposal_count":len(proposal_filter["accepted"]),
+              "proposal_iou":selected_iou,"seed":scene_seed})
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
     for mode in ("histogram","moments","combined"):
-        train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN]
+        # Ground-truth IoU assigns supervised labels to training proposal crops only;
+        # proposal selection and all validation/test inference remain non-oracle.
+        train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN
+               and r["proposal_iou"]>=0.10 and r["roi_pixels"]>0]
         val=[r for r in records if r["split"]=="validation"]
         test=[r for r in records if r["split"]=="test"]
         train_raw=[_mode(feature_by_scene[r["scene_id"]],mode) for r in train]
@@ -181,7 +200,10 @@ def run(families=200,seed=20261229,*,width=80,height=60):
               "nuisance":r["nuisance"],"ood_threshold_from_validation":threshold})
         metrics=_score(preds)
         metrics.update({"feature_mode":mode,"validation_ood_threshold":threshold,"validation_ood_calibration":validation_calibration,
+          "classifier_input_source":"largest_non_oracle_depth_proposal_crop",
+          "training_proposal_iou_label_threshold":0.10,
           "train_known":len(train),"validation_known":len(val),"test_scenes":len(test),
+          "test_proposal_coverage":sum(r["roi_pixels"]>0 for r in test)/len(test) if test else None,
           "test_families":len({r["scene_family_id"] for r in test}),
           "class_prior_baseline_accuracy":max(train_y.count(c) for c in KNOWN)/len(train_y),
           "classifier":"7-nearest-neighbours with train-only standardization"})
@@ -223,11 +245,11 @@ def run(families=200,seed=20261229,*,width=80,height=60):
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"non_oracle_proposal_metrics":proposal_metrics,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
-      "roi_policy":"non-oracle depth proposal metrics are reported separately; classifier ablations remain an oracle-ROI upper bound",
+      "roi_policy":"largest non-oracle depth proposal crop is used for classifier training/inference; ground-truth IoU assigns positive training labels and is used for held-out scoring",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
         "class appearance codes remain simulator-defined, not botanical labels",
-        "oracle instance-mask ROI is an upper bound, not a deployed detector",
+        "proposal crop selection can choose clutter; proposal recall and crop classification errors are both reflected in end-to-end scene metrics",
         "simple foreground-bar occlusion and multiplicative lighting are not calibrated natural image formation",
         "no real camera, cultivar, season, orchard or sensor transfer evidence"]}
 def main():
