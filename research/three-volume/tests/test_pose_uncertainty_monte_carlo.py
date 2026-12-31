@@ -23,6 +23,7 @@ class PoseUncertaintyMonteCarloTests(unittest.TestCase):
         self.assertEqual(a,b)
         self.assertEqual(a["input_covariance_model"],"full_correlated_input_covariance")
         self.assertEqual(a["valid_samples"],1000)
+        self.assertEqual(a["joint_ellipsoid_coverage"]["status"], "undefined_singular_analytic_covariance")
 
     def test_correlated_monte_carlo_agrees_with_analytic_covariance(self):
         k={"fx":500.0,"fy":500.0,"cx":320.0,"cy":240.0}
