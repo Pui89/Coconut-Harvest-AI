@@ -24,8 +24,11 @@ def _split(family):
     bucket=int(hashlib.sha256(family.encode()).hexdigest()[:8],16)%100
     return "train" if bucket<70 else ("validation" if bucket<85 else "test")
 def _features(scene):
-    pixels=[rgb for row,maskrow in zip(scene["rgb"],scene["instance_id"]) for rgb,iid in zip(row,maskrow) if iid==1]
-    if not pixels: return [0.0]*30,0
+    rgb=scene["rgb"]; mask=scene["instance_id"]
+    h,w=len(mask),len(mask[0])
+    coords=[(x,y) for y,row in enumerate(mask) for x,iid in enumerate(row) if iid==1]
+    pixels=[rgb[y][x] for x,y in coords]
+    if not pixels: return [0.0]*33,0
     feats=[]
     for channel in range(3):
         bins=[0]*8
@@ -39,65 +42,17 @@ def _features(scene):
         vals=[p[channel]/255.0 for p in pixels]
         mean=sum(vals)/len(vals)
         feats.append(math.sqrt(sum((v-mean)**2 for v in vals)/len(vals)))
+    roi=set(coords)
+    gray={(x,y):(0.299*rgb[y][x][0]+0.587*rgb[y][x][1]+0.114*rgb[y][x][2])/255.0 for x,y in coords}
+    local_diffs=[]
+    for x,y in coords:
+        for q in ((x+1,y),(x,y+1)):
+            if q in roi: local_diffs.append(abs(gray[(x,y)]-gray[q]))
+    dark_fraction=sum(v<0.24 for v in gray.values())/len(gray)
+    mean_local_contrast=statistics.mean(local_diffs) if local_diffs else 0.0
+    high_contrast_fraction=sum(v>0.10 for v in local_diffs)/len(local_diffs) if local_diffs else 0.0
+    feats.extend([dark_fraction,mean_local_contrast,high_contrast_fraction])
     return feats,len(pixels)
-def _bbox_iou(a,b):
-    if not a or not b: return 0.0
-    ix0,iy0=max(a[0],b[0]),max(a[1],b[1])
-    ix1,iy1=min(a[2],b[2]),min(a[3],b[3])
-    inter=max(0,ix1-ix0+1)*max(0,iy1-iy0+1)
-    area_a=max(0,a[2]-a[0]+1)*max(0,a[3]-a[1]+1)
-    area_b=max(0,b[2]-b[0]+1)*max(0,b[3]-b[1]+1)
-    union=area_a+area_b-inter
-    return inter/union if union else 0.0
-
-def _score_non_oracle_detection(rows,iou_threshold=0.10):
-    def evaluate(selected_rows,threshold):
-        tp=fp=fn=0; matched_ious=[]
-        for row in selected_rows:
-            truth=row["truth_boxes"]
-            proposals=row.get("candidates")
-            if proposals is None:
-                proposals=[{"bbox_xyxy":b,"score":1.0} for b in row.get("candidate_boxes",[])]
-            candidates=[p["bbox_xyxy"] for p in proposals if p.get("score",1.0)>=threshold]
-            pairs=[]
-            for ci,candidate in enumerate(candidates):
-                for ti,target in enumerate(truth):
-                    iou=_bbox_iou(candidate,target)
-                    if iou>=iou_threshold: pairs.append((iou,ci,ti))
-            used_c=set(); used_t=set()
-            for iou,ci,ti in sorted(pairs,reverse=True):
-                if ci not in used_c and ti not in used_t:
-                    used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
-            tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
-        precision=tp/(tp+fp) if tp+fp else 0.0
-        recall=tp/(tp+fn) if tp+fn else 0.0
-        return {"true_positive":tp,"false_positive":fp,"false_negative":fn,
-          "precision":precision,"recall":recall,
-          "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,
-          "mean_matched_iou":statistics.mean(matched_ious) if matched_ious else None,
-          "scenes":len(selected_rows),"candidate_count":sum(
-              sum(p.get("score",1.0)>=threshold for p in (r.get("candidates") or
-                  [{"bbox_xyxy":b,"score":1.0} for b in r.get("candidate_boxes",[])]))
-              for r in selected_rows),
-          "truth_object_count":sum(len(r["truth_boxes"]) for r in selected_rows)}
-    validation=[r for r in rows if r.get("split")=="validation"]
-    test=[r for r in rows if r.get("split")=="test"]
-    if validation and test:
-        scores={p.get("score",1.0) for row in validation for p in row.get("candidates",[])}
-        thresholds=sorted({0.0,*scores})
-        evaluated=[(evaluate(validation,t),t) for t in thresholds]
-        best_metrics,best_threshold=max(evaluated,key=lambda item:(
-            item[0]["f1"],item[0]["precision"],item[1]))
-        test_metrics=evaluate(test,best_threshold)
-        return {"inference":"RGB and depth only; no simulator instance mask or labels",
-          "threshold_selection":"validation-family F1; locked test families used once",
-          "selected_score_threshold":best_threshold,"iou_threshold":iou_threshold,
-          **test_metrics,"validation_metrics":best_metrics,
-          "test_family_count":len({r["scene_id"].rsplit("-",1)[0] for r in test})}
-    metrics=evaluate(rows,0.0)
-    return {"inference":"RGB and depth only; no simulator instance mask or labels",
-      "threshold_selection":"not performed; caller supplied no validation/test split",
-      "iou_threshold":iou_threshold,**metrics}
 
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
@@ -186,7 +141,8 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
               "intrinsics":kcam,"trunk_z_m":5.0,"fruits":[{"object_id":"fruit","center_m":[rng.uniform(-.22,.22),rng.uniform(-.16,.16),rng.uniform(3.2,4.2)],
               "radii_m":radii,"euler_xyz_rad":[rng.uniform(-.5,.5),rng.uniform(-.5,.5),rng.uniform(-math.pi,math.pi)],
-              "appearance_class":label,"appearance_hue_center":hue_center}]}
+              "appearance_class":label,"appearance_hue_center":hue_center,
+              "blemish_probability":rng.uniform(*( {"young_green":(.02,.10),"mature_green":(.04,.13),"yellow":(.06,.18),"brown_aging":(.10,.24),"unknown":(0.0,.28)}[label] ))}]}
             base=render_scene(config)
             nuisance={"illumination_level":rng.uniform(.20,1.0),"occlusion_fraction":rng.uniform(0,.24),
               "texture_strength":rng.uniform(.02,.20)}
@@ -257,6 +213,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
+      "appearance_texture_policy":"stochastic class-overlapping synthetic blemish-rate ranges; RGB histogram, channel moments and within-ROI local texture cues are measured; these are simulator appearance codes, not botanical maturity labels",
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "non_oracle_detection":_score_non_oracle_detection(detection_rows),
       "detector":"class_agnostic_rgbd_connected_components_v1",

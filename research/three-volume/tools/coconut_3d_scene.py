@@ -56,16 +56,30 @@ def _fibonacci_sphere(n):
         y=1-(i/max(1,n-1))*2; radius=math.sqrt(max(0,1-y*y)); theta=golden*i
         yield (math.cos(theta)*radius,y,math.sin(theta)*radius)
 
-def _coconut_points(center,radii,angles,n,rng,appearance,hue_center=None):
+CLASS_BLEMISH_RANGE={
+    "young_green":(0.02,0.10),"mature_green":(0.04,0.13),
+    "yellow":(0.06,0.18),"brown_aging":(0.10,0.24),"unknown":(0.0,0.28)
+}
+
+def _coconut_points(center,radii,angles,n,rng,appearance,hue_center=None,blemish_probability=None):
     base_h=CLASS_HUE.get(appearance,CLASS_HUE["unknown"]) if hue_center is None else float(hue_center)
+    lo,hi=CLASS_BLEMISH_RANGE.get(appearance,CLASS_BLEMISH_RANGE["unknown"])
+    blemish_rate=rng.uniform(lo,hi) if blemish_probability is None else float(blemish_probability)
+    if not 0.0<=blemish_rate<=1.0: raise ValueError("blemish_probability must be in [0,1]")
     hue_shift=rng.uniform(-0.035,0.035); sat=rng.uniform(0.38,0.78); val=rng.uniform(0.42,0.82)
     for i,(sx,sy,sz) in enumerate(_fibonacci_sphere(n)):
         taper=1.0-0.12*sy
         local=(sx*radii[0]*taper,sy*radii[1],sz*radii[2]*taper)
         rot=_rotate(local,angles); point=[center[j]+rot[j] for j in range(3)]
         noise=rng.uniform(-0.045,0.045)+0.018*math.sin(i*0.73)
-        color=_hsv((base_h+hue_shift+noise)%1.0,max(0.18,min(0.95,sat+rng.uniform(-0.08,0.08))),
-                   max(0.2,min(0.95,val+rng.uniform(-0.10,0.10))))
+        value=max(0.2,min(0.95,val+rng.uniform(-0.10,0.10)))
+        saturation=max(0.18,min(0.95,sat+rng.uniform(-0.08,0.08)))
+        # Stochastic mottling is an independent synthetic appearance cue;
+        # it is not a claim about botanical maturity or field prevalence.
+        if rng.random()<blemish_rate:
+            value*=rng.uniform(0.35,0.68)
+            saturation*=rng.uniform(0.55,0.90)
+        color=_hsv((base_h+hue_shift+noise)%1.0,saturation,max(0.08,value))
         yield point,color
 
 def _frond_points(base,length,angle,elevation,count=48):
@@ -137,7 +151,10 @@ def render_scene(config):
         if hue_center is not None and (not _finite(hue_center) or not 0.0<=float(hue_center)<=1.0):
             raise ValueError("appearance_hue_center must be finite and in [0,1]")
         oid_num=idx; projected=[]; full=0
-        for p,color in _coconut_points(center,radii,angles,420,rng,appearance,hue_center):
+        blemish_probability=spec.get("blemish_probability")
+        if blemish_probability is not None and (not _finite(blemish_probability) or not 0.0<=float(blemish_probability)<=1.0):
+            raise ValueError("blemish_probability must be finite and in [0,1]")
+        for p,color in _coconut_points(center,radii,angles,420,rng,appearance,hue_center,blemish_probability):
             q=_project(p,k)
             if q is None: continue
             u,v,z=q; rad=max(1,min(4,int(round(k["fx"]*max(radii)/z/7))))
@@ -146,6 +163,7 @@ def render_scene(config):
             projected.append((u,v,z))
         objects.append({"object_id":oid,"instance_id":oid_num,"class":appearance,"appearance_hue_center":hue_center,
           "center_camera_xyz_m":center,"radii_m":radii,"euler_xyz_rad":angles,
+          "blemish_probability":blemish_probability if blemish_probability is not None else None,
           "projected_surface_samples_in_frame":full,"projected_samples":projected,
           "ground_truth_source":"deterministic_simulator_geometry"})
     for obj in objects:
