@@ -1,0 +1,26 @@
+{
+  "generator": "generate_synthetic_science_figures.py",
+  "version": "1.0.0",
+  "source_commit": "eff9760a110b65a5931ac35381243250bbcf6981",
+  "classification": "illustrative synthetic visualizations; not raw benchmark samples or empirical observations",
+  "figures": {
+    "v1_synthetic_scene_and_mask.svg": {
+      "figure_id": "Figure 7",
+      "paper_id": "PUI89-PSP-C01",
+      "type": "illustrative_synthetic_visualization",
+      "seed": 20261231
+    },
+    "v2_synthetic_depth_and_pointcloud.svg": {
+      "figure_id": "Figure 8",
+      "paper_id": "PUI89-PSP-C02",
+      "type": "illustrative_synthetic_visualization",
+      "seed": 20261232
+    },
+    "v3_synthetic_hazard_and_arm.svg": {
+      "figure_id": "Figure 9",
+      "paper_id": "PUI89-PSP-C03",
+      "type": "illustrative_synthetic_visualization",
+      "seed": 20261233
+    }
+  }
+}
