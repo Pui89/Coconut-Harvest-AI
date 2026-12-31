@@ -295,3 +295,7 @@ Simulator ควบคุมคลาสและ nuisance variables ส่ว�
 ### เกณฑ์ก่อนยกระดับเป็น confirmatory
 
 ฉบับ confirmatory ต้องมี generator และ split manifest ที่ตรึงแล้ว การทดลองแทรกแซง class/palette การประเมิน unknown ที่เข้มขึ้น การทำซ้ำจาก clean checkout โดยอิสระ บันทึก environment และ provenance ครบถ้วน รูปที่สร้างใหม่จาก raw predictions และ analysis plan ที่กำหนดล่วงหน้า จนกว่าจะครบให้คงสถานะ exploratory working manuscript และ journal submission NO-GO
+
+
+## การเพิ่มชุดทดลองยืนยันผล Detector แบบขนาน
+เพิ่ม runner สำหรับ detector-only แบบ 5 seeds โดยกำหนดค่าเริ่มต้น 200 synthetic scene families ต่อ seed, seeds 20270111–20270115 และ family-cluster bootstrap 1,000 รอบต่อ seed ระบบข้าม oracle-ROI appearance classifier เลือก score threshold จาก validation families เท่านั้น และประเมิน locked test families เพียงครั้งเดียว เก็บผลและช่วงความเชื่อมั่นแยกตาม seed ส่วน pooled counts ใช้เพื่อพรรณนาเท่านั้นและไม่มี pooled confidence interval ขณะนี้เพิ่ม runner และ tests แล้ว แต่ยังไม่มีผล execution บน target commit จึงยังไม่รายงานประสิทธิภาพ detector ใหม่ และยังคงข้อจำกัดว่าเป็นข้อมูลสังเคราะห์กับ baseline detector เท่านั้น
