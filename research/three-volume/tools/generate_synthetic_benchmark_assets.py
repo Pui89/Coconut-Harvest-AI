@@ -52,17 +52,17 @@ def c01(rng, i, out, seed):
     return md
 
 def c02(rng, i, out, seed):
-    w,h=12,9; z0=2.2+rng.uniform(-0.45,0.65); noise=rng.choice([0.005,0.01,0.02]); dropout=rng.choice([0.02,0.08,0.18])
-    cx,cy=rng.randint(3,8),rng.randint(2,6); rad=rng.randint(2,3); vals=[]; cells=[]
+    w,h=6,4; z0=2.2+rng.uniform(-0.45,0.65); noise=rng.choice([0.005,0.01,0.02]); dropout=rng.choice([0.02,0.08,0.18])
+    cx,cy=rng.randint(1,4),rng.randint(1,2); rad=rng.randint(1,2); vals=[]; cells=[]
     for yy in range(h):
         row=[]
         for xx in range(w):
             z=z0+rng.gauss(0,noise) if (xx-cx)**2+(yy-cy)**2<=rad**2 else z0+0.5+rng.uniform(-0.15,0.15)
             valid=rng.random()>=dropout; row.append(round(z,5) if valid else None)
             if valid:
-                X=(xx-5.5)*z/85.0; Y=(yy-4.0)*z/85.0; cells.append((xx,yy,z,X,Y))
+                X=(xx-2.5)*z/85.0; Y=(yy-1.5)*z/85.0; cells.append((xx,yy,z,X,Y))
         vals.append(row)
-    gt=[(cx-5.5)*z0/85.0,(cy-4.0)*z0/85.0,z0]; raster_paths={}
+    gt=[(cx-2.5)*z0/85.0,(cy-1.5)*z0/85.0,z0]; raster_paths={}
     for yy,row in enumerate(vals):
         for xx,z in enumerate(row):
             if z is None: fill="#f4f5f7"
@@ -75,7 +75,7 @@ def c02(rng, i, out, seed):
           +'<text x="560" y="75" font-family="Arial" font-size="22">Back-projected point sample</text>'
           +f'<rect x="540" y="100" width="360" height="420" fill="#fff" stroke="#94a3b8"/>{points}'
           +f'<text x="70" y="535" font-family="Arial" font-size="16">noise sigma={noise:.3f} m | dropout={dropout:.2f}</text>')
-    md={"paper_id":PAPER["C02"],"scene_id":f"C02-{i:03d}","seed":seed,"width":w,"height":h,"fx":85.0,"fy":85.0,"cx":5.5,"cy":4.0,"frame":"x-right_y-down_z-forward_m","target_center_px":[cx,cy],"ground_truth_center_xyz_m":[round(v,6) for v in gt],"nominal_depth_m":round(z0,6),"depth_noise_sigma_m":noise,"dropout_probability":dropout,"valid_depth_pixels":len(cells),"depth_map_m":vals,"synthetic_only":True,"generator_version":VERSION}
+    md={"paper_id":PAPER["C02"],"scene_id":f"C02-{i:03d}","seed":seed,"width":w,"height":h,"fx":85.0,"fy":85.0,"cx":2.5,"cy":1.5,"frame":"x-right_y-down_z-forward_m","target_center_px":[cx,cy],"ground_truth_center_xyz_m":[round(v,6) for v in gt],"nominal_depth_m":round(z0,6),"depth_noise_sigma_m":noise,"dropout_probability":dropout,"valid_depth_pixels":len(cells),"depth_map_m":vals,"synthetic_only":True,"generator_version":VERSION}
     p=out/"C02"/f"{i:03d}.svg"; p.parent.mkdir(parents=True,exist_ok=True)
     svg_md={k:v for k,v in md.items() if k != "depth_map_m"}
     p.write_text(svg_doc(f"C02 synthetic RGB-D frame {i}",body,svg_md),encoding="utf-8")
