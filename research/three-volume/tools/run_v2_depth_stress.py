@@ -36,12 +36,12 @@ def _mahalanobis_squared(error,covariance):
  except (TypeError,ValueError,OverflowError):
   return None
  a,b,c=m[0]; d,e2,f=m[1]; g,h,i=m[2]
- scale=max(1.0,*(abs(x) for row in m for x in row))
- tol=1e-10*scale
+ scale=max(1e-18,*(abs(x) for row in m for x in row))
+ tol=max(1e-18,1e-10*scale)
  if abs(b-d)>tol or abs(c-g)>tol or abs(f-h)>tol: return None
  minor2=a*e2-b*d
  det=a*(e2*i-f*h)-b*(d*i-f*g)+c*(d*h-e2*g)
- if a<=1e-18 or minor2<=1e-18 or det<=1e-18: return None
+ if a<=0.0 or minor2<=1e-12*scale*scale or det<=1e-12*scale*scale*scale: return None
  A=e2*i-f*h; B=c*h-b*i; C=b*f-c*e2
  D=f*g-d*i; E=a*i-c*g; F=c*d-a*f
  G=d*h-e2*g; H=b*g-a*h; I=a*e2-b*d
