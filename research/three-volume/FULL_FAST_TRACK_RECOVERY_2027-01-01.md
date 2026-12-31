@@ -56,5 +56,11 @@
 9. CI rerun on the exact recovery head; inspect every job and artifact.
 10. Independent final readiness audit. Any unmet criterion remains FAIL/HOLD.
 
+## Verification failures and corrective actions
+- First exact-head regression run exposed a coordinate-axis indexing defect in the new motion regression (x/y means indexed as 1/2 into a two-element vector). Fixed by mapping point axes 1/2 to mean indices 0/1.
+- The next run exposed a test expectation error: the expected occupied cells were calculated from the first observation rather than the last observed position. Corrected the expected cells using the recorded track.
+- The Volume 2 test also assumed the first scenario log row belonged to the test split. Corrected the assertion to check all split rows and made raw/filtered candidate counts available in every split.
+- These are recorded as FAIL-then-FIX events; no failed run is erased or represented as PASS. The latest recovery head still requires a fresh CI result after these fixes.
+
 ## Current decision
 RECOVERY IN PROGRESS — NOT PUBLICATION READY. The new modules are not claimed PASS until the repository CI executes on the exact recovery commit and all test evidence is inspected. C01 and C02 implementation are still outstanding; this is a partial technical implementation, not a completed three-paper recovery.
