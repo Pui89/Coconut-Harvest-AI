@@ -4,8 +4,8 @@
 
 ## Separate author tracks — confirmed project instruction
 
-- **Promotion-track three-paper set:** Nuanmanee Phromnil only at this stage. Do not add Olarik Wichai Opanukul to the promotion-track manuscripts unless the user explicitly changes this instruction.
-- **International-journal three-paper set:** provisional author line for each paper: **Nuanmanee Phromnil; Olarik Wichai Opanukul**.
+- **Promotion-track three-paper set:** Nuanmanee Phromnil only at this stage. Do not add Olarik Surinta to the promotion-track manuscripts unless the user explicitly changes this instruction.
+- **International-journal three-paper set:** provisional author line for each paper: **Nuanmanee Phromnil; Olarik Surinta**.
 - The journal-track name inclusion records the user's requested author roster; it does **not** certify that authorship criteria have been met. Before submission, both people must confirm substantial scholarly contributions, final approval, accountability, author order, affiliations and all declarations. CRediT roles must describe only work actually performed.
 - English journal-track manuscripts carry the provisional two-name line. Thai promotion-track companion manuscripts remain separate and do not inherit the journal author line.
 
