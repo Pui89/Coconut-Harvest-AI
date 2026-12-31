@@ -279,7 +279,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "minimum":min([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
       "maximum":max([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label])}
       for label in CLASSES}
-        return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
+    return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
