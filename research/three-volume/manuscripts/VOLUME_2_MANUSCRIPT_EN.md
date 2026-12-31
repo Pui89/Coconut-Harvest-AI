@@ -10,26 +10,24 @@
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
 **Title:** 3D Localization of Coconut Bunches and Measurement Uncertainty  
-**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Proposal precision and uncertainty calibration remain inadequate. Product-specific reachability is outside the scope of this software study and is not evaluated. **Not approved for submission.**
+**Document status:** Manuscript Draft D — software-only evidence-locked working manuscript. Depth-only proposal precision remains low; raw analytic joint 3D coverage is zero. Validation bias correction and empirical residual covariance improve mean error/coverage but do not remove stress-condition limitations. **Not approved for submission.**
 
 ## Abstract
 
 ### Background
-Robotic harvesting requires target localization and robot-specific reachability assessment, but these are distinct problems. A depth-based proposal may identify a plausible target while still producing false proposals, large errors or poorly calibrated uncertainty.
+Software perception must estimate target location in a declared coordinate frame, quantify uncertainty and expose false proposals/abstentions under depth noise and missing data. This paper evaluates software outputs only; downstream mechanical reachability is outside scope.
 
 ### Objective
-To evaluate depth-only multi-target localization across synthetic depth-noise and dropout levels, quantify pinhole uncertainty miscalibration, and define software output and abstention boundaries.
+To evaluate depth-only coconut-bunch localization, a non-oracle RGB-D proposal comparator, validation-only position-bias correction and joint 3D uncertainty calibration in synthetic orchard scenes.
 
 ### Methods
-We generated 180 synthetic orchard scene families per seed, with one to three procedurally modelled fruits. Nominal (5 mm, 5% dropout), intermediate (10 mm, 15%) and stress (20 mm, 25%) depth conditions were tested. A depth connected-component localizer generated proposals without simulator masks during inference; simulator geometry was used only for one-to-one scoring within a 0.35 m tolerance. Two additional seeds were evaluated for all three conditions, supplementing the nominal/stress primary seed. Family-cluster bootstrap intervals were calculated from held-out families.
+We generated 180 synthetic scene families for each of three fresh seeds (20270113–20270115), with one to three fruit targets. Nominal (5 mm, 5% dropout), intermediate (10 mm, 15%) and stress (20 mm, 25%) depth conditions were evaluated. Depth-only connected components used no simulator masks at inference. A separate RGB-D detector used RGB and depth only, with its score threshold selected on validation families. Validation-only median position-bias correction and two joint-covariance methods—analytic covariance inflation and empirical residual covariance with 15% diagonal shrinkage—were evaluated on locked test families.
 
 ### Results
-Pooled nominal performance across 99 held-out families was precision 0.260 (95% family interval 0.243–0.278), recall 0.851 and F1 0.399 (0.375–0.422). Intermediate performance across 70 families was F1 0.317 (0.291–0.343), and stress performance across 99 families was F1 0.267 (0.249–0.286). Raw marginal 95% depth-axis coverage remained near zero (0.006, 0 and 0.017, respectively). Validation-only calibration improved marginal z-axis coverage but did not establish joint 3D calibration. Robot-specific reachability is outside scope and was not evaluated.
+Across 72 held-out families per condition, depth-only precision/recall/F1 were 0.375/0.804/0.511 (nominal), 0.306/0.816/0.446 (intermediate) and 0.238/0.747/0.361 (stress). Mean matched-centre error fell from 0.155–0.163 m raw to 0.058–0.080 m after validation-only bias correction, but p95 error remained 0.226–0.250 m. Raw analytic joint 3D coverage was zero in all conditions. Empirical residual covariance achieved mean held-out joint coverage 0.916, 0.948 and 0.846, respectively. The separate RGB-D comparator achieved F1 0.797, 0.800 and 0.692.
 
 ### Conclusions
-The component produces many false proposals and poorly calibrated raw depth uncertainty under the tested synthetic conditions. These results support a bounded stress/failure analysis, not a high-accuracy localization or product reachability claim.
-
-**Keywords:** coconut harvesting; 3D localization; depth sensing; synthetic orchard; pinhole camera; uncertainty calibration; family-disjoint evaluation; robotic reachability
+The depth-only baseline remains proposal-limited; RGB-D improves selectivity, and empirical residual covariance improves uncertainty coverage, but stress coverage remains below 95%. These are synthetic software results, not field accuracy or physical sensor calibration.
 
 ## 1. Introduction
 
