@@ -24,6 +24,27 @@ Click each Thai paper title to open its Thai manuscript, or choose the English m
 
 # Coconut Harvest AI
 
+> **CANONICAL RESEARCH PORTFOLIO — 3 DISTINCT PAPERS**
+>
+> This branch is the single canonical development source for the three synthetic-only coconut research papers. Use the permanent paper IDs below in manuscripts, experiments, datasets, reports, citations and submission records. Do not create duplicate copies under another PUI89 research repository.
+>
+> | Permanent ID | Canonical English title |
+> |---|---|
+> | **PUI89-PSP-C01** | Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention |
+> | **PUI89-PSP-C02** | Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes |
+> | **PUI89-PSP-C03** | Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments |
+>
+> **Primary objective:** develop these three distinct research works as evidence for consideration in the Thai civil-service academic promotion process to **ชำนาญการพิเศษ**, and prepare each for an appropriate international journal target in **Q1, Q2 or Q3**, based on verified novelty, methodological strength, reproducibility, journal scope and acceptance criteria. These are targets—not claims of eligibility, quartile placement, submission, acceptance or publication.
+>
+> **Current publication gate: NOT APPROVED FOR SUBMISSION.** Current results are exploratory synthetic/simulation evidence. Independent reproduction, stronger non-oracle methods, robustness and calibration improvements, product-specific geometry, complete literature/novelty review, final author declarations and journal-specific checks remain required.
+>
+> **Research navigation:** [All six EN/TH manuscripts](research/three-volume/manuscripts/) · [Master Completeness Audit](research/three-volume/MASTER_COMPLETENESS_AUDIT.md) · [Documentation Completion Register](research/three-volume/DOCUMENTATION_COMPLETION_REGISTER.md) · [Journal Positioning & Target Matrix](research/three-volume/JOURNAL_POSITIONING_AND_TARGET_MATRIX.md) · [CI evidence: 140/140 tests](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589)
+>
+> ---
+
+
+# Coconut Harvest AI
+
 ## 360° Engineering — Seven Mandatory Gates
 
 Product-specific engineering workflow covering component/datasheet verification, origin and usage rights, circuit/PCB, CAD, firmware, simulation/testing and physical validation: [Open implementation record](docs/engineering/PUI89_COCONUT_HARVEST_AI_360_ENGINEERING_IMPLEMENTATION_20261226.md). **DOCUMENTED; gate evidence and physical implementation remain NOT YET VERIFIED.**
@@ -36,7 +57,7 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 **Local-first automatic coconut appearance-stage classification and harvest-planning support.**
 
-**C01 research title:** Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features.
+**Legacy product overview:** Product-level scope notes below are separate from the canonical three-paper research portfolio listed at the top of this README.
 
 **Approved scope:** appearance-only classification from measurable visual features and temporal observations. No human image annotation, expert-assigned labels or manual label correction. Machine-generated labels are pseudo-labels, not independent ground truth; uncertain cases return `UNKNOWN`. No claim of biological maturity, internal quality or harvest readiness.
 
@@ -47,6 +68,10 @@ Product-specific engineering workflow covering component/datasheet verification,
 ![Coconut Harvest AI conceptual harvesting robot](docs/images/coconut-harvest-realistic-all-stage-concept.svg)
 
 [System overview SVG](docs/images/coconut-harvest-ai-overview.svg)
+
+Repository source asset: [Open the concept SVG](docs/images/coconut-harvest-realistic-all-stage-concept.svg).
+
+Architecture references: [Complete system blueprint](docs/COMPLETE_SYSTEM_BLUEPRINT.md) · [Validation matrix](docs/VALIDATION_MATRIX.md) · [Project overview SVG](docs/images/coconut-harvest-ai-overview.svg).
 
 *Concept illustration only. It is not a built robot or evidence of a successful harvest.*
 

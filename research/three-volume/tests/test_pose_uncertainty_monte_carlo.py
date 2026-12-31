@@ -1,0 +1,21 @@
+import sys, unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from tools.validate_pose_uncertainty import run_monte_carlo
+
+class PoseUncertaintyMonteCarloTests(unittest.TestCase):
+    def test_seeded_replay(self):
+        k={"fx":500.0,"fy":500.0,"cx":320.0,"cy":240.0}
+        var={"u":0.25,"v":0.25,"z":0.0004,"fx":0.04,"fy":0.04,"cx":0.04,"cy":0.04}
+        a=run_monte_carlo(322.0,241.0,4.0,k,var,samples=500,seed=8)
+        b=run_monte_carlo(322.0,241.0,4.0,k,var,samples=500,seed=8)
+        self.assertEqual(a,b)
+        self.assertEqual(a["valid_samples"],500)
+        self.assertEqual(len(a["empirical_covariance_m2"]),3)
+    def test_rejects_small_sample(self):
+        with self.assertRaises(ValueError):
+            run_monte_carlo(320,240,4,{"fx":500,"fy":500,"cx":320,"cy":240},
+             {"u":0,"v":0,"z":0,"fx":0,"fy":0,"cx":0,"cy":0},samples=10)
+
+if __name__=="__main__": unittest.main()

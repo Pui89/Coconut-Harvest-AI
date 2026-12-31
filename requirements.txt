@@ -1,4 +1,7 @@
-pillow>=13.0.0,<14.0
+# Core dependencies for current synthetic-first research and project utilities.
+# Pillow is intentionally excluded: the currently scanned 13.0.0 release is affected by
+# CVE-2026-137940 and the advisory lists no fixed upstream release as of 2026-12-28.
+# Legacy image tools importing PIL are optional/blocked until a patched release is verified.
 numpy>=1.24.0
 transformers>=5.25.0,<6.0.0
 accelerate>=1.10.0

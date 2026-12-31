@@ -1,0 +1,73 @@
+name: Coconut Research CI
+
+on:
+  push:
+    branches:
+      - research/full-fast-track-recovery-*
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-research-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run all three-volume regression suites
+        run: |
+          (cd research/three-volume/tools && python -m unittest -v test_synthetic_truth.py test_research_tools.py test_procedural_renderer.py test_render_manifest_audit.py)
+          python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v
+      - name: Generate and audit shared synthetic metadata
+        run: |
+          mkdir -p /tmp/coconut-ci
+          python research/three-volume/tools/generate_scene_records.py --count 5000 --seed 20261231 --output /tmp/coconut-ci/shared-scenes.jsonl
+          python research/three-volume/tools/audit_dataset_splits.py /tmp/coconut-ci/shared-scenes.jsonl --report /tmp/coconut-ci/shared-audit.json
+      - name: Render and evaluate Volume 1 synthetic appearance
+        run: |
+          python research/three-volume/tools/generate_scene_records.py --count 800 --seed 20261231 --output /tmp/coconut-ci/appearance-scenes.jsonl
+          python research/three-volume/tools/render_procedural_scenes.py /tmp/coconut-ci/appearance-scenes.jsonl --output-dir /tmp/coconut-ci/rendered
+          python research/three-volume/tools/audit_render_manifest.py /tmp/coconut-ci/rendered/render_manifest.json --report /tmp/coconut-ci/render-audit.json
+          python research/three-volume/tools/train_synthetic_appearance.py /tmp/coconut-ci/appearance-scenes.jsonl /tmp/coconut-ci/rendered --output-dir /tmp/coconut-ci/volume1-appearance
+      - name: Run Volume 2 camera and kinematics smoke fixture
+        run: |
+          python research/three-volume/tools/volume2_geometry_smoke.py --output /tmp/coconut-ci/volume2-geometry-smoke.json
+      - name: Run Volume 3 fault campaign and metrics
+        env:
+          PYTHONPATH: research/three-volume
+        run: |
+          python research/three-volume/tools/fault_campaign.py --count 140 --seed 20261231 --output /tmp/coconut-ci/volume3-fault-campaign.jsonl
+          python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-fault-campaign.jsonl --output /tmp/coconut-ci/volume3-safety-metrics.json
+          python research/three-volume/tools/run_grid_safety_campaign.py --count 120 --seed 20261231 --output /tmp/coconut-ci/volume3-grid-campaign.jsonl
+          python research/three-volume/tools/evaluate_safety_recovery.py /tmp/coconut-ci/volume3-grid-campaign.jsonl --output /tmp/coconut-ci/volume3-grid-metrics.json
+      - name: Run integrated three-volume benchmark smoke campaigns
+        run: |
+          mkdir -p /tmp/coconut-ci/integrated
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 300 --seed 20261231 --output /tmp/coconut-ci/integrated/v1-3d.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.005 --dropout 0.05 --output /tmp/coconut-ci/integrated/v2-nominal.json
+          python research/three-volume/tools/run_v2_depth_stress.py --families 180 --seed 20261231 --depth-sigma-m 0.020 --dropout 0.25 --output /tmp/coconut-ci/integrated/v2-stress.json
+          python research/three-volume/tools/run_v3_planner_comparison.py --scenarios 200 --seed 20261231 --output /tmp/coconut-ci/integrated/v3-planner-comparison.json
+          python research/three-volume/tools/run_v3_observed_forecast_campaign.py --scenarios 200 --seed 20270101 --output /tmp/coconut-ci/integrated/v3-observed-forecast.json
+          python research/three-volume/tools/run_v3_motion_stress_campaign.py --scenarios 100 --seed 20270101 --output /tmp/coconut-ci/integrated/v3-motion-stress.json
+          python research/three-volume/tools/run_dynamic_retreat_campaign.py --count 500 --seed 902 --output /tmp/coconut-ci/integrated/v3-dynamic-retreat.json
+          python research/three-volume/tools/run_compound_fault_campaign.py --count 500 --seed 20261231 --max-faults 4 --output-jsonl /tmp/coconut-ci/integrated/v3-compound-faults.jsonl --summary /tmp/coconut-ci/integrated/v3-compound-fault-summary.json
+          git rev-parse HEAD > /tmp/coconut-ci/integrated/commit.txt
+      - name: Run five-seed coordinated three-paper Fast Track
+        run: |
+          python research/three-volume/tools/run_three_paper_multiseed.py --output-dir /tmp/coconut-ci/multi-seed
+          sha256sum research/three-volume/tools/run_three_paper_multiseed.py research/three-volume/tests/test_three_paper_multiseed.py /tmp/coconut-ci/multi-seed/multi_seed_results.json /tmp/coconut-ci/multi-seed/MULTI_SEED_RESULTS_APPENDIX.md /tmp/coconut-ci/multi-seed/figure_C01_multiseed.svg /tmp/coconut-ci/multi-seed/figure_C02_multiseed.svg /tmp/coconut-ci/multi-seed/figure_C03_multiseed.svg /tmp/coconut-ci/multi-seed/figure_C03_motion_multiseed.svg > /tmp/coconut-ci/multi-seed/source-and-output-sha256.txt
+          sha256sum /tmp/coconut-ci/multi-seed/seed_*_full_results.json >> /tmp/coconut-ci/multi-seed/source-and-output-sha256.txt
+          sha256sum research/three-volume/EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md research/three-volume/tools/coconut_3d_scene.py research/three-volume/tools/render_nuisance.py research/three-volume/tools/run_v1_3d_benchmark.py research/three-volume/tools/run_v2_depth_stress.py research/three-volume/tools/run_v3_planner_comparison.py research/three-volume/tools/observed_motion_forecast.py research/three-volume/tools/run_v3_observed_forecast_campaign.py research/three-volume/tools/run_v3_motion_stress_campaign.py research/three-volume/tools/run_dynamic_retreat_campaign.py research/three-volume/tools/run_compound_fault_campaign.py research/three-volume/tools/compound_fault_campaign.py > /tmp/coconut-ci/integrated/source-sha256.txt
+      - name: Upload reproducibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coconut-research-ci-evidence
+          path: /tmp/coconut-ci/
+          if-no-files-found: ignore
