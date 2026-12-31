@@ -24,6 +24,39 @@ def _covariance(rows):
     n=len(rows); means=[sum(r[j] for r in rows)/n for j in range(3)]
     return [[sum((r[i]-means[i])*(r[j]-means[j]) for r in rows)/(n-1) for j in range(3)] for i in range(3)]
 
+
+def _inverse3(matrix):
+    a,b,c=matrix[0]; d,e,f=matrix[1]; g,h,i=matrix[2]
+    cof=[
+      [e*i-f*h, c*h-b*i, b*f-c*e],
+      [f*g-d*i, a*i-c*g, c*d-a*f],
+      [d*h-e*g, b*g-a*h, a*e-b*d],
+    ]
+    det=a*cof[0][0]+b*cof[1][0]+c*cof[2][0]
+    scale=max(1.0,max(abs(x) for row in matrix for x in row))
+    if not math.isfinite(det) or abs(det)<=1e-14*scale**3:
+        return None
+    return [[x/det for x in row] for row in cof]
+
+def _joint_ellipsoid_coverage(points,center,covariance):
+    """Coverage of nonlinear Monte Carlo points by analytic 3D chi-square ellipsoids."""
+    inverse=_inverse3(covariance)
+    if inverse is None:
+        return {"status":"undefined_singular_analytic_covariance","valid_samples":len(points)}
+    thresholds={0.50:2.3659738843753377,0.80:4.64162767608745,
+                0.90:6.251388631170325,0.95:7.814727903251179,
+                0.99:11.344866730144373}
+    covered={p:0 for p in thresholds}
+    for point in points:
+        delta=[point[j]-center[j] for j in range(3)]
+        md2=sum(delta[i]*inverse[i][j]*delta[j] for i in range(3) for j in range(3))
+        for probability,threshold in thresholds.items():
+            covered[probability]+=int(md2<=threshold)
+    return {"status":"computed","valid_samples":len(points),
+      "reference":"chi-square(3) analytic first-order covariance ellipsoids centred at nominal pinhole projection",
+      "coverage":{str(int(p*100))+"_percent":covered[p]/len(points) for p in thresholds},
+      "expected_coverage":{str(int(p*100))+"_percent":p for p in thresholds}}
+
 def run_monte_carlo(u,v,z,intrinsics,input_variances=None,*,input_covariance=None,samples=10000,seed=20261229):
     if isinstance(samples,bool) or not isinstance(samples,int) or samples<100:
         raise ValueError("samples must be an integer >= 100")
@@ -65,6 +98,8 @@ def run_monte_carlo(u,v,z,intrinsics,input_variances=None,*,input_covariance=Non
     if len(points)<100:
         raise ValueError("too few valid Monte Carlo draws")
     empirical=_covariance(points); predicted=analytic["covariance_m2"]
+    nominal_point=_project(u,v,z,intrinsics)
+    joint_coverage=_joint_ellipsoid_coverage(points,nominal_point,predicted)
     ratios=[]
     for i in range(3):
         p=predicted[i][i]; e=empirical[i][i]
@@ -74,6 +109,7 @@ def run_monte_carlo(u,v,z,intrinsics,input_variances=None,*,input_covariance=Non
       "seed":seed,"requested_samples":samples,"valid_samples":len(points),
       "analytic_covariance_m2":predicted,"empirical_covariance_m2":empirical,
       "empirical_to_analytic_variance_ratio_xyz":ratios,
+      "joint_ellipsoid_coverage":joint_coverage,
       "limitations":"Numerical consistency under the declared Gaussian pinhole input covariance only; no real sensor calibration, field error distribution, distortion, segmentation, occlusion, or non-Gaussian validation."}
 
 def main():
