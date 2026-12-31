@@ -235,6 +235,11 @@ fresh-runner clean-checkout replay เป็น software reproducibility check �
 - **บทบาทผู้เขียน:** ระบุเฉพาะผู้มีส่วนร่วมจริง ห้ามแต่งบทบาท
 - **การใช้ AI:** เปิดเผยตามนโยบายวารสารที่เลือกและการใช้งานจริง
 
+
+## ชุดภาพสังเคราะห์เพื่อการทำซ้ำและขอบเขตของข้อมูล
+
+สามารถสร้างชุดภาพสาธิตที่ทำซ้ำได้ใน `synthetic_benchmark_assets/C01/` ด้วย generator ที่เพิ่มใน repository และกำหนด `--seed 20270101 --per-paper 6` (ภาพ SVG จำนวน 6 ภาพ) โดยเปลี่ยนรหัสลักษณะปรากฏใน simulator, palette, พื้นหลัง, มุมมอง, แสง และการบดบัง และสุ่ม palette โดยอิสระจาก label ของ appearance code พร้อมเก็บ label และปัจจัยระดับฉากไว้ใน `ground_truth.jsonl`, `index.csv` และ `SHA256SUMS.json` ชุดนี้เป็น supplementary material สำหรับแสดงการสร้างข้อมูลและทดสอบ pipeline เท่านั้น **ไม่ใช่ raw scenes ที่ใช้คำนวณผล benchmark ในบทความ** ไม่แทน frozen confirmatory split และไม่ยืนยันความสุกทางชีววิทยาหรือการใช้งานภาคสนาม label เป็นรหัสลักษณะปรากฏของ simulator ไม่ใช่ชั้นความสุกทางพฤกษศาสตร์ ไฟล์ทุกชิ้นระบุว่าเป็นข้อมูลสังเคราะห์
+
 ## เอกสารอ้างอิง
 
 1. Barth, R., IJsselmuiden, J., Hemming, J., & van Henten, E. J. (2018). Data synthesis methods for semantic segmentation in agriculture: A Capsicum annuum dataset. *Computers and Electronics in Agriculture, 144*, 284–296. https://doi.org/10.1016/j.compag.2017.12.001

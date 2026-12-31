@@ -74,6 +74,47 @@ def _predict_from_two_observations(observations,*,horizon,width,height,inflation
  return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,
   "estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells,
   "prediction_assumption":"constant velocity with deterministic boundary reflection; fixed spatial inflation; no calibrated probability bound"}
+def _scenario_ood(i,seed,mode,horizon=16):
+ """Generate held-out motion regimes not used by the reflection predictor."""
+ import random
+ rng=random.Random(seed+i*104729)
+ grid=[[False]*11 for _ in range(7)]
+ for y in range(7): grid[y][5]=True
+ grid[3][5]=False
+ y=rng.randrange(1,6); direction=rng.choice([-1,1]); schedule=[]
+ for t in range(horizon+1):
+  if mode=="direction_reversal" and t==2: direction=-direction
+  elif mode=="stop_go" and t%4 in (3,0): pass
+  elif mode=="accelerating" and t>=2: direction*=1.5
+  y=max(0,min(6,int(round(y))))
+  schedule.append([[4,y],[5,y]])
+  if mode=="accelerating": y+=direction
+  elif mode=="stop_go":
+   if t%4 in (0,1): y+=direction
+  else: y+=direction
+ return grid,[0,3],[10,3],schedule
+
+def run_ood_motion_sensitivity(scenarios_per_mode=20,seed=20270121,inflation_cells=1):
+ """Stress the two-frame predictor against motion regimes outside its generator."""
+ if isinstance(scenarios_per_mode,bool) or not isinstance(scenarios_per_mode,int) or scenarios_per_mode<2:
+  raise ValueError("scenarios_per_mode must be >=2")
+ modes=("direction_reversal","stop_go","accelerating"); report={}
+ for mode_index,mode in enumerate(modes):
+  rows=[]
+  for i in range(scenarios_per_mode):
+   grid,start,goal,full=_scenario_ood(i,seed+mode_index*100003,mode)
+   predicted,meta=_predict_from_two_observations(full[:2],horizon=len(full)-2,width=len(grid[0]),height=len(grid),inflation_cells=inflation_cells)
+   actual=full[1:]; errors=[]
+   for step,frame in enumerate(predicted):
+    pred_y=sum(p[1] for p in frame)/len(frame)
+    true_y=sum(p[1] for p in full[step+1] if p[0] in (4,5))/2
+    errors.append(abs(pred_y-true_y))
+   forecast=plan_time_expanded(grid,start,goal,predicted,horizon=len(predicted)-1,allow_wait=True)
+   path=[[p["x"],p["y"]] for p in forecast["path"]]
+   rows.append({"scenario":i,"mean_abs_forecast_error_cells":sum(errors)/len(errors),"max_abs_forecast_error_cells":max(errors),"planner_status":forecast["status"],"actual_future_collision":_collision(path,actual)})
+  found=[r for r in rows if r["planner_status"]=="PATH_FOUND"]
+  report[mode]={"scenarios":len(rows),"mean_forecast_error_cells":sum(r["mean_abs_forecast_error_cells"] for r in rows)/len(rows),"max_forecast_error_cells":max(r["max_abs_forecast_error_cells"] for r in rows),"paths_found":len(found),"no_path":len(rows)-len(found),"actual_future_collisions":sum(r["actual_future_collision"] for r in found),"collision_rate_among_paths":sum(r["actual_future_collision"] for r in found)/len(found) if found else None,"scenario_log":rows}
+ return {"experiment":"V3_predictor_out_of_family_motion_sensitivity","seed":seed,"scenarios_per_mode":scenarios_per_mode,"modes":report,"interpretation":"These motion regimes are deliberately outside the constant-velocity reflection generator. Results measure synthetic distribution-shift sensitivity only; they are not field motion evidence."}
 def _collision(path,schedule):
  return any(step<len(schedule) and p in schedule[step] for step,p in enumerate(path))
 def _summary(rows,status_key,collision_key):
@@ -112,6 +153,7 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
   "static_astar":_summary(rows,"static_status","static_actual_collision"),
   "oracle_time_expanded_astar":_summary(rows,"oracle_status","oracle_actual_collision"),
   "predicted_time_expanded_astar":_summary(rows,"predicted_status","predicted_actual_collision"),
+  "out_of_family_motion_sensitivity":run_ood_motion_sensitivity(scenarios_per_mode=max(2,scenarios//10),seed=seed+100000,inflation_cells=inflation_cells),
   "limitations":["synthetic 2D grid and prescribed moving obstacles","boundary-reflection predictor is evaluated only against the declared bounded-speed synthetic motion family; it is not a validated orchard motion model",
    "fixed cell inflation is not a calibrated probability bound","oracle planner is an upper-bound comparator only",
    "no robot footprint, 3D kinematics, dynamics, perception or physical validation"],"scenario_log":rows}

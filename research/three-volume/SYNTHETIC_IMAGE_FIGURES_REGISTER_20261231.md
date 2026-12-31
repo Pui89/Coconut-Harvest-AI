@@ -33,3 +33,15 @@ python research/three-volume/tools/generate_synthetic_science_figures.py --check
 ```
 
 The default command rewrites the three SVG assets and `figures/synthetic_figure_manifest.json`, including SHA-256, Git blob SHA-1 and byte counts. `--check` verifies exact byte identity without modifying files. no network, paid API, external model or third-party image service is required.
+
+## Reproducible generated example frames — 2027-01-01
+
+The repository now includes a standard-library generator at `tools/generate_synthetic_benchmark_assets.py` and one checked-in preview frame for each permanent paper ID under `synthetic_benchmark_assets/C01/`, `C02/` and `C03/`. The preview bundle uses seed `20270101` and records scene-level ground truth in `synthetic_benchmark_assets/ground_truth.jsonl`, a compact `index.csv`, and `SHA256SUMS.json`.
+
+The generator can create six frames per paper using:
+
+```bash
+python research/three-volume/tools/generate_synthetic_benchmark_assets.py --out research/three-volume/synthetic_benchmark_assets --seed 20270101 --per-paper 6
+```
+
+The checked-in three-frame preview bundle is a smoke example, not the full six-per-paper expansion and not the raw data used in the reported benchmark campaigns. C01 labels are simulator appearance codes, C02 noise/dropout are assumed synthetic parameters rather than physical sensor calibration, and C03's route is illustrative with `planner_verified=false`. The generator, ground truth and manifest make these examples reproducible; they do not close the scientific NO-GO gates.

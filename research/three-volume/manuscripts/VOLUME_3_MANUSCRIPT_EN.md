@@ -247,6 +247,11 @@ The synthetic campaigns show that static and simple predicted occupancy can leav
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual records and journal-specific rules. Do not invent affiliations, ORCID identifiers, funding, or approvals.
 
+
+## Reproducible synthetic illustration assets and data boundary
+
+A supplementary deterministic occupancy-scene bundle can be generated under `synthetic_benchmark_assets/C03/` with the committed generator and `--seed 20270101 --per-paper 6` (six SVG frames). Each record retains the grid dimensions, start/goal, static walls and obstacles, and the dynamic-hazard position at the declared initial time. The generator and SHA-256 manifest are included. The displayed route is explicitly illustrative (`planner_verified=false`); it is not a planner output and must not be counted as a collision-free result. These frames are **not the raw scenarios used for the reported planner, retreat or fault campaigns**, and they do not establish product-specific 3D collision freedom, physical safety or field reliability.
+
 ## References
 
 1. International Organization for Standardization. (2010). *ISO 12100:2010 Safety of machinery — General principles for design — Risk assessment and risk reduction*. https://www.iso.org/standard/51528.html

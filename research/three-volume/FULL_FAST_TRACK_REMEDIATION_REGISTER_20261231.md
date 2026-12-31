@@ -66,7 +66,7 @@ The latest manuscript/gap register explicitly records **NO-GO for journal submis
 
 | Open item | Required remediation | Acceptance evidence | Status |
 |---|---|---|---|
-| Non-oracle prediction | Develop a calibrated uncertainty-aware predictor; compare against static A* and matched-information baselines on identical frozen scenarios | Predictor calibration, paired scenario-level comparison and confidence intervals | NOT PASS |
+| Non-oracle prediction | Existing two-frame constant-velocity/reflection baseline retained; added a separate out-of-family sensitivity campaign for direction reversal, stop-go and acceleration, with forecast-error and actual-collision accounting. Next: execute on frozen independent seeds, then develop/calibrate uncertainty-aware prediction and compare with matched-information baselines | OOD per-scenario logs, deterministic replay, forecast-error distributions, collision/abstention rates and family-cluster intervals; calibrated uncertainty remains outstanding | PARTIAL — implementation added; execution and calibration NOT PASS |
 | 3D collision model | Extend planar checks to product-specific 3D robot/tool/base/stabilizer geometry and continuous swept-volume checks | Independent geometric fixtures, adversarial boundary cases and retained trajectory traces | NOT PASS |
 | Dynamic constraints | Include sensor/actuator latency, stopping distance, stability and fault timing with sourced assumptions | Parameter provenance and bounded worst-case tests | HOLD |
 | Recovery validity | Count recovery only when independently verified feasible and completed without constraint violation | Per-scenario event log and independent verifier; request alone is not success | NOT PASS |

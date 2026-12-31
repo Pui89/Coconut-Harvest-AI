@@ -219,6 +219,11 @@ The depth-only connected-component localizer achieved pooled F1 values of 0.399 
 
 Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/code availability must be completed from actual project records and journal policies. Do not invent affiliations, ORCID identifiers, funding, or validation partners.
 
+
+## Reproducible synthetic illustration assets and data boundary
+
+A supplementary deterministic depth-visualization bundle can be generated under `synthetic_benchmark_assets/C02/` with the committed generator and `--seed 20270101 --per-paper 6` (six SVG frames). Each record retains the synthetic depth raster, invalid-pixel/dropout pattern, noise assumption, camera intrinsics, target pixel centre and simulator ground-truth 3D centre in the declared camera frame. The generator and SHA-256 manifest are included. These frames are **demonstration assets, not the raw depth frames used for the reported campaigns**; their noise/dropout values are simulator assumptions, not measurements or calibration of a selected physical sensor. They do not establish joint 3D uncertainty calibration, physical reachability or field performance.
+
 ## References
 
 1. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture, 193*, 106716. https://doi.org/10.1016/j.compag.2022.106716

@@ -165,6 +165,8 @@ Static obstacles and exclusion zones; moving obstacles with explicit trajectorie
 
 A supplied future-occupancy schedule is an oracle input to the time-expanded planner, not a perception or prediction model. Report it as an oracle-schedule baseline until a separately tested predictor exists.
 
+**Non-oracle predictor stress amendment (prospective):** retain the existing two-observation constant-velocity/boundary-reflection predictor as a transparent baseline, but evaluate it separately on motion families withheld from its generator: (i) one-time direction reversal, (ii) stop-go motion, and (iii) acceleration. The predictor receives only the first two observed frames; subsequent occupancy is withheld and used only for scoring. Report per-family forecast error, path availability, actual future collisions, abstentions and all scenario logs. These are deliberately synthetic distribution-shift tests, not field motion models. The sensitivity runner has been implemented; no new OOD campaign results are claimed until executed on frozen seeds. Any probability/uncertainty calibration remains a separate open requirement.
+
 ### 5.3 Baselines and fault campaign
 
 Planner baselines: static grid A*; time-expanded A* with supplied future occupancy; time-expanded A* with waiting disabled; fail-closed STOP/HOLD under invalid or stale safety-critical inputs. Give all planners identical frozen scenarios and constraints. Separate planner success from supervisor intervention.

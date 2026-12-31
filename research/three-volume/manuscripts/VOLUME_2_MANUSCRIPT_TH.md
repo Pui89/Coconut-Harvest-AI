@@ -213,6 +213,11 @@ depth-only connected-component localizer ได้ pooled F1 เท่ากั�
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องยืนยันจากข้อมูลจริงและนโยบายวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือพันธมิตรตรวจสอบ
 
+
+## ชุดภาพสังเคราะห์เพื่อการทำซ้ำและขอบเขตของข้อมูล
+
+สามารถสร้างชุดภาพสาธิต depth visualization ที่ทำซ้ำได้ใน `synthetic_benchmark_assets/C02/` ด้วย generator ที่เพิ่มใน repository และกำหนด `--seed 20270101 --per-paper 6` (ภาพ SVG จำนวน 6 ภาพ) โดยแต่ละระเบียนเก็บ depth raster สังเคราะห์ รูปแบบ invalid pixel/dropout สมมติฐาน noise ค่า camera intrinsics จุดศูนย์กลางเป้าหมายในภาพ และพิกัดศูนย์กลาง 3 มิติจาก simulator ใน camera frame ที่ประกาศไว้ พร้อม generator และ SHA-256 manifest ภาพเหล่านี้เป็น **ข้อมูลสาธิต ไม่ใช่ raw depth frames ที่ใช้ใน campaigns ซึ่งรายงานในบทความ** ค่า noise/dropout เป็นสมมติฐานของ simulator ไม่ใช่ค่าที่วัดหรือ calibration ของเซนเซอร์จริง และไม่ยืนยัน joint 3D uncertainty calibration, physical reachability หรือสมรรถนะภาคสนาม
+
 ## เอกสารอ้างอิง
 
 1. Wang, X., Kang, H., Zhou, H., Au, W., & Chen, C. (2022). Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards. *Computers and Electronics in Agriculture, 193*, 106716. https://doi.org/10.1016/j.compag.2022.106716
