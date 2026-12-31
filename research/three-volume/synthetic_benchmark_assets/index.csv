@@ -1,0 +1,4 @@
+paper_id,scene_id,seed,synthetic_only,generator_version
+PUI89-PSP-C01,C01-000,20270101,True,1.0.0
+PUI89-PSP-C02,C02-000,20270101,True,1.0.0
+PUI89-PSP-C03,C03-000,20270101,True,1.0.0
