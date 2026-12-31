@@ -119,6 +119,75 @@ def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_r
            if len(validation_residuals)>=4 and len(test_residuals)>0
            else {"status":"not_evaluated","reason":"requires at least four validation residuals and one test residual"})}
 
+
+def _family_split_conformal_joint_coverage(validation_groups,test_groups,*,alpha=.05,seed=20270101):
+ """Family-level split-conformal diagnostic using validation families only.
+
+ Validation families are split into disjoint fit/calibration groups. Bias is
+ estimated on fit families; each calibration-family score is the maximum
+ squared Mahalanobis residual across its matched targets. The finite-sample
+ rank is ceil((n_cal+1)*(1-alpha)); if it exceeds n_cal, no finite
+ distribution-free threshold exists at the requested level.
+ """
+ if isinstance(alpha,bool) or not isinstance(alpha,(int,float)) or not 0<float(alpha)<1:
+  raise ValueError("alpha must be finite and in (0,1)")
+ if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
+  raise ValueError("seed must be a non-negative integer")
+ def validate_groups(groups,name):
+  if not isinstance(groups,dict) or len(groups)<2:
+   raise ValueError(name+" must contain at least two family groups")
+  clean={}
+  for family,records in groups.items():
+   if not isinstance(family,str) or not family or not isinstance(records,(list,tuple)) or not records:
+    raise ValueError(name+" must map non-empty family IDs to non-empty record lists")
+   clean[family]=[]
+   for record in records:
+    if not isinstance(record,(list,tuple)) or len(record)!=2:
+     raise ValueError("each record must be (3D residual, 3x3 covariance)")
+    residual,cov=record
+    if not isinstance(residual,(list,tuple)) or len(residual)!=3 or not all(
+      not isinstance(x,bool) and isinstance(x,(int,float)) and math.isfinite(float(x)) for x in residual):
+     raise ValueError("residuals must be finite 3D vectors")
+    if _mahalanobis_squared(residual,cov) is None:
+     raise ValueError("covariance must be finite positive-definite 3x3")
+    clean[family].append(([float(x) for x in residual],cov))
+  return clean
+ val=validate_groups(validation_groups,"validation_groups")
+ test=validate_groups(test_groups,"test_groups")
+ families=sorted(val)
+ rng=random.Random(seed)
+ shuffled=list(families); rng.shuffle(shuffled)
+ n_fit=max(1,len(shuffled)//2)
+ fit_ids=set(shuffled[:n_fit]); cal_ids=set(shuffled[n_fit:])
+ if not cal_ids: raise ValueError("at least one calibration family is required")
+ fit_rows=[record for family in sorted(fit_ids) for record in val[family]]
+ bias=[statistics.median([record[0][j] for record in fit_rows]) for j in range(3)]
+ def family_score(records):
+  scores=[_mahalanobis_squared([record[0][j]-bias[j] for j in range(3)],record[1])
+          for record in records]
+  return max(scores) if scores else None
+ calibration_scores=sorted(family_score(val[f]) for f in sorted(cal_ids))
+ rank=math.ceil((len(calibration_scores)+1)*(1-float(alpha)))
+ finite=rank<=len(calibration_scores)
+ threshold=calibration_scores[rank-1] if finite else None
+ test_scores={f:family_score(records) for f,records in test.items()}
+ family_coverage=(sum(score<=threshold for score in test_scores.values())/len(test_scores)
+                  if finite and test_scores else None)
+ target_total=sum(len(records) for records in test.values())
+ target_coverage=(sum(_mahalanobis_squared([record[0][j]-bias[j] for j in range(3)],record[1])<=threshold
+                      for records in test.values() for record in records)/target_total
+                  if finite and target_total else None)
+ return {"method":"family-level split conformal; fit/calibration split by scene_family_id",
+  "alpha":float(alpha),"nominal_coverage":1-float(alpha),
+  "fit_families":len(fit_ids),"calibration_families":len(cal_ids),
+  "test_families":len(test),"fit_matched_targets":len(fit_rows),
+  "calibration_family_max_scores":calibration_scores,"finite_sample_rank":rank,
+  "finite_threshold_available":finite,"squared_mahalanobis_threshold":threshold,
+  "validation_bias_m":bias,"test_family_coverage":family_coverage,
+  "test_target_coverage":target_coverage,"test_family_scores":test_scores,
+  "interpretation":("finite split-conformal family threshold available" if finite else
+    "INSUFFICIENT_CALIBRATION_FAMILIES: no finite threshold can support the requested nominal coverage")}
+
 def _cluster_bootstrap(rows,seed=20261229,replicates=500):
  test=[r for r in rows if "split" not in r]
  groups={}
@@ -239,7 +308,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   raise ValueError("depth_sigma_m must be a finite non-negative number")
  if isinstance(dropout,bool) or not isinstance(dropout,(int,float)) or not math.isfinite(float(dropout)) or not 0<=dropout<1:
   raise ValueError("dropout must be a finite number in [0,1)")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]; validation_joint_residuals=[]; validation_joint_covariances=[]; test_joint_residuals=[]; test_joint_covariances=[]; rgbd_rows=[]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]; validation_joint_residuals=[]; validation_joint_covariances=[]; test_joint_residuals=[]; test_joint_covariances=[]; validation_joint_by_family={}; test_joint_by_family={}; rgbd_rows=[]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -278,7 +347,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
     sigma=cov["standard_deviation_m"]
     joint_residual=[cov["position_m"][j]-gt[j] for j in range(3)]
-    validation_joint_residuals.append(joint_residual); validation_joint_covariances.append(cov["covariance_m2"])
+    validation_joint_residuals.append(joint_residual); validation_joint_covariances.append(cov["covariance_m2"]); validation_joint_by_family.setdefault(family,[]).append((joint_residual,cov["covariance_m2"]))
     for j in range(3):
      residual=cov["position_m"][j]-gt[j]
      calibration_residuals[j].append(residual)
@@ -290,7 +359,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
     sigma=cov["standard_deviation_m"]
     joint_residual=[cov["position_m"][j]-gt[j] for j in range(3)]
-    test_joint_residuals.append(joint_residual); test_joint_covariances.append(cov["covariance_m2"])
+    test_joint_residuals.append(joint_residual); test_joint_covariances.append(cov["covariance_m2"]); test_joint_by_family.setdefault(family,[]).append((joint_residual,cov["covariance_m2"]))
     raw_delta=[abs(joint_residual[j]) for j in range(3)]
     raw_covered=[raw_delta[j]<=1.96*sigma[j] for j in range(3)]
     for j in range(3): axis_cover[j]+=int(raw_covered[j])
@@ -314,6 +383,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  joint_threshold_95=7.814727903251179
  joint_calibration=_calibrate_joint_coverage(validation_joint_residuals,validation_joint_covariances,
    test_joint_residuals,test_joint_covariances,joint_threshold_95)
+ family_conformal_95=_family_split_conformal_joint_coverage(validation_joint_by_family,test_joint_by_family,alpha=.05,seed=seed+701)
+ family_conformal_90=_family_split_conformal_joint_coverage(validation_joint_by_family,test_joint_by_family,alpha=.10,seed=seed+701)
  raw_joint_d2=joint_calibration["raw_joint_d2"]
  calibrated_joint_d2=joint_calibration["bias_corrected_calibrated_joint_d2"]
  raw_joint_coverage=joint_calibration["raw_joint_coverage"]
@@ -344,6 +415,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "empirical_residual_covariance_joint_3d_95_coverage":empirical_joint["test_empirical_joint_coverage"],
     "empirical_residual_covariance_inflation_factor":empirical_joint["covariance_inflation_factor"],
     "empirical_residual_covariance_matrix_m2":empirical_joint["covariance_m2"],
+    "family_split_conformal_joint_3d_95":family_conformal_95,
+    "family_split_conformal_joint_3d_90":family_conformal_90,
     "joint_3d_uncertainty_n":joint_calibration["test_joint_n"],"joint_3d_calibration":{"method":"validation-only componentwise median bias correction then scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":joint_calibration["validation_joint_d2_n"],"bias_m":joint_calibration["bias_m"],"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "software_scope":"3D localization and uncertainty estimation only; robot-specific reachability, mechanical geometry and physical integration are outside this software study",
   "proposal_filter":{"method":"depth-component geometric compactness","min_pixels":12,"min_bbox_fill_ratio":0.20,"bbox_aspect_ratio":[0.45,2.2],"max_pixels":900,"thresholds":"fixed a priori; not selected on test data"},
