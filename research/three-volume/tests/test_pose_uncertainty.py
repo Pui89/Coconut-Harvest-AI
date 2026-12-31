@@ -23,6 +23,35 @@ class PoseUncertaintyTests(unittest.TestCase):
         far=propagate_pixel_depth_covariance(10,20,3,K,v)
         self.assertAlmostEqual(far["covariance_m2"][0][0],9*near["covariance_m2"][0][0])
 
+    def test_full_covariance_propagates_correlated_pixel_depth_error(self):
+        cov = [[0.0] * 7 for _ in range(7)]
+        cov[0][0] = 1.0
+        cov[2][2] = 0.04
+        cov[0][2] = cov[2][0] = 0.1
+        r = propagate_pixel_depth_covariance(
+            20, 20, 2, K, input_covariance=cov
+        )
+        self.assertEqual(r["input_covariance_model"], "full_correlated_input_covariance")
+        # x=(u-cx)z/fx; the u-z cross term contributes to Var(x).
+        independent = propagate_pixel_depth_covariance(
+            20, 20, 2, K, dict(V, u=1.0, z=0.04)
+        )
+        self.assertGreater(r["covariance_m2"][0][0], independent["covariance_m2"][0][0])
+
+    def test_full_covariance_rejects_non_psd_matrix(self):
+        cov = [[0.0] * 7 for _ in range(7)]
+        cov[0][0] = cov[2][2] = 1.0
+        cov[0][2] = cov[2][0] = 2.0
+        with self.assertRaises(ValueError):
+            propagate_pixel_depth_covariance(10, 20, 2, K, input_covariance=cov)
+
+    def test_full_covariance_requires_symmetry(self):
+        cov = [[0.0] * 7 for _ in range(7)]
+        cov[0][0] = cov[2][2] = 1.0
+        cov[0][2] = 0.2
+        with self.assertRaises(ValueError):
+            propagate_pixel_depth_covariance(10, 20, 2, K, input_covariance=cov)
+
     def test_rejects_invalid_variance_and_rotation(self):
         with self.assertRaises(ValueError):
             propagate_pixel_depth_covariance(1,2,3,K,dict(V,u=-1))
