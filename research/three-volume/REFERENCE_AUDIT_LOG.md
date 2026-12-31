@@ -99,7 +99,7 @@ A targeted second-pass metadata check was made against publisher/indexing search
 ### Corrections made
 
 1. Corrected the C03 Frontiers in Robotics and AI author record from **Chen, P.** to **Peng, C.** (the publisher record gives author name Chen Peng) and added article number 2033499.
-2. Added the verified volume/issue designation 103(2) to the Mandava et al. Materials Today: Proceedings reference. Its page range was not independently confirmed and is not invented.
+2. Confirmed the Mandava et al. Materials Today: Proceedings record as volume 103, pages 410–414. The publisher page does not expose an issue number in the checked record, so no issue number is asserted.
 3. Kept Sun et al. (2026) identified as an in-press/corrected-proof record where final volume/issue pagination was not confirmed; do not invent final page details.
 4. Official ISO catalogue records were checked for Parts 1–4 of ISO 18497:2024. ISO 12100:2010 remains cited as the published edition; the draft revision is not represented as a published replacement.
 
@@ -130,3 +130,8 @@ Publisher/index records used in the targeted second pass include:
 - ISO catalogue: https://www.iso.org/standard/12100 ; https://www.iso.org/standard/82684.html ; https://www.iso.org/standard/82686.html ; https://www.iso.org/standard/82687.html ; https://www.iso.org/standard/82688.html
 
 **Status:** publisher/index DOI-title spot-checks and ISO catalogue checks completed for the cited records; final independent bibliographic sign-off and reuse-rights review remain OPEN.
+
+
+## Bibliographic detail correction — Ward & Moghadam (2020)
+
+The publisher/index record confirms *Computer Vision and Image Understanding*, volumes 197–198, article 103009, DOI 10.1016/j.cviu.2020.103009. The C01 English and Thai reference entries have been updated to include the volume range and article number. The Mandava et al. reference remains volume 103, pages 410–414 without an unverified issue number.
