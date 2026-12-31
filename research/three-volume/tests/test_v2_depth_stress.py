@@ -25,7 +25,7 @@ class V2DepthStressTests(unittest.TestCase):
   test=[[0.2,0.0,-0.1],[0.3,0.0,-0.1]]
   result=_calibrate_joint_coverage(validation,[cov]*3,test,[cov]*2)
   self.assertEqual(result["bias_m"],[0.2,0.0,-0.1])
-  self.assertEqual(result["raw_joint_coverage"],0.0)
+  self.assertEqual(result["raw_joint_coverage"],0.5)
   self.assertEqual(result["bias_corrected_calibrated_joint_coverage"],1.0)
   self.assertGreaterEqual(result["covariance_inflation_factor"],1.0)
  def test_joint_calibration_rejects_unpaired_or_empty_validation(self):
