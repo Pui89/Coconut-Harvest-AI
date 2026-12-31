@@ -9,8 +9,11 @@ class TimeExpandedPlannerTests(unittest.TestCase):
         path=[[0,0],[1,0],[2,0]]
         # Schedule begins at physical t=1; t=0 occupancy must not be
         # compared against the robot's t=1 path point.
-        schedule=[[[0,0]],[[2,0]],[]]
+        schedule=[[[0,0]],[],[]]
         self.assertFalse(_collision_static_path_from_t0(path,schedule))
+        # Collision at physical t=1 is detected at path index 1.
+        self.assertTrue(_collision_static_path_from_t0([[0,0],[2,0]],[[[2,0]],[]]))
+        # Collision at a later step is also detected.
         self.assertTrue(_collision_static_path_from_t0([[0,0],[2,0]],[[[1,0]],[[2,0]]]))
         self.assertTrue(_collision([[0,0],[2,0]],[[[0,0]],[[2,0]]]))
         self.assertTrue(_collision_static_path_from_t0([[0,0],[1,0]],[[[0,0]],[[1,0]]]))
