@@ -52,17 +52,17 @@ def c01(rng, i, out, seed):
     return md
 
 def c02(rng, i, out, seed):
-    w,h=24,18; z0=2.2+rng.uniform(-0.45,0.65); noise=rng.choice([0.005,0.01,0.02]); dropout=rng.choice([0.02,0.08,0.18])
-    cx,cy=rng.randint(7,16),rng.randint(5,12); rad=rng.randint(3,5); vals=[]; cells=[]
+    w,h=12,9; z0=2.2+rng.uniform(-0.45,0.65); noise=rng.choice([0.005,0.01,0.02]); dropout=rng.choice([0.02,0.08,0.18])
+    cx,cy=rng.randint(3,8),rng.randint(2,6); rad=rng.randint(2,3); vals=[]; cells=[]
     for yy in range(h):
         row=[]
         for xx in range(w):
             z=z0+rng.gauss(0,noise) if (xx-cx)**2+(yy-cy)**2<=rad**2 else z0+0.5+rng.uniform(-0.15,0.15)
             valid=rng.random()>=dropout; row.append(round(z,5) if valid else None)
             if valid:
-                X=(xx-11.5)*z/85.0; Y=(yy-8.5)*z/85.0; cells.append((xx,yy,z,X,Y))
+                X=(xx-5.5)*z/85.0; Y=(yy-4.0)*z/85.0; cells.append((xx,yy,z,X,Y))
         vals.append(row)
-    gt=[(cx-11.5)*z0/85.0,(cy-8.5)*z0/85.0,z0]; rects=[]
+    gt=[(cx-5.5)*z0/85.0,(cy-4.0)*z0/85.0,z0]; rects=[]
     for yy,row in enumerate(vals):
         for xx,z in enumerate(row):
             if z is None: fill="#f4f5f7"
@@ -74,7 +74,7 @@ def c02(rng, i, out, seed):
           +'<text x="560" y="75" font-family="Arial" font-size="22">Back-projected point sample</text>'
           +f'<rect x="540" y="100" width="360" height="420" fill="#fff" stroke="#94a3b8"/>{points}'
           +f'<text x="70" y="535" font-family="Arial" font-size="16">noise sigma={noise:.3f} m | dropout={dropout:.2f}</text>')
-    md={"paper_id":PAPER["C02"],"scene_id":f"C02-{i:03d}","seed":seed,"width":w,"height":h,"fx":85.0,"fy":85.0,"cx":11.5,"cy":8.5,"frame":"x-right_y-down_z-forward_m","target_center_px":[cx,cy],"ground_truth_center_xyz_m":[round(v,6) for v in gt],"nominal_depth_m":round(z0,6),"depth_noise_sigma_m":noise,"dropout_probability":dropout,"valid_depth_pixels":len(cells),"depth_map_m":vals,"synthetic_only":True,"generator_version":VERSION}
+    md={"paper_id":PAPER["C02"],"scene_id":f"C02-{i:03d}","seed":seed,"width":w,"height":h,"fx":85.0,"fy":85.0,"cx":5.5,"cy":4.0,"frame":"x-right_y-down_z-forward_m","target_center_px":[cx,cy],"ground_truth_center_xyz_m":[round(v,6) for v in gt],"nominal_depth_m":round(z0,6),"depth_noise_sigma_m":noise,"dropout_probability":dropout,"valid_depth_pixels":len(cells),"depth_map_m":vals,"synthetic_only":True,"generator_version":VERSION}
     p=out/"C02"/f"{i:03d}.svg"; p.parent.mkdir(parents=True,exist_ok=True)
     svg_md={k:v for k,v in md.items() if k != "depth_map_m"}
     p.write_text(svg_doc(f"C02 synthetic RGB-D frame {i}",body,svg_md),encoding="utf-8")
@@ -106,7 +106,7 @@ def c03(rng, i, out, seed):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--out",type=Path,default=Path("research/three-volume/synthetic_benchmark_assets")); ap.add_argument("--seed",type=int,default=20270101); ap.add_argument("--per-paper",type=int,default=12); a=ap.parse_args()
-    if a.per_paper<3: ap.error("--per-paper must be >= 3")
+    if a.per_paper<1: ap.error("--per-paper must be >= 1")
     rng=random.Random(a.seed); records=[]
     for i in range(a.per_paper): records.append(c01(rng,i,a.out,a.seed))
     for i in range(a.per_paper): records.append(c02(rng,i,a.out,a.seed))
