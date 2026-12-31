@@ -90,7 +90,10 @@ def _match(candidates,truth,tolerance):
   return tp,len(candidates)-tp,len(truth)-tp,errors,pairs
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
- if not math.isfinite(depth_sigma_m) or depth_sigma_m<0 or not 0<=dropout<1: raise ValueError("invalid sensor stress parameters")
+ if isinstance(depth_sigma_m,bool) or not isinstance(depth_sigma_m,(int,float)) or not math.isfinite(float(depth_sigma_m)) or depth_sigma_m<0:
+  raise ValueError("depth_sigma_m must be a finite non-negative number")
+ if isinstance(dropout,bool) or not isinstance(dropout,(int,float)) or not math.isfinite(float(dropout)) or not 0<=dropout<1:
+  raise ValueError("dropout must be a finite number in [0,1)")
  rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
@@ -174,7 +177,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "mass_cog_payload_and_soil_bearing_model":"MISSING",
     "reachability_status":"UNKNOWN","reachability_computation_permitted":False
   },
-  "matching":"greedy one-to-one nearest-centre match within 0.35 m; simulator truth used only for scoring",
+  "matching":"exact maximum-cardinality one-to-one assignment, then minimum total 3D distance within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
   "uncertainty_note":"Raw and validation-calibrated marginal axis-wise 95% coverage are reported. Calibration uses validation families only; the first-order covariance still assumes independent pixel/depth/intrinsic variances and is not calibrated joint 3D coverage.",

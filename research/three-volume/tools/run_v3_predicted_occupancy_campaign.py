@@ -13,21 +13,48 @@ except ImportError:
  from run_v3_planner_comparison import _scenario
 
 def _predict_from_two_observations(observations,*,horizon,width,height,inflation_cells=1):
- if not isinstance(observations,(list,tuple)) or len(observations)!=2: raise ValueError("predictor accepts exactly two observed frames")
- if isinstance(horizon,bool) or not isinstance(horizon,int) or horizon<1: raise ValueError("horizon must be >=1")
- def obs(frame):
-  ys=[p[1] for p in frame if p[0] in (4,5)]
-  if not ys: raise ValueError("required obstacle was not observed")
-  return sum(ys)/len(ys)
- y0,y1=obs(observations[0]),obs(observations[1]); velocity=y1-y0; predicted=[]
+ if not isinstance(width,int) or isinstance(width,bool) or width<6:
+  raise ValueError("width must be an integer >=6")
+ if not isinstance(height,int) or isinstance(height,bool) or height<1:
+  raise ValueError("height must be a positive integer")
+ if not isinstance(observations,(list,tuple)) or len(observations)!=2:
+  raise ValueError("predictor accepts exactly two observed frames")
+ if isinstance(horizon,bool) or not isinstance(horizon,int) or horizon<1:
+  raise ValueError("horizon must be >=1")
+ if isinstance(inflation_cells,bool) or not isinstance(inflation_cells,int) or inflation_cells<0:
+  raise ValueError("inflation_cells must be a non-negative integer")
+ def obs(frame,index):
+  if not isinstance(frame,(list,tuple)):
+   raise ValueError(f"observation frame {index} must be a sequence")
+  by_x={}
+  for point in frame:
+   if not isinstance(point,(list,tuple)) or len(point)!=2:
+    raise ValueError(f"observation frame {index} contains an invalid cell")
+   x,y=point
+   if any(isinstance(v,bool) or not isinstance(v,int) for v in (x,y)):
+    raise ValueError(f"observation frame {index} cells must use integer coordinates")
+   if x not in (4,5) or not 0<=y<height:
+    raise ValueError(f"observation frame {index} contains an out-of-domain obstacle cell")
+   if x in by_x:
+    raise ValueError(f"observation frame {index} contains duplicate obstacle columns")
+   by_x[x]=y
+  if set(by_x)!={4,5}:
+   raise ValueError(f"observation frame {index} must observe both obstacle columns 4 and 5")
+  return (by_x[4]+by_x[5])/2.0
+ y0,y1=obs(observations[0],0),obs(observations[1],1)
+ velocity=y1-y0
+ predicted=[]
  for step in range(horizon+1):
-  y=max(0,min(height-1,int(round(y1+velocity*step)))); cells=[]
+  y=max(0,min(height-1,int(round(y1+velocity*step))))
+  cells=[]
   for x in (4,5):
    for dy in range(-inflation_cells,inflation_cells+1):
     yy=y+dy
     if 0<=yy<height: cells.append([x,yy])
   predicted.append(cells)
- return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,"estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells}
+ return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,
+  "estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells,
+  "prediction_assumption":"constant velocity; fixed spatial inflation; no calibrated probability bound"}
 def _collision(path,schedule):
  return any(step<len(schedule) and p in schedule[step] for step,p in enumerate(path))
 def _summary(rows,status_key,collision_key):

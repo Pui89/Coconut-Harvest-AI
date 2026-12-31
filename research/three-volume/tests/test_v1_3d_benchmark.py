@@ -15,19 +15,19 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    self.assertIn("unknown_false_acceptance_rate",next(iter(result["nuisance_slices"].values())))
    self.assertTrue({"illumination_low","illumination_mid","illumination_high","occlusion_low","occlusion_high"}.issuperset(result["nuisance_slices"].keys()))
    for row in result["nuisance_slices"].values(): self.assertGreater(row["scenes"],0)
-  def test_ood_threshold_uses_known_and_unknown_validation_examples(self):
-   threshold, report = _select_ood_threshold(
-    [0.10,0.20,0.30,0.50,0.60,0.70],
-    ["young_green","mature_green","yellow","unknown","unknown","unknown"])
-   self.assertAlmostEqual(threshold,0.30)
-   self.assertEqual(report["validation_known"],3)
-   self.assertEqual(report["validation_unknown"],3)
-   self.assertEqual(report["known_acceptance_rate"],1.0)
-   self.assertEqual(report["unknown_rejection_rate"],1.0)
-   self.assertEqual(report["balanced_accuracy"],1.0)
-  def test_ood_threshold_rejects_missing_validation_stratum(self):
-   with self.assertRaises(ValueError):
-    _select_ood_threshold([0.1,0.2],["young_green","yellow"])
+ def test_ood_threshold_uses_known_and_unknown_validation_examples(self):
+  threshold, report = _select_ood_threshold(
+   [0.10,0.20,0.30,0.50,0.60,0.70],
+   ["young_green","mature_green","yellow","unknown","unknown","unknown"])
+  self.assertAlmostEqual(threshold,0.30)
+  self.assertEqual(report["validation_known"],3)
+  self.assertEqual(report["validation_unknown"],3)
+  self.assertEqual(report["known_acceptance_rate"],1.0)
+  self.assertEqual(report["unknown_rejection_rate"],1.0)
+  self.assertEqual(report["balanced_accuracy"],1.0)
+ def test_ood_threshold_rejects_missing_validation_stratum(self):
+  with self.assertRaises(ValueError):
+   _select_ood_threshold([0.1,0.2],["young_green","yellow"])
  def test_label_independent_palette_intervention_is_replayable(self):
   a=run(30,seed=73,width=40,height=32,palette_mode="label_independent")
   b=run(30,seed=73,width=40,height=32,palette_mode="label_independent")

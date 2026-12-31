@@ -31,6 +31,14 @@ class V2DepthStressTests(unittest.TestCase):
   r=run(30,seed=82,depth_sigma_m=.02,dropout=.25)
   self.assertEqual(r["sensor_model"]["dropout_probability"],.25)
  def test_invalid_inputs(self):
-  with self.assertRaises(ValueError): run(10)
-  with self.assertRaises(ValueError): run(30,dropout=1)
+  for kwargs in (
+   {"families":10},
+   {"families":30,"dropout":1},
+   {"families":30,"depth_sigma_m":True},
+   {"families":30,"depth_sigma_m":float("nan")},
+   {"families":30,"dropout":True},
+   {"families":30,"dropout":float("nan")},
+  ):
+   with self.subTest(kwargs=kwargs):
+    with self.assertRaises(ValueError): run(**kwargs)
 if __name__=="__main__": unittest.main()
