@@ -13,10 +13,13 @@ class ThreePaperMultiSeedTests(unittest.TestCase):
         self.assertEqual(result["between_seed_summary"]["C01.end_to_end_macro_f1"]["n"],2)
         self.assertIn("C02_nominal.precision_delta",result["between_seed_summary"])
         self.assertIn("C03.geometry_false_safe_rate",result["between_seed_summary"])
+        self.assertIn("C03.acceleration_horizon_error_m",result["between_seed_summary"])
+        self.assertIn("C03_motion",result["per_seed"][0])
         with tempfile.TemporaryDirectory() as tmp:
             write_outputs(result,tmp)
             for name in ("multi_seed_results.json","MULTI_SEED_RESULTS_APPENDIX.md",
-                         "figure_C01_multiseed.svg","figure_C02_multiseed.svg","figure_C03_multiseed.svg"):
+                         "figure_C01_multiseed.svg","figure_C02_multiseed.svg","figure_C03_multiseed.svg",
+                         "figure_C03_motion_multiseed.svg","seed_31_full_results.json","seed_32_full_results.json"):
                 self.assertTrue((Path(tmp)/name).is_file(),name)
             import json
             saved=json.loads((Path(tmp)/"multi_seed_results.json").read_text(encoding="utf-8"))

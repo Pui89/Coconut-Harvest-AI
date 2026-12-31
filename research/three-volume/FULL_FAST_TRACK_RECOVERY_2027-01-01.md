@@ -18,12 +18,12 @@
 - Added tests/test_observed_motion_forecast.py for velocity, horizon progression, uncertainty inflation, missing history, duplicate timestamps, and invalid parameters.
 - Added tools/run_v3_observed_forecast_campaign.py: paired static, observation-only forecast, and explicitly labelled oracle upper-bound benchmark.
 - Added tests/test_v3_observed_forecast_campaign.py and wired the new campaign into Coconut Research CI.
-- C01: replaced oracle instance-mask feature extraction in the primary classifier path with RGB/depth crops from the largest depth-only proposal, selected without ground-truth access. Ground-truth IoU >= 0.10 is used only to assign positive supervised training examples; validation/test crop selection remains non-oracle. CI run 53016523871 verified this pipeline. Its held-out result remains NO-GO: proposal precision 0.176 / recall 0.976; combined classifier macro-F1 0.157, known coverage 0.779, accuracy among covered 0.284, and unknown false-acceptance 0.674. This is materially worse than the former oracle-ROI result and correctly exposes the end-to-end gap.
-- C02: added a fixed geometry-only depth-component proposal filter and changed the stress runner to report raw unfiltered baseline metrics alongside filtered metrics; test-family scores remain held out.
-- Added regression assertions for the new C01/C02 outputs.
+- C01: replaced oracle instance-mask feature extraction in the primary classifier path with RGB/depth crops from the largest depth-only proposal, selected without ground-truth access. Ground-truth IoU >= 0.10 is used only to assign positive supervised training examples; validation/test crop selection remains non-oracle. CI run 53016523871 verified this pipeline. Its single-seed held-out result was NO-GO: proposal precision 0.176 / recall 0.976; combined classifier macro-F1 0.157, known coverage 0.779, accuracy among covered 0.284, and unknown false-acceptance 0.674. Five-seed run 53017251459 confirmed the weakness: mean end-to-end macro-F1 0.175 (between-seed 95% t interval 0.122–0.227), proposal precision 0.175, recall 0.984, known coverage 0.664±0.204 and unknown false-acceptance 0.423±0.246. This is materially worse than the former oracle-ROI result and correctly exposes the end-to-end gap.
+- C02: fixed geometry-only depth-component filter; raw baseline now retains every localizer candidate before geometry filtering. Added paired family-cluster bootstrap for filtered-minus-raw precision/recall deltas and candidate failure taxonomy (invalid-depth scenes, merged components, fragmentation, geometry rejection reasons). Added full-covariance 3D Mahalanobis coverage with scalar inflation calibrated on validation families only; new code/tests await CI.
+- Added regression assertions for C01/C02 proposal outputs, C02 paired-filter inference and taxonomy, and C03 motion/tracking stress.
 - Follow-up CI run 53015095265 failed 1 of 127 regression tests: forecast rasterization omitted a cell when a hazard disk intersected a cell corner but not its centre. Corrected the implementation by conservatively expanding the rasterized radius by half the cell diagonal. A fresh CI run is triggered by this fix; not yet verified.
 - Enabled push-triggered Coconut Research CI on isolated recovery branches so the exact recovery head can be verified without relying on PR readiness state.
-- This is an implementation building block for C03; it does not by itself close C03 or replace the integrated planner comparison.
+- C03 now supports past-only constant-velocity and quadratic constant-acceleration fits. Excessive observation gaps and explicit track-ID changes fail closed with STOP_HOLD. A stress campaign covers constant velocity, acceleration, turning, missed detections, and identity switches. Geometry-aware generic DH-arm link/hazard collision evaluation remains sampled, not continuous.
 
 ## Remaining implementation queue — do not mark PASS
 ### C01
@@ -34,13 +34,13 @@
 - Existing OOD threshold selection on validation known+unknown samples is retained; test data must remain untouched.
 
 ### C02
-- Current single-seed raw-vs-filtered deltas are small (+0.014 nominal precision, +0.005 stress precision) and statistical significance is unknown.
-- Add paired family-cluster bootstrap confidence intervals for precision/recall deltas and candidate-level failure taxonomy, including invalid depth, merged components and fragmentation.
+- Five-seed between-seed mean precision delta was +0.0121 nominal (95% t interval +0.0092 to +0.0151) and +0.0056 stress (+0.0031 to +0.0081); mean nominal recall delta was −0.0049 (interval −0.0184 to +0.0087), stress recall delta 0. These are between-seed intervals, not paired family-cluster inference.
+- Execute the new paired family-cluster bootstrap and inspect its confidence intervals. If precision improvement is not statistically supported or recall non-inferiority fails, tune thresholds on validation families only and re-evaluate untouched test families.
 - Report joint 3D uncertainty coverage in addition to marginal axis coverage; preserve UNKNOWN reachability until product geometry is complete.
 - Do not infer a production robot envelope from the preliminary reference geometry.
 
 ### C03
-- Add acceleration/turning/missed-detection/track-switching stress, forecast horizon error and calibration. Current forecaster remains constant-velocity only.
+- Execute the new acceleration/turning/missed-detection/track-switching stress campaign and inspect forecast horizon error; improve arbitrary maneuvers and track re-acquisition. The quadratic acceleration fit is only a simplified turning model.
 - Extend dynamic collision verification to geometry-aware swept-volume checks; current grid and sampled capsule/sphere checks are not continuous proofs.
 - Preserve STOP_HOLD on insufficient tracks or unsupported states.
 
@@ -48,10 +48,10 @@
 1. Source and protocol audit across all three papers.
 2. Generator/schema/contract tests and synthetic data integrity checks.
 3. Family-disjoint train/validation/test audit and leakage checks.
-4. Multi-seed runs; baseline and ablation comparisons.
+4. Five-seed coordinated runs; baseline/ablation comparisons and between-seed uncertainty.
 5. Nuisance, OOD, sensor-noise, missing-data, and adversarial stress campaigns.
 6. Cluster-aware confidence intervals, effect sizes, and calibration metrics.
-7. Manuscript/table/figure regeneration from machine-readable results.
+7. Regenerate results appendices, tables and SVG figures from machine-readable results; integrate verified values into all six EN/TH manuscripts only after the multi-seed artifact audit.
 8. SHA-256, provenance, exact command/environment, and artifact audit.
 9. CI rerun on the exact recovery head; inspect every job and artifact.
 10. Independent final readiness audit. Any unmet criterion remains FAIL/HOLD.
@@ -66,4 +66,4 @@
 - These are recorded as FAIL-then-FIX events; no failed run is erased or represented as PASS. The latest recovery head still requires a fresh CI result after these fixes.
 
 ## Current decision
-RECOVERY IN PROGRESS — NOT PUBLICATION READY. CI passed the exact proposal-crop C01 head and integrated single-seed smoke campaigns, but C01 end-to-end performance is NO-GO, C02 filter benefit is not statistically established, and C03 advanced motion/continuous geometry checks remain open. A five-seed coordinated runner and result-generated Markdown/SVG artifacts are being added; it must execute and be inspected before the multi-seed gate can pass.
+RECOVERY IN PROGRESS — NOT PUBLICATION READY. CI passed the proposal-crop C01 head and integrated single-seed smoke campaigns. A five-seed runner is committed and its current CI execution is in progress. C01 end-to-end performance is NO-GO, C02 filter benefit is not statistically established, C03 acceleration/turning/tracking stress and continuous geometry checks are pending verification. Results appendices and figures are not full journal manuscripts; integrate into all six EN/TH manuscripts only after the final evidence audit.

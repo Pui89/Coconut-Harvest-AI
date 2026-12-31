@@ -14,6 +14,8 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("validation_calibrated_marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("uncertainty_calibration",a["test_metrics"])
+  self.assertIn("joint_3d_coverage_95",a["test_metrics"])
+  self.assertIn("validation_calibrated_coverage",a["test_metrics"]["joint_3d_coverage_95"])
   self.assertIn("family_cluster_bootstrap_95",a)
   geometry=a["robot_geometry_reference"]
   self.assertEqual(geometry["stowed_length_midpoint"],2600)
