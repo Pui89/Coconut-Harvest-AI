@@ -25,7 +25,7 @@ for name, content in ASSETS.items():
     payload = content + "\n"
     (FIG/name).write_text(payload, encoding="utf-8")
     manifest["figures"][name] = {"sha256":hashlib.sha256(payload.encode()).hexdigest(),
-                                 "git_blob_sha1":hashlib.sha1(f"blob {len(payload.encode())}\\0".encode()+payload.encode()).hexdigest(),
+                                 "git_blob_sha1":hashlib.sha1(f"blob {len(payload.encode())}\0".encode()+payload.encode()).hexdigest(),
                                  "bytes":len(payload.encode())}
 (FIG/"synthetic_figure_manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 print(json.dumps(manifest,indent=2))
