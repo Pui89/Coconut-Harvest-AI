@@ -1,0 +1,112 @@
+name: Three-Volume Full Synthetic Fast-Track
+
+on:
+  workflow_dispatch:
+    inputs:
+      master_seed:
+        description: Deterministic master seed
+        required: true
+        default: "20270101"
+        type: string
+      workers:
+        description: Parallel local CPU workers (keep at 2 on 16 GB RAM)
+        required: true
+        default: "2"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+      v1_families:
+        description: C01 scene families
+        required: true
+        default: "300"
+        type: choice
+        options:
+          - "300"
+          - "600"
+      v2_families:
+        description: C02 families per condition
+        required: true
+        default: "180"
+        type: choice
+        options:
+          - "180"
+          - "360"
+      v3_scenarios:
+        description: Scenarios per C03 campaign
+        required: true
+        default: "500"
+        type: choice
+        options:
+          - "500"
+          - "1000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: three-volume-full-fasttrack
+  cancel-in-progress: false
+
+jobs:
+  full-synthetic-campaigns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile orchestrator
+        run: python -m py_compile research/three-volume/tools/run_all_three_volumes_parallel.py
+      - name: Run all six full synthetic campaigns
+        run: |
+          python research/three-volume/tools/run_all_three_volumes_parallel.py \
+            --seed "$MASTER_SEED" \
+            --workers "$WORKERS" \
+            --v1-families "$V1_FAMILIES" \
+            --v2-families "$V2_FAMILIES" \
+            --v3-scenarios "$V3_SCENARIOS" \
+            --output "$RUNNER_TEMP/parallel-full"
+        env:
+          MASTER_SEED: ${{ inputs.master_seed }}
+          WORKERS: ${{ inputs.workers }}
+          V1_FAMILIES: ${{ inputs.v1_families }}
+          V2_FAMILIES: ${{ inputs.v2_families }}
+          V3_SCENARIOS: ${{ inputs.v3_scenarios }}
+      - name: Retain full campaign evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-volume-parallel-full-${{ github.run_id }}
+          path: ${{ runner.temp }}/parallel-full/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Require all six campaigns to complete
+        if: success()
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/parallel-full
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["EVIDENCE_DIR"])
+          manifest_path = root / "EVIDENCE_MANIFEST.json"
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest["overall_status"] == "COMPLETED", manifest
+          assert manifest["completed_campaigns"] == 6, manifest
+          assert manifest["failed_campaigns"] == 0, manifest
+          expected = (root / "EVIDENCE_MANIFEST.sha256").read_text().split()[0]
+          actual = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+          assert expected == actual, (expected, actual)
+          for item in manifest["campaigns"]:
+              result = root / item["result_file"]
+              assert hashlib.sha256(result.read_bytes()).hexdigest() == item["sha256"]
+          print("PASS: six full campaigns completed; all result and manifest hashes verified.")
+          PY
