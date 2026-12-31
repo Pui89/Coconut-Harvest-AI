@@ -72,8 +72,8 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertEqual(result2["test_target_coverage"],0.5)
  def test_family_split_conformal_refuses_unattainable_95pct_threshold(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
-  fit={f"fit-{i:02d}":[([0.0,0.0,0.0],cov)] for i in 20}
-  calibration={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in 10}
+  fit={f"fit-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(20)}
+  calibration={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(10)}
   test={"test-0":[([0.0,0.0,0.0],cov)],"test-1":[([0.0,0.0,0.0],cov)]}
   result=_family_split_conformal_joint_coverage(fit,calibration,test,alpha=.05)
   self.assertFalse(result["finite_threshold_available"])
