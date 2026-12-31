@@ -133,6 +133,32 @@ def _bbox_iou(a,b):
     union=area_a+area_b-inter
     return inter/union if union else 0.0
 
+def _maximum_iou_matching(candidates,truth,iou_threshold):
+    """Maximize matched-object count, then total IoU; deterministic exact DP.
+
+    C01 scenes currently contain few fruit instances. The bitmask assignment
+    is exact for up to 16 ground-truth boxes and avoids greedy cardinality loss.
+    """
+    if len(truth)>16:
+        raise ValueError("exact IoU matcher supports at most 16 ground-truth boxes")
+    states={0:(0.0,())}
+    for ci,candidate in enumerate(candidates):
+        next_states=dict(states)  # candidate may remain unmatched
+        for mask,(total_iou,assignment) in states.items():
+            for ti,target in enumerate(truth):
+                bit=1<<ti
+                if mask&bit: continue
+                overlap=_bbox_iou(candidate,target)
+                if overlap < iou_threshold: continue
+                new_mask=mask|bit
+                new_value=(total_iou+overlap,assignment+((ci,ti,overlap),))
+                previous=next_states.get(new_mask)
+                if previous is None or (new_value[0],tuple((-x[0],-x[1]) for x in new_value[1])) > (previous[0],tuple((-x[0],-x[1]) for x in previous[1])):
+                    next_states[new_mask]=new_value
+        states=next_states
+    best_mask=min(states,key=lambda mask:(-mask.bit_count(),-states[mask][0],states[mask][1]))
+    return states[best_mask][1]
+
 def _score_non_oracle_detection(rows,iou_threshold=0.50,*,seed=0,bootstrap_replicates=500):
     if isinstance(iou_threshold,bool) or not isinstance(iou_threshold,(int,float)) or not math.isfinite(float(iou_threshold)) or not 0.0<float(iou_threshold)<=1.0:
         raise ValueError("iou_threshold must be finite and in (0,1]")
@@ -148,16 +174,9 @@ def _score_non_oracle_detection(rows,iou_threshold=0.50,*,seed=0,bootstrap_repli
             if proposals is None:
                 proposals=[{"bbox_xyxy":b,"score":1.0} for b in row.get("candidate_boxes",[])]
             candidates=[p["bbox_xyxy"] for p in proposals if p.get("score",1.0)>=threshold]
-            pairs=[]
-            for ci,candidate in enumerate(candidates):
-                for ti,target in enumerate(truth):
-                    iou=_bbox_iou(candidate,target)
-                    if iou>=iou_threshold: pairs.append((iou,ci,ti))
-            used_c=set(); used_t=set()
-            for iou,ci,ti in sorted(pairs,reverse=True):
-                if ci not in used_c and ti not in used_t:
-                    used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
-            tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
+            assignment=_maximum_iou_matching(candidates,truth,iou_threshold)
+            matched_ious.extend(item[2] for item in assignment)
+            tp+=len(assignment); fp+=len(candidates)-len(assignment); fn+=len(truth)-len(assignment)
         precision=tp/(tp+fp) if tp+fp else 0.0
         recall=tp/(tp+fn) if tp+fn else 0.0
         return {"true_positive":tp,"false_positive":fp,"false_negative":fn,
