@@ -18,11 +18,11 @@ class ObservedMotionForecastTests(unittest.TestCase):
         self.assertEqual(r["track_forecasts"][0]["estimated_velocity_xy_m_s"],[0.5,0.0])
         self.assertEqual(len(r["dynamic_blocked_by_t"]),3)
         # The predicted obstacle advances by two cells over one second.
-        self.assertIn([6,2],r["dynamic_blocked_by_t"][0])
-        self.assertIn([8,2],r["dynamic_blocked_by_t"][2])
+        self.assertIn([2,2],r["dynamic_blocked_by_t"][0])
+        self.assertIn([6,2],r["dynamic_blocked_by_t"][2])
 
     def test_uncertainty_inflation_is_non_decreasing(self):
-        r=forecast_grid_occupancy(self._track(),width=20,height=10,origin_xy_m=[0,0],
+        r=forecast_grid_occupancy(self._track(),width=60,height=10,origin_xy_m=[0,0],
             cell_size_m=.1,horizon_steps=4,step_dt_s=1.0,process_noise_m_per_sqrt_s=.1)
         counts=[len(x) for x in r["dynamic_blocked_by_t"]]
         self.assertEqual(counts,sorted(counts))
