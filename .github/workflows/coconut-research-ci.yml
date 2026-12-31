@@ -1,6 +1,9 @@
 name: Coconut Research CI
 
 on:
+  push:
+    branches:
+      - research/full-fast-track-recovery-*
   pull_request:
     branches:
       - main
