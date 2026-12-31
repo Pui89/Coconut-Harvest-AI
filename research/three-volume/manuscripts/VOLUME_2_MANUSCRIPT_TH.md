@@ -140,10 +140,10 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 | รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
 |---|---|---|
-| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| Figures 1–6 และ Figure 8 | กราฟผลเชิงปริมาณและภาพสังเคราะห์ประกอบ | กราฟ 2–3 มี raw-output lineage/checksum; Figure 8 มี generator/seed/hash แยกและไม่ใช่ sensor capture |
 | ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
-| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+| Figure 8 | `v2_synthetic_depth_and_pointcloud.svg` | SVG สังเคราะห์จาก generator v1.0.0, seed 20261232; depth/point cloud เป็น schematic ไม่ใช่ข้อมูล sensor จริง |
 
 รูปเชิงปริมาณ Figures 2–3 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 8 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ภาพ benchmark ดิบหรือการวัดจาก sensor จริง
 
