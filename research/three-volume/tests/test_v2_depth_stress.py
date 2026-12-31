@@ -38,27 +38,36 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertTrue(all(math.isfinite(x) for row in result["covariance_m2"] for x in row))
   self.assertIsNotNone(result["test_empirical_joint_coverage"])
   with self.assertRaises(ValueError): _empirical_joint_covariance_calibration(validation[:3],test)
- def test_family_split_conformal_uses_disjoint_families_and_finite_sample_rank(self):
+ def test_family_split_conformal_uses_train_fit_and_validation_calibration(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
-  validation={f"val-{i:02d}":[([0.01*(i%3),0.0,0.0],cov)] for i in range(40)}
+  fit={f"fit-{i:02d}":[([0.01*(i%3),0.0,0.0],cov)] for i in range(40)}
+  calibration={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(25)}
   test={f"test-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(20)}
-  result=_family_split_conformal_joint_coverage(validation,test,alpha=.05,seed=4)
-  self.assertEqual(result["fit_families"],20)
-  self.assertEqual(result["calibration_families"],20)
+  result=_family_split_conformal_joint_coverage(fit,calibration,test,alpha=.05)
+  self.assertEqual(result["fit_families"],40)
+  self.assertEqual(result["calibration_families"],25)
   self.assertTrue(result["finite_threshold_available"])
-  self.assertEqual(result["finite_sample_rank"],20)
+  self.assertEqual(result["finite_sample_rank"],25)
   self.assertEqual(result["test_family_coverage"],1.0)
   self.assertEqual(result["test_target_coverage"],1.0)
  def test_family_split_conformal_refuses_unattainable_95pct_threshold(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
-  validation={f"val-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(20)}
+  fit={f"fit-{i:02d}":[([0.0,0.0,0.0],cov)] for i in 20}
+  calibration={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in 10}
   test={"test-0":[([0.0,0.0,0.0],cov)],"test-1":[([0.0,0.0,0.0],cov)]}
-  result=_family_split_conformal_joint_coverage(validation,test,alpha=.05,seed=3)
+  result=_family_split_conformal_joint_coverage(fit,calibration,test,alpha=.05)
   self.assertFalse(result["finite_threshold_available"])
   self.assertIsNone(result["squared_mahalanobis_threshold"])
   self.assertIsNone(result["test_family_coverage"])
-  result90=_family_split_conformal_joint_coverage(validation,test,alpha=.10,seed=3)
+  result90=_family_split_conformal_joint_coverage(fit,calibration,test,alpha=.10)
   self.assertTrue(result90["finite_threshold_available"])
+ def test_family_split_conformal_rejects_family_overlap(self):
+  cov=[[1,0,0],[0,1,0],[0,0,1]]
+  fit={"shared":[([0,0,0],cov)]}
+  cal={"shared":[([0,0,0],cov)]}
+  test={"test":[([0,0,0],cov)]}
+  with self.assertRaises(ValueError):
+   _family_split_conformal_joint_coverage(fit,cal,test)
  def test_bias_corrected_position_removes_validation_estimated_offset(self):
   self.assertEqual(_bias_correct_position([1.2,1.9,3.7],[0.2,-0.1,-0.3]),[1.0,2.0,4.0])
   with self.assertRaises(ValueError): _bias_correct_position([1,2],[0,0])
