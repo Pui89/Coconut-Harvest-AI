@@ -163,57 +163,59 @@ The intended supplement should contain: (S1) dataset schema and data dictionary;
 
 ## 3. Results
 
-The depth-only localization experiment used 180 scene families per seed and evaluated three sensor conditions. The nominal and stress conditions were evaluated across three seeds; the intermediate condition was evaluated across two additional seeds. Proposals were generated from depth connected components, with simulator geometry used only for scoring. Results below pool held-out families across seeds and use 10,000 family-cluster bootstrap resamples; seed/family pairs are the resampling clusters.
+The confirmatory depth-only campaign used 180 scene families per seed and three fresh seeds (20270113–20270115). Each condition contains 72 held-out families pooled across seeds. RGB-D comparator results are evaluated on the same locked test families.
 
-**Table 1. Pooled held-out depth-only localization and uncertainty results.**
+**Table 1. Pooled held-out depth-only localization, RGB-D comparator and uncertainty results.**
 
-| Condition | Depth noise / dropout | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | Raw z-axis 95% coverage |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Nominal | 5 mm / 5% | 99 | 0.260 (0.243–0.278) | 0.851 (0.807–0.898) | 0.399 (0.375–0.422) | 0.152 m (0.147–0.156) | 0.223 m | 0.006 |
-| Intermediate | 10 mm / 15% | 70 | 0.195 (0.177–0.213) | 0.849 (0.787–0.908) | 0.317 (0.291–0.343) | 0.151 m (0.143–0.159) | 0.249 m | 0.000 |
-| Stress | 20 mm / 25% | 99 | 0.157 (0.145–0.170) | 0.887 (0.847–0.927) | 0.267 (0.249–0.286) | 0.153 m (0.148–0.159) | 0.241 m | 0.017 |
+| Condition | Held-out families | Depth-only P/R/F1 | RGB-D P/R/F1 | Raw mean centre error | Bias-corrected mean error | Bias-corrected p95 error | Raw analytic joint coverage | Empirical joint coverage (mean) | Empirical covariance inflation (mean) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nominal (5 mm / 5%) | 72 | 0.375 / 0.804 / 0.511 | 0.891 / 0.722 / 0.797 | 0.155 m | 0.058 m | 0.226 m | 0.000 | 0.916 | 1.74 |
+| Intermediate (10 mm / 15%) | 72 | 0.306 / 0.816 / 0.446 | 0.845 / 0.759 / 0.800 | 0.157 m | 0.067 m | 0.250 m | 0.000 | 0.948 | 2.27 |
+| Stress (20 mm / 25%) | 72 | 0.238 / 0.747 / 0.361 | 0.701 / 0.684 / 0.692 | 0.163 m | 0.080 m | 0.249 m | 0.000 | 0.846 | 1.74 |
 
-The combined held-out false-proposal counts were 472 nominal, 488 intermediate and 926 stress. Recall remained relatively high, but precision and F1 were low. Validation-only bias/scale calibration increased pooled marginal z-axis coverage to 0.928, 0.949 and 0.983, respectively. These are marginal axis-wise intervals; the large correction factors and absence of joint calibration mean they must not be interpreted as calibrated 3D position confidence.
+Depth-only false proposals pooled to 212 nominal, 292 intermediate and 377 stress. Raw analytic joint coverage was zero in all conditions. Empirical residual covariance improved mean held-out joint coverage to 0.916 nominal, 0.948 intermediate and 0.846 stress; the stress result remains below the nominal 95% target. Bias correction reduced mean matched-centre error but p95 error remained high. The RGB-D comparator improved precision/F1, although stress recall was 0.684.
 
 ![Figure 2. V2 localization precision, recall and F1 across depth conditions](../figures/v2_localization_precision_recall.svg)
 
 ![Figure 3. V2 marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*Figure 2. Precision, recall and F1 pooled across seeds with family-cluster intervals. Figure 3. Raw versus validation-only corrected marginal z-axis coverage; this is not joint 3D coverage.*
+*Figure 2 and Figure 3 retain their registered figure lineage. Figure 3 displays marginal z-axis coverage only; it must not be interpreted as joint 3D coverage.*
 
 ![Figure 8. Synthetic depth raster and pinhole point-cloud visualization](../figures/v2_synthetic_depth_and_pointcloud.svg)
 
-*Figure 8. Illustrative RGB-D scene proxy, depth raster and pinhole back-projection. The depth raster and point cloud are schematic, not raw campaign outputs or physical sensor measurements.*
+*Figure 8 is an illustrative synthetic scene/depth visualization, not a raw campaign frame or physical sensor measurement.*
 
 ### 3.1 Multi-seed aggregation and uncertainty
 
-The pooled bootstrap resampled held-out scene families within condition, preserving the seed/family cluster. Nominal, intermediate and stress F1 intervals were 0.375–0.422, 0.291–0.343 and 0.249–0.286. Mean matched-centre-error intervals were 0.147–0.156 m, 0.143–0.159 m and 0.148–0.159 m. The pooled point estimates were calculated from all held-out matched and unmatched proposals; no test-set tuning was performed.
+The pooled analysis resampled 72 held-out scene families per condition across seeds 20270113–20270115. Depth-only F1 was 0.511 nominal, 0.446 intermediate and 0.361 stress. RGB-D comparator F1 was 0.797, 0.800 and 0.692. Bias correction reduced mean matched-centre error, but p95 remained 0.226–0.250 m. Empirical residual covariance coverage averaged 0.916, 0.948 and 0.846; stress coverage remains below 95%. All bias/covariance parameters were fit on validation families only; test families were not used for tuning.
 
 ### 3.2 Software-only interpretation boundary
 
-The campaign evaluates depth-based localization and uncertainty estimation only. It does not evaluate robot-specific reachability, mechanical feasibility, physical integration or field deployment. Those are outside the research scope and no conclusion about them is drawn from the localization coordinates.
+The campaign evaluates depth/RGB-D localization and uncertainty estimation only. It does not evaluate robot-specific reachability, mechanical feasibility, physical integration or field deployment. Those are outside the research scope and no conclusion about them is drawn from localization coordinates.
 
 ## 4. Discussion
 
-The principal finding is the mismatch between high recall and low precision across all tested noise levels. Pooled nominal F1 was 0.399, intermediate F1 0.317 and stress F1 0.267. False proposals increased from 472 nominal to 926 stress across the pooled held-out families. This permissive proposal behaviour would increase downstream association and planning burden in a harvesting system; recall alone would obscure this failure mode.
+The depth-only baseline retained high recall but low precision: pooled F1 was 0.511 nominal, 0.446 intermediate and 0.361 stress. The RGB-D comparator raised F1 to 0.797, 0.800 and 0.692, respectively, but its stress recall remained 0.684. This suggests that adding RGB information and validation-selected detector scoring improves proposal selectivity under this synthetic generator, but does not establish field generalization.
 
-Matched-centre error remained around 0.15 m, but it is calculated only for matched proposals and excludes missed targets and false proposals. It is therefore not a complete end-to-end localization error measure and is not evidence of manipulation-grade accuracy. The 0.35 m matching tolerance is an evaluation convention, not a robot task tolerance.
+Raw analytic joint 3D coverage remained zero. Validation-only bias correction reduced mean matched-centre error, and empirical residual covariance produced mean joint coverage of 0.916 nominal, 0.948 intermediate and 0.846 stress. The stress condition therefore remains under-covered. Empirical covariance inflation was approximately 1.0–2.5 across seed/condition runs; it is a validation-derived software calibration, not a physical sensor calibration.
 
-Raw marginal 95% depth-axis coverage was approximately zero in all conditions (0.006 nominal, 0 intermediate and 0.017 stress). Validation-only correction raised marginal z-axis coverage, but required substantial axis-wise adjustment and did not establish joint 3D calibration. Marginal coverage on each axis does not imply joint coverage, and a correction fitted to a small validation set does not validate the original first-order covariance assumptions.
+Matched-centre error is calculated only for matched proposals and excludes missed targets and false proposals. It is therefore not a complete end-to-end localization error measure and is not evidence of manipulation-grade accuracy. The 0.35 m matching tolerance is an evaluation convention, not a robot task tolerance.
 
 The study reports localization as a software perception output, not as a manipulation-feasibility result. A target coordinate alone cannot establish that a physical robot can reach or harvest the target; that downstream question is outside the present study and is not used as a criterion for the software contribution.
 
-The contribution is a multi-seed synthetic stress evaluation of a depth-only connected-component baseline, explicit reporting of false proposals, and a pooled family-level uncertainty audit. It is not a new high-accuracy localization method, a reachability algorithm or a field-tested harvesting system. Future software work should improve proposal selectivity, evaluate more realistic depth failure models, reduce uncertainty inflation, test calibration across independent scene families and compare against stronger depth/RGB-D baselines.
+The contribution is a multi-seed synthetic stress evaluation of a depth-only connected-component baseline, an RGB-D non-oracle comparator, explicit false-proposal accounting, validation-only position-bias correction and empirical joint-covariance calibration. It is not a high-accuracy field localization method. Future software work should improve depth proposal selectivity, test stronger RGB-D baselines, reduce p95 error, evaluate realistic depth failure models and validate joint coverage across broader independent synthetic families.
 
 ## 5. Limitations
 
-The scene generator and virtual depth process are simplified synthetic approximations. Additive Gaussian perturbation and independent pixel dropout do not represent multipath, reflective surfaces, sunlight interference, motion, temporal correlation or calibration drift in a physical sensor. The localizer uses depth discontinuities and size filters; trunk/frond clutter is not semantically rejected. The 0.35 m matching tolerance is not a manipulation tolerance, and matched-centre error excludes unmatched targets and false proposals.
+The scene generator and virtual depth process are simplified synthetic approximations. Additive Gaussian perturbation and independent pixel dropout do not represent multipath, reflective surfaces, sunlight interference, motion, temporal correlation or calibration drift in a physical sensor. The depth-only localizer uses depth discontinuities and size filters; trunk/frond clutter is not semantically rejected. The 0.35 m matching tolerance is not a manipulation tolerance, and matched-centre error excludes unmatched targets and false proposals.
 
-Nominal and stress results pool 99 held-out families across three seeds; intermediate results pool 70 families across two seeds. The family-cluster intervals quantify variation within the synthetic generator only. The uncertainty model uses a first-order Jacobian and independent input variances; its correction is axis-wise rather than joint 3D calibration. No physical sensor, orchard, robot or harvesting trial was used. Robot-specific reachability is outside scope and was not evaluated.
+Each condition pools 72 held-out families across three fresh seeds. Family-cluster intervals quantify variation within the synthetic generator only. The analytic first-order covariance under-covered badly; validation bias correction and empirical residual covariance improved mean error/coverage but stress joint coverage remained below 95%. No physical sensor, orchard, robot or harvesting trial was used. Robot-specific reachability is outside scope.
+
+The RGB-D comparator is a software detector evaluated on synthetic RGB/depth observations. It is not a trained or calibrated model for real orchard images, and its test metrics must not be transferred to field performance.
 
 ## 6. Conclusion
 
-The depth-only connected-component localizer achieved pooled F1 values of 0.399 nominally, 0.317 at intermediate noise/dropout and 0.267 under stress. Precision remained low and raw marginal depth-axis coverage remained near zero. Validation-only correction improved marginal coverage but did not establish joint 3D calibration. Robot-specific reachability is outside scope and was not evaluated. These results identify failure modes in a synthetic localization baseline; they do not demonstrate field localization, harvesting capability or physical reachability.
+The depth-only connected-component localizer achieved pooled F1 values of 0.511 nominally, 0.446 at intermediate noise/dropout and 0.361 under stress. The RGB-D comparator achieved F1 0.797, 0.800 and 0.692. Validation-only bias correction reduced mean matched-centre error, while empirical residual covariance improved joint coverage to 0.916, 0.948 and 0.846; stress coverage remained below 95%, and raw analytic joint coverage was zero. These results identify software proposal and uncertainty failure modes within a synthetic benchmark; they do not demonstrate field localization or harvesting capability.
 
 ## Declarations
 
