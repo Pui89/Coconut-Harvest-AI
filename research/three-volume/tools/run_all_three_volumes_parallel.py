@@ -57,6 +57,16 @@ def _run_job(job: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    """Write JSON through a same-directory temporary file, then atomically replace."""
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -130,11 +140,7 @@ def execute(args: argparse.Namespace) -> int:
             try:
                 result = future.result()
                 result_path = output / f"{job['name']}.json"
-                result_path.write_text(
-                    json.dumps(result, indent=2, sort_keys=True,
-                               allow_nan=False) + "\n",
-                    encoding="utf-8",
-                )
+                _atomic_write_json(result_path, result)
                 entry.update({
                     "status": "COMPLETED",
                     "result_file": result_path.name,
@@ -154,10 +160,7 @@ def execute(args: argparse.Namespace) -> int:
                 "FAILED" if failures else
                 ("RUNNING" if len(manifest["campaigns"]) < len(jobs) else "COMPLETED")
             )
-            (output / "EVIDENCE_MANIFEST.json").write_text(
-                json.dumps(manifest, indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
-            )
+            _atomic_write_json(output / "EVIDENCE_MANIFEST.json", manifest)
             print(f"{entry['status']}: {job['name']}", flush=True)
 
     manifest["elapsed_seconds"] = round(time.monotonic() - started, 3)
@@ -167,11 +170,12 @@ def execute(args: argparse.Namespace) -> int:
     )
     manifest["failed_campaigns"] = failures
     manifest_path = output / "EVIDENCE_MANIFEST.json"
-    manifest_path.write_text(
-        json.dumps(manifest, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+    _atomic_write_json(manifest_path, manifest)
+    manifest_hash = _sha256(manifest_path)
+    (output / "EVIDENCE_MANIFEST.sha256").write_text(
+        manifest_hash + "  EVIDENCE_MANIFEST.json\n", encoding="utf-8"
     )
-    manifest["manifest_sha256"] = _sha256(manifest_path)
+    manifest["manifest_sha256"] = manifest_hash
     print(json.dumps({
         "overall_status": manifest["overall_status"],
         "completed_campaigns": manifest["completed_campaigns"],
