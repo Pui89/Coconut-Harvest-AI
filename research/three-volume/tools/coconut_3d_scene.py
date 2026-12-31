@@ -100,6 +100,9 @@ def render_scene(config):
     if not all(_finite(k.get(x)) for x in ("fx","fy","cx","cy")) or k["fx"]<=0 or k["fy"]<=0:
         raise ValueError("invalid pinhole intrinsics")
     rng=random.Random(_stable_seed(seed,scene_id,"scene"))
+    palette_mode=config.get("palette_mode","class_correlated")
+    if palette_mode not in ("class_correlated","label_independent"):
+        raise ValueError("palette_mode must be class_correlated or label_independent")
     rgb=[[(int(105+rng.random()*24),int(135+rng.random()*30),int(82+rng.random()*20)) for _ in range(width)] for _ in range(height)]
     depth=[[0.0 for _ in range(width)] for _ in range(height)]
     instance=[[0 for _ in range(width)] for _ in range(height)]
@@ -145,6 +148,10 @@ def render_scene(config):
         hue_center=spec.get("appearance_hue_center")
         if hue_center is not None and (not _finite(hue_center) or not 0.0<=float(hue_center)<=1.0):
             raise ValueError("appearance_hue_center must be finite and in [0,1]")
+        if hue_center is None and palette_mode=="label_independent":
+            # Palette is drawn independently of class; this explicitly removes
+            # the class->hue shortcut while leaving shape/geometry unchanged.
+            hue_center=rng.random()
         oid_num=idx; projected=[]; full=0
         blemish_probability=spec.get("blemish_probability")
         if blemish_probability is not None and (not _finite(blemish_probability) or not 0.0<=float(blemish_probability)<=1.0):
@@ -173,7 +180,7 @@ def render_scene(config):
         obj["bbox_xyxy_pixels"]=[min(x for x,y in pixels),min(y for x,y in pixels),max(x for x,y in pixels),max(y for x,y in pixels)] if pixels else None
     return {"rgb":rgb,"depth_m":depth,"instance_id":instance,
       "ground_truth":{"scene_id":scene_id,"scene_family_id":str(config.get("scene_family_id",scene_id)),
-       "seed":seed,"coordinate_frame":"camera_optical_x_right_y_down_z_forward_m","intrinsics":dict(k),"objects":objects,
+       "seed":seed,"coordinate_frame":"camera_optical_x_right_y_down_z_forward_m","intrinsics":dict(k),"palette_mode":palette_mode,"objects":objects,
        "environment":{"trunk_centerline_xz_m":[trunk_x,trunk_z],"trunk_radius_m":trunk_radius,"trunk_height_m":trunk_height,"frond_count":7},
        "robot_reachability":"UNKNOWN_NO_DIMENSIONED_ROBOT_MODEL",
        "limitations":["low-fidelity point-splat renderer","synthetic labels are simulator truth only",
