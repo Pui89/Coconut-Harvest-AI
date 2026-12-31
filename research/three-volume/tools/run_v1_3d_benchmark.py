@@ -298,7 +298,7 @@ def _score(rows):
       "unknown_records":unknown_n,"unknown_rejection_rate":unknown_rej/unknown_n if unknown_n else None,
       "unknown_false_acceptance_rate":(unknown_n-unknown_rej)/unknown_n if unknown_n else None,
       "confusion_matrix":matrix,"known_abstentions_by_class":abstain}
-def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated",shape_mode="class_correlated",detector_only=False):
+def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated",shape_mode="class_correlated",detector_only=False,detector_bootstrap_replicates=500):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
     if palette_mode not in ("class_correlated","label_independent"):
@@ -426,7 +426,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "research_scope":"software-only synthetic image/depth processing and evaluation; no mechanical product design, factory engineering, or physical robot validation is claimed",
-      "non_oracle_detection":_score_non_oracle_detection(detection_rows,seed=seed),
+      "non_oracle_detection":_score_non_oracle_detection(detection_rows,seed=seed,bootstrap_replicates=detector_bootstrap_replicates),
       "detector":"class_agnostic_rgbd_connected_components_v1",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
