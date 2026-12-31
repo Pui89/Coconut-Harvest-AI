@@ -18,19 +18,23 @@
 - Added tests/test_observed_motion_forecast.py for velocity, horizon progression, uncertainty inflation, missing history, duplicate timestamps, and invalid parameters.
 - Added tools/run_v3_observed_forecast_campaign.py: paired static, observation-only forecast, and explicitly labelled oracle upper-bound benchmark.
 - Added tests/test_v3_observed_forecast_campaign.py and wired the new campaign into Coconut Research CI.
+- C01: added a depth-only, fixed-geometry proposal stage to the 3D benchmark. It reports held-out proposal precision/recall/IoU separately; classifier ablations remain explicitly labelled oracle-ROI upper bounds.
+- C02: added a fixed geometry-only depth-component proposal filter and changed the stress runner to report raw unfiltered baseline metrics alongside filtered metrics; test-family scores remain held out.
+- Added regression assertions for the new C01/C02 outputs.
 - Enabled push-triggered Coconut Research CI on isolated recovery branches so the exact recovery head can be verified without relying on PR readiness state.
 - This is an implementation building block for C03; it does not by itself close C03 or replace the integrated planner comparison.
 
 ## Remaining implementation queue — do not mark PASS
 ### C01
-- Replace simulator-instance-mask ROI dependence with a deployable RGB/depth proposal stage.
-- Add explicit proposal recall/precision, per-family held-out evaluation, proposal-to-classifier end-to-end metrics, OOD AUROC/AUPR and risk-coverage.
+- Depth-only proposals are now measured on held-out families, but are not yet integrated into classifier feature extraction/training.
+- Replace oracle-ROI classifier pipeline with proposal-crop classifier pipeline and add proposal-to-classifier end-to-end metrics.
+- Add OOD AUROC/AUPR and risk-coverage.
 - Re-run illumination, texture, occlusion, viewpoint, geometry and unknown-class stress across multiple seeds.
 - Existing OOD threshold selection on validation known+unknown samples is retained; test data must remain untouched.
 
 ### C02
-- Reduce trunk/frond/background false proposals with a validated geometry/depth proposal filter; do not tune on test families.
-- Add detector-level precision/recall and candidate-level failure taxonomy, including invalid depth, merged components and fragmentation.
+- A fixed geometry-only filter is implemented and raw-vs-filtered metrics are reported; whether it improves held-out precision without unacceptable recall loss is pending the new CI campaign.
+- Add candidate-level failure taxonomy, including invalid depth, merged components and fragmentation.
 - Report joint 3D uncertainty coverage in addition to marginal axis coverage; preserve UNKNOWN reachability until product geometry is complete.
 - Do not infer a production robot envelope from the preliminary reference geometry.
 
