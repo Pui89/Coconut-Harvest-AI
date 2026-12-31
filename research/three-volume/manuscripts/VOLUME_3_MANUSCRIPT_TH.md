@@ -305,3 +305,7 @@ scenario generator อาจละ hazard สำคัญหรือกำห�
 ### เกณฑ์ก่อนยกระดับข้อกล่าวอ้างด้านความปลอดภัย
 
 ข้อกล่าวอ้างที่เข้มขึ้นต้องมี CAD และ actuator models เฉพาะผลิตภัณฑ์ fault models ของ sensor/communication ที่ผ่านการตรวจสอบ collision checking แบบ conservative การวิเคราะห์ stopping distance และ stability เกณฑ์ยอมรับที่ derive จาก hazard, adversarial held-out scenario families, independent code/safety review และ physical testing ภายใต้การกำกับดูแลที่เหมาะสม การอ้างมาตรฐานเป็นบริบทการออกแบบ ไม่ได้แปลว่าผ่านมาตรฐาน จนกว่าจะครบให้รายงานเป็นหลักฐานซอฟต์แวร์สังเคราะห์เท่านั้นและคงสถานะ journal submission NO-GO
+
+
+## การเพิ่มชุดทดลอง prediction และ OOD แบบหลาย seed
+เพิ่ม runner 5 seeds สำหรับ non-oracle two-frame occupancy predictor โดยมี 200 synthetic scenarios ต่อ seed และรายงาน OOD แยกเป็น direction reversal, stop-go และ accelerating เก็บ scenario logs แยกตาม seed และค่าเฉลี่ยเชิงพรรณนาระหว่าง seed ผลเป็นการทดลอง distribution shift บน synthetic 2D เท่านั้น ไม่ได้ยืนยันความถูกต้องของ motion ในสวน ความไม่แน่นอนที่ผ่าน calibration การหลบหลีกการชน 3D หรือความปลอดภัยของหุ่นยนต์จริง ขณะนี้ campaign และ regression tests ยังไม่ได้ execute บน target commit จึงยังไม่อ้างผลประสิทธิภาพ C03 ใหม่
