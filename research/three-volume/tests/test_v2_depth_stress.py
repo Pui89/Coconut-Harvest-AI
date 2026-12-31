@@ -50,6 +50,26 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertEqual(result["finite_sample_rank"],25)
   self.assertEqual(result["test_family_coverage"],1.0)
   self.assertEqual(result["test_target_coverage"],1.0)
+ def test_family_split_conformal_fails_closed_on_partially_unmatched_families(self):
+  cov=[[1,0,0],[0,1,0],[0,0,1]]
+  fit={f"fit-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(40)}
+  fit_counts={f:1 for f in fit}
+  calibration={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(25)}
+  calibration_counts={f:2 for f in calibration}
+  test={f"test-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(20)}
+  test_counts={f:2 for f in test}
+  result=_family_split_conformal_joint_coverage(fit,calibration,test,alpha=.05,
+   fit_target_counts=fit_counts,calibration_target_counts=calibration_counts,test_target_counts=test_counts)
+  self.assertFalse(result["finite_threshold_available"])
+  self.assertIsNone(result["squared_mahalanobis_threshold"])
+  complete_cal={f"cal-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(25)}
+  complete_counts={f:1 for f in complete_cal}
+  partial_test={"test-partial":[([0.0,0.0,0.0],cov)]}
+  result2=_family_split_conformal_joint_coverage(fit,complete_cal,partial_test,alpha=.05,
+   fit_target_counts=fit_counts,calibration_target_counts=complete_counts,test_target_counts={"test-partial":2})
+  self.assertTrue(result2["finite_threshold_available"])
+  self.assertEqual(result2["test_family_coverage"],0.0)
+  self.assertEqual(result2["test_target_coverage"],0.5)
  def test_family_split_conformal_refuses_unattainable_95pct_threshold(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
   fit={f"fit-{i:02d}":[([0.0,0.0,0.0],cov)] for i in 20}

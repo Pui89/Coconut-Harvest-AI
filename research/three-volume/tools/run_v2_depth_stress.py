@@ -162,17 +162,18 @@ def _family_split_conformal_joint_coverage(fit_groups,calibration_groups,test_gr
  fit_rows=[record for family in sorted(fit) for record in fit[family]]
  if not fit_rows: raise ValueError("training families must contain at least one matched target to estimate bias")
  bias=[statistics.median([record[0][j] for record in fit_rows]) for j in range(3)]
- def family_score(records):
-  if not records: return math.inf
+ def family_score(records,expected_targets):
+  # Fail closed when even one ground-truth target in the family lacks a match.
+  if not records or len(records)<expected_targets: return math.inf
   scores=[_mahalanobis_squared([record[0][j]-bias[j] for j in range(3)],record[1])
           for record in records]
   return max(scores) if scores and all(score is not None for score in scores) else math.inf
- calibration_scores=sorted(family_score(cal[f]) for f in sorted(cal))
+ calibration_scores=sorted(family_score(cal[f],cal_counts[f]) for f in sorted(cal))
  rank=math.ceil((len(calibration_scores)+1)*(1-float(alpha)))
  raw_threshold=calibration_scores[rank-1] if rank<=len(calibration_scores) else math.inf
  finite=rank<=len(calibration_scores) and math.isfinite(raw_threshold)
  threshold=raw_threshold if finite else None
- test_scores={f:family_score(records) for f,records in test.items()}
+ test_scores={f:family_score(records,test_counts[f]) for f,records in test.items()}
  family_coverage=(sum(score<=raw_threshold for score in test_scores.values())/len(test_scores)
                   if finite and test_scores else None)
  target_total=sum(test_counts.values())
