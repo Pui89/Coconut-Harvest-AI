@@ -94,10 +94,14 @@ def _effects(values, metric):
     hisc=values["hue_independent_shape_correlated"][metric]
     hcsi=values["hue_correlated_shape_independent"][metric]
     hisi=values["hue_independent_shape_independent"][metric]
+    def delta(a,b):
+        return a-b if a is not None and b is not None else None
+    def mean(a,b):
+        return (a+b)/2 if a is not None and b is not None else None
     return {
-        "hue_independent_minus_correlated":((hisc-hcsc)+(hisi-hcsi))/2,
-        "shape_independent_minus_correlated":((hcsi-hcsc)+(hisi-hisc))/2,
-        "hue_shape_interaction":(hisi-hisc)-(hcsi-hcsc),
+        "hue_independent_minus_correlated":mean(delta(hisc,hcsc),delta(hisi,hcsi)),
+        "shape_independent_minus_correlated":mean(delta(hcsi,hcsc),delta(hisi,hisc)),
+        "hue_shape_interaction":delta(delta(hisi,hisc),delta(hcsi,hcsc)),
     }
 
 def analyze(paths, *, replicates=2000, seed=20270101):
