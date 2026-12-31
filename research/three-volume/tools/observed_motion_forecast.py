@@ -86,6 +86,9 @@ def forecast_grid_occupancy(
                            "position":[points[-1][1],points[-1][2]],"velocity":slopes,
                            "residual_rms_m":residual_rms})
     ox,oy=map(float,origin_xy_m)
+    # Conservative cell-square rasterization: expand by half a cell diagonal so
+    # a hazard touching a cell corner is not silently omitted by centre-only tests.
+    cell_cover_radius=math.sqrt(2.0)*float(cell_size_m)/2.0
     blocked=[]
     summaries=[]
     for step in range(horizon_steps+1):
@@ -95,7 +98,7 @@ def forecast_grid_occupancy(
             cx=track["position"][0]+track["velocity"][0]*t
             cy=track["position"][1]+track["velocity"][1]*t
             uncertainty=track["residual_rms_m"] + float(process_noise_m_per_sqrt_s)*math.sqrt(t)
-            radius=track["radius_m"]+float(robot_radius_m)+float(safety_margin_m)+uncertainty
+            radius=track["radius_m"]+float(robot_radius_m)+float(safety_margin_m)+uncertainty+cell_cover_radius
             min_x=max(0,math.floor((cx-radius-ox)/cell_size_m))
             max_x=min(width-1,math.ceil((cx+radius-ox)/cell_size_m))
             min_y=max(0,math.floor((cy-radius-oy)/cell_size_m))
