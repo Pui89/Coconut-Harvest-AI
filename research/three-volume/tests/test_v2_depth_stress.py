@@ -1,8 +1,17 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v2_depth_stress import run, _match, _mahalanobis_squared
+from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals
 class V2DepthStressTests(unittest.TestCase):
+ def test_proposal_filter_rejects_thin_and_sparse_components(self):
+  candidates=[
+   {"bbox_xyxy":[0,0,9,9],"pixel_count":50},
+   {"bbox_xyxy":[0,0,19,1],"pixel_count":30},
+   {"bbox_xyxy":[0,0,9,9],"pixel_count":10},
+  ]
+  selected=_filter_depth_proposals(candidates)
+  self.assertEqual(len(selected),1)
+  self.assertEqual(selected[0]["bbox_fill_ratio"],0.5)
  def test_joint_mahalanobis_uses_full_covariance(self):
   d2=_mahalanobis_squared([1.0,2.0,2.0],[[1.0,0.0,0.0],[0.0,4.0,0.0],[0.0,0.0,4.0]])
   self.assertAlmostEqual(d2,3.0)

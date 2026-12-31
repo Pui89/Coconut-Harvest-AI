@@ -107,6 +107,28 @@ def _match(candidates,truth,tolerance):
   pairs=[(candidates[ci],truth[ti]) for ci,ti,_ in assignment]
   tp=len(assignment)
   return tp,len(candidates)-tp,len(truth)-tp,errors,pairs
+def _filter_depth_proposals(candidates,*,min_pixels=12,min_fill_ratio=0.20,min_aspect=0.45,max_aspect=2.2):
+ if not isinstance(candidates,list): raise ValueError("candidates must be a list")
+ if isinstance(min_pixels,bool) or not isinstance(min_pixels,int) or min_pixels<1: raise ValueError("min_pixels must be positive integer")
+ if not all(not isinstance(v,bool) and isinstance(v,(int,float)) and math.isfinite(float(v)) for v in (min_fill_ratio,min_aspect,max_aspect)):
+  raise ValueError("proposal shape thresholds must be finite")
+ if not 0<=min_fill_ratio<=1 or min_aspect<=0 or max_aspect<min_aspect: raise ValueError("invalid proposal shape thresholds")
+ selected=[]
+ for candidate in candidates:
+  box=candidate.get("bbox_xyxy")
+  if not isinstance(box,(list,tuple)) or len(box)!=4 or any(isinstance(v,bool) or not isinstance(v,int) for v in box):
+   raise ValueError("candidate bbox must be integer xyxy")
+  x0,y0,x1,y1=box
+  if x1<x0 or y1<y0: raise ValueError("candidate bbox coordinates are reversed")
+  pixels=candidate.get("pixel_count")
+  if isinstance(pixels,bool) or not isinstance(pixels,int) or pixels<0: raise ValueError("candidate pixel_count must be non-negative integer")
+  width=x1-x0+1; height=y1-y0+1
+  aspect=width/height
+  fill=pixels/(width*height)
+  if pixels>=min_pixels and min_aspect<=aspect<=max_aspect and fill>=min_fill_ratio:
+   selected.append({**candidate,"bbox_aspect_ratio":aspect,"bbox_fill_ratio":fill})
+ return selected
+
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
  if isinstance(depth_sigma_m,bool) or not isinstance(depth_sigma_m,(int,float)) or not math.isfinite(float(depth_sigma_m)) or depth_sigma_m<0:
@@ -135,7 +157,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
    depth.append(out)
   result=localize_depth_components(depth,intr,depth_jump_abs_m=max(.025,depth_sigma_m*4),
     depth_jump_rel=.02,min_component_pixels=6,max_component_pixels=1200,expected_depth_range_m=[2.5,5.5])
-  candidates=[c for c in result["candidates"] if 8<=c["pixel_count"]<=900]
+  candidates=_filter_depth_proposals(result["candidates"],min_pixels=12,min_fill_ratio=.20,min_aspect=.45,max_aspect=2.2)
+  candidates=[c for c in candidates if c["pixel_count"]<=900]
   truth=[o["center_camera_xyz_m"] for o in scene["ground_truth"]["objects"]]
   tp,fp,fn,errs,pairs=_match(candidates,truth,.35)
   if split=="validation":
@@ -208,6 +231,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "mass_cog_payload_and_soil_bearing_model":"MISSING",
     "reachability_status":"UNKNOWN","reachability_computation_permitted":False
   },
+  "proposal_filter":{"method":"depth-component geometric compactness","min_pixels":12,"min_bbox_fill_ratio":0.20,"bbox_aspect_ratio":[0.45,2.2],"max_pixels":900,"thresholds":"fixed a priori; not selected on test data"},
   "matching":"exact maximum-cardinality one-to-one assignment, then minimum total 3D distance within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
