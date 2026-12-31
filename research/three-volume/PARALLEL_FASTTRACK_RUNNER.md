@@ -60,3 +60,28 @@ python research/three-volume/tools/run_all_three_volumes_parallel.py \
 The scientific stop/go gates in
 `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` remain controlling.
 A completed run must be reviewed against those gates before manuscript updates.
+
+## GitHub Actions execution paths
+
+A bounded six-campaign smoke run is part of the lightweight contract workflow. Its
+JSON outputs and SHA-256 manifest are retained as a 30-day Actions artifact for
+audit and troubleshooting.
+
+The full six-campaign run is available only through the manual workflow
+`.github/workflows/three-volume-fasttrack-full.yml`:
+
+1. Open **Actions → Three-Volume Full Synthetic Fast-Track → Run workflow**.
+2. Keep the default master seed and **2 workers** initially.
+3. Select the preregistered campaign sizes (C01 300 families, C02 180 families
+   per condition, and each C03 campaign 500 scenarios) unless a documented
+   protocol revision justifies another scale.
+4. Download the resulting `three-volume-parallel-full-<run-id>` artifact. It
+   contains per-campaign JSON, `EVIDENCE_MANIFEST.json`, and its SHA-256 sidecar.
+   The artifact is retained for 90 days.
+
+The full workflow is deliberately manual: a push or pull request does not start
+the resource-heavier scientific rerun. A successful workflow means the six
+declared synthetic campaigns executed and their output hashes verified; it is
+not a scientific PASS, independent reproduction, field validation, or journal
+submission approval. Review the full evidence and preregistered gates before
+changing manuscript results or claims.
