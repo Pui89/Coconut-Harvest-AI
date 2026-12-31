@@ -277,3 +277,14 @@ The previous seed campaigns are retained as development evidence. Fresh confirma
 The 2D/3D silhouette feature pilot (seeds 20270111/20270112) improved the software detector but did not establish robust open-set appearance classification. Morphology-only known-class F1 remained low and unknown false acceptance remained high. The next simulator amendment tightens, but does not eliminate, adjacent known-class overlap: young-green [0.75,0.95], mature-green [0.90,1.10], yellow [1.05,1.25], and brown-aging [1.20,1.40]. Unknown remains outside known support at [0.50,0.60] or [1.70,1.90]. The morphology-independent counterfactual still gives all classes the shared [0.65,1.60] prior. These are explicitly synthetic visual-code definitions, not botanical maturity distributions.
 
 Fresh confirmatory seeds: 20270116 and 20270117. The 20270111/20270112 results remain development evidence. No biological, field or cultivar claim is permitted; all ablations and unknown false-acceptance remain mandatory.
+
+
+## Three-paper five-seed confirmatory extension — 2027-01-01
+
+To meet the portfolio's multi-seed robustness standard, the confirmatory matrix is expanded to five independent seeds per paper:
+
+- C01: 20270116, 20270117, 20270118, 20270119, 20270120. Each seed runs the paired hue × morphology intervention and all registered feature ablations.
+- C02: 20270113, 20270114, 20270115, 20270121, 20270122. Each seed runs nominal, intermediate and stress depth-noise/dropout conditions, including validation-only bias and joint-covariance calibration.
+- C03: 20270123, 20270124, 20270125, 20270126, 20270127. Each seed runs the non-oracle predictor and interval-bounded collision-screening campaigns.
+
+Earlier two-/three-seed results remain development evidence and are not pooled into the five-seed confirmatory results. All five-seed test families remain locked; thresholds, bias/covariance and model selection are fit on training/validation families only. No physical hardware, mechanical product design or field test is required for these software-only papers.
