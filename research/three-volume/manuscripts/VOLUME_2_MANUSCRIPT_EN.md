@@ -224,7 +224,7 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 
 ## Reproducible synthetic illustration assets and data boundary
 
-A supplementary deterministic depth-visualization bundle is provided under `synthetic_benchmark_assets/C02/` (six SVG frames for the recorded seed). Each record retains the synthetic depth raster, invalid-pixel/dropout pattern, noise assumption, camera intrinsics, target pixel centre and simulator ground-truth 3D centre in the declared camera frame. The generator and SHA-256 manifest are included. These frames are **demonstration assets, not the raw depth frames used for the reported campaigns**; their noise/dropout values are simulator assumptions, not measurements or calibration of a selected physical sensor. They do not establish joint 3D uncertainty calibration, physical reachability or field performance.
+A supplementary deterministic depth-visualization bundle can be generated under `synthetic_benchmark_assets/C02/` with the committed generator and `--seed 20270101 --per-paper 6` (six SVG frames). Each record retains the synthetic depth raster, invalid-pixel/dropout pattern, noise assumption, camera intrinsics, target pixel centre and simulator ground-truth 3D centre in the declared camera frame. The generator and SHA-256 manifest are included. These frames are **demonstration assets, not the raw depth frames used for the reported campaigns**; their noise/dropout values are simulator assumptions, not measurements or calibration of a selected physical sensor. They do not establish joint 3D uncertainty calibration, physical reachability or field performance.
 
 ## References
 
