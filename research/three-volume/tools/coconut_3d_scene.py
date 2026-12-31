@@ -56,15 +56,10 @@ def _fibonacci_sphere(n):
         y=1-(i/max(1,n-1))*2; radius=math.sqrt(max(0,1-y*y)); theta=golden*i
         yield (math.cos(theta)*radius,y,math.sin(theta)*radius)
 
-CLASS_BLEMISH_RANGE={
-    "young_green":(0.02,0.10),"mature_green":(0.04,0.13),
-    "yellow":(0.06,0.18),"brown_aging":(0.10,0.24),"unknown":(0.0,0.28)
-}
-
 def _coconut_points(center,radii,angles,n,rng,appearance,hue_center=None,blemish_probability=None):
     base_h=CLASS_HUE.get(appearance,CLASS_HUE["unknown"]) if hue_center is None else float(hue_center)
-    lo,hi=CLASS_BLEMISH_RANGE.get(appearance,CLASS_BLEMISH_RANGE["unknown"])
-    blemish_rate=rng.uniform(lo,hi) if blemish_probability is None else float(blemish_probability)
+    # One shared prior for every appearance label: texture is a nuisance factor, not a class shortcut.
+    blemish_rate=rng.uniform(0.02,0.24) if blemish_probability is None else float(blemish_probability)
     if not 0.0<=blemish_rate<=1.0: raise ValueError("blemish_probability must be in [0,1]")
     hue_shift=rng.uniform(-0.035,0.035); sat=rng.uniform(0.38,0.78); val=rng.uniform(0.42,0.82)
     for i,(sx,sy,sz) in enumerate(_fibonacci_sphere(n)):

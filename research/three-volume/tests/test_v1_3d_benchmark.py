@@ -16,6 +16,17 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    self.assertIn("unknown_false_acceptance_rate",next(iter(result["nuisance_slices"].values())))
    self.assertTrue({"illumination_low","illumination_mid","illumination_high","occlusion_low","occlusion_high"}.issuperset(result["nuisance_slices"].keys()))
    for row in result["nuisance_slices"].values(): self.assertGreater(row["scenes"],0)
+ def test_default_texture_rate_is_independent_of_appearance_class(self):
+  rates=[]
+  for label in ("young_green","mature_green","yellow","brown_aging","unknown"):
+   cfg={"scene_id":"texture-independent","seed":7,"width":48,"height":40,
+    "intrinsics":{"width":48,"height":40,"fx":72.0,"fy":72.0,"cx":23.5,"cy":19.5},
+    "fruits":[{"object_id":"fruit","center_m":[0.0,0.0,3.8],"radii_m":[.25,.30,.22],
+     "euler_xyz_rad":[0.0,0.0,0.0],"appearance_class":label,"appearance_hue_center":.3}]}
+   rendered=render_scene(cfg)
+   rates.append(rendered["ground_truth"]["objects"][0]["blemish_probability"])
+  self.assertEqual(len(set(rates)),1)
+
  def test_surface_blemish_cue_changes_texture_features_without_hue_change(self):
   base={"scene_id":"texture-a","seed":7,"width":48,"height":40,
    "intrinsics":{"width":48,"height":40,"fx":72.0,"fy":72.0,"cx":23.5,"cy":19.5},
