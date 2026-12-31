@@ -80,31 +80,31 @@ The raster was 96 × 72 pixels with pinhole intrinsics fx = fy = 85 pixels, cx =
 
 ### 2.3 Depth sensor perturbation
 
-Three experimental conditions were evaluated using 180 generated families per seed:
+Three experimental conditions were evaluated for each fresh seed 20270113, 20270114 and 20270115, with 180 scene families per seed:
 
-- **Nominal:** additive Gaussian depth noise with standard deviation 0.005 m and independent per-pixel dropout probability 0.05.
-- **Intermediate:** additive Gaussian depth noise with standard deviation 0.010 m and independent per-pixel dropout probability 0.15.
-- **Stress:** additive Gaussian depth noise with standard deviation 0.020 m and independent per-pixel dropout probability 0.25.
+- **Nominal:** additive Gaussian depth noise σ = 0.005 m and independent pixel dropout 0.05.
+- **Intermediate:** σ = 0.010 m and dropout 0.15.
+- **Stress:** σ = 0.020 m and dropout 0.25.
 
-Nominal and stress conditions were evaluated for seeds 20261231, 20261232 and 20261233. The intermediate condition was evaluated for seeds 20261232 and 20261233. Family identifiers include the seed to keep clusters distinct across replications.
+This produces 72 held-out scene families per condition pooled across the three seeds. Earlier seed campaigns are retained as development evidence and are not pooled into this confirmatory evaluation. Noise/dropout values are synthetic assumptions, not measurements from a commercial depth camera.
 
-For valid depth pixels, noise was added and values were lower-bounded at 0.05 m. Invalid/background pixels remained zero. These parameters define synthetic perturbations; they are not measurements of a commercial depth camera or a calibrated sensor noise model.
+### 2.4 Depth-only and RGB-D proposal generation
 
-### 2.4 Depth-only proposal generation
+The depth-only localizer segmented the depth image into connected components using an absolute depth-jump threshold of max(0.025 m, 4σ), a relative depth-jump threshold of 0.02, a minimum component size of six pixels, a maximum component size of 1,200 pixels and an accepted depth range of 2.5–5.5 m. Candidate components were subsequently restricted to 8–900 pixels. Candidate positions were estimated from component image bounds and median depth using the declared pinhole intrinsics. Trunk and frond structures were not semantically classified and could contribute false proposals.
 
-The localizer segmented the depth image into connected components using an absolute depth-jump threshold of max(0.025 m, 4σ), a relative depth-jump threshold of 0.02, a minimum component size of six pixels, a maximum component size of 1,200 pixels and an accepted depth range of 2.5–5.5 m. Candidate components were subsequently restricted to 8–900 pixels. Candidate positions were estimated from component image bounds and median depth using the declared pinhole intrinsics. Trunk and frond structures were not semantically classified, so they could contribute false proposals.
+No simulator mask or target identity was used during depth-only proposal generation. After inference, candidates were evaluated against simulator target centres only for scoring. The evaluator uses exact bitmask dynamic-programming assignment to maximize one-to-one matches within the 0.35 m Euclidean tolerance and then minimize total matched distance.
 
-No simulator mask or target identity was used during proposal generation. After inference, candidates were evaluated against simulator target centres only for scoring. The evaluator uses an exact bitmask dynamic-programming assignment that first maximizes the number of one-to-one matches within the 0.35 m Euclidean tolerance and then minimizes total matched distance; it supports up to 16 ground-truth targets. This assignment is an offline evaluation procedure, not an operational temporal target-association or tracking algorithm.
+A separate non-oracle RGB-D detector comparator used RGB and depth only. Its score threshold was selected using validation families and evaluated once on locked test families. No simulator instance mask or labels were supplied at inference. Neither matching procedure is an operational temporal tracking algorithm.
 
-### 2.5 First-order uncertainty propagation
+### 2.5 First-order uncertainty and validation calibration
 
-The covariance utility propagated declared variances in image coordinates, depth and camera intrinsics through the Jacobian of the pinhole projection. The input variances used for matched proposals were 0.25 pixel² for u and v, σ² for depth, and 0.04 for each of fx, fy, cx and cy. The method assumed independent input errors and local linearity. It did not model correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty or non-Gaussian tails.
+The analytic covariance utility propagated declared variances in image coordinates, depth and camera intrinsics through the Jacobian of the pinhole projection. Input variances were 0.25 pixel² for u and v, σ² for depth, and 0.04 for each of fx, fy, cx and cy. The method assumes independent input errors and local linearity; it does not model correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty or non-Gaussian tails.
 
-For each matched validation target, the residual between the estimated camera-frame position and simulator centre was retained per axis. A validation-only correction was fitted separately for x, y and z: the bias was the median residual, and the scale factor was the larger of 1 and the 95th percentile of absolute bias-corrected standardized residual divided by 1.96. These corrections were then applied unchanged to the held-out test matches. Corrected marginal axis coverage is not joint 3D coverage and does not establish a calibrated multivariate confidence region.
+For matched validation targets, a componentwise median 3D residual bias was estimated and subtracted unchanged from test position estimates; raw and bias-corrected matched-centre errors are both reported. Joint uncertainty was evaluated using (i) raw analytic pinhole covariance, (ii) bias-corrected analytic covariance with validation-only scalar inflation against the chi-square df=3 95% threshold, and (iii) empirical residual covariance estimated from validation residuals with 15% diagonal shrinkage and validation-only inflation. No test residual was used to fit bias, covariance or scale. Empirical covariance is a software-model calibration, not a physical sensor calibration.
 
 ### 2.6 Localization metrics and statistical analysis
 
-A candidate was a true positive only when matched within 0.35 m of a unique simulator target. Precision, recall and F1 were calculated from aggregate TP/FP/FN counts. Mean and 95th-percentile Euclidean centre error were calculated over matched targets only; they therefore do not include localization errors for missed targets or false proposals. Raw and validation-corrected marginal 95% coverage were reported separately for each coordinate axis. The held-out test set contained 99 families pooled across three seeds for nominal and stress, and 70 families pooled across two seeds for intermediate. Pooled confidence intervals were obtained from 10,000 bootstrap replicates by resampling the (seed, scene-family) cluster and retaining all target/proposal records within each selected family. The pooled estimates combine held-out families from independent synthetic seeds; they do not represent real-orchard population uncertainty.
+A depth-only candidate was a true positive only when matched within 0.35 m of a unique simulator target. Precision, recall and F1 use aggregate TP/FP/FN counts. Mean and p95 Euclidean centre error are reported for matched targets only and exclude missed targets and false proposals. The RGB-D comparator reports its own precision/recall/F1 at a validation-selected threshold. Raw analytic joint coverage, bias-corrected analytic joint coverage and empirical residual-covariance joint coverage are reported separately. Each condition pools 72 held-out families across three fresh seeds. Family-cluster bootstrap intervals use 10,000 resamples of the (seed, scene-family) cluster; pooled estimates describe only the declared synthetic generator.
 
 ### 2.7 Software output boundary and abstention semantics
 
