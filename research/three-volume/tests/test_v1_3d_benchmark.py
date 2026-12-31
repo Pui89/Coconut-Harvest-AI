@@ -65,7 +65,15 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   self.assertEqual(report["validation_unknown"],3)
   self.assertEqual(report["known_acceptance_rate"],1.0)
   self.assertEqual(report["unknown_rejection_rate"],1.0)
-  self.assertEqual(report["balanced_accuracy"],1.0)
+  self.assertEqual(report["minimum_known_acceptance_target"],0.90)
+  self.assertEqual(report["method"],"validation_max_unknown_rejection_at_minimum_known_coverage")
+ def test_ood_threshold_constrains_known_coverage_before_rejecting_unknown(self):
+  threshold, report = _select_ood_threshold(
+   [0.1,0.2,0.3,0.4,0.5,0.6,0.7],
+   ["young_green","mature_green","yellow","brown_aging","unknown","unknown","unknown"])
+  self.assertAlmostEqual(threshold,0.4)
+  self.assertEqual(report["known_acceptance_rate"],1.0)
+  self.assertAlmostEqual(report["unknown_rejection_rate"],1/3)
  def test_ood_threshold_rejects_missing_validation_stratum(self):
   with self.assertRaises(ValueError):
    _select_ood_threshold([0.1,0.2],["young_green","yellow"])

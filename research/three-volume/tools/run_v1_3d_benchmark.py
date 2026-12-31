@@ -95,6 +95,8 @@ def _features(scene):
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
     if mode=="moments": return f[24:]
+    if mode=="texture": return f[30:33]
+    if mode=="morphology": return f[33:36]
     if mode=="combined": return f
     raise ValueError("unknown feature mode")
 def _bbox_iou(a,b):
@@ -165,10 +167,12 @@ def _percentile(xs,p):
     xs=sorted(xs)
     return xs[min(len(xs)-1,max(0,math.ceil(p*len(xs))-1))] if xs else float("inf")
 
-def _select_ood_threshold(distances, labels):
-    """Select a known-vs-unknown distance threshold on validation data only."""
+def _select_ood_threshold(distances, labels, min_known_acceptance=0.90):
+    """Select OOD threshold on validation only: maximize unknown rejection subject to known coverage."""
     if len(distances) != len(labels) or not distances:
         raise ValueError("distances and labels must be non-empty and have equal length")
+    if isinstance(min_known_acceptance,bool) or not isinstance(min_known_acceptance,(int,float)) or not 0<min_known_acceptance<=1:
+        raise ValueError("min_known_acceptance must be in (0,1]")
     known=[]; unknown=[]
     for distance,label in zip(distances,labels):
         if isinstance(distance,bool) or not isinstance(distance,(int,float)) or not math.isfinite(float(distance)) or distance < 0:
@@ -181,18 +185,22 @@ def _select_ood_threshold(distances, labels):
     unique=sorted(set(known+unknown))
     candidates={math.nextafter(unique[0],-math.inf),math.nextafter(unique[-1],math.inf),*unique}
     candidates.update((x+y)/2.0 for x,y in zip(unique,unique[1:]))
-    scored=[]
+    feasible=[]
     for threshold in candidates:
-        known_accept=sum(x <= threshold for x in known)/len(known)
-        unknown_reject=sum(x > threshold for x in unknown)/len(unknown)
-        balanced=(known_accept+unknown_reject)/2.0
-        scored.append((balanced,known_accept,-threshold,threshold,unknown_reject))
-    best=max(scored)
-    return best[3], {"method":"validation_balanced_accuracy_known_accept_unknown_reject",
+        known_accept=sum(x<=threshold for x in known)/len(known)
+        unknown_reject=sum(x>threshold for x in unknown)/len(unknown)
+        if known_accept+1e-12>=min_known_acceptance:
+            feasible.append((unknown_reject,known_accept,-threshold,threshold))
+    best=max(feasible)
+    return best[3], {"method":"validation_max_unknown_rejection_at_minimum_known_coverage",
         "validation_known":len(known),"validation_unknown":len(unknown),
-        "known_acceptance_rate":best[1],"unknown_rejection_rate":best[4],
-        "balanced_accuracy":best[0],"threshold":best[3],
+        "minimum_known_acceptance_target":float(min_known_acceptance),
+        "known_acceptance_rate":best[1],"unknown_rejection_rate":best[0],
+        "unknown_false_acceptance_rate":1.0-best[0],
+        "threshold":best[3],
         "tie_break":"higher_known_acceptance_then_smaller_threshold"}
+
+
 def _predict(train_x,train_y,x,k=7):
     ranked=sorted((_dist(x,z),label) for z,label in zip(train_x,train_y))
     votes={}
@@ -261,7 +269,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
-    for mode in ("histogram","moments","combined"):
+    for mode in ("histogram","moments","texture","morphology","combined"):
         train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN]
         val=[r for r in records if r["split"]=="validation"]
         test=[r for r in records if r["split"]=="test"]
@@ -318,9 +326,10 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       for label in CLASSES}
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
-      "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
+      "unknown_policy":"unknown is never forced into a known class; validation threshold maximizes unknown rejection subject to at least 90% known acceptance",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
       "appearance_shape_policy":"overlapping simulator-defined elongation ranges with depth-derived 3D covariance eigenvalue ratios; synthetic appearance codes only, not botanical maturity evidence",
+      "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB moments plus local texture and 3D shape","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios","combined":"all available appearance features"},
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "non_oracle_detection":_score_non_oracle_detection(detection_rows),
