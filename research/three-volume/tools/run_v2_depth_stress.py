@@ -147,7 +147,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
      "filtered_candidate_count":len(candidates),"proposal_rejected_count":len(proposal_filter["rejected"]),
      "tp":tp,"fp":fp,"fn":fn,"matched_errors_m":errs,"localizer_status":result["status"]})
   else:
-   rows.append({"scene_family_id":family,"split":split,"targets":len(truth),"candidate_count":len(candidates),
+   rows.append({"scene_family_id":family,"split":split,"targets":len(truth),"candidate_count":len(raw_candidates),
+     "filtered_candidate_count":len(candidates),"proposal_rejected_count":len(proposal_filter["rejected"]),
      "tp":tp,"fp":fp,"fn":fn})
  for j in range(3):
   bias=statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0
