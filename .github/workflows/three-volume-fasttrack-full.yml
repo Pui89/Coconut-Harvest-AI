@@ -1,6 +1,11 @@
 name: Three-Volume Full Synthetic Fast-Track
 
 on:
+  push:
+    branches:
+      - research/three-volume-parallel-fasttrack-20270101
+    paths:
+      - ".github/workflows/three-volume-fasttrack-full.yml"
   workflow_dispatch:
     inputs:
       master_seed:
