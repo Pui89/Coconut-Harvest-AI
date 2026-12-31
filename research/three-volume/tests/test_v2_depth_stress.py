@@ -13,9 +13,12 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertEqual(len(selected),1)
   self.assertEqual(selected[0]["bbox_fill_ratio"],0.5)
  def test_joint_mahalanobis_uses_full_covariance(self):
-  d2=_mahalanobis_squared([1.0,2.0,2.0],[[1.0,0.0,0.0],[0.0,4.0,0.0],[0.0,0.0,4.0]])
+  d2=_mahalanobis_squared([1.0,2.0,1.0],[[2.0,1.0,0.0],[1.0,2.0,0.0],[0.0,0.0,1.0]])
   self.assertAlmostEqual(d2,3.0)
   self.assertIsNone(_mahalanobis_squared([1.0,0.0,0.0],[[1.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,1.0]]))
+  self.assertIsNone(_mahalanobis_squared([1.0,0.0,0.0],[[1.0,0.2,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]]))
+  self.assertIsNone(_mahalanobis_squared([1.0,0.0,0.0],[[-1.0,0.0,0.0],[0.0,-1.0,0.0],[0.0,0.0,1.0]]))
+  self.assertIsNone(_mahalanobis_squared([float("nan"),0.0,0.0],[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]]))
  def test_joint_calibration_corrects_validation_bias_before_coverage(self):
   cov=[[0.01,0,0],[0,0.01,0],[0,0,0.01]]
   validation=[[0.2,0.0,-0.1],[0.2,0.0,-0.1],[0.2,0.0,-0.1]]

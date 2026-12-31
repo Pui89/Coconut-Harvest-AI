@@ -28,23 +28,27 @@ def _p95(values):
  return values[max(0,math.ceil(.95*len(values))-1)] if values else 0.0
 
 def _mahalanobis_squared(error,covariance):
- if not isinstance(error,(list,tuple)) or len(error)!=3 or not isinstance(covariance,(list,tuple)) or len(covariance)!=3:
-  raise ValueError("joint error and covariance must be 3D")
- if any(not isinstance(row,(list,tuple)) or len(row)!=3 for row in covariance):
-  raise ValueError("covariance must be 3x3")
- if not all(not isinstance(x,bool) and isinstance(x,(int,float)) and math.isfinite(float(x)) for x in list(error)+[v for row in covariance for v in row]):
-  raise ValueError("joint error and covariance must be finite")
- a,b,c=[float(x) for x in covariance[0]]
- d,e,f=[float(x) for x in covariance[1]]
- g,h,i=[float(x) for x in covariance[2]]
- A=e*i-f*h; B=c*h-b*i; C=b*f-c*e
+ try:
+  if len(error)!=3 or len(covariance)!=3 or any(len(row)!=3 for row in covariance): return None
+  e=[float(x) for x in error]
+  m=[[float(x) for x in row] for row in covariance]
+  if any(not math.isfinite(x) for x in e) or any(not math.isfinite(x) for row in m for x in row): return None
+ except (TypeError,ValueError,OverflowError):
+  return None
+ a,b,c=m[0]; d,e2,f=m[1]; g,h,i=m[2]
+ scale=max(1.0,*(abs(x) for row in m for x in row))
+ tol=1e-10*scale
+ if abs(b-d)>tol or abs(c-g)>tol or abs(f-h)>tol: return None
+ minor2=a*e2-b*d
+ det=a*(e2*i-f*h)-b*(d*i-f*g)+c*(d*h-e2*g)
+ if a<=1e-18 or minor2<=1e-18 or det<=1e-18: return None
+ A=e2*i-f*h; B=c*h-b*i; C=b*f-c*e2
  D=f*g-d*i; E=a*i-c*g; F=c*d-a*f
- G=d*h-e*g; H=b*g-a*h; I=a*e-b*d
- det=a*A+b*D+c*G
- if det<=1e-18: return None
+ G=d*h-e2*g; H=b*g-a*h; I=a*e2-b*d
  inv=[[A/det,B/det,C/det],[D/det,E/det,F/det],[G/det,H/det,I/det]]
- return sum(float(error[r])*inv[r][k]*float(error[k]) for r in range(3) for k in range(3))
-
+ value=sum(e[r]*inv[r][k]*e[k] for r in range(3) for k in range(3))
+ if not math.isfinite(value) or value < -1e-9: return None
+ return max(0.0,value)
 
 def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_residuals,test_covariances,threshold=7.814727903251179):
  if not validation_residuals or len(validation_residuals)!=len(validation_covariances):
