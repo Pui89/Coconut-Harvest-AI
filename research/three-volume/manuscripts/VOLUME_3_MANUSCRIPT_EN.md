@@ -73,6 +73,9 @@ Therefore, this paper does not claim novelty for generic obstacle avoidance, dyn
 
 This was a simulation-only software evaluation comprising five separate campaigns: dynamic-grid planner comparison, non-oracle occupancy prediction, interval-bounded swept-volume screening, generic-arm dynamic retreat screening and timestamp-aware compound-fault supervision. The five campaigns used deterministic pseudorandom scenario generation and retained per-scenario outcomes. No physical robot, actuator, emergency-stop circuit, orchard, human participant or field sensor was connected. The outcomes are conditional on the declared synthetic scenarios and cannot be interpreted as accident probabilities, physical risk reduction or standards compliance.
 
+
+This study is scoped as software research and development for dynamic-hazard representation, prediction, time-dependent path planning, interval-based collision screening, supervisory fault logic and simulated recovery verification. It does not design or certify a physical robot, mechanical arm, actuator, emergency-stop circuit or factory process. The generic geometries and hazard schedules are declared simulation fixtures for software-algorithm evaluation only. Physical safety, product compliance and field performance are not claimed.
+
 ### 2.2 Dynamic-grid planner comparison
 
 The paired planner campaign contained 200 scenarios grouped into 50 hazard families, with four variants per family. Each scenario used a 7 × 11 occupancy grid, a fixed vertical wall at x = 5 with a single passage at y = 3, start cell [0, 3] and goal cell [10, 3]. A synthetic moving hazard crossed the direct route according to a finite time-indexed occupancy schedule over a horizon of 16 steps. The family seed determined the hazard's initial row and direction; the within-family variant changed the schedule phase.

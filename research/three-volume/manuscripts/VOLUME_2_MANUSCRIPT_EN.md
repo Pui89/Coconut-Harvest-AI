@@ -68,7 +68,10 @@ The contribution here is deliberately narrower: a family-disjoint synthetic stre
 
 ### 2.1 Study design and evidence boundary
 
-This was a simulation-only stress evaluation of depth-based target proposals and first-order position uncertainty. It did not use a physical RGB-D camera, physical robot or orchard measurements. Simulator geometry supplied target-centre ground truth for scoring only. The localization pipeline generated candidates from the noisy depth image and did not use the simulator instance mask to create those candidates. Product-specific reachability was deliberately disabled because the required robot geometry and mechanical constraints were not available as a frozen, dimensioned model.
+This was a simulation-only stress evaluation of depth-based target proposals and first-order position uncertainty. It did not use a physical RGB-D camera, physical robot or orchard measurements. Simulator geometry supplied target-centre ground truth for scoring only. The localization pipeline generated candidates from the noisy depth image and did not use the simulator instance mask to create those candidates. Robot-specific reachability is outside this software-localization study and is not an evaluated endpoint.
+
+
+This study is scoped as software research and development for depth/RGB-D processing, 3D target localization, coordinate transformation, uncertainty estimation, proposal association and statistical calibration. It does not claim robot-specific reachability, mechanical design, factory engineering, physical integration or field validation. Simulated camera/noise parameters are explicit software-model assumptions, not measurements from a physical sensor. These out-of-scope engineering activities are not prerequisites for the software localization claims.
 
 ### 2.2 Scene-family generation and camera model
 

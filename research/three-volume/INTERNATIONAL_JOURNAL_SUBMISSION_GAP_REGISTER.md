@@ -71,3 +71,8 @@ The English manuscripts are full-text, journal-neutral working papers with Thai 
 **NO-GO for C01, C02 and C03.** Software CI success is not scientific adequacy, peer review, independent reproduction or field validation. Do not submit until the relevant scientific, reproducibility, rights, reference, author and journal gates are supported by evidence.
 
 No Q1/Q2 readiness, journal acceptance, field performance, botanical maturity accuracy, physical safety or standards compliance is claimed.
+
+
+## Software-only scope clarification — 2027-01-01
+
+For PUI89-PSP-C01/C02/C03, physical prototype, mechanical design, factory engineering, actuator/E-stop integration, physical sensor calibration, product-specific reachability, COO/procurement evidence and field certification are outside the declared software-research scope. They must not be listed as blockers to completion of the software-method manuscripts. The actual journal gates remain: algorithmic validity, appropriate baselines, family-disjoint leakage control, complete and accurate statistical results, software/data provenance, exact run and artifact traceability, verified citations, complete Thai/English manuscripts, author declarations and journal-specific requirements. Simulated sensor/robot parameters must remain explicit assumptions, and no physical safety or field-performance claims may be made.

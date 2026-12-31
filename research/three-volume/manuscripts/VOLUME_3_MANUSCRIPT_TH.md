@@ -68,6 +68,9 @@ ISO 12100 กำหนดหลักการทั่วไปของกา�
 
 การศึกษานี้เป็นการประเมินซอฟต์แวร์แบบ simulation-only ประกอบด้วย campaign แยกกันห้าชุด ได้แก่ dynamic-grid planner, non-oracle occupancy prediction, interval-bounded swept-volume screening, generic-arm dynamic retreat และ timestamp-aware compound-fault supervision สร้างสถานการณ์ด้วย deterministic pseudorandom generation และเก็บผลลัพธ์ราย scenario ไม่มีการเชื่อมต่อหุ่นยนต์จริง actuator, emergency-stop circuit, สวนจริง ผู้เข้าร่วมที่เป็นมนุษย์ หรือ field sensor ผลลัพธ์จึงมีเงื่อนไขตามสถานการณ์สังเคราะห์ที่ประกาศไว้ และไม่อาจตีความเป็น accident probabilities, physical risk reduction หรือการปฏิบัติตามมาตรฐาน
 
+
+งานนี้กำหนดขอบเขตเป็นการวิจัยและพัฒนาซอฟต์แวร์ด้านการแทนสถานะอันตรายที่เปลี่ยนแปลงตามเวลา การพยากรณ์ การวางแผนเส้นทางตามเวลา การคัดกรองการชนด้วยช่วงขอบเขต ตรรกะกำกับดูแลความขัดข้อง และการตรวจสอบการฟื้นตัวในสถานการณ์จำลอง งานนี้ไม่ได้ออกแบบหรือรับรองหุ่นยนต์จริง แขนกล แอคชูเอเตอร์ วงจรหยุดฉุกเฉิน หรือกระบวนการโรงงาน เรขาคณิตทั่วไปและตารางการเคลื่อนที่ของอันตรายเป็นเพียงชุดทดสอบจำลองที่ประกาศไว้เพื่อประเมินอัลกอริทึมซอฟต์แวร์เท่านั้น ไม่ได้กล่าวอ้างความปลอดภัยทางกายภาพ การเป็นไปตามข้อกำหนดผลิตภัณฑ์ หรือสมรรถนะภาคสนาม
+
 ### 2.2 การเปรียบเทียบ dynamic-grid planner
 
 paired planner campaign มี 200 scenarios จัดกลุ่มเป็น 50 hazard families โดยมี 4 variants ต่อ family แต่ละ scenario ใช้ occupancy grid ขนาด 7 × 11 มีผนังแนวตั้งคงที่ที่ x = 5 และมีช่องผ่านเพียงตำแหน่ง y = 3 จุดเริ่มต้นคือ [0, 3] และเป้าหมายคือ [10, 3] synthetic moving hazard เคลื่อนตัดเส้นทางตรงตาม time-indexed occupancy schedule ที่มี horizon 16 steps ค่า seed ของ family กำหนดแถวเริ่มต้นและทิศทางของ hazard ส่วน variant ภายใน family เปลี่ยน schedule phase

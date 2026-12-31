@@ -75,6 +75,9 @@ This was a computational, synthetic-only benchmark study. The unit of partitioni
 
 The primary experiment tested three feature representations under seed 20261231 and a family-disjoint split; two additional paired seeds (20261232 and 20261233) were used for the palette-independence intervention. The primary seed generated 300 families and the two additional seeds generated 180 families each. It did not evaluate a detector: the simulator instance mask supplied an oracle fruit ROI when extracting pixels. All estimates therefore condition on successful target isolation.
 
+
+This study is scoped as software research and development: synthetic image generation, computer-vision feature extraction, classification, open-set decision logic, non-oracle detection benchmarking, statistical evaluation and reproducible implementation. Mechanical product design, factory engineering, physical robot integration and field certification are outside the present research scope. Their absence does not block the software-method study; all claims remain limited to the declared synthetic generator and evaluation conditions.
+
 ### 2.2 Scene-family generation
 
 The benchmark generated 300 scene families with five scenes per family, yielding 1,500 scenes. Each scene contained one procedurally modelled fruit and an orchard-context proxy. Scene identifiers and family identifiers were deterministic strings derived from the master seed and family index. A fixed pseudorandom generator controlled fruit dimensions, position, orientation, class hue and nuisance parameters.
