@@ -26,6 +26,14 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    self.assertIn("unknown_false_acceptance_rate",next(iter(result["nuisance_slices"].values())))
    self.assertTrue({"illumination_low","illumination_mid","illumination_high","occlusion_low","occlusion_high"}.issuperset(result["nuisance_slices"].keys()))
    for row in result["nuisance_slices"].values(): self.assertGreater(row["scenes"],0)
+ def test_open_set_unknown_shape_is_outside_known_support(self):
+  r=run(40,seed=75,width=48,height=40,shape_mode="class_correlated")
+  shape=r["shape_aspect_by_class"]
+  for label in ("young_green","mature_green","yellow","brown_aging"):
+   self.assertLessEqual(shape[label]["maximum"],1.50)
+   self.assertGreaterEqual(shape[label]["minimum"],0.75)
+  self.assertTrue(shape["unknown"]["maximum"]>=1.70 or shape["unknown"]["minimum"]<=0.60)
+  self.assertEqual(shape["unknown"]["prior"],[0.50,1.90])
  def test_shape_prior_is_independent_when_intervention_selected(self):
   r=run(40,seed=74,width=48,height=40,shape_mode="label_independent")
   shape=r["shape_aspect_by_class"]
@@ -33,6 +41,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   means=[v["mean"] for v in shape.values()]
   self.assertLess(max(means)-min(means),0.15)
   self.assertEqual(r["shape_mode"],"label_independent")
+  self.assertIn("all classes including unknown use shared",r["appearance_shape_policy"])
  def test_non_oracle_detector_uses_strict_iou_and_family_bootstrap(self):
   rows=[
    {"scene_id":"v","scene_family_id":"validation-family","split":"validation",

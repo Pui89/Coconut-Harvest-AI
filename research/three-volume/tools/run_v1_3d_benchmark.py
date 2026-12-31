@@ -270,9 +270,16 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             sid=f"v1-{seed}-{fi:06d}-{ci}"
             scene_seed=seed+fi*17+ci
             shape_ranges={"young_green":(.75,1.05),"mature_green":(.90,1.20),
-              "yellow":(1.05,1.35),"brown_aging":(1.20,1.50),"unknown":(.65,1.60)}
+              "yellow":(1.05,1.35),"brown_aging":(1.20,1.50)}
             lateral=rng.uniform(.18,.26)
-            shape_aspect=rng.uniform(*(shape_ranges[label] if shape_mode=="class_correlated" else (0.65,1.60)))
+            if shape_mode=="label_independent":
+                # Counterfactual control: all classes, including unknown, share the same morphology prior.
+                shape_aspect=rng.uniform(.65,1.60)
+            elif label=="unknown":
+                # Open-set test: unknown morphology is deliberately outside known-class support.
+                shape_aspect=rng.uniform(.50,.60) if rng.random()<.5 else rng.uniform(1.70,1.90)
+            else:
+                shape_aspect=rng.uniform(*shape_ranges[label])
             radii=[lateral,lateral*shape_aspect,lateral*rng.uniform(.85,1.15)]
             hue_center=rng.random() if label=="unknown" or palette_mode=="label_independent" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
@@ -349,7 +356,8 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
     shape_ranges={"young_green":(.75,1.05),"mature_green":(.90,1.20),
-      "yellow":(1.05,1.35),"brown_aging":(1.20,1.50),"unknown":(.65,1.60)}
+      "yellow":(1.05,1.35),"brown_aging":(1.20,1.50)}
+    shape_ranges["unknown"]=(0.65,1.60) if shape_mode=="label_independent" else (0.50,1.90)
     shape_prior=(0.65,1.60) if shape_mode=="label_independent" else None
     shape_summary={label:{"n":sum(r["ground_truth"]==label for r in records),
       "prior":list(shape_prior if shape_prior is not None else shape_ranges[label]),
@@ -366,11 +374,12 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"shape_mode":shape_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; validation threshold maximizes unknown rejection subject to at least 90% known acceptance",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
-      "appearance_shape_policy":("class-overlapping simulator-defined elongation ranges with depth-derived 3D covariance eigenvalue ratios; synthetic codes only" if shape_mode=="class_correlated" else "one shared class-independent elongation prior [0.65,1.60] with depth-derived 3D covariance eigenvalue ratios; synthetic codes only"),
+      "appearance_shape_policy":("known classes use overlapping elongation ranges; unknown uses out-of-support [0.50,0.60] or [1.70,1.90]; depth-derived 3D covariance ratios; synthetic codes only" if shape_mode=="class_correlated" else "all classes including unknown use shared class-independent elongation prior [0.65,1.60]; depth-derived 3D covariance ratios; synthetic codes only"),
       "shape_aspect_by_class":shape_summary,
       "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB moments plus local texture and 3D shape","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios","combined":"all available appearance features"},
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
+      "research_scope":"software-only synthetic image/depth processing and evaluation; no mechanical product design, factory engineering, or physical robot validation is claimed",
       "non_oracle_detection":_score_non_oracle_detection(detection_rows,seed=seed),
       "detector":"class_agnostic_rgbd_connected_components_v1",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,

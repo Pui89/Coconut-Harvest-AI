@@ -120,3 +120,14 @@ The three English manuscripts were restructured as journal-neutral full-text wor
 Static readback confirms the section hierarchy and that each manuscript's Results, Discussion, Limitations, Conclusion, Declarations and References remain present. Six linked SVG files exist in the repository and were read back as SVG documents with title metadata. The raw-output-to-figure lineage and cryptographic checksums remain NOT VERIFIED.
 
 The English manuscripts are journal-neutral and not submission-ready. The Thai companion manuscripts remain working drafts and require harmonization with the latest English versions. Author names, affiliations, ORCIDs, corresponding author, author order, funding, conflicts, ethics and journal-specific AI-use declarations remain subject to author confirmation. See [International Journal Submission Gap Register](INTERNATIONAL_JOURNAL_SUBMISSION_GAP_REGISTER.md) for the per-paper gates.
+
+
+## 8. Software-only research scope clarification — 2027-01-01
+
+The three-paper portfolio is a software research and development program conducted within the user's information-technology/software capability scope, not a mechanical engineering or factory-development program. The evidence target is algorithm design, software implementation, synthetic data/simulation, reproducible experiments, statistical evaluation, source/test integrity and documented limitations.
+
+- C01: image-based appearance-code classification, open-set abstention and non-oracle detection software.
+- C02: depth/RGB-D processing, 3D localization, uncertainty estimation and software-level geometric feasibility analysis.
+- C03: dynamic-hazard prediction, software planning, collision-screening algorithms, supervisory state logic and recovery simulation.
+
+No physical robot, mechanical product geometry, factory process, hardware integration, field deployment or safety certification is claimed. Hardware/COO/procurement/physical tests are not blockers for the scoped software-only papers. Where sensor properties or robot geometry are simulated, they must be labelled as assumptions and the conclusions limited to those assumptions. Software correctness, statistical validity, fair baselines, independent-family testing, leakage controls, uncertainty calibration and reproducibility remain mandatory gates. This scope clarification does not waive the need for credible algorithmic results or independent scientific review.

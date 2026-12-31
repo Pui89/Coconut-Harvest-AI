@@ -249,3 +249,10 @@ The confirmatory C01 matrix is moved to fresh seeds 20270101 and 20270102. Prior
 The next confirmatory version reports separate histogram, RGB-moment, local-texture, 3D-morphology, and combined-feature ablations. OOD threshold selection is changed from unconstrained balanced accuracy to maximum unknown rejection subject to at least 90% known-class acceptance, with threshold selection performed on validation families only. Test families remain untouched until final scoring.
 
 Fresh confirmatory seeds: 20270103 and 20270104. Results from seeds 20270101/20270102 are retained as development evidence for the morphology-feature version and are not reused as the confirmatory result for this OOD/ablation amendment.
+
+
+## C01 open-set morphology correction and software-only scope
+
+The factorial pilot (seeds 20270103/20270104) showed substantial unknown false acceptance and poor known-class discrimination. The prior unknown morphology generator overlapped the known-class support, so the pilot cannot establish open-set recognition. The confirmatory generator is corrected: known classes retain overlapping simulator aspect-ratio ranges [0.75,1.50]; unknown samples use out-of-support mixtures [0.50,0.60] or [1.70,1.90]. In the morphology-independent counterfactual, all classes including unknown share [0.65,1.60]. These are synthetic generator assumptions, not biological facts. Confirmatory seeds are 20270109 and 20270110. The primary outcome remains the pre-specified open-set classifier with known coverage and unknown false-acceptance reported separately; no feature family is promoted to primary based solely on a pilot.
+
+The research scope is software-only: synthetic image/depth generation, computer-vision algorithms, 3D estimation, statistical evaluation and reproducibility. Mechanical design, factory engineering, physical prototype testing and hardware certification are outside the present study and are not prerequisites for software-method claims.
