@@ -218,7 +218,7 @@ depth-only connected-component localizer ได้ pooled F1 เท่ากั�
 
 ## ชุดภาพสังเคราะห์เพื่อการทำซ้ำและขอบเขตของข้อมูล
 
-มีชุดภาพสาธิต depth visualization ที่สร้างซ้ำได้ใน `synthetic_benchmark_assets/C02/` (ภาพ SVG จำนวน 6 ภาพสำหรับ seed ที่ระบุ) โดยแต่ละระเบียนเก็บ depth raster สังเคราะห์ รูปแบบ invalid pixel/dropout สมมติฐาน noise ค่า camera intrinsics จุดศูนย์กลางเป้าหมายในภาพ และพิกัดศูนย์กลาง 3 มิติจาก simulator ใน camera frame ที่ประกาศไว้ พร้อม generator และ SHA-256 manifest ภาพเหล่านี้เป็น **ข้อมูลสาธิต ไม่ใช่ raw depth frames ที่ใช้ใน campaigns ซึ่งรายงานในบทความ** ค่า noise/dropout เป็นสมมติฐานของ simulator ไม่ใช่ค่าที่วัดหรือ calibration ของเซนเซอร์จริง และไม่ยืนยัน joint 3D uncertainty calibration, physical reachability หรือสมรรถนะภาคสนาม
+สามารถสร้างชุดภาพสาธิต depth visualization ที่ทำซ้ำได้ใน `synthetic_benchmark_assets/C02/` ด้วย generator ที่เพิ่มใน repository และกำหนด `--seed 20270101 --per-paper 6` (ภาพ SVG จำนวน 6 ภาพ) โดยแต่ละระเบียนเก็บ depth raster สังเคราะห์ รูปแบบ invalid pixel/dropout สมมติฐาน noise ค่า camera intrinsics จุดศูนย์กลางเป้าหมายในภาพ และพิกัดศูนย์กลาง 3 มิติจาก simulator ใน camera frame ที่ประกาศไว้ พร้อม generator และ SHA-256 manifest ภาพเหล่านี้เป็น **ข้อมูลสาธิต ไม่ใช่ raw depth frames ที่ใช้ใน campaigns ซึ่งรายงานในบทความ** ค่า noise/dropout เป็นสมมติฐานของ simulator ไม่ใช่ค่าที่วัดหรือ calibration ของเซนเซอร์จริง และไม่ยืนยัน joint 3D uncertainty calibration, physical reachability หรือสมรรถนะภาคสนาม
 
 ## เอกสารอ้างอิง
 
