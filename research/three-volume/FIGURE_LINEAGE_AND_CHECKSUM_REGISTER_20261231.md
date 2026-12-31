@@ -66,8 +66,8 @@ These are separate from the six quantitative figures above. They are explanatory
 | Figure | Asset | SHA-256 | Git blob SHA-1 | Bytes |
 |---|---|---|---|---:|
 | 7 (C01) | `v1_synthetic_scene_and_mask.svg` | `ca71d9c203d7afd5ac3d7ededf6bf5fcdd124bcb224737bad715657fc01daa2c` | `f2762010e2fbddcaf7d4df5d36539420bf2beec5` | 3,216 |
-| 8 (C02) | `v2_synthetic_depth_and_pointcloud.svg` | `067d1e20b542712164a61899f65929dd875fd3005887e37aa7cdb371ddea2152` | `a135a5bfb8601e12d43fd68e7674db70c5742836` | 4,490 |
-| 9 (C03) | `v3_synthetic_hazard_and_arm.svg` | `4d1d5d91de819fd4b70553b2ba6d703fbd8f9dda7f8b6d36b6e6e83f282a602a` | `e24884a439311034fd1d5ac961f0fde592476453` | 3,533 |
+| 8 (C02) | `v2_synthetic_depth_and_pointcloud.svg` | `bce0c97f8c47bc7992f1721b3705040c041b01cd155a5d029e56dc0814779366` | `f8329a2b2c30fade4e7b292ec166a9c2905ac97a` | 4,490 |
+| 9 (C03) | `v3_synthetic_hazard_and_arm.svg` | `2a0655c89e5ef9ee1b9e6fb2539912d140c79c47a49aa4da7425146a766366d9` | `3cd79746f4de76924b0e647e69726906eaed37dd` | 3,625 |
 
 Generator: `tools/generate_synthetic_science_figures.py`, v1.0.0. The generator is deterministic and writes the SVGs and `figures/synthetic_figure_manifest.json`. The source baseline is `eff9760a110b65a5931ac35381243250bbcf6981`. The embedded SVG metadata records the permanent paper ID, figure ID, fixed seed and illustrative classification.
 
