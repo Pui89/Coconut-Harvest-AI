@@ -36,6 +36,8 @@ jobs:
           git rev-parse HEAD > /tmp/coconut-ci/environment/source-commit.txt
       - name: Verify deterministic publication figures
         run: python research/three-volume/tools/generate_paper_figures.py --inputs research/three-volume/figure_inputs_20261231.json --output-dir research/three-volume/figures --check
+      - name: Verify publication figure SHA-256 manifest
+        run: sha256sum -c research/three-volume/FIGURE_SHA256SUMS_20261231.txt
       - name: Audit six full-text manuscript structures
         run: python research/three-volume/tools/audit_manuscript_structure.py
       - name: Run all three-volume regression suites
@@ -186,6 +188,8 @@ jobs:
           git rev-parse HEAD > reports/replay/environment/source-commit.txt
       - name: Verify deterministic publication figures
         run: python research/three-volume/tools/generate_paper_figures.py --inputs research/three-volume/figure_inputs_20261231.json --output-dir research/three-volume/figures --check
+      - name: Verify publication figure SHA-256 manifest
+        run: sha256sum -c research/three-volume/FIGURE_SHA256SUMS_20261231.txt
       - name: Replay regression tests and miniature campaigns
         run: |
           python -m unittest discover -s research/three-volume/tests -p "test_*.py" -v

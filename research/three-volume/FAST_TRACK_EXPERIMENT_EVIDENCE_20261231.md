@@ -1,63 +1,103 @@
 # Fast-Track Experimental Evidence — 2026-12-31
 
-**Canonical topics:** PUI89-PSP-C01 / C02 / C03  
+**Canonical papers:** PUI89-PSP-C01 / C02 / C03  
 **Branch:** `docs/full-research-article-standard-20261231`  
-**Latest source commit at audit:** `1552bafa06ab6e6aeabb57a4f13d5594d025285a`  
-**Decision:** Software/synthetic evidence improved; all three journal submissions remain **NO-GO**.
+**Evidence commit audited:** `86e868c54d5026d4957b460bc746328acde99d3d`  
+**Release decision:** software/synthetic and figure-lineage gates substantially improved; all three journal submissions remain **NO-GO**.
 
-## Execution and artifact provenance
+## 1. Current GitHub execution evidence
 
-| Run | Commit | Scope | Result |
-|---|---|---|---|
-| [52823458393](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52823458393) | `730af211dce3db7dbefe2f68476de332f5cb136f` | C01 primary paired palette, C02 primary nominal/stress, C03 planner/retreat/fault, integrated research CI | SUCCESS |
-| [52825227533](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52825227533) | `1b0cf8a40530e59df0b3d2e7c6cb221ef0dc1de9` | C01/C02 multi-seed matrices; C03 non-oracle and interval campaigns | Matrix jobs SUCCESS; fresh-runner replay failed only because its final cleanliness check counted generated report files as source changes |
-| [52828322332](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52828322332) | `1552bafa06ab6e6aeabb57a4f13d5594d025285a` | Corrected structure audit, full regression/integrated tests, C01-C03 matrices and fresh-runner replay | IN PROGRESS at time of this report; do not claim final PASS until completed |
+| Workflow | Run ID | Commit | Result |
+|---|---:|---|---|
+| Coconut Research CI | [52832901588](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588) | `86e868c54d5026d4957b460bc746328acde99d3d` | SUCCESS |
+| Automated Verification | [52832901586](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901586) | same | SUCCESS |
+| Pitfall Detector | [52832901627](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901627) | same | SUCCESS |
+| Three-Layer Security Baseline | [52832901581](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901581) | same | SUCCESS |
 
-The earlier matrix artifacts are retained in Actions. The main integrated artifact from run 52823458393 is artifact [18270487707](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52823458393/artifacts/18270487707), SHA-256 `1e8fca371d99803b336a80a29edb3602d5cb94be942b8e553f08dcaf462a9d8d`. C01/C02/C03 matrix artifacts are listed in the repository CI run and artifact records; the raw JSON hashes are recorded in the figure-lineage register.
+Coconut Research CI jobs all completed successfully, including:
+- primary standard-library/regression/integrated campaigns;
+- C01 paired palette seeds 20261232 and 20261233;
+- C02 nominal/intermediate/stress seeds 20261232 and 20261233;
+- C03 non-oracle predictor and interval campaigns seeds 20261231 and 20261232;
+- fresh-runner clean-checkout replay, explicitly **not** independent third-party reproduction;
+- deterministic six-figure regeneration check.
 
-## C01 — paired palette shortcut intervention
+Primary CI artifact: [18275955888](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18275955888).  
+C01 artifacts: [18275055718](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18275055718), [18275350850](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18275350850).  
+C02 artifacts: [18274302721](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18274302721), [18274776758](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18274776758).  
+C03 artifacts: [18275010984](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18275010984), [18274766443](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18274766443).  
+Fresh-runner replay artifact: [18274572971](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52832901588/artifacts/18274572971).
 
-The primary seed 20261231 used 300 families / 1,500 scenes and 43 held-out families. Two additional paired seeds used 180 families each (29 and 26 held-out families). The same family IDs, labels, split, geometry and nuisance protocol were retained within each pair; only the palette mode changed.
+## 2. Reproduced experimental results
 
-| Seed | Test families | Class-correlated histogram macro-F1 | Label-independent macro-F1 | Paired difference | Paired family-cluster 95% interval |
-|---|---:|---:|---:|---:|---:|
-| 20261231 | 43 | 0.5073 | 0.1402 | 0.3671 | 0.2697–0.4664 |
-| 20261232 | 29 | 0.6190 | 0.2091 | 0.4099 | 0.2850–0.5228 |
-| 20261233 | 26 | 0.6625 | 0.2467 | 0.4158 | 0.3028–0.5258 |
+### C01 — palette-shortcut intervention
 
-Each paired interval used 10,000 scene-family bootstrap resamples (seed 20261236). All three intervals excluded zero. Median macro-F1 was 0.6190 with class-correlated hue and 0.2091 with label-independent hue. Unknown rejection was less stable and should not be used as the sole conclusion. In the primary seed, RGB moments had macro-F1 0.5755, histogram 0.5073 and combined features 0.5454.
+Three paired seeds; 300 / 180 / 180 scene families; 98 held-out families total.
 
-**Interpretation:** the renderer's class-correlated hue prior is a substantial shortcut. This is a negative result for robust appearance recognition and should remain visible in the paper. It is not a botanical-maturity or real-orchard result.
+| Seed | Class-correlated histogram macro-F1 | Label-independent macro-F1 | Difference | Paired family-bootstrap 95% interval |
+|---|---:|---:|---:|---:|
+| 20261231 | 0.5073 | 0.1402 | 0.3671 | 0.2697–0.4664 |
+| 20261232 | 0.6190 | 0.2091 | 0.4099 | 0.2850–0.5228 |
+| 20261233 | 0.6625 | 0.2467 | 0.4158 | 0.3028–0.5258 |
 
-## C02 — pooled depth-noise and dropout sensitivity
+All three paired intervals exclude zero. This is strong evidence that class-correlated hue is a shortcut in this renderer. It is a negative result for robust appearance-state recognition, not evidence of biological maturity classification.
 
-The primary seed 20261231 supplied nominal and stress conditions; seeds 20261232 and 20261233 supplied nominal, intermediate and stress conditions. Pooled estimates were recomputed from held-out scenario logs using 10,000 bootstrap resamples of the `(seed, scene_family_id)` cluster.
+**Still not passed:** label-independent morphology/texture generation, multiple fruits and orchard context, non-oracle detection instead of oracle ROI, broader unknown/OOD composition, and a new confirmatory split after renderer redesign.
 
-| Condition | Seeds | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | Raw z-axis 95% coverage |
+### C02 — depth localization and uncertainty
+
+Pooled family-cluster bootstrap over held-out scene families from the declared seed campaigns:
+
+| Condition | Seeds | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error | p95 centre error | Raw z-axis 95% coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Nominal 5 mm / 5% | 3 | 99 | 0.2602 (0.2428–0.2782) | 0.8513 (0.8066–0.8977) | 0.3986 (0.3755–0.4218) | 0.1515 m (0.1468–0.1563) | 0.2231 m | 0.0060 |
-| Intermediate 10 mm / 15% | 2 | 70 | 0.1947 (0.1770–0.2131) | 0.8489 (0.7868–0.9077) | 0.3168 (0.2911–0.3428) | 0.1506 m (0.1434–0.1586) | 0.2492 m | 0.0000 |
-| Stress 20 mm / 25% | 3 | 99 | 0.1574 (0.1450–0.1700) | 0.8872 (0.8469–0.9271) | 0.2674 (0.2488–0.2857) | 0.1533 m (0.1476–0.1594) | 0.2405 m | 0.0173 |
+| Nominal 5 mm / 5% | 3 | 99 | 0.260 (0.243–0.278) | 0.851 (0.807–0.898) | 0.399 (0.375–0.422) | 0.1515 m | 0.2231 m | 0.006 |
+| Intermediate 10 mm / 15% | 2 | 70 | 0.195 (0.177–0.213) | 0.849 (0.787–0.908) | 0.317 (0.291–0.343) | 0.1506 m | 0.2492 m | 0.000 |
+| Stress 20 mm / 25% | 3 | 99 | 0.157 (0.145–0.170) | 0.887 (0.847–0.927) | 0.267 (0.249–0.286) | 0.1533 m | 0.2405 m | 0.017 |
 
-Pooled false proposals were 472 nominal, 488 intermediate and 926 stress. Validation-only axis-wise correction raised z-axis marginal coverage to 0.9277, 0.9492 and 0.9827, respectively, but did not establish joint 3D calibration. Product-specific reachability remains UNKNOWN.
+False proposals: 472 nominal, 488 intermediate, 926 stress. Validation-only axis-wise correction raises marginal z-axis coverage but does not establish joint 3D calibration. Product-specific reachability remains **UNKNOWN**.
 
-## C03 — non-oracle prediction and interval screening
+**Still not passed:** proposal selectivity/association, sensor-specification-grounded noise and calibration, joint 3D uncertainty calibration, expanded range/occlusion tests, frozen product geometry, and an independently validated reachability checker.
 
-**Oracle planner baseline:** static A* collided in 74/200 scenarios (37.0%; 50 families); time-expanded A* had 0/200 collisions only when supplied the exact future occupancy schedule. This is an upper-bound comparator, not deployable prediction.
+### C03 — non-oracle planning and collision screening
 
-**Non-oracle prediction:** two seeds, 400 scenarios total. The constant-velocity predictor saw only obstacle positions at t=0 and t=1, used one-cell inflation and was scored against hidden actual future occupancy. Predicted planner collisions were 148/400 (37.0%), exactly equal to static A* at 148/400; oracle planner collisions were 0/400. Mean forecast error was 2.147 cells and maximum 3.906 cells. The predictor did not improve the static baseline.
+- Oracle comparator: static A* collided in 74/200 scenarios (37%); time-expanded A* had 0/200 only with exact future occupancy supplied.
+- Non-oracle predictor: 400 scenarios across two seeds; predictor saw only two past observations. It collided in 148/400 (37%), exactly matching static A*; oracle comparator was 0/400. Mean forecast error 2.147 cells. The constant-velocity predictor did not improve the static baseline.
+- Interval-bounded planar two-link screening: 480 scenarios; 1,000-step dense numerical reference; 298 COLLISION, 182 CERTIFIED_CLEAR, 0 UNCERTAIN_STOP, zero false-certified-clear outcomes. This is conditional on declared planar geometry and linear interpolation; dense sampling is not a mathematical oracle.
+- Generic-arm retreat: 500 scenarios; 173 sampled-reference collision scenarios, 252 accepted retreats, 248 STOP_HOLD, 75 conservative stops, zero false-safe against the sampled reference. It is not continuous-time or product-robot proof.
+- Compound-fault supervisor: 500 scenarios / 1,400 injected fault events; 500/500 STOP_HOLD, zero false-safe, and no actuator commands.
 
-**Interval-bounded collision screening:** two seeds, 480 planar two-link / spherical-hazard intervals. The checker reported 298 COLLISION, 182 CERTIFIED_CLEAR and 0 UNCERTAIN_STOP. There were zero false-certified-clear outcomes against an independently coded 1,000-step dense numerical reference. This is bounded to linear interpolation and the declared planar geometry; it is not physical validation or a general 3D proof.
+**Still not passed:** a calibrated predictor with uncertainty bounds and matched-information baselines; product-specific 3D geometry; continuous swept-volume proof for the actual robot; validated sensor/actuator/stopping-distance/base-stability models; independent safety-engineering review; and physical validation.
 
-**Generic retreat:** 500 scenarios; 173 sampled-reference collision scenarios, 252 accepted retreats, 248 STOP_HOLD, 75 conservative stops and zero false-safe against the sampled reference. The reference is finite temporal sampling, not continuous proof.
+## 3. Figure lineage and checksum verification
 
-**Compound faults:** 500 scenarios / 1,400 injected fault events; 500/500 STOP_HOLD, zero false-safe and no actuator commands.
+The source manifest contains 21 raw JSON/JSONL SHA-256 entries across seven retained Actions artifacts. The seven original artifacts were downloaded and checked against the manifest; **21/21 raw-file digests matched**. One apparent mismatch during the audit was resolved: the C03 fault-summary digest refers to `v3-compound-fault-summary.json`, not the separate event-level `v3-compound-faults.jsonl`.
 
-## What these results do and do not close
+All six committed SVGs were independently read back from the GitHub commit and SHA-256 checked; **6/6 matched** the values recorded in the figure register. The deterministic generator also passed on both the primary and fresh-runner jobs.
 
-- **Closed at software/synthetic level when run 52828322332 completes:** multi-seed C01 paired palette intervention; C02 three-level depth sensitivity and pooled family bootstrap; C03 non-oracle occupancy baseline; interval-bounded planar screening; manuscript structure and regression suite; fresh-runner clean-checkout replay.
-- **Not closed:** independent third-party reproduction; real sensor/field/biological validation; product-specific robot reachability; product-specific 3D collision proof; calibrated future-occupancy predictor; raw-output-to-figure lineage and checksums until generated from the retained raw evidence; complete dependency/data licence/ownership/COO audit; final DOI/reference sign-off; author declarations; journal selection and journal-specific formatting.
-- A clean checkout on a separate GitHub-hosted runner is a reproducibility replay, not independent third-party reproduction.
-- No results here establish botanical maturity, harvest readiness, yield, field accuracy, physical safety, risk reduction, certification, Q1 readiness or acceptance.
+A new `FIGURE_SHA256SUMS_20261231.txt` file and CI `sha256sum -c` step have now been added. Their run on the new documentation commit is pending; the already-completed regeneration and manual source/hash checks are recorded separately from that pending additional CI assertion.
 
-**Release decision: NO-GO for journal submission for C01, C02 and C03.**
+## 4. Runner and dependency evidence
+
+Captured on the successful primary CI run:
+- Ubuntu 26.04.1 LTS;
+- Linux `7.0.0-1024-azure`, x86_64;
+- Python 3.11.18;
+- `pip freeze --all`: pip 26.3.1 and setuptools 79.0.1 only;
+- source commit `86e868c54d5026d4957b460bc746328acde99d3d`.
+
+The research workflow pins checkout, setup-python and upload-artifact actions to immutable commit SHAs. The fast-track campaigns use Python standard-library modules only; repository-root optional dependencies are not installed by this workflow. Repository-wide dependency/SBOM/licence/origin-control review remains open.
+
+## 5. References and publication gates
+
+The three English manuscripts contain 8 / 11 / 14 references. A deterministic author-year heuristic found all journal-article references represented in their manuscript bodies; ISO corporate-author citations were checked separately. Publisher/index records were checked for 26 unique DOI-bearing works, and official ISO catalogue records were checked for ISO 12100:2010 and ISO 18497-1/-2/-3/-4:2024. The reference audit log was corrected for the C02 publication years: Fu et al. (2025), Zheng et al. (2024), and Hu et al. (2026). This is a targeted metadata audit, not independent human sign-off or a Crossref API export.
+
+Still open:
+- independent third-party reproduction;
+- paper-specific scientific redesign and validation described above;
+- repository-wide dependency SBOM, licence and ownership/control review under ZCOR-6;
+- generated dataset/figure licence and author ownership declaration;
+- final line-by-line DOI/reference and reuse-rights sign-off;
+- confirmed author names/order, affiliations, ORCIDs, corresponding author, funding, conflicts, ethics and AI-use declarations;
+- journal selection, current indexing/category/year verification, journal-specific formatting and no-mandatory-fee route confirmation.
+
+**Final decision: NO-GO for journal submission for C01, C02 and C03.**

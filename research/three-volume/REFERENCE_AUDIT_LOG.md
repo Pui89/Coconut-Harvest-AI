@@ -93,7 +93,7 @@ A targeted second-pass metadata check was made against publisher/indexing search
 ### Records checked
 
 - **C01:** Barth et al. (2018), Ward et al. (2020), Schieber et al. (2024), Moonen et al. (2026), Hueller et al. (2026), Mandava et al. (2024), Fu et al. (2025), and Ushiroji & Fujinaga (2026).
-- **C02:** Wang et al. (2022), Liu et al. (2024), Zhang et al. (2024), Han et al. (2025), Fu et al. (2024, 2026), Zheng et al. (2025), Gao et al. (2026), Bhattacharya et al. (2025), Hossain et al. (2026), and Hu et al. (2025).
+- **C02:** Wang et al. (2022), Liu et al. (2024), Zhang et al. (2024), Han et al. (2025), Fu et al. (2025, 2026), Zheng et al. (2024), Gao et al. (2026), Bhattacharya et al. (2025), Hossain et al. (2026), and Hu et al. (2026).
 - **C03:** ISO 12100:2010; ISO 18497-1:2024, -2:2024, -3:2024 and -4:2024; Aby et al. (2024); Liu et al. (2024); Song et al. (2026); Wu et al. (2026); Sun et al. (2026); Ge et al. (2026); Xu (2026); Fu et al. (2026); and Zhao et al. (2026).
 
 ### Corrections made
@@ -112,3 +112,21 @@ A targeted second-pass metadata check was made against publisher/indexing search
 - Obtain final bibliographic sign-off before selecting a journal.
 
 **Status:** targeted DOI/publisher/ISO metadata spot-checks completed; full bibliography sign-off remains **OPEN**.
+
+
+## Final targeted crosswalk correction — 2026-12-31
+
+A review of the previous second-pass checklist found that its C02 author-year summary line had three year transcription errors. The manuscript bibliography and publisher records support the following corrected years:
+- Fu et al. (2025), DOI 10.25165/j.ijabe.20251801.9031.
+- Zheng et al. (2024), DOI 10.1016/j.atech.2024.100617.
+- Hu et al. (2026), DOI 10.1016/j.compag.2025.111221 (the DOI suffix year is not the publication year).
+
+The English manuscript entries were already correct; the audit summary line is now corrected. A body-to-reference author/year heuristic was run on the three English manuscripts: all 8 C01, 11 C02 and 9 non-standard C03 entries were found in the manuscript bodies. ISO 12100 and ISO 18497-1/-2/-3/-4 corporate-author references were checked separately against official ISO catalogue records. This is a screening check, not a replacement for final human line-by-line sign-off.
+
+Publisher/index records used in the targeted second pass include:
+- C01: https://www.sciencedirect.com/science/article/pii/S0168169917305689 ; https://www.sciencedirect.com/science/article/pii/S1077314220300746 ; https://www.sciencedirect.com/science/article/pii/S1077314223002874 ; https://www.mdpi.com/2624-7402/8/10/414 ; https://www.sciencedirect.com/science/article/pii/S2772375526008300 ; https://www.sciencedirect.com/science/article/pii/S2214785323047326 ; https://www.sciopen.com/article/10.25165/j.ijabe.20251801.9031 ; https://www.sciencedirect.com/science/article/pii/S2772375526001711
+- C02: https://www.sciencedirect.com/science/article/pii/S0168169922000333 ; https://www.mdpi.com/1424-8220/24/24/8113 ; https://onlinelibrary.wiley.com/doi/10.1002/rob.22268 ; https://www.mdpi.com/2624-7402/7/12/417 ; https://www.sciencedirect.com/science/article/pii/S0168169926000244 ; https://www.sciencedirect.com/science/article/pii/S2772375524002223 ; https://www.sciencedirect.com/science/article/pii/S0168169926011506 ; https://www.sciencedirect.com/science/article/pii/S2772375525008731 ; https://www.mdpi.com/2218-6581/15/2/47 ; https://www.sciencedirect.com/science/article/pii/S0168169925013274
+- C03: https://pubmed.ncbi.nlm.nih.gov/40080010/ ; https://www.sciencedirect.com/science/article/pii/S0168169926006101 ; https://www.mdpi.com/2073-4395/16/19/1915 ; https://www.sciencedirect.com/science/article/pii/S2589721726000541 ; https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.2033499/full ; https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2026.1741396/full ; https://www.mdpi.com/2077-0472/16/6/670 ; https://www.sciencedirect.com/science/article/pii/S277237552600643X
+- ISO catalogue: https://www.iso.org/standard/12100 ; https://www.iso.org/standard/82684.html ; https://www.iso.org/standard/82686.html ; https://www.iso.org/standard/82687.html ; https://www.iso.org/standard/82688.html
+
+**Status:** publisher/index DOI-title spot-checks and ISO catalogue checks completed for the cited records; final independent bibliographic sign-off and reuse-rights review remain OPEN.
