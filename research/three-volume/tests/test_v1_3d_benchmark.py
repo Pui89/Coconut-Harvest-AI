@@ -1,4 +1,4 @@
-import sys,unittest
+import sys,unittest,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
 from run_v1_3d_benchmark import run, _select_ood_threshold, _features, _score_non_oracle_detection
@@ -82,7 +82,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   marked_cfg={**base,"fruits":[{**base["fruits"][0],"blemish_probability":1.0}]}
   marked=render_scene(marked_cfg)
   clean_features,_=_features(clean); marked_features,_=_features(marked)
-  self.assertNotEqual(clean_features[-6:-3],marked_features[-6:-3])
+  self.assertNotEqual(clean_features[30:33],marked_features[30:33])
  def test_3d_shape_features_respond_to_ellipsoid_aspect_ratio(self):
   base={"scene_id":"shape-a","seed":19,"width":48,"height":40,
    "intrinsics":{"width":48,"height":40,"fx":72.0,"fy":72.0,"cx":23.5,"cy":19.5},
@@ -91,7 +91,18 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   round_scene=render_scene(base)
   elongated=render_scene({**base,"fruits":[{**base["fruits"][0],"radii_m":[.22,.34,.22]}]})
   a,_=_features(round_scene); b,_=_features(elongated)
-  self.assertNotEqual(a[-3:],b[-3:])
+  self.assertNotEqual(a[33:36],b[33:36])
+ def test_morphology_mode_includes_2d_silhouette_and_depth_descriptors(self):
+  cfg={"scene_id":"morphology-a","seed":23,"width":48,"height":40,
+   "intrinsics":{"width":48,"height":40,"fx":72.0,"fy":72.0,"cx":23.5,"cy":19.5},
+   "fruits":[{"object_id":"fruit","center_m":[0.0,0.0,3.8],"radii_m":[.22,.22,.22],
+    "euler_xyz_rad":[0.0,0.0,0.0],"appearance_class":"young_green","appearance_hue_center":.3}]}
+  scene=render_scene(cfg)
+  features,_=_features(scene)
+  self.assertEqual(len(features),41)
+  self.assertEqual(len(__import__("run_v1_3d_benchmark")._mode(features,"morphology")),8)
+  self.assertEqual(len(__import__("run_v1_3d_benchmark")._mode(features,"moments")),6)
+  self.assertTrue(all(math.isfinite(x) for x in features))
  def test_ood_threshold_uses_known_and_unknown_validation_examples(self):
   threshold, report = _select_ood_threshold(
    [0.10,0.20,0.30,0.50,0.60,0.70],

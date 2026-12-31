@@ -53,7 +53,7 @@ def _features(scene):
     h,w=len(mask),len(mask[0])
     coords=[(x,y) for y,row in enumerate(mask) for x,iid in enumerate(row) if iid==1]
     pixels=[rgb[y][x] for x,y in coords]
-    if not pixels: return [0.0]*36,0
+    if not pixels: return [0.0]*41,0
     feats=[]
     for channel in range(3):
         bins=[0]*8
@@ -89,16 +89,38 @@ def _features(scene):
         shape_flatness=eigen[0]/max(eigen[2],1e-12)
     else:
         shape_major_minor=shape_minor_depth=shape_flatness=0.0
-    feats.extend([shape_major_minor,shape_minor_depth,shape_flatness])
+    # 2D silhouette descriptors are computed from the oracle ROI and are
+    # explicitly an appearance-classifier upper bound, not detector output.
+    xs=[p[0] for p in coords]; ys=[p[1] for p in coords]
+    x0,x1=min(xs),max(xs); y0,y1=min(ys),max(ys)
+    bbox_aspect=(x1-x0+1)/max(1,y1-y0+1)
+    fill_ratio=len(coords)/max(1,(x1-x0+1)*(y1-y0+1))
+    mx=statistics.mean(xs); my=statistics.mean(ys)
+    xx=statistics.mean((x-mx)**2 for x in xs); yy=statistics.mean((y-my)**2 for y in ys)
+    xy=statistics.mean((x-mx)*(y-my) for x,y in coords)
+    trace=xx+yy; disc=math.sqrt(max(0.0,(xx-yy)**2+4*xy*xy))
+    eig_major=max(0.0,(trace+disc)/2.0); eig_minor=max(0.0,(trace-disc)/2.0)
+    pca_ratio=math.sqrt(eig_major/max(eig_minor,1e-12))
+    perimeter=sum(1 for x,y in coords for q in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)) if q not in roi)
+    compactness=(perimeter*perimeter)/(4.0*math.pi*len(coords))
+    valid_depths=sorted(float(depth[y][x]) for x,y in coords if depth[y][x]>0)
+    if len(valid_depths)>=3:
+        lo=valid_depths[int(.10*(len(valid_depths)-1))]
+        hi=valid_depths[int(.90*(len(valid_depths)-1))]
+        depth_spread=max(0.0,hi-lo)
+    else:
+        depth_spread=0.0
+    feats.extend([shape_major_minor,shape_minor_depth,shape_flatness,
+                  bbox_aspect,pca_ratio,fill_ratio,compactness,depth_spread])
     return feats,len(pixels)
 
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
-    if mode=="moments": return f[24:]
+    if mode=="moments": return f[24:30]
     if mode=="texture": return f[30:33]
-    if mode=="morphology": return f[33:36]
+    if mode=="morphology": return f[33:41]
     if mode=="without_morphology": return f[:33]
-    if mode=="without_texture": return f[:30]+f[33:]
+    if mode=="without_texture": return f[:30]+f[33:41]
     if mode=="combined": return f
     raise ValueError("unknown feature mode")
 def _bbox_iou(a,b):
@@ -376,7 +398,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
       "appearance_shape_policy":("known classes use overlapping elongation ranges; unknown uses out-of-support [0.50,0.60] or [1.70,1.90]; depth-derived 3D covariance ratios; synthetic codes only" if shape_mode=="class_correlated" else "all classes including unknown use shared class-independent elongation prior [0.65,1.60]; depth-derived 3D covariance ratios; synthetic codes only"),
       "shape_aspect_by_class":shape_summary,
-      "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB moments plus local texture and 3D shape","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios","combined":"all available appearance features"},
+      "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB channel means and standard deviations only","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios plus 2D silhouette aspect/PCA/fill/compactness and depth spread","combined":"all available appearance features"},
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "research_scope":"software-only synthetic image/depth processing and evaluation; no mechanical product design, factory engineering, or physical robot validation is claimed",
