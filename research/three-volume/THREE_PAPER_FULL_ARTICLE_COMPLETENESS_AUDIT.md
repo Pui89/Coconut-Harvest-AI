@@ -37,34 +37,32 @@
 
 ## 2. Per-paper scientific evidence gates
 
-### C01 — Appearance-state recognition
-- Simulator appearance codes must not be described as botanical maturity labels.
-- Report actual generator/renderer versions, image and scene-family counts, split manifest, baseline configurations and test run IDs.
-- Explicitly disclose simulator instance-mask/oracle ROI use and renderer fidelity limitations.
-- Track open-set rejection, illumination sensitivity, calibration and family-level uncertainty.
-- Physical/field and biological validation: **NOT VERIFIED**.
+### C01 — Synthetic visual appearance software
+- The non-oracle RGB-D detector and the oracle-ROI appearance classifier must be reported as separate components.
+- Hue/morphology interventions, ablations, unknown false-acceptance and abstention must be evaluated on five frozen seeds.
+- Simulator appearance codes are not botanical maturity labels.
+- Physical/field validation is **NOT APPLICABLE to this software-only paper and is not claimed**.
 
-### C02 — 3D localization and reachability
-- Separate localization accuracy, uncertainty calibration and robot-specific reachability.
-- Report coordinate frames, units, camera intrinsics/noise/dropout and scene-truth extraction.
-- A generic arm fixture is not the coconut harvesting product; product-specific reachability remains **UNKNOWN** until complete robot geometry, joint limits, tool, payload, stabilizer, collision and clearance constraints are verified.
-- Disclose oracle masks or privileged inputs in each relevant result.
-- Physical/field validation: **NOT RUN**.
+### C02 — Software 3D localization and uncertainty
+- Report depth-only and non-oracle RGB-D proposal quality, exact TP/FP/FN, matching tolerance, missed targets and candidate burden.
+- Verify camera coordinate frame, units, transform conventions, simulator assumptions and family-disjoint train/validation/test splits.
+- Confirmatory uncertainty must follow protocol v1.4: training-only bias estimation, validation-family maximum nonconformity scores, finite-sample family split-conformal thresholds, and missed targets/families counted as uncovered.
+- Mechanical reachability, product CAD, actuator geometry, sensor procurement and physical sensor calibration are **OUT OF SCOPE**, not missing engineering deliverables.
 
-### C03 — Safety and recovery
-- Declare hazard prediction inputs, oracle future occupancy and all privileged information.
-- Distinguish sampled trajectory checks from continuous-time collision proof.
-- Report fail-closed/STOP_HOLD outcomes, false-safe analysis, recovery availability and command suppression.
-- A simulation result is not a safety certification or proof of physical robot safety.
-- Physical/field validation: **NOT RUN**.
+### C03 — Software planning and recovery simulation
+- Declare predictor inputs, motion assumptions, boundary conditions, oracle future occupancy and all privileged information.
+- Compare static, non-oracle and oracle planners on matched scenarios and multiple frozen seeds.
+- Distinguish sampled/interval-bounded software collision checks from continuous physical collision proof.
+- Report STOP_HOLD outcomes, false-safe analysis, recovery availability and command suppression.
+- Physical robot safety, certification, standards conformity and field reliability are **NOT CLAIMED**.
 
 ## 3. Required next actions
 
-1. Complete an evidence-backed equipment, computer and software inventory separately for every experiment/run; do not infer from the founder's laptop or GitHub runner defaults.
+1. Complete an evidence-backed execution-environment and software-version inventory for every experiment/run; do not infer from the founder's laptop or GitHub runner defaults.
 2. Map every figure and table to source data, generating script, run ID, commit and artifact checksum.
 3. Finish reference metadata and in-text citation verification.
-4. Audit all declarations and author-approved contributions.
-5. Verify dataset/source rights, dependency provenance and reproducibility package.
+4. Audit author declarations and author-approved contributions.
+5. Verify synthetic data/source-asset rights, dependency licences, provenance and reproducibility package.
 6. Conduct full-text scientific review and journal-specific formatting only after the evidence register is complete.
 
 ## 4. Release decision
@@ -93,7 +91,7 @@ All six working manuscripts (C01/C02/C03, English and Thai) were expanded in the
 **Important unresolved fields were deliberately not fabricated:**
 - Actual per-run CPU/RAM/GPU and exact runner image: **NOT VERIFIED** until the corresponding environment reports are attached and mapped to run IDs.
 - Exact package/software versions and licence/provenance inventory: **NOT VERIFIED** until the per-run lock/manifest is reconciled.
-- Physical robot, camera and field instrumentation: **NOT APPLICABLE** to the reported software-only campaigns; no physical validation is claimed.
+- Physical robot, camera and field instrumentation: **NOT APPLICABLE** to the scoped software-only campaigns; no physical validation is claimed.
 - Figures: Markdown references exist in the manuscripts, but the actual SVG paths, generation scripts, raw-output lineage and checksums still require verification.
 - Supplementary materials: the list is a required package specification, not a claim that every item is already attached.
 - Funding, author order/contributions, affiliation, corresponding-author details, ethics declarations and AI-use disclosure require author confirmation and journal-specific review.
@@ -108,7 +106,7 @@ A topic-specific scientific expansion was inserted into all six language manuscr
 | Manuscript | Added scientific specification | Evidence boundary |
 |---|---|---|
 | C01 English/Thai | Operational appearance-code construct; family-level estimand; shortcut diagnostics; split/model protocol; robustness experiments; pilot denominator interpretation | No botanical maturity or field-validity claim |
-| C02 English/Thai | Localization versus robot-specific reachability; frame contract; baseline fairness; reachability predicate; uncertainty propagation | Product-specific reachability remains UNKNOWN |
+| C02 English/Thai | Software localization estimand; camera-frame contract; baseline fairness; train-only bias and family split-conformal uncertainty | No physical reachability or sensor-calibration claim |
 | C03 English/Thai | Safety system boundary; hazard/state definitions; planner-supervisor contract; fault campaign; trajectory/retreat verification; outcome taxonomy | Synthetic software evidence only; no physical safety or certification claim |
 
 Static readback verified the added section exists in all six files, appears before Declarations, and each manuscript remains readable from the target branch. This is a document-structure/readback check only. It is not a scientific peer review, citation verification, runtime experiment, independent reproduction, or journal-readiness approval. Journal submission remains NO-GO pending the evidence gates already listed in this audit.
