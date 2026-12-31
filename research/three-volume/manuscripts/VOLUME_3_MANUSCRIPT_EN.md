@@ -6,6 +6,10 @@
 **Title:** Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
 **Document status:** Manuscript Draft D — evidence-locked working manuscript based on current synthetic planner, retreat and compound-fault campaigns. Oracle occupancy, generic geometry and sampled verification remain limitations. **Not approved for submission.**
 
+**International-journal author line (provisional; contribution and author-order confirmation required):** Nuanmanee Phromnil; Olarik Wichai Opanukul.
+
+**Affiliations and CRediT contributions:** Pending direct confirmation from each named author. No affiliation, contribution role, ORCID, funding, or approval is inferred here. This journal-track author line does not apply to the separate promotion-track manuscripts.
+
 ## Abstract
 
 ### Background
