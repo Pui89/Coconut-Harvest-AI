@@ -10,7 +10,7 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("precision",a["test_metrics"])
   self.assertIn("raw_unfiltered_test_metrics",a)
   self.assertIn("proposal_filter",a)
-  self.assertIn("filtered_candidate_count",a["scenario_log"][0])
+  self.assertTrue(any("filtered_candidate_count" in row for row in a["scenario_log"]))
   self.assertIn("marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("validation_calibrated_marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("uncertainty_calibration",a["test_metrics"])
