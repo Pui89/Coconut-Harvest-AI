@@ -7,7 +7,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
  def test_small_family_disjoint_3d_run_and_ablation(self):
   r=run(40,seed=71,width=48,height=40)
   self.assertEqual(r["scenes"],200)
-  self.assertEqual(set(r["ablations"]),{"histogram","moments","combined"})
+  self.assertEqual(set(r["ablations"]),{"histogram","moments","texture","morphology","combined"})
   texture=r["texture_blemish_by_class"]
   self.assertEqual(set(texture),{"young_green","mature_green","yellow","brown_aging","unknown"})
   self.assertTrue(all(v["n"]>0 and v["prior"]==[0.02,0.24] for v in texture.values()))
@@ -73,7 +73,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    ["young_green","mature_green","yellow","brown_aging","unknown","unknown","unknown"])
   self.assertAlmostEqual(threshold,0.4)
   self.assertEqual(report["known_acceptance_rate"],1.0)
-  self.assertAlmostEqual(report["unknown_rejection_rate"],1/3)
+  self.assertAlmostEqual(report["unknown_rejection_rate"],1.0)
  def test_ood_threshold_rejects_missing_validation_stratum(self):
   with self.assertRaises(ValueError):
    _select_ood_threshold([0.1,0.2],["young_green","yellow"])
