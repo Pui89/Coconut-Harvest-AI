@@ -171,3 +171,14 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 มาตรฐานครอบคลุม Title, Authors/Affiliations, Abstract, Keywords, Introduction, Literature Review, Research Gap, Objectives/Hypotheses, Materials and Methods, Equipment/Hardware, Computer Environment, Software/Versions, Dataset/Ground Truth, Experimental Design, Evaluation Metrics, Statistical Analysis, Results, Figures/Tables, Discussion, Limitations, Conclusion/Future Work, Declarations, References และ Supplementary Materials
 
 การมีหัวข้อครบไม่เท่ากับมีหลักฐานครบ: ห้ามแต่งผลทดลอง รุ่นเครื่อง/โปรแกรมที่ไม่ได้ใช้ เอกสารอ้างอิง หรือคำประกาศของผู้เขียน สถานะการส่งวารสารยังคง NO-GO จนกว่าจะผ่าน evidence และ journal-specific gates.
+
+
+## Synthetic scientific illustrations — 2026-12-31
+
+Three editable vector illustrations were added as Figures 7–9, one per paper. They supplement rather than replace the six quantitative plots:
+- [Figure 7 — C01 appearance-code and instance-mask schematic](figures/v1_synthetic_scene_and_mask.svg)
+- [Figure 8 — C02 depth raster and point-cloud schematic](figures/v2_synthetic_depth_and_pointcloud.svg)
+- [Figure 9 — C03 dynamic-hazard and generic-arm schematic](figures/v3_synthetic_hazard_and_arm.svg)
+- [Synthetic image figure register](SYNTHETIC_IMAGE_FIGURES_REGISTER_20261231.md)
+
+All three are explicitly illustrative synthetic vector graphics, not raw benchmark frames, empirical observations, field photographs, calibrated sensor captures, or physical safety evidence. Reproduce with `python research/three-volume/tools/generate_synthetic_science_figures.py`.
