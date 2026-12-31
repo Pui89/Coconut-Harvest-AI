@@ -62,15 +62,16 @@ def c02(rng, i, out, seed):
             if valid:
                 X=(xx-5.5)*z/85.0; Y=(yy-4.0)*z/85.0; cells.append((xx,yy,z,X,Y))
         vals.append(row)
-    gt=[(cx-5.5)*z0/85.0,(cy-4.0)*z0/85.0,z0]; rects=[]
+    gt=[(cx-5.5)*z0/85.0,(cy-4.0)*z0/85.0,z0]; raster_paths={}
     for yy,row in enumerate(vals):
         for xx,z in enumerate(row):
             if z is None: fill="#f4f5f7"
             else:
                 t=max(0,min(1,(z-1.5)/2.0)); c=int(45+170*t); fill=f"#{c:02x}{min(220,c+15):02x}{min(240,c+30):02x}"
-            rects.append(f'<rect x="{70+xx*22}" y="{110+yy*22}" width="21" height="21" fill="{fill}"/>')
+            raster_paths.setdefault(fill,[]).append(f'M{70+xx*22} {110+yy*22}h21v21h-21z')
+    rects=''.join(f'<path d="{"".join(parts)}" fill="{fill}"/>' for fill,parts in sorted(raster_paths.items()))
     points=''.join(f'<circle cx="{560+X*120}" cy="{300-Y*120}" r="2.4" fill="#2d7198" opacity="0.75"/>' for _,_,z,X,Y in cells[::max(1,len(cells)//180)])
-    body=(f'<text x="40" y="50" font-family="Arial" font-size="22">C02 depth raster (m), scene {i:03d}</text>'+''.join(rects)
+    body=(f'<text x="40" y="50" font-family="Arial" font-size="22">C02 depth raster (m), scene {i:03d}</text>'+rects
           +'<text x="560" y="75" font-family="Arial" font-size="22">Back-projected point sample</text>'
           +f'<rect x="540" y="100" width="360" height="420" fill="#fff" stroke="#94a3b8"/>{points}'
           +f'<text x="70" y="535" font-family="Arial" font-size="16">noise sigma={noise:.3f} m | dropout={dropout:.2f}</text>')
@@ -84,7 +85,7 @@ def c03(rng, i, out, seed):
     w,h=18,12; sx,sy=1,6; gx,gy=16,6; hx,hy=rng.randint(6,12),rng.randint(2,9)
     walls={(8,y) for y in range(1,11) if y not in (5,6)}
     obstacles={(rng.randint(3,14),rng.randint(1,10)) for _ in range(8)}-walls-{(sx,sy),(gx,gy)}
-    cells=[]
+    cell_paths={}
     for y in range(h):
         for x in range(w):
             fill="#fff"
@@ -93,9 +94,10 @@ def c03(rng, i, out, seed):
             elif (x,y)==(sx,sy): fill="#7dbb88"
             elif (x,y)==(gx,gy): fill="#7aa7d8"
             elif (x,y)==(hx,hy): fill="#dc7777"
-            cells.append(f'<rect x="{45+x*28}" y="{100+y*28}" width="27" height="27" fill="{fill}" stroke="#d5dbe3"/>')
+            cell_paths.setdefault(fill,[]).append(f'M{45+x*28} {100+y*28}h27v27h-27z')
+    cells=''.join(f'<path d="{"".join(parts)}" fill="{fill}" stroke="#d5dbe3"/>' for fill,parts in sorted(cell_paths.items()))
     route=f'M {59+sx*28} {114+sy*28} L {59+5*28} {114+sy*28} L {59+5*28} {114+4*28} L {59+9*28} {114+4*28} L {59+9*28} {114+gy*28} L {59+gx*28} {114+gy*28}'
-    body=(f'<text x="35" y="55" font-family="Arial" font-size="22">C03 dynamic occupancy scene {i:03d}</text>'+''.join(cells)
+    body=(f'<text x="35" y="55" font-family="Arial" font-size="22">C03 dynamic occupancy scene {i:03d}</text>'+cells
           +f'<path d="{route}" fill="none" stroke="#286eaa" stroke-width="5" stroke-dasharray="7 5"/>'
           +f'<circle cx="{59+hx*28}" cy="{114+hy*28}" r="10" fill="#b91c1c" stroke="#fff" stroke-width="3"/>'
           +'<text x="590" y="155" font-family="Arial" font-size="19">Legend</text><text x="590" y="195" font-family="Arial" font-size="16">Green: start | Blue: goal</text><text x="590" y="230" font-family="Arial" font-size="16">Grey: static obstacle / wall</text><text x="590" y="265" font-family="Arial" font-size="16">Red: dynamic hazard at t</text><text x="590" y="315" font-family="Arial" font-size="15">Route is an illustrative path only.</text><text x="590" y="345" font-family="Arial" font-size="15">No collision-free claim is made.</text>')
