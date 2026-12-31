@@ -78,6 +78,63 @@ def _collision(path,schedule):
  """Score a path whose first point is at schedule time t=0."""
  return any(step<len(schedule) and point in schedule[step] for step,point in enumerate(path))
 
+def _scenario_ood(i,seed,mode,horizon=16):
+ """Generate held-out motion regimes outside the bounded-reflection predictor model."""
+ import random
+ rng=random.Random(seed+i*104729)
+ grid=[[False]*11 for _ in range(7)]
+ for y in range(7): grid[y][5]=True
+ grid[3][5]=False
+ y=float(rng.randrange(1,6)); direction=float(rng.choice([-1,1])); velocity=direction
+ schedule=[]
+ for t in range(horizon+1):
+  if mode=="direction_reversal" and t==2: velocity=-velocity
+  if mode=="accelerating" and t>=2: velocity+=0.5*direction
+  cell_y=max(0,min(6,int(round(y))))
+  schedule.append([[4,cell_y],[5,cell_y]])
+  if mode!="stop_go" or t%4 in (0,1): y+=velocity
+ return grid,[0,3],[10,3],schedule
+
+def run_ood_motion_sensitivity(scenarios_per_mode=20,seed=20270121,inflation_cells=1):
+ """Stress the reflection predictor against direction-reversal, stop-go and acceleration."""
+ if isinstance(scenarios_per_mode,bool) or not isinstance(scenarios_per_mode,int) or scenarios_per_mode<2:
+  raise ValueError("scenarios_per_mode must be >=2")
+ if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
+  raise ValueError("seed must be non-negative")
+ if isinstance(inflation_cells,bool) or not isinstance(inflation_cells,int) or inflation_cells<0:
+  raise ValueError("inflation_cells must be non-negative")
+ modes=("direction_reversal","stop_go","accelerating"); report={}
+ for mode_index,mode in enumerate(modes):
+  rows=[]
+  for i in range(scenarios_per_mode):
+   grid,start,goal,full=_scenario_ood(i,seed+mode_index*100003,mode)
+   predicted,meta=_predict_from_two_observations(full[:2],horizon=len(full)-2,
+      width=len(grid[0]),height=len(grid),inflation_cells=inflation_cells)
+   actual=full[1:]; errors=[]
+   for step,frame in enumerate(predicted):
+    predicted_y=sum(p[1] for p in frame)/len(frame)
+    actual_y=sum(p[1] for p in full[step+1])/len(full[step+1])
+    errors.append(abs(predicted_y-actual_y))
+   forecast=plan_time_expanded(grid,start,goal,predicted,horizon=len(predicted)-1,allow_wait=True)
+   path=[[p["x"],p["y"]] for p in forecast["path"]]
+   rows.append({"scenario_id":f"v3-ood-{seed}-{mode}-{i:04d}",
+    "scene_family_id":f"v3-ood-family-{seed}-{mode}-{i//4:04d}",
+    "mean_abs_forecast_error_cells":sum(errors)/len(errors),
+    "max_abs_forecast_error_cells":max(errors),"planner_status":forecast["status"],
+    "actual_future_collision":_collision(path,actual)})
+  found=[r for r in rows if r["planner_status"]=="PATH_FOUND"]
+  collisions=sum(bool(r["actual_future_collision"]) for r in found)
+  report[mode]={"scenarios":len(rows),"scenario_families":math.ceil(len(rows)/4),
+   "mean_forecast_error_cells":sum(r["mean_abs_forecast_error_cells"] for r in rows)/len(rows),
+   "max_forecast_error_cells":max(r["max_abs_forecast_error_cells"] for r in rows),
+   "paths_found":len(found),"no_path":len(rows)-len(found),
+   "actual_future_collisions":collisions,
+   "collision_rate_among_paths":collisions/len(found) if found else None,
+   "scenario_log":rows}
+ return {"experiment":"V3_predictor_out_of_family_motion_sensitivity","seed":seed,
+  "scenarios_per_mode":scenarios_per_mode,"modes":report,
+  "interpretation":"Motion regimes intentionally violate the bounded constant-velocity reflection assumption; results quantify synthetic distribution-shift sensitivity only."}
+
 def _collision_static_path_from_t0(path,schedule_from_t1):
  """Score a static A* path against future occupancy from physical t=1.
 
@@ -127,13 +184,19 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
   "static_astar":_summary(rows,"static_status","static_actual_collision"),
   "oracle_time_expanded_astar":_summary(rows,"oracle_status","oracle_actual_collision"),
   "predicted_time_expanded_astar":_summary(rows,"predicted_status","predicted_actual_collision"),
+  "out_of_family_motion_sensitivity":run_ood_motion_sensitivity(
+   scenarios_per_mode=max(2,scenarios//10),seed=seed+100000,inflation_cells=inflation_cells),
   "limitations":["synthetic 2D grid and prescribed moving obstacles","boundary-reflection predictor is evaluated only against the declared bounded-speed synthetic motion family; it is not a validated orchard motion model",
    "fixed cell inflation is not a calibrated probability bound","oracle planner is an upper-bound comparator only",
-   "no robot footprint, 3D kinematics, dynamics, perception or physical validation"],"scenario_log":rows}
+   "no robot footprint, 3D kinematics, dynamics, perception or physical validation",
+   "out-of-family motion tests are synthetic shift tests, not a calibrated uncertainty or real orchard motion model"],"scenario_log":rows}
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument("--scenarios",type=int,default=200); p.add_argument("--seed",type=int,default=20261231)
  p.add_argument("--inflation-cells",type=int,default=1); p.add_argument("--output",type=Path,required=True); a=p.parse_args()
  r=run(a.scenarios,a.seed,a.inflation_cells); a.output.parent.mkdir(parents=True,exist_ok=True)
  a.output.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n",encoding="utf-8")
- print(json.dumps({k:v for k,v in r.items() if k!="scenario_log"},indent=2,sort_keys=True))
+ summary={k:v for k,v in r.items() if k not in ("scenario_log","out_of_family_motion_sensitivity")}
+ summary["out_of_family_motion_sensitivity"]={mode:{k:v for k,v in value.items() if k!="scenario_log"}
+   for mode,value in r["out_of_family_motion_sensitivity"]["modes"].items()}
+ print(json.dumps(summary,indent=2,sort_keys=True))
 if __name__=="__main__": main()

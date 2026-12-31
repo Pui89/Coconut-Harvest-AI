@@ -37,19 +37,19 @@
 
 ## 2. Per-paper scientific evidence gates
 
-### C01 — Synthetic visual appearance software
+### C01 — Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention
 - The non-oracle RGB-D detector and the oracle-ROI appearance classifier must be reported as separate components.
 - Hue/morphology interventions, ablations, unknown false-acceptance and abstention must be evaluated on five frozen seeds.
 - Simulator appearance codes are not botanical maturity labels.
 - Physical/field validation is **NOT APPLICABLE to this software-only paper and is not claimed**.
 
-### C02 — Software 3D localization and uncertainty
+### C02 — Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes
 - Report depth-only and non-oracle RGB-D proposal quality, exact TP/FP/FN, matching tolerance, missed targets and candidate burden.
 - Verify camera coordinate frame, units, transform conventions, simulator assumptions and family-disjoint train/validation/test splits.
 - Confirmatory uncertainty must follow protocol v1.4: training-only bias estimation, validation-family maximum nonconformity scores, finite-sample family split-conformal thresholds, and missed targets/families counted as uncovered.
 - Mechanical reachability, product CAD, actuator geometry, sensor procurement and physical sensor calibration are **OUT OF SCOPE**, not missing engineering deliverables.
 
-### C03 — Software planning and recovery simulation
+### C03 — Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments
 - Declare predictor inputs, motion assumptions, boundary conditions, oracle future occupancy and all privileged information.
 - Compare static, non-oracle and oracle planners on matched scenarios and multiple frozen seeds.
 - Distinguish sampled/interval-bounded software collision checks from continuous physical collision proof.

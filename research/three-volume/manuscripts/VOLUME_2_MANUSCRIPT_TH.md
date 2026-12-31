@@ -1,9 +1,10 @@
-# การระบุตำแหน่งทะลายมะพร้าว 3 มิติและความไม่แน่นอนของการวัด
+# การประเมินความทนทานแบบแยกกลุ่มครอบครัวของการระบุตำแหน่งทะลายมะพร้าวด้วยข้อมูลความลึกและความไม่แน่นอนแบบพินโฮลในฉากสวนสังเคราะห์
 
-**ชื่อเรื่อง:** การระบุตำแหน่งทะลายมะพร้าว 3 มิติและความไม่แน่นอนของการวัด  
+**ชื่อเรื่อง:** การประเมินความทนทานแบบแยกกลุ่มครอบครัวของการระบุตำแหน่งทะลายมะพร้าวด้วยข้อมูลความลึกและความไม่แน่นอนแบบพินโฮลในฉากสวนสังเคราะห์  
+**English title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
 **ผู้เขียน:** Nuanmanee Phromnil; Olarik Surinta  
 **สังกัด, ORCID และผู้ประสานงานบทความ:** [รอยืนยันจากผู้เขียน]  
-**สถานะเอกสาร:** ร่างบทความ Draft D — manuscript ด้านซอฟต์แวร์ที่ตรึงหลักฐานแล้ว depth-only proposal ยังมี precision ต่ำ; raw analytic joint 3D coverage เป็นศูนย์ การแก้ bias จาก validation และ empirical residual covariance ช่วยลด mean error/เพิ่ม coverage แต่ยังมีข้อจำกัดใน stress condition **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft E — งานวิจัยซอฟต์แวร์เท่านั้น ใช้ protocol v1.4: fit bias จาก training families, calibrate ด้วย validation-family split conformal และนับ target ที่ตรวจไม่พบเป็น uncovered; ผลยืนยัน 5 seeds ยังรอ CI ส่วนผลใน Section 3 ปัจจุบันเป็นผลพัฒนา v1.3 ไม่ใช่ผลยืนยัน v1.4 **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 

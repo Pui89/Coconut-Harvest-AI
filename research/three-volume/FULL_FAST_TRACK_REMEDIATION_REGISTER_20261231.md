@@ -46,9 +46,11 @@ A green CI run establishes only that the executed software checks passed on that
 10. Run GitHub Actions for execution/replay that cannot be verified reliably in the GPT-side/local path. Inspect logs, fix root causes and run a new full workflow after substantive fixes.
 11. Re-run claim-to-evidence, provenance, reference, author, journal and promotion-eligibility checks. Do not mark PASS from documentation edits or green CI alone.
 
-## C01 — Coconut appearance classification from synthetic images
+## C01 — Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention
 
 **Current finding:** the non-oracle RGB-D detector performs well in the latest two-seed development campaign, but the classifier remains sensitive to hue/morphology interventions and unknown false acceptance is high. Robust appearance classification is **NOT PASS**.
+
+**Implementation update:** a 2×2 hue-by-shape factorial summary now reports every feature ablation, abstention-aware macro-F1, known coverage, accepted-known accuracy, unknown rejection/false acceptance and paired scene-family bootstrap intervals. Five-seed confirmation is pending.
 
 | Open item | Required software remediation | Acceptance evidence | Status |
 |---|---|---|---|
@@ -60,7 +62,7 @@ A green CI run establishes only that the executed software checks passed on that
 
 **Prohibited claims:** botanical maturity, harvest readiness, fruit quality, yield, real-image accuracy or field generalization.
 
-## C02 — 3D coconut-bunch localization and measurement uncertainty
+## C02 — Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes
 
 **Current finding:** depth-only proposals have low precision and substantial false proposals. The RGB-D comparator is stronger. Earlier v1.3 bias/covariance results are exploratory; v1.4 family split-conformal calibration is implemented and awaits the five-seed confirmatory run.
 
@@ -75,9 +77,11 @@ A green CI run establishes only that the executed software checks passed on that
 
 **Prohibited claims:** physical sensor calibration, field localization, grasp feasibility, robot reachability or harvesting success.
 
-## C03 — Software safety planning and recovery in simulated orchard
+## C03 — Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments
 
 **Current finding:** an initial unreflected constant-velocity predictor failed to improve on static A*. A reflection-aware predictor achieved 0/400 collisions against 126/400 static collisions in a separate, narrowly specified bounded-reflection simulator. This is a conditional software result, not a general orchard-motion or physical-safety result.
+
+**Implementation update:** the confirmatory C03 workflow now includes out-of-family direction-reversal, stop-go and acceleration stress regimes. Their results are pending; motion-model validity remains **NOT PASS** until those results are reviewed.
 
 | Open item | Required software remediation | Acceptance evidence | Status |
 |---|---|---|---|

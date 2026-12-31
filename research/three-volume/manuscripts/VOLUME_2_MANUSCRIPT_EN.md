@@ -1,4 +1,4 @@
-# 3D Localization of Coconut Bunches and Measurement Uncertainty
+# Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes
 
 **Manuscript ID:** PUI89-PSP-C02  
 **Article type:** Original Research Article  
@@ -9,8 +9,8 @@
 **Permanent Research ID:** `PUI89-PSP-C02`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** 3D Localization of Coconut Bunches and Measurement Uncertainty  
-**Document status:** Manuscript Draft D — software-only evidence-locked working manuscript. Depth-only proposal precision remains low; raw analytic joint 3D coverage is zero. Validation bias correction and empirical residual covariance improve mean error/coverage but do not remove stress-condition limitations. **Not approved for submission.**
+**Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
+**Document status:** Manuscript Draft E — software-only working manuscript. Protocol v1.4 uses training-only bias fitting, validation-family split-conformal calibration, and counts any missed target as uncovered. The five-seed confirmatory run is pending; depth-only proposal precision remains low. Existing Section 3 values are archived v1.3 development results and are not the v1.4 confirmatory result. **Not approved for submission.**
 
 ## Abstract
 

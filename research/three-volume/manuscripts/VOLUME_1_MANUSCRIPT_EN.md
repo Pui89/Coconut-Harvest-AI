@@ -1,4 +1,4 @@
-# Coconut Appearance Classification from Synthetic Images
+# Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention
 
 **Manuscript ID:** PUI89-PSP-C01  
 **Article type:** Original Research Article  
@@ -9,8 +9,8 @@
 **Permanent Research ID:** `PUI89-PSP-C01`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** Coconut Appearance Classification from Synthetic Images  
-**Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
+**Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
+**Document status:** Manuscript Draft D — journal-neutral synthetic-only working manuscript. The 2×2 hue-by-shape factorial evaluator and paired scene-family bootstrap summaries are implemented; five-seed confirmatory results are pending. The classifier remains an oracle-ROI upper bound and robustness is not yet established. **Not approved for submission.**
 
 ## Abstract
 

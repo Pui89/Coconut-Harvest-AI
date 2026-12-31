@@ -1,6 +1,6 @@
 > **Temporal-alignment audit (2027-01-01):** Earlier static-versus-dynamic collision counts are withdrawn pending a corrected replay. Static A* returns a path whose first point is at physical \(t=0\), while the campaign's future-occupancy schedule begins at physical \(t=1\). The corrected scorer compares static path index 1 with the first future-occupancy frame and holds the robot at its terminal path cell through the full scoring horizon. Do not cite earlier static-baseline collision rates until the corrected full campaign has completed and its tables and figures have been regenerated.
 
-# Safety Planning and Operational Recovery of a Robot in a Simulated Orchard
+# Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments
 
 **Manuscript ID:** PUI89-PSP-C03  
 **Article type:** Original Research Article  
@@ -11,8 +11,8 @@
 **Permanent Research ID:** `PUI89-PSP-C03`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** Safety Planning and Operational Recovery of a Robot in a Simulated Orchard  
-**Document status:** Manuscript Draft C — evidence-locked working manuscript based on current synthetic planner, retreat and compound-fault campaigns. Oracle occupancy, generic geometry and sampled verification remain limitations. **Not approved for submission.**
+**Title:** Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
+**Document status:** Manuscript Draft D — software-only synthetic working manuscript. The reflection-aware two-frame predictor is evaluated only under its declared bounded-reflection motion model; out-of-family direction-reversal, stop-go and acceleration tests are now included in the confirmatory workflow. Five-seed results are pending. No physical robot safety or certification claim is made. **Not approved for submission.**
 
 ## Abstract
 
@@ -90,6 +90,8 @@ Static A* received the static occupancy grid and planned without future dynamic 
 A separate two-seed campaign evaluated 200 scenarios per seed. The predictor received only obstacle positions observed at t=0 and t=1, estimated a constant vertical velocity and extrapolated occupancy over the remaining planning horizon. A fixed one-cell spatial inflation was applied. Planning began at t=1; the actual future occupancy schedule was withheld from the predictor and used only for collision scoring. The predicted time-expanded planner was compared with static A* and an oracle time-expanded planner supplied with the actual future schedule. The predictor was not trained or calibrated, and the one-cell margin was not a probabilistic confidence bound.
 
 An amended reflection-aware campaign (workflow run 53020283091; seeds 20261231 and 20261232; 200 scenarios per seed) was added as a separate non-oracle predictor variant. It received only the two observed obstacle frames at t=0 and t=1, estimated vertical velocity and extrapolated occupancy using a deterministic reflection rule within the known vertical grid bounds [0,6], with the same fixed one-cell inflation. The actual future schedule remained hidden from the predictor and was used only for scoring. This campaign evaluates only the declared one-dimensional constant-velocity-with-reflection motion family; it is not a general orchard motion model and its margin is not a calibrated probability bound.
+
+The confirmatory workflow now evaluates five seeds (20270123–20270127; 200 scenarios per seed) under the same bounded-reflection model. It also runs out-of-family motion-shift tests with direction reversal, stop-go motion and acceleration. In these stress regimes, the predictor still receives only the two observed frames; the actual future schedule is withheld until scoring. These tests measure distribution-shift sensitivity within additional synthetic regimes and do not provide a calibrated uncertainty bound or establish real orchard motion validity. The five-seed and out-of-family results are pending and are not included in the development results below.
 
 ### 2.4 Adaptive interval-bounded swept-volume screening
 
@@ -177,6 +179,8 @@ Quantitative Figures 4–6 have verified raw-output lineage and checksums in the
 The intended supplement should contain: (S1) dataset schema and data dictionary; (S2) generator and label-rule specification; (S3) frozen split manifest and hashes; (S4) software/dependency and licence/provenance manifest; (S5) hardware/runner environment report per run; (S6) exact commands/configurations/seeds; (S7) raw predictions or event logs; (S8) metric/statistical analysis scripts; (S9) figure-generation scripts and checksums; and (S10) CI logs and artifact index. Items not actually present in a release must be marked NOT RUN or NOT VERIFIED, not described as included.
 
 ## 3. Results
+
+**Evidence status:** The two-seed reflection-aware values below are development evidence. The five-seed confirmatory campaign and out-of-family direction-reversal, stop-go and acceleration results are pending; they must be reconciled against the exact-head CI artifacts before replacing these values.
 
 Five synthetic software campaigns were evaluated. Each result is conditional on the declared simulator and geometric model.
 
