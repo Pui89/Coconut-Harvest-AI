@@ -40,6 +40,21 @@ class ClassAgnosticRGBDDetectorTests(unittest.TestCase):
         self.assertEqual(metrics["precision"], 0.5)
         self.assertEqual(metrics["recall"], 0.5)
 
+    def test_validation_threshold_is_selected_without_using_test_labels(self):
+        rows = [
+            {"scene_id": "val-a", "split": "validation", "truth_boxes": [[0, 0, 4, 4]],
+             "candidates": [{"bbox_xyxy": [0, 0, 4, 4], "score": 0.9},
+                            {"bbox_xyxy": [8, 8, 9, 9], "score": 0.1}]},
+            {"scene_id": "test-a", "split": "test", "truth_boxes": [[0, 0, 4, 4]],
+             "candidates": [{"bbox_xyxy": [0, 0, 4, 4], "score": 0.9},
+                            {"bbox_xyxy": [8, 8, 9, 9], "score": 0.1}]},
+        ]
+        metrics = _score_non_oracle_detection(rows)
+        self.assertEqual(metrics["selected_score_threshold"], 0.9)
+        self.assertEqual(metrics["precision"], 1.0)
+        self.assertEqual(metrics["recall"], 1.0)
+        self.assertEqual(metrics["threshold_selection"], "validation-family F1; locked test families used once")
+
     def test_integrated_benchmark_reports_non_oracle_detection_separately(self):
         result = run(30, seed=9103, width=40, height=32, palette_mode="label_independent")
         detection = result["non_oracle_detection"]

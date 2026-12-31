@@ -30,7 +30,7 @@ def _valid_rgbd(rgb, depth_m):
 
 
 def detect_fruit_candidates(rgb, depth_m, *, min_depth_m=2.5, max_depth_m=4.7,
-                            min_saturation=0.16, min_pixels=4, max_pixels=1200,
+                            min_saturation=0.16, min_pixels=8, max_pixels=1200,
                             max_neighbor_depth_jump_m=0.12):
     """Return sorted RGB-D connected-component proposals without truth masks."""
     h, w = _valid_rgbd(rgb, depth_m)
@@ -87,7 +87,10 @@ def detect_fruit_candidates(rgb, depth_m, *, min_depth_m=2.5, max_depth_m=4.7,
             x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
             bw, bh = x1 - x0 + 1, y1 - y0 + 1
             aspect = bw / bh
-            if not 0.30 <= aspect <= 3.3:
+            if not 0.45 <= aspect <= 2.2:
+                continue
+            fill_ratio = len(pixels) / max(1, bw * bh)
+            if fill_ratio < 0.08:
                 continue
             zs = sorted(float(depth_m[y][x]) for y, x in pixels)
             proposals.append({
@@ -95,7 +98,8 @@ def detect_fruit_candidates(rgb, depth_m, *, min_depth_m=2.5, max_depth_m=4.7,
                 "pixel_count": len(pixels),
                 "median_depth_m": zs[len(zs) // 2],
                 "aspect_ratio": aspect,
-                "score": len(pixels) / max(1, bw * bh),
+                "fill_ratio": fill_ratio,
+                "score": fill_ratio,
             })
     proposals.sort(key=lambda p: (-p["pixel_count"], p["median_depth_m"], p["bbox_xyxy"]))
     return {"status": "proposals" if proposals else "no_proposals",

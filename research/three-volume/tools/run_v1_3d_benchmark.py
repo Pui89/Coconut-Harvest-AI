@@ -51,28 +51,53 @@ def _bbox_iou(a,b):
     return inter/union if union else 0.0
 
 def _score_non_oracle_detection(rows,iou_threshold=0.10):
-    tp=fp=fn=0; matched_ious=[]
-    for row in rows:
-        truth=row["truth_boxes"]; candidates=row["candidate_boxes"]
-        pairs=[]
-        for ci,candidate in enumerate(candidates):
-            for ti,target in enumerate(truth):
-                iou=_bbox_iou(candidate,target)
-                if iou>=iou_threshold: pairs.append((iou,ci,ti))
-        used_c=set(); used_t=set()
-        for iou,ci,ti in sorted(pairs,reverse=True):
-            if ci not in used_c and ti not in used_t:
-                used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
-        tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
-    precision=tp/(tp+fp) if tp+fp else 0.0
-    recall=tp/(tp+fn) if tp+fn else 0.0
+    def evaluate(selected_rows,threshold):
+        tp=fp=fn=0; matched_ious=[]
+        for row in selected_rows:
+            truth=row["truth_boxes"]
+            proposals=row.get("candidates")
+            if proposals is None:
+                proposals=[{"bbox_xyxy":b,"score":1.0} for b in row.get("candidate_boxes",[])]
+            candidates=[p["bbox_xyxy"] for p in proposals if p.get("score",1.0)>=threshold]
+            pairs=[]
+            for ci,candidate in enumerate(candidates):
+                for ti,target in enumerate(truth):
+                    iou=_bbox_iou(candidate,target)
+                    if iou>=iou_threshold: pairs.append((iou,ci,ti))
+            used_c=set(); used_t=set()
+            for iou,ci,ti in sorted(pairs,reverse=True):
+                if ci not in used_c and ti not in used_t:
+                    used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
+            tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
+        precision=tp/(tp+fp) if tp+fp else 0.0
+        recall=tp/(tp+fn) if tp+fn else 0.0
+        return {"true_positive":tp,"false_positive":fp,"false_negative":fn,
+          "precision":precision,"recall":recall,
+          "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,
+          "mean_matched_iou":statistics.mean(matched_ious) if matched_ious else None,
+          "scenes":len(selected_rows),"candidate_count":sum(
+              sum(p.get("score",1.0)>=threshold for p in (r.get("candidates") or
+                  [{"bbox_xyxy":b,"score":1.0} for b in r.get("candidate_boxes",[])]))
+              for r in selected_rows),
+          "truth_object_count":sum(len(r["truth_boxes"]) for r in selected_rows)}
+    validation=[r for r in rows if r.get("split")=="validation"]
+    test=[r for r in rows if r.get("split")=="test"]
+    if validation and test:
+        scores={p.get("score",1.0) for row in validation for p in row.get("candidates",[])}
+        thresholds=sorted({0.0,*scores})
+        evaluated=[(evaluate(validation,t),t) for t in thresholds]
+        best_metrics,best_threshold=max(evaluated,key=lambda item:(
+            item[0]["f1"],item[0]["precision"],item[1]))
+        test_metrics=evaluate(test,best_threshold)
+        return {"inference":"RGB and depth only; no simulator instance mask or labels",
+          "threshold_selection":"validation-family F1; locked test families used once",
+          "selected_score_threshold":best_threshold,"iou_threshold":iou_threshold,
+          **test_metrics,"validation_metrics":best_metrics,
+          "test_family_count":len({r["scene_id"].rsplit("-",1)[0] for r in test})}
+    metrics=evaluate(rows,0.0)
     return {"inference":"RGB and depth only; no simulator instance mask or labels",
-      "iou_threshold":iou_threshold,"true_positive":tp,"false_positive":fp,"false_negative":fn,
-      "precision":precision,"recall":recall,
-      "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,
-      "mean_matched_iou":statistics.mean(matched_ious) if matched_ious else None,
-      "scenes":len(rows),"candidate_count":sum(len(r["candidate_boxes"]) for r in rows),
-      "truth_object_count":sum(len(r["truth_boxes"]) for r in rows)}
+      "threshold_selection":"not performed; caller supplied no validation/test split",
+      "iou_threshold":iou_threshold,**metrics}
 
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
@@ -170,8 +195,8 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             # below solely to score proposals, never to generate them.
             proposals=detect_fruit_candidates(scene["rgb"],scene["depth_m"],min_depth_m=2.5,max_depth_m=4.7)
             truth_boxes=[obj["bbox_xyxy_pixels"] for obj in scene["ground_truth"]["objects"] if obj.get("bbox_xyxy_pixels")]
-            detection_rows.append({"scene_id":sid,"truth_boxes":truth_boxes,
-                "candidate_boxes":[p["bbox_xyxy"] for p in proposals["candidates"]]})
+            detection_rows.append({"scene_id":sid,"split":split,"truth_boxes":truth_boxes,
+                "candidates":proposals["candidates"]})
             feat,npix=_features(scene)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
