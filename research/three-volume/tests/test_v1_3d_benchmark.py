@@ -16,7 +16,7 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   shape=r["shape_aspect_by_class"]
   self.assertEqual(set(shape),{"young_green","mature_green","yellow","brown_aging","unknown"})
   self.assertTrue(all(v["n"]>0 for v in shape.values()))
-  self.assertIn("shape",r["ablations"]); self.assertIn("without_shape",r["ablations"])
+  self.assertIn("morphology",r["ablations"]); self.assertIn("without_morphology",r["ablations"]); self.assertIn("without_texture",r["ablations"])
 
   self.assertGreater(r["split_counts"]["train"],0); self.assertGreater(r["split_counts"]["test"],0)
   self.assertTrue(all(v["test_families"]>0 for v in r["ablations"].values()))
