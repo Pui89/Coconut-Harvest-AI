@@ -13,11 +13,13 @@ try:
     from .render_nuisance import apply_nuisance
     from .cluster_bootstrap_metrics import family_cluster_bootstrap
     from .class_agnostic_rgbd_detector import detect_fruit_candidates
+    from .rgbd_camera_model import unproject_pixel
 except ImportError:
     from coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from render_nuisance import apply_nuisance
     from cluster_bootstrap_metrics import family_cluster_bootstrap
     from class_agnostic_rgbd_detector import detect_fruit_candidates
+    from rgbd_camera_model import unproject_pixel
 
 KNOWN=tuple(c for c in CLASSES if c!="unknown")
 TEXTURE_BLEMISH_PRIOR=(0.02,0.24)
@@ -27,12 +29,31 @@ def _sample_texture_blemish_rate(rng):
 def _split(family):
     bucket=int(hashlib.sha256(family.encode()).hexdigest()[:8],16)%100
     return "train" if bucket<70 else ("validation" if bucket<85 else "test")
+def _symmetric_eigenvalues3(matrix):
+    a=[list(map(float,row)) for row in matrix]
+    for _ in range(32):
+        p,q=max(((0,1),(0,2),(1,2)),key=lambda ij:abs(a[ij[0]][ij[1]]))
+        apq=a[p][q]
+        if abs(apq)<1e-12: break
+        tau=(a[q][q]-a[p][p])/(2.0*apq)
+        t=(1.0 if tau>=0 else -1.0)/(abs(tau)+math.sqrt(1.0+tau*tau))
+        cosine=1.0/math.sqrt(1.0+t*t); sine=t*cosine
+        app,aqq=a[p][p],a[q][q]
+        a[p][p]=app-t*apq; a[q][q]=aqq+t*apq
+        a[p][q]=a[q][p]=0.0
+        for r in range(3):
+            if r not in (p,q):
+                arp,arq=a[r][p],a[r][q]
+                a[r][p]=a[p][r]=cosine*arp-sine*arq
+                a[r][q]=a[q][r]=sine*arp+cosine*arq
+    return sorted(max(0.0,a[i][i]) for i in range(3))
+
 def _features(scene):
     rgb=scene["rgb"]; mask=scene["instance_id"]
     h,w=len(mask),len(mask[0])
     coords=[(x,y) for y,row in enumerate(mask) for x,iid in enumerate(row) if iid==1]
     pixels=[rgb[y][x] for x,y in coords]
-    if not pixels: return [0.0]*33,0
+    if not pixels: return [0.0]*36,0
     feats=[]
     for channel in range(3):
         bins=[0]*8
@@ -56,6 +77,19 @@ def _features(scene):
     mean_local_contrast=statistics.mean(local_diffs) if local_diffs else 0.0
     high_contrast_fraction=sum(v>0.10 for v in local_diffs)/len(local_diffs) if local_diffs else 0.0
     feats.extend([dark_fraction,mean_local_contrast,high_contrast_fraction])
+    intr=scene["ground_truth"]["intrinsics"]; depth=scene["depth_m"]
+    points=[unproject_pixel(x,y,depth[y][x],intr) for x,y in coords if depth[y][x]>0]
+    if len(points)>=3:
+        means=[statistics.mean(p[i] for p in points) for i in range(3)]
+        covariance=[[sum((p[i]-means[i])*(p[j]-means[j]) for p in points)/len(points)
+                     for j in range(3)] for i in range(3)]
+        eigen=_symmetric_eigenvalues3(covariance)
+        shape_major_minor=math.sqrt(eigen[2]/max(eigen[1],1e-12))
+        shape_minor_depth=math.sqrt(eigen[1]/max(eigen[0],1e-12))
+        shape_flatness=eigen[0]/max(eigen[2],1e-12)
+    else:
+        shape_major_minor=shape_minor_depth=shape_flatness=0.0
+    feats.extend([shape_major_minor,shape_minor_depth,shape_flatness])
     return feats,len(pixels)
 
 def _mode(f,mode):
@@ -116,7 +150,7 @@ def _score_non_oracle_detection(rows,iou_threshold=0.10):
           "threshold_selection":"validation-family F1; locked test families used once",
           "selected_score_threshold":best_threshold,"iou_threshold":iou_threshold,
           **test_metrics,"validation_metrics":best_metrics,
-          "test_family_count":len(test)}
+          "test_family_count":len({r.get("scene_family_id",r["scene_id"]) for r in test})}
     metrics=evaluate(rows,0.0)
     return {"inference":"RGB and depth only; no simulator instance mask or labels",
       "threshold_selection":"not performed; caller supplied no validation/test split",
@@ -199,7 +233,10 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
         for ci,label in enumerate((*KNOWN,"unknown")):
             sid=f"v1-{seed}-{fi:06d}-{ci}"
             scene_seed=seed+fi*17+ci
-            radii=[rng.uniform(.18,.29),rng.uniform(.22,.34),rng.uniform(.17,.27)]
+            shape_ranges={"young_green":(.75,1.05),"mature_green":(.90,1.20),
+              "yellow":(1.05,1.35),"brown_aging":(1.20,1.50),"unknown":(.65,1.60)}
+            lateral=rng.uniform(.18,.26); shape_aspect=rng.uniform(*shape_ranges[label])
+            radii=[lateral,lateral*shape_aspect,lateral*rng.uniform(.85,1.15)]
             hue_center=rng.random() if label=="unknown" or palette_mode=="label_independent" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
               "intrinsics":kcam,"trunk_z_m":5.0,"fruits":[{"object_id":"fruit","center_m":[rng.uniform(-.22,.22),rng.uniform(-.16,.16),rng.uniform(3.2,4.2)],
@@ -214,13 +251,13 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             # below solely to score proposals, never to generate them.
             proposals=detect_fruit_candidates(scene["rgb"],scene["depth_m"],min_depth_m=2.5,max_depth_m=4.7)
             truth_boxes=[obj["bbox_xyxy_pixels"] for obj in scene["ground_truth"]["objects"] if obj.get("bbox_xyxy_pixels")]
-            detection_rows.append({"scene_id":sid,"split":split,"truth_boxes":truth_boxes,
+            detection_rows.append({"scene_id":sid,"scene_family_id":family,"split":split,"truth_boxes":truth_boxes,
                 "candidates":proposals["candidates"]})
             feat,npix=_features(scene)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
               "nuisance":nuisance,"roi_pixels":npix,"seed":scene_seed,
-              "texture_blemish_probability":config["fruits"][0]["blemish_probability"]})
+              "texture_blemish_probability":config["fruits"][0]["blemish_probability"],"shape_aspect_ratio":shape_aspect})
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
@@ -283,6 +320,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
+      "appearance_shape_policy":"overlapping simulator-defined elongation ranges with depth-derived 3D covariance eigenvalue ratios; synthetic appearance codes only, not botanical maturity evidence",
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "non_oracle_detection":_score_non_oracle_detection(detection_rows),

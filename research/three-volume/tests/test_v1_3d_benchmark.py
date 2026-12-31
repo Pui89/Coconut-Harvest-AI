@@ -46,7 +46,16 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   marked_cfg={**base,"fruits":[{**base["fruits"][0],"blemish_probability":1.0}]}
   marked=render_scene(marked_cfg)
   clean_features,_=_features(clean); marked_features,_=_features(marked)
-  self.assertNotEqual(clean_features[-3:],marked_features[-3:])
+  self.assertNotEqual(clean_features[-6:-3],marked_features[-6:-3])
+ def test_3d_shape_features_respond_to_ellipsoid_aspect_ratio(self):
+  base={"scene_id":"shape-a","seed":19,"width":48,"height":40,
+   "intrinsics":{"width":48,"height":40,"fx":72.0,"fy":72.0,"cx":23.5,"cy":19.5},
+   "fruits":[{"object_id":"fruit","center_m":[0.0,0.0,3.8],"radii_m":[.22,.22,.22],
+    "euler_xyz_rad":[0.0,0.0,0.0],"appearance_class":"young_green","appearance_hue_center":.3}]}
+  round_scene=render_scene(base)
+  elongated=render_scene({**base,"fruits":[{**base["fruits"][0],"radii_m":[.22,.34,.22]}]})
+  a,_=_features(round_scene); b,_=_features(elongated)
+  self.assertNotEqual(a[-3:],b[-3:])
  def test_ood_threshold_uses_known_and_unknown_validation_examples(self):
   threshold, report = _select_ood_threshold(
    [0.10,0.20,0.30,0.50,0.60,0.70],

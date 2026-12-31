@@ -235,3 +235,10 @@ If any mandatory gate is open, status remains working draft / NO-GO for submissi
 This is a prospective protocol. Previously retained pilot/smoke outputs and CI checks remain the established evidence. Existing foundations include a 2D orthographic appearance proxy, depth-component localization fixtures, generic DH kinematics, a sampled joint-trajectory checker and a 2D time-expanded grid planner. These do not yet satisfy 3D, robot-specific, integrated-hazard or full confirmatory requirements.
 
 **Publication decision: NO-GO for all three volumes** until experiment, novelty, provenance, reproduction, citation and author/journal gates are satisfied.
+
+
+## C01 protocol amendment — morphology feature and new confirmatory split
+
+The class-independent blemish nuisance is retained and is not a class cue. The next C01 development version adds a separate overlapping simulator-defined elongation distribution per appearance code and depth-derived 3D covariance eigenvalue-ratio features. These are synthetic appearance-code constructs only; they are not validated botanical maturity or harvest-readiness labels. RGB hue remains an intervention factor and may not be the sole class signal.
+
+The confirmatory C01 matrix is moved to fresh seeds 20270101 and 20270102. Prior seeds 20261232/20261233 remain exploratory development evidence and must not be presented as confirmatory results for this amended protocol. Non-oracle RGB-D detector thresholds continue to be selected using validation families only; the classifier continues to use oracle instance-mask ROI as an upper-bound experiment, not end-to-end detection.
