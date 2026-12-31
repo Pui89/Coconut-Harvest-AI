@@ -83,6 +83,8 @@ Static A* ได้รับเฉพาะ static occupancy grid และว�
 
 campaign แยกต่างหากจากสอง seeds ประเมิน 200 scenarios ต่อ seed predictor ได้รับเฉพาะตำแหน่ง obstacle ที่สังเกต ณ t=0 และ t=1 ประมาณ constant vertical velocity แล้ว extrapolate occupancy ตลอด planning horizon ที่เหลือ พร้อม spatial inflation คงที่หนึ่ง cell การวางแผนเริ่มที่ t=1 โดยไม่ส่ง actual future occupancy schedule ให้ predictor และใช้ schedule จริงเฉพาะตอน scoring เปรียบเทียบ predicted time-expanded planner กับ static A* และ oracle time-expanded planner ที่ได้รับ actual future schedule predictor ไม่ได้ train หรือ calibrate และ one-cell margin ไม่ใช่ probabilistic confidence bound
 
+campaign รุ่นแก้ไขที่ใช้ boundary reflection (workflow run 53020283091; seeds 20261231 และ 20261232; 200 scenarios ต่อ seed) เป็น predictor แบบ non-oracle อีก variant หนึ่ง โดยรับเฉพาะ obstacle frames ที่สังเกต ณ t=0 และ t=1 ประมาณ vertical velocity และ extrapolate occupancy ด้วยกฎ reflection แบบ deterministic ภายใน vertical grid bounds ที่ทราบ [0,6] พร้อม fixed one-cell inflation เช่นเดิม ไม่ส่ง actual future schedule ให้ predictor และใช้ schedule จริงเฉพาะ scoring campaign นี้ประเมินเฉพาะ motion family แบบหนึ่งมิติ constant-velocity-with-reflection ที่ประกาศไว้ ไม่ใช่แบบจำลองการเคลื่อนที่ทั่วไปในสวน และ margin ไม่ใช่ probabilistic confidence bound
+
 ### 2.4 การตรวจ swept-volume แบบ adaptive interval-bounded
 
 campaign แยกต่างหากจากสอง seeds ประเมิน 240 joint/hazard intervals ต่อ seed โดยใช้ generic planar two-link arm (link lengths 0.60 และ 0.40 m; link radii 0.025 และ 0.020 m) และ spherical hazards รัศมี 0.10 m สมมติให้ joint angles และ hazard centres interpolate แบบ linear ในแต่ละ interval ที่ midpoint ของ recursive interval ตัวตรวจคำนวณระยะต่ำสุดระหว่าง link segments กับ hazard sphere จากนั้นคำนวณ upper bound ของ displacement สูงสุดของทุกจุดบนแขนและ hazard centre จะให้สถานะ certified clear เฉพาะเมื่อ midpoint clearance มากกว่าผลรวม displacement bounds; midpoint intersection เป็น COLLISION และ interval ที่ยังพิสูจน์ไม่ได้ภายใน depth 18 เป็น UNCERTAIN_STOP
@@ -177,6 +179,8 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 **Non-oracle occupancy prediction.** สอง seed ประเมิน 400 scenarios ด้วย constant-velocity forecast ที่ใช้เพียงตำแหน่ง obstacle ณ t=0 และ t=1 พร้อม inflation หนึ่ง cell โดยไม่ส่ง future schedule ให้ predictor และใช้ future schedule เฉพาะตอน scoring planner ที่ใช้ prediction ชน 148/400 scenarios (0.370) เท่ากับ static A* ที่ชน 148/400 ส่วน oracle planner ไม่ชน 0/400 ค่า forecast error เฉลี่ย 2.147 grid cells (สูงสุด 3.906) predictor แบบง่ายนี้ยังไม่ดีขึ้นจาก static baseline และไม่เหมาะเป็น safety mechanism
 
+**Reflection-aware non-oracle predictor.** ใน campaign รุ่นแก้ไขสอง seeds (400 scenarios) static A* ชน 126/400 scenarios (31.5%) ขณะที่ predicted planner แบบ reflection-aware ชน 0/400 และ oracle planner ชน 0/400 เช่นกัน predictor ใช้เพียงสอง observed frames และมี mean/max forecast error 0.081/0.094 cells ผลนี้มีเงื่อนไขตาม boundary-reflection model [0,6] ที่ทราบและ fixed one-cell inflation ไม่ได้เป็นหลักฐานว่า hazard ในสวนจริงเคลื่อนที่ตามแบบจำลองนี้
+
 **Adaptive interval-bounded swept-volume screening.** ตัวตรวจ planar two-link capsule/sphere ประเมิน 480 joint/hazard intervals จากสอง seeds พบ collision 298 cases และ certified-clear 182 cases ไม่มี UNCERTAIN_STOP และไม่มี false-certified-clear เมื่อเทียบกับ independent dense numerical reference ที่สุ่ม 1,000 steps ตัวตรวจจะยืนยัน clearance เมื่อ midpoint clearance มากกว่า Lipschitz bound ของ arm-point และ hazard motion; ช่วงที่พิสูจน์ไม่ได้ต้อง fail-closed ผลนี้ตรวจสอบ implementation ภายใต้ linear interpolation และ geometry ที่ประกาศไว้ ไม่ใช่หุ่นยนต์จริงหรือ trajectory 3D ทั่วไป
 
 **Generic-arm dynamic retreat.** ประเมิน 500 scenarios ของ generic two-revolute-joint DH arm เทียบ independent planar forward-kinematics reference ที่แบ่ง 50 subdivisions ต่อ interval พบ reference collision 173 scenarios (rate 0.346; Wilson 95% CI 0.306–0.389) verifier ยืนยัน retreat 252 scenarios (verified fraction 0.504; Wilson 95% CI 0.460–0.548) เข้า STOP_HOLD 248 scenarios และไม่พบ false-safe เทียบ sampled reference (exact one-sided 95% upper bound 0.00597) มี conservative stops 75 scenarios วิธีนี้ยังเป็น sampled verification แยกจาก interval-bounded campaign ข้างต้น
@@ -188,7 +192,8 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 | Campaign | จำนวนฉาก | ผลหลัก | ขอบเขตหลักฐาน |
 |---|---:|---|---|
 | Static vs oracle time-expanded A* | 200 / 50 families | static ชน 74/200; oracle ไม่ชน 0/200 | ได้รับ exact future occupancy; discrete grid |
-| Non-oracle constant-velocity prediction | 400 / 100 families | predicted ชน 148/400 เท่ากับ static; oracle 0/400 | ใช้เพียงสอง past observations; inflation หนึ่ง cell |
+| Initial unreflected constant-velocity pilot | 400 / 100 families | predicted ชน 148/400 เท่ากับ static | สอง observations; ไม่มี boundary-reflection model; development run 53002322610 |
+| Reflection-aware non-oracle prediction | 400 / 100 families | static ชน 126/400; predicted 0/400; oracle 0/400 | สอง observations; ทราบ vertical bounds; inflation หนึ่ง cell; run 53020283091 |
 | Interval-bounded swept-volume screening | 480 | collision 298; certified clear 182; false-certified-clear 0 เทียบ dense reference | generic planar 2R arm และ spherical hazard |
 | Dynamic retreat sampled verifier | 500 | verified 252; STOP_HOLD 248; false-safe 0; conservative stops 75 | generic DH arm; sampled temporal reference |
 | Compound-fault supervisor | 500 | fault events 1,400; STOP_HOLD 500/500; false-safe 0 | synthetic state vector; ไม่มี actuator output |
@@ -211,11 +216,11 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 ### 3.2 การตีความ prediction และ interval screening
 
-constant-velocity predictor แบบ non-oracle ให้ collision rate เท่ากับ static A* แสดงว่าวิธี prediction ปัจจุบันยังปิดช่องว่างระหว่าง oracle กับการใช้งานจริงไม่ได้ interval-bounded verifier เพิ่มการตรวจ geometric clearance แบบ fail-closed ภายใต้ planar two-link model ที่จำกัด ทั้งสองผลยังไม่รองรับข้อกล่าวอ้างความปลอดภัยของผลิตภัณฑ์ continuous 3D collision freedom, actuator safety หรือ standards conformity
+initial unreflected constant-velocity predictor ให้ collision rate เท่ากับ static A* แต่ predictor รุ่นแก้ไขแบบ reflection-aware ได้ผล 0/400 collisions เฉพาะใน bounded-reflection simulator ที่ประกาศไว้ ผลนี้เป็น software result แบบมีเงื่อนไข ไม่ใช่แบบจำลอง hazard motion ในสวนที่ผ่านการตรวจสอบ interval-bounded verifier เพิ่มการตรวจ geometric clearance แบบ fail-closed ภายใต้ planar two-link model ที่จำกัด ทั้งสองผลยังไม่รองรับข้อกล่าวอ้างความปลอดภัยของผลิตภัณฑ์ continuous 3D collision freedom, actuator safety หรือ standards conformity
 
 ## 4. อภิปรายผล
 
-planner campaigns แยก oracle planning ออกจาก prediction ใน paired comparison 200 scenarios static A* ชน 74 cases ส่วน time-expanded A* ไม่ชนเมื่อได้รับ exact future occupancy อย่างไรก็ตาม constant-velocity predictor แบบ non-oracle ชน 148/400 scenarios เท่ากับ static A* ในสอง seeds และมี mean forecast error 2.147 cells ผลลบนี้แสดงว่า predictor ที่ใช้เพียงสอง past observations ยังปิดช่องว่างระหว่าง oracle กับการใช้งานจริงไม่ได้
+planner campaigns แยก oracle planning ออกจาก prediction ใน paired comparison 200 scenarios static A* ชน 74 cases ส่วน time-expanded A* ไม่ชนเมื่อได้รับ exact future occupancy initial unreflected predictor ชน 148/400 เท่ากับ static A* แต่ predictor รุ่นแก้ไขแบบ reflection-aware ชน 0/400 เทียบ static 126/400 ใน motion family แบบ bounded reflection ที่แยกต่างหาก และมี mean forecast error 0.081 cells ผลนี้แสดงความสำคัญของ boundary model ที่ระบุชัด แต่จำกัดอยู่ใน synthetic family นี้และห้ามขยายผลไปยัง motion ในสวนจริง
 
 adaptive interval-bounded verifier เพิ่ม geometric screening ที่เข้มกว่า finite waypoint sampling ภายใต้ planar two-link model ที่ประกาศไว้ ตรวจ 480 cases พบ collision 298 และ certified-clear 182 โดยไม่มี false-certified-clear เทียบ dense numerical reference แต่การรับรองขึ้นกับ linear interpolation, link/hazard radii และ Lipschitz displacement bound ไม่ใช่ general 3D robot proof และไม่รวม dynamics หรือ actuator response
 
@@ -225,13 +230,13 @@ retreat campaign แยกต่างหากยืนยัน 252/500 trajec
 
 ## 5. ข้อจำกัด
 
-planner comparison ใช้ 2D grid ขนาดเล็กและ time-expanded methods ได้รับ exact future occupancy constant-velocity predictor ใช้เพียงสอง observations และ fixed one-cell inflation โดยไม่มี calibrated uncertainty model ผล predictor จากสอง seeds ไม่ดีขึ้นจาก static A* interval verifier ครอบคลุมเฉพาะ planar two-link capsule/sphere model และ linear joint/hazard interpolation dense reference เป็น numerical sampling ไม่ใช่ formal proof สำหรับ continuous trajectories ทุกชนิด
+planner comparison ใช้ 2D grid ขนาดเล็กและ time-expanded methods ได้รับ exact future occupancy initial unreflected predictor ไม่ดีขึ้นจาก static A* ส่วน predictor รุ่นแก้ไขใช้สอง observations, known vertical bounds และ deterministic boundary reflection และประสบผลเฉพาะ motion family ที่กำหนด พร้อม fixed one-cell inflation และไม่มี calibrated probability bound interval verifier ครอบคลุมเฉพาะ planar two-link capsule/sphere model และ linear joint/hazard interpolation dense reference เป็น numerical sampling ไม่ใช่ formal proof สำหรับ continuous trajectories ทุกชนิด
 
 retreat verifier ใช้ generic arm geometry และ finite sampled temporal reference hazard trajectories ถูกกำหนดไว้ ไม่ได้เกิดจาก validated human/animal behaviour หรือ environmental model compound-fault campaign ใช้ synthetic state vectors ไม่ได้ inject physical sensor/communication/actuator faults และไม่มี actuator output path ไม่มี physical robot, field trial, human-factors evaluation, independent safety assessment หรือ conformity assessment
 
 ## 6. สรุป
 
-synthetic campaigns แสดงว่า static และ predicted occupancy แบบง่ายยังมี dynamic-collision risk: non-oracle predictor ชน 148/400 scenarios เท่ากับ static A* ขณะที่ oracle planner ไม่ชนเมื่อได้รับ exact future occupancy interval-bounded planar verifier ไม่พบ false-certified-clear เทียบ dense reference ใน 480 cases แต่ยังจำกัดอยู่ที่ generic two-link model ส่วน retreat และ compound-fault campaigns รองรับเพียง software fail-closed behaviour ภายใต้ synthetic assumptions ไม่ได้ยืนยัน physical risk reduction, field reliability, product-level continuous collision freedom, machine safety certification หรือ standards compliance
+synthetic campaigns แสดงว่า static และ predicted occupancy แบบง่ายยังมี dynamic-collision risk: initial unreflected predictor ชน 148/400 เท่ากับ static A* ขณะที่ reflection-aware predictor ชน 0/400 เทียบ static 126/400 ภายใน bounded-reflection motion family ที่ประกาศไว้ และ oracle planner ชน 0/400 เมื่อได้รับ exact future occupancy interval-bounded planar verifier ไม่พบ false-certified-clear เทียบ dense reference ใน 480 cases แต่ยังจำกัดอยู่ที่ generic two-link model ส่วน retreat และ compound-fault campaigns รองรับเพียง software fail-closed behaviour ภายใต้ synthetic assumptions ไม่ได้ยืนยัน physical risk reduction, field reliability, product-level continuous collision freedom, machine safety certification หรือ standards compliance
 
 ## คำประกาศ
 
