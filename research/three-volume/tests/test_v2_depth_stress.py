@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals
+from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals, _calibrate_joint_coverage
 class V2DepthStressTests(unittest.TestCase):
  def test_proposal_filter_rejects_thin_and_sparse_components(self):
   candidates=[
@@ -16,6 +16,19 @@ class V2DepthStressTests(unittest.TestCase):
   d2=_mahalanobis_squared([1.0,2.0,2.0],[[1.0,0.0,0.0],[0.0,4.0,0.0],[0.0,0.0,4.0]])
   self.assertAlmostEqual(d2,3.0)
   self.assertIsNone(_mahalanobis_squared([1.0,0.0,0.0],[[1.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,1.0]]))
+ def test_joint_calibration_corrects_validation_bias_before_coverage(self):
+  cov=[[0.01,0,0],[0,0.01,0],[0,0,0.01]]
+  validation=[[0.2,0.0,-0.1],[0.2,0.0,-0.1],[0.2,0.0,-0.1]]
+  test=[[0.2,0.0,-0.1],[0.3,0.0,-0.1]]
+  result=_calibrate_joint_coverage(validation,[cov]*3,test,[cov]*2)
+  self.assertEqual(result["bias_m"],[0.2,0.0,-0.1])
+  self.assertEqual(result["raw_joint_coverage"],0.0)
+  self.assertEqual(result["bias_corrected_calibrated_joint_coverage"],1.0)
+  self.assertGreaterEqual(result["covariance_inflation_factor"],1.0)
+ def test_joint_calibration_rejects_unpaired_or_empty_validation(self):
+  cov=[[1,0,0],[0,1,0],[0,0,1]]
+  with self.assertRaises(ValueError): _calibrate_joint_coverage([],[],[],[],7.8)
+  with self.assertRaises(ValueError): _calibrate_joint_coverage([[0,0,0]],[cov],[[0,0,0]],[],7.8)
  def test_multiple_target_stress_is_family_disjoint_and_replayable(self):
   a=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
   b=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
