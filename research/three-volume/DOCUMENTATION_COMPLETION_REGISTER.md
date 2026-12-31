@@ -78,3 +78,11 @@ A first-pass audit checked 26 unique DOI/title pairings against publisher/index 
 
 
 The reproducible post-hoc script is stored at [tools/posthoc_artifact_analysis.py](tools/posthoc_artifact_analysis.py) and was executed locally against the extracted retained CI artifact with 10,000 resamples. This analysis is post-hoc and not an independent reproduction.
+
+
+## Author-track separation update — 2027-01-01
+
+- **International-journal English manuscripts:** provisional author line recorded as Nuanmanee Phromnil; Olarik Wichai Opanukul (Volumes 1–3).
+- **Promotion-track Thai companion manuscripts:** remain separate; Olarik Wichai Opanukul is not added to this track under the user's current instruction.
+- Affiliations, CRediT roles, author-order final approval, ORCIDs, funding, conflicts, ethics and AI-use declarations remain pending direct author confirmation. The provisional roster is not a substitute for authorship-criteria verification.
+- This administrative update does not change the scientific evidence, readiness status or NO-GO submission decision.
