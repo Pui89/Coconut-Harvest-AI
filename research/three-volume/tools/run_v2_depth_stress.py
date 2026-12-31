@@ -120,22 +120,21 @@ def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_r
            else {"status":"not_evaluated","reason":"requires at least four validation residuals and one test residual"})}
 
 
-def _family_split_conformal_joint_coverage(validation_groups,test_groups,*,alpha=.05,seed=20270101):
- """Family-level split-conformal diagnostic using validation families only.
+def _family_split_conformal_joint_coverage(fit_groups,calibration_groups,test_groups,*,alpha=.05):
+ """Family-level split-conformal diagnostic with disjoint train/validation/test.
 
- Validation families are split into disjoint fit/calibration groups. Bias is
- estimated on fit families; each calibration-family score is the maximum
- squared Mahalanobis residual across its matched targets. The finite-sample
- rank is ceil((n_cal+1)*(1-alpha)); if it exceeds n_cal, no finite
- distribution-free threshold exists at the requested level.
+ Bias is fitted on training families, the conformal score is calibrated on
+ validation families, and coverage is evaluated once on held-out test families.
+ Each family score is the maximum squared Mahalanobis residual across its
+ matched targets, so the calibration unit respects within-scene dependence.
+ The finite-sample rank is ceil((n_cal+1)*(1-alpha)); if it exceeds n_cal,
+ no finite distribution-free threshold exists at the requested level.
  """
  if isinstance(alpha,bool) or not isinstance(alpha,(int,float)) or not 0<float(alpha)<1:
   raise ValueError("alpha must be finite and in (0,1)")
- if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
-  raise ValueError("seed must be a non-negative integer")
  def validate_groups(groups,name):
-  if not isinstance(groups,dict) or len(groups)<2:
-   raise ValueError(name+" must contain at least two family groups")
+  if not isinstance(groups,dict) or not groups:
+   raise ValueError(name+" must contain at least one family group")
   clean={}
   for family,records in groups.items():
    if not isinstance(family,str) or not family or not isinstance(records,(list,tuple)) or not records:
@@ -152,21 +151,18 @@ def _family_split_conformal_joint_coverage(validation_groups,test_groups,*,alpha
      raise ValueError("covariance must be finite positive-definite 3x3")
     clean[family].append(([float(x) for x in residual],cov))
   return clean
- val=validate_groups(validation_groups,"validation_groups")
+ fit=validate_groups(fit_groups,"fit_groups")
+ cal=validate_groups(calibration_groups,"calibration_groups")
  test=validate_groups(test_groups,"test_groups")
- families=sorted(val)
- rng=random.Random(seed)
- shuffled=list(families); rng.shuffle(shuffled)
- n_fit=max(1,len(shuffled)//2)
- fit_ids=set(shuffled[:n_fit]); cal_ids=set(shuffled[n_fit:])
- if not cal_ids: raise ValueError("at least one calibration family is required")
- fit_rows=[record for family in sorted(fit_ids) for record in val[family]]
+ if (set(fit)&set(cal)) or (set(fit)&set(test)) or (set(cal)&set(test)):
+  raise ValueError("fit, calibration and test scene-family IDs must be disjoint")
+ fit_rows=[record for family in sorted(fit) for record in fit[family]]
  bias=[statistics.median([record[0][j] for record in fit_rows]) for j in range(3)]
  def family_score(records):
   scores=[_mahalanobis_squared([record[0][j]-bias[j] for j in range(3)],record[1])
           for record in records]
   return max(scores) if scores else None
- calibration_scores=sorted(family_score(val[f]) for f in sorted(cal_ids))
+ calibration_scores=sorted(family_score(cal[f]) for f in sorted(cal))
  rank=math.ceil((len(calibration_scores)+1)*(1-float(alpha)))
  finite=rank<=len(calibration_scores)
  threshold=calibration_scores[rank-1] if finite else None
@@ -177,13 +173,13 @@ def _family_split_conformal_joint_coverage(validation_groups,test_groups,*,alpha
  target_coverage=(sum(_mahalanobis_squared([record[0][j]-bias[j] for j in range(3)],record[1])<=threshold
                       for records in test.values() for record in records)/target_total
                   if finite and target_total else None)
- return {"method":"family-level split conformal; fit/calibration split by scene_family_id",
+ return {"method":"family-level split conformal; fit=train families, calibration=validation families, test=held-out families",
   "alpha":float(alpha),"nominal_coverage":1-float(alpha),
-  "fit_families":len(fit_ids),"calibration_families":len(cal_ids),
+  "fit_families":len(fit),"calibration_families":len(cal),
   "test_families":len(test),"fit_matched_targets":len(fit_rows),
   "calibration_family_max_scores":calibration_scores,"finite_sample_rank":rank,
   "finite_threshold_available":finite,"squared_mahalanobis_threshold":threshold,
-  "validation_bias_m":bias,"test_family_coverage":family_coverage,
+  "training_bias_m":bias,"test_family_coverage":family_coverage,
   "test_target_coverage":target_coverage,"test_family_scores":test_scores,
   "interpretation":("finite split-conformal family threshold available" if finite else
     "INSUFFICIENT_CALIBRATION_FAMILIES: no finite threshold can support the requested nominal coverage")}
@@ -308,7 +304,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   raise ValueError("depth_sigma_m must be a finite non-negative number")
  if isinstance(dropout,bool) or not isinstance(dropout,(int,float)) or not math.isfinite(float(dropout)) or not 0<=dropout<1:
   raise ValueError("dropout must be a finite number in [0,1)")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]; validation_joint_residuals=[]; validation_joint_covariances=[]; test_joint_residuals=[]; test_joint_covariances=[]; validation_joint_by_family={}; test_joint_by_family={}; rgbd_rows=[]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]; validation_joint_residuals=[]; validation_joint_covariances=[]; test_joint_residuals=[]; test_joint_covariances=[]; fit_joint_by_family={}; validation_joint_by_family={}; test_joint_by_family={}; rgbd_rows=[]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -341,6 +337,12 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
    rgbd_candidates.append({**proposal,"estimate_camera_xyz_m":unproject_pixel(u,v,z,intr)})
   rgbd_rows.append({"scene_family_id":family,"split":split,"truth":truth,"candidates":rgbd_candidates})
   tp,fp,fn,errs,pairs=_match(candidates,truth,.35)
+  if split=="train":
+   for cand,gt in pairs:
+    x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
+    cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
+    residual=[cov["position_m"][j]-gt[j] for j in range(3)]
+    fit_joint_by_family.setdefault(family,[]).append((residual,cov["covariance_m2"]))
   if split=="validation":
    for cand,gt in pairs:
     x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
@@ -383,8 +385,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  joint_threshold_95=7.814727903251179
  joint_calibration=_calibrate_joint_coverage(validation_joint_residuals,validation_joint_covariances,
    test_joint_residuals,test_joint_covariances,joint_threshold_95)
- family_conformal_95=_family_split_conformal_joint_coverage(validation_joint_by_family,test_joint_by_family,alpha=.05,seed=seed+701)
- family_conformal_90=_family_split_conformal_joint_coverage(validation_joint_by_family,test_joint_by_family,alpha=.10,seed=seed+701)
+ family_conformal_95=_family_split_conformal_joint_coverage(fit_joint_by_family,validation_joint_by_family,test_joint_by_family,alpha=.05)
+ family_conformal_90=_family_split_conformal_joint_coverage(fit_joint_by_family,validation_joint_by_family,test_joint_by_family,alpha=.10)
  raw_joint_d2=joint_calibration["raw_joint_d2"]
  calibrated_joint_d2=joint_calibration["bias_corrected_calibrated_joint_d2"]
  raw_joint_coverage=joint_calibration["raw_joint_coverage"]
