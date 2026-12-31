@@ -241,6 +241,11 @@ This study evaluated a deterministic, family-disjoint synthetic benchmark for fo
 - **Author contributions:** To be completed by the actual contributors; no roles are to be invented.
 - **AI assistance disclosure:** Complete according to the selected journal's current policy and actual use.
 
+
+## Reproducible synthetic illustration assets and data boundary
+
+A supplementary, deterministic demonstration bundle is provided under `synthetic_benchmark_assets/C01/` (six SVG frames for the recorded seed). The frames vary simulator appearance code, palette, background, view angle, illumination and occlusion; palette is sampled independently of the appearance-code label. The associated `ground_truth.jsonl`, `index.csv` and `SHA256SUMS.json` retain scene-level labels, factors and file hashes. These assets are a reproducibility and pipeline illustration supplement only; they are **not** the raw scenes used to calculate the reported benchmark metrics, do not replace the frozen confirmatory split, and do not establish biological maturity or field generalization. The labels are simulator appearance codes, not botanical maturity classes. All files are marked synthetic.
+
 ## References
 
 1. Barth, R., IJsselmuiden, J., Hemming, J., & van Henten, E. J. (2018). Data synthesis methods for semantic segmentation in agriculture: A Capsicum annuum dataset. *Computers and Electronics in Agriculture, 144*, 284–296. https://doi.org/10.1016/j.compag.2017.12.001
