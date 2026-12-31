@@ -79,8 +79,18 @@ def _collision(path,schedule):
  return any(step<len(schedule) and point in schedule[step] for step,point in enumerate(path))
 
 def _collision_static_path_from_t0(path,schedule_from_t1):
- """Align static A* path (t=0 start) with occupancy beginning at physical t=1."""
- return _collision(path[1:],schedule_from_t1) if path else False
+ """Score a static A* path against future occupancy from physical t=1.
+
+ Static A* returns [position(t=0), position(t=1), ...] and has no
+ time dimension. After reaching its goal, assume the robot remains there
+ for the rest of the evaluation horizon rather than silently ending scoring.
+ """
+ if not path or not schedule_from_t1:
+  return False
+ future=list(path[1:])
+ if len(future)<len(schedule_from_t1):
+  future.extend([path[-1]]*(len(schedule_from_t1)-len(future)))
+ return _collision(future[:len(schedule_from_t1)],schedule_from_t1)
 def _summary(rows,status_key,collision_key):
  selected=[r for r in rows if r[status_key]=="PATH_FOUND"]; collisions=sum(bool(r[collision_key]) for r in selected)
  return {"paths_found":len(selected),"no_path":len(rows)-len(selected),"actual_future_collisions":collisions,
