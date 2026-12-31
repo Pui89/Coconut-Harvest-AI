@@ -50,6 +50,13 @@ def _mahalanobis_squared(error,covariance):
  if not math.isfinite(value) or value < -1e-9: return None
  return max(0.0,value)
 
+def _bias_correct_position(position,bias):
+ if not isinstance(position,(list,tuple)) or not isinstance(bias,(list,tuple)) or len(position)!=3 or len(bias)!=3:
+  raise ValueError("position and bias must be 3D vectors")
+ if not all(not isinstance(v,bool) and isinstance(v,(int,float)) and math.isfinite(float(v)) for v in list(position)+list(bias)):
+  raise ValueError("position and bias must be finite numeric values")
+ return [float(position[j])-float(bias[j]) for j in range(3)]
+
 def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_residuals,test_covariances,threshold=7.814727903251179):
  if not validation_residuals or len(validation_residuals)!=len(validation_covariances):
   raise ValueError("validation residuals and covariances must be non-empty and paired")
@@ -278,6 +285,11 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   row["validation_calibrated_joint_mahalanobis_squared"]=cal_d2
   row["validation_calibrated_joint_covered_95"]=(cal_d2 is not None and cal_d2<=joint_threshold_95)
  joint_scale=joint_calibration["covariance_inflation_factor"]
+ bias_corrected_errors=[]
+ for row in uncertainty_rows:
+  corrected=_bias_correct_position(row["prediction_xyz_m"],joint_calibration["bias_m"])
+  row["bias_corrected_prediction_xyz_m"]=corrected
+  bias_corrected_errors.append(math.dist(corrected,row["truth_xyz_m"]))
  joint_rows=[row for row in uncertainty_rows if row["raw_joint_mahalanobis_squared"] is not None]
  precision=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0
  recall=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0
@@ -287,7 +299,9 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   "test_metrics":{"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
     "precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0,
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
-    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"raw_joint_3d_95_coverage":raw_joint_coverage,"validation_calibrated_joint_3d_95_coverage":calibrated_joint_coverage,"joint_3d_uncertainty_n":joint_calibration["test_joint_n"],"joint_3d_calibration":{"method":"validation-only componentwise median bias correction then scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":joint_calibration["validation_joint_d2_n"],"bias_m":joint_calibration["bias_m"],"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
+    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,
+    "bias_corrected_mean_matched_centre_error_m":statistics.mean(bias_corrected_errors) if bias_corrected_errors else None,
+    "bias_corrected_p95_matched_centre_error_m":sorted(bias_corrected_errors)[math.ceil(.95*len(bias_corrected_errors))-1] if bias_corrected_errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"raw_joint_3d_95_coverage":raw_joint_coverage,"validation_calibrated_joint_3d_95_coverage":calibrated_joint_coverage,"joint_3d_uncertainty_n":joint_calibration["test_joint_n"],"joint_3d_calibration":{"method":"validation-only componentwise median bias correction then scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":joint_calibration["validation_joint_d2_n"],"bias_m":joint_calibration["bias_m"],"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "software_scope":"3D localization and uncertainty estimation only; robot-specific reachability, mechanical geometry and physical integration are outside this software study",
   "proposal_filter":{"method":"depth-component geometric compactness","min_pixels":12,"min_bbox_fill_ratio":0.20,"bbox_aspect_ratio":[0.45,2.2],"max_pixels":900,"thresholds":"fixed a priori; not selected on test data"},
   "rgbd_non_oracle_proposal_benchmark":_calibrate_rgbd_proposals(rgbd_rows),
