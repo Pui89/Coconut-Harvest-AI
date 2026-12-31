@@ -6,7 +6,7 @@
 **Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
 **Document status:** Manuscript Draft D — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
 
-**International-journal author line (provisional; contribution and author-order confirmation required):** Nuanmanee Phromnil; Olarik Wichai Opanukul.
+**International-journal author line (provisional; contribution and author-order confirmation required):** Nuanmanee Phromnil; Olarik Surinta.
 
 **Affiliations and CRediT contributions:** Pending direct confirmation from each named author. No affiliation, contribution role, ORCID, funding, or approval is inferred here. This journal-track author line does not apply to the separate promotion-track manuscripts.
 
