@@ -26,6 +26,11 @@ class PredictedOccupancyTests(unittest.TestCase):
    args.update(kwargs)
    with self.subTest(kwargs=kwargs):
     with self.assertRaises(ValueError): _predict_from_two_observations(observations,**args)
+ def test_reflection_predictor_handles_boundary_bounce(self):
+  observations=[[[4,0],[5,0]],[[4,1],[5,1]]]
+  pred,meta=_predict_from_two_observations(observations,horizon=3,width=11,height=7,inflation_cells=0)
+  self.assertEqual([frame[0][1] for frame in pred],[1,2,3,4])
+  self.assertIn("boundary reflection",meta["prediction_assumption"])
  def test_campaign_separates_oracle_and_predicted(self):
   r=run(20,seed=20261231); self.assertEqual(r["scenarios"],20)
   self.assertIn("predicted_time_expanded_astar",r); self.assertIn("oracle_time_expanded_astar",r)

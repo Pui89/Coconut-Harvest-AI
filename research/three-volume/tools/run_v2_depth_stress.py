@@ -23,6 +23,25 @@ def _p95(values):
  values=sorted(values)
  return values[max(0,math.ceil(.95*len(values))-1)] if values else 0.0
 
+def _mahalanobis_squared(error,covariance):
+ if not isinstance(error,(list,tuple)) or len(error)!=3 or not isinstance(covariance,(list,tuple)) or len(covariance)!=3:
+  raise ValueError("joint error and covariance must be 3D")
+ if any(not isinstance(row,(list,tuple)) or len(row)!=3 for row in covariance):
+  raise ValueError("covariance must be 3x3")
+ if not all(not isinstance(x,bool) and isinstance(x,(int,float)) and math.isfinite(float(x)) for x in list(error)+[v for row in covariance for v in row]):
+  raise ValueError("joint error and covariance must be finite")
+ a,b,c=[float(x) for x in covariance[0]]
+ d,e,f=[float(x) for x in covariance[1]]
+ g,h,i=[float(x) for x in covariance[2]]
+ A=e*i-f*h; B=c*h-b*i; C=b*f-c*e
+ D=f*g-d*i; E=a*i-c*g; F=c*d-a*f
+ G=d*h-e*g; H=b*g-a*h; I=a*e-b*d
+ det=a*A+b*D+c*G
+ if det<=1e-18: return None
+ inv=[[A/det,B/det,C/det],[D/det,E/det,F/det],[G/det,H/det,I/det]]
+ return sum(float(error[r])*inv[r][k]*float(error[k]) for r in range(3) for k in range(3))
+
+
 def _cluster_bootstrap(rows,seed=20261229,replicates=500):
  test=[r for r in rows if "split" not in r]
  groups={}
@@ -94,7 +113,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   raise ValueError("depth_sigma_m must be a finite non-negative number")
  if isinstance(dropout,bool) or not isinstance(dropout,(int,float)) or not math.isfinite(float(dropout)) or not 0<=dropout<1:
   raise ValueError("dropout must be a finite number in [0,1)")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -124,6 +143,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
     cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
     sigma=cov["standard_deviation_m"]
+    joint_d2=_mahalanobis_squared([cov["position_m"][j]-gt[j] for j in range(3)],cov["covariance_m2"])
+    if joint_d2 is not None: validation_joint_d2.append(joint_d2)
     for j in range(3):
      residual=cov["position_m"][j]-gt[j]
      calibration_residuals[j].append(residual)
@@ -134,12 +155,14 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
     cov=propagate_pixel_depth_covariance(u,v,z,intr,{"u":.25,"v":.25,"z":max(1e-8,depth_sigma_m**2),"fx":.04,"fy":.04,"cx":.04,"cy":.04})
     sigma=cov["standard_deviation_m"]
+    joint_d2=_mahalanobis_squared([cov["position_m"][j]-gt[j] for j in range(3)],cov["covariance_m2"])
     raw_delta=[abs(cov["position_m"][j]-gt[j]) for j in range(3)]
     raw_covered=[raw_delta[j]<=1.96*sigma[j] for j in range(3)]
     for j in range(3): axis_cover[j]+=int(raw_covered[j])
     axis_n+=1
     uncertainty_rows.append({"scene_family_id":family,"prediction_xyz_m":cov["position_m"],"truth_xyz_m":gt,
-      "raw_axis_abs_error_m":raw_delta,"axis_sigma_m":sigma,"raw_axis_covered_95":raw_covered})
+      "raw_axis_abs_error_m":raw_delta,"axis_sigma_m":sigma,"raw_axis_covered_95":raw_covered,
+      "raw_joint_mahalanobis_squared":joint_d2})
    rows.append({"scene_family_id":family,"targets":len(truth),"candidate_count":len(candidates),
      "tp":tp,"fp":fp,"fn":fn,"matched_errors_m":errs,"localizer_status":result["status"]})
   else:
@@ -153,6 +176,14 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
    row.setdefault("calibrated_axis_sigma_m",[]).append(row["axis_sigma_m"][j]*scale)
    row.setdefault("calibrated_axis_covered_95",[]).append(abs(row["prediction_xyz_m"][j]-bias-row["truth_xyz_m"][j])<=1.96*row["axis_sigma_m"][j]*scale)
   calibrated_axis_cover[j]=sum(int(row["calibrated_axis_covered_95"][j]) for row in uncertainty_rows)
+ joint_threshold_95=7.814727903251179
+ joint_scale=max(1.0,_p95(validation_joint_d2)/joint_threshold_95) if validation_joint_d2 else 1.0
+ joint_rows=[row for row in uncertainty_rows if row["raw_joint_mahalanobis_squared"] is not None]
+ raw_joint_coverage=sum(row["raw_joint_mahalanobis_squared"]<=joint_threshold_95 for row in joint_rows)/len(joint_rows) if joint_rows else None
+ calibrated_joint_coverage=sum(row["raw_joint_mahalanobis_squared"]/joint_scale<=joint_threshold_95 for row in joint_rows)/len(joint_rows) if joint_rows else None
+ for row in uncertainty_rows:
+  row["validation_calibrated_joint_mahalanobis_squared"]=(row["raw_joint_mahalanobis_squared"]/joint_scale if row["raw_joint_mahalanobis_squared"] is not None else None)
+  row["validation_calibrated_joint_covered_95"]=(row["validation_calibrated_joint_mahalanobis_squared"]<=joint_threshold_95 if row["validation_calibrated_joint_mahalanobis_squared"] is not None else None)
  precision=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0
  recall=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0
  return {"experiment":"V2_depth_only_multi_target_noise_dropout","seed":seed,"families":families,
@@ -161,7 +192,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   "test_metrics":{"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
     "precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0,
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
-    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
+    "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"raw_joint_3d_95_coverage":raw_joint_coverage,"validation_calibrated_joint_3d_95_coverage":calibrated_joint_coverage,"joint_3d_uncertainty_n":len(joint_rows),"joint_3d_calibration":{"method":"validation-only scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":len(validation_joint_d2),"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "robot_geometry_reference":{
     "source":"Pui89/PUI89 engineering/founder-workstreams/2026-12-29/envelope-studies/PUI89_COCONUT_CRAWLER_BASE_ENVELOPE_STUDY_V0_1.scad",
     "source_url":"https://github.com/Pui89/PUI89/blob/main/engineering/founder-workstreams/2026-12-29/envelope-studies/PUI89_COCONUT_CRAWLER_BASE_ENVELOPE_STUDY_V0_1.scad",
@@ -180,7 +211,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   "matching":"exact maximum-cardinality one-to-one assignment, then minimum total 3D distance within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
-  "uncertainty_note":"Raw and validation-calibrated marginal axis-wise 95% coverage are reported. Calibration uses validation families only; the first-order covariance still assumes independent pixel/depth/intrinsic variances and is not calibrated joint 3D coverage.",
+  "uncertainty_note":"Raw joint 3D Mahalanobis coverage and validation-calibrated joint coverage are reported using a chi-square df=3 reference. Calibration uses validation families only and a scalar covariance inflation; it remains a synthetic first-order model with independent pixel/depth/intrinsic input variances, not a physical sensor calibration.",
   "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
    "no semantic target association or real sensor calibration","no product robot geometry; reachability must remain UNKNOWN"]}
 def main():

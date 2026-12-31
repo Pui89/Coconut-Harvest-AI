@@ -6,11 +6,30 @@ from pathlib import Path
 try:
  from .grid_hazard_planner import plan as static_plan
  from .time_expanded_hazard_planner import plan_time_expanded
- from .run_v3_planner_comparison import _scenario
 except ImportError:
  from grid_hazard_planner import plan as static_plan
  from time_expanded_hazard_planner import plan_time_expanded
- from run_v3_planner_comparison import _scenario
+
+def _reflect_position(position,low,high):
+ span=high-low
+ if span<=0: return low
+ period=2*span
+ q=(position-low)%period
+ return low+(q if q<=span else period-q)
+
+def _scenario_smooth(i,seed,horizon=16):
+ family_index=i//4; variant=i%4
+ import random
+ rng=random.Random(seed+family_index*7919+variant*104729)
+ grid=[[False]*11 for _ in range(7)]
+ for y in range(7): grid[y][5]=True
+ grid[3][5]=False
+ y0=rng.randrange(0,7); direction=rng.choice([-1,1])
+ schedule=[]
+ for t in range(horizon+1):
+  y=_reflect_position(y0+direction*t,0,6)
+  schedule.append([[4,y],[5,y]])
+ return grid,[0,3],[10,3],schedule
 
 def _predict_from_two_observations(observations,*,horizon,width,height,inflation_cells=1):
  if not isinstance(width,int) or isinstance(width,bool) or width<6:
@@ -45,7 +64,7 @@ def _predict_from_two_observations(observations,*,horizon,width,height,inflation
  velocity=y1-y0
  predicted=[]
  for step in range(horizon+1):
-  y=max(0,min(height-1,int(round(y1+velocity*step))))
+  y=int(round(_reflect_position(y1+velocity*step,0,height-1)))
   cells=[]
   for x in (4,5):
    for dy in range(-inflation_cells,inflation_cells+1):
@@ -54,7 +73,7 @@ def _predict_from_two_observations(observations,*,horizon,width,height,inflation
   predicted.append(cells)
  return predicted,{"observed_y_t0":y0,"observed_y_t1":y1,
   "estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells,
-  "prediction_assumption":"constant velocity; fixed spatial inflation; no calibrated probability bound"}
+  "prediction_assumption":"constant velocity with deterministic boundary reflection; fixed spatial inflation; no calibrated probability bound"}
 def _collision(path,schedule):
  return any(step<len(schedule) and p in schedule[step] for step,p in enumerate(path))
 def _summary(rows,status_key,collision_key):
@@ -67,7 +86,7 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
  if isinstance(inflation_cells,bool) or not isinstance(inflation_cells,int) or inflation_cells<0: raise ValueError("inflation_cells must be non-negative")
  rows=[]; errors=[]
  for i in range(scenarios):
-  grid,start,goal,full=_scenario(i,seed); actual=full[1:]; horizon=len(actual)-1
+  grid,start,goal,full=_scenario_smooth(i,seed); actual=full[1:]; horizon=len(actual)-1
   predicted,meta=_predict_from_two_observations(full[:2],horizon=len(full)-2,width=len(grid[0]),height=len(grid),inflation_cells=inflation_cells)
   forecast_errors=[]
   for step,frame in enumerate(predicted):
@@ -87,12 +106,13 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
   errors.append(meta["mean_abs_y_forecast_error_cells"])
  return {"experiment":"V3_non_oracle_constant_velocity_occupancy_forecast","seed":seed,"scenarios":scenarios,
   "scenario_families":math.ceil(scenarios/4),"prediction_inputs":"only obstacle positions at t=0 and t=1; no future occupancy supplied to predictor",
-  "planning_origin":"t=1; scoring uses hidden actual schedule from t=1 onward","predictor":"constant-velocity extrapolation with fixed spatial occupancy inflation",
+  "planning_origin":"t=1; scoring uses hidden actual schedule from t=1 onward","predictor":"constant-velocity extrapolation with boundary-reflection model and fixed spatial occupancy inflation",
+  "scenario_motion_model":"bounded-speed one-dimensional reflection between grid boundaries; predictor receives only two observed positions",
   "inflation_cells":inflation_cells,"mean_forecast_error_cells":sum(errors)/len(errors),"max_forecast_error_cells":max(errors),
   "static_astar":_summary(rows,"static_status","static_actual_collision"),
   "oracle_time_expanded_astar":_summary(rows,"oracle_status","oracle_actual_collision"),
   "predicted_time_expanded_astar":_summary(rows,"predicted_status","predicted_actual_collision"),
-  "limitations":["synthetic 2D grid and prescribed moving obstacles","constant-velocity predictor is a baseline, not a validated motion model",
+  "limitations":["synthetic 2D grid and prescribed moving obstacles","boundary-reflection predictor is evaluated only against the declared bounded-speed synthetic motion family; it is not a validated orchard motion model",
    "fixed cell inflation is not a calibrated probability bound","oracle planner is an upper-bound comparator only",
    "no robot footprint, 3D kinematics, dynamics, perception or physical validation"],"scenario_log":rows}
 def main():

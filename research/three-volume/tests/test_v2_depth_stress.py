@@ -1,8 +1,12 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v2_depth_stress import run, _match
+from run_v2_depth_stress import run, _match, _mahalanobis_squared
 class V2DepthStressTests(unittest.TestCase):
+ def test_joint_mahalanobis_uses_full_covariance(self):
+  d2=_mahalanobis_squared([1.0,2.0,2.0],[[1.0,0.0,0.0],[0.0,4.0,0.0],[0.0,0.0,4.0]])
+  self.assertAlmostEqual(d2,3.0)
+  self.assertIsNone(_mahalanobis_squared([1.0,0.0,0.0],[[1.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,1.0]]))
  def test_multiple_target_stress_is_family_disjoint_and_replayable(self):
   a=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
   b=run(36,seed=81,depth_sigma_m=.003,dropout=.02)
@@ -11,6 +15,8 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("validation_calibrated_marginal_95pct_axis_coverage_xyz",a["test_metrics"])
   self.assertIn("uncertainty_calibration",a["test_metrics"])
+  self.assertIn("raw_joint_3d_95_coverage",a["test_metrics"])
+  self.assertIn("validation_calibrated_joint_3d_95_coverage",a["test_metrics"])
   self.assertIn("family_cluster_bootstrap_95",a)
   geometry=a["robot_geometry_reference"]
   self.assertEqual(geometry["stowed_length_midpoint"],2600)
