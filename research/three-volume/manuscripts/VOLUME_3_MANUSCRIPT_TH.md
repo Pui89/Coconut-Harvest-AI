@@ -215,7 +215,7 @@ constant-velocity predictor แบบ non-oracle ให้ collision rate เท
 
 ## 4. อภิปรายผล
 
-planner campaigns แยก oracle planning ออกจาก prediction ใน paired comparison 200 scenarios static A* ชน 74 cases ส่วน time-expanded A* ไม่ชนเมื่อได้รับ exact future occupancy อย่างไรก็ตาม constant-velocity predictor แบบ non-oracle ชน 148/400 scenarios เท่ากับ static A* ในสอง seeds และมี mean forecast error 2.147 cells ผลลบนี้แสดงว่า predictor ที่ใช้เพียงสอง past observations ยังปิดช่องว่างระหว่าง oracle กับการใช้งานจริงไม่ได้
+ได้เพิ่ม runner สำหรับทดสอบความไวต่อ motion distribution shift นอกชุดกำเนิดเดิม โดยทดสอบ direction reversal, stop-go และ acceleration แต่ยังไม่ได้รัน และยังไม่รวมอยู่ในตัวเลขผลการทดลองที่รายงานในต้นฉบับนี้ จึงห้ามตีความว่าเป็นหลักฐานว่าการพยากรณ์หรือความปลอดภัยดีขึ้น ทั้งนี้ predictor ยังไม่มี probabilistic uncertainty model ที่ผ่านการ calibration planner campaigns แยก oracle planning ออกจาก prediction ใน paired comparison 200 scenarios static A* ชน 74 cases ส่วน time-expanded A* ไม่ชนเมื่อได้รับ exact future occupancy อย่างไรก็ตาม constant-velocity predictor แบบ non-oracle ชน 148/400 scenarios เท่ากับ static A* ในสอง seeds และมี mean forecast error 2.147 cells ผลลบนี้แสดงว่า predictor ที่ใช้เพียงสอง past observations ยังปิดช่องว่างระหว่าง oracle กับการใช้งานจริงไม่ได้
 
 adaptive interval-bounded verifier เพิ่ม geometric screening ที่เข้มกว่า finite waypoint sampling ภายใต้ planar two-link model ที่ประกาศไว้ ตรวจ 480 cases พบ collision 298 และ certified-clear 182 โดยไม่มี false-certified-clear เทียบ dense numerical reference แต่การรับรองขึ้นกับ linear interpolation, link/hazard radii และ Lipschitz displacement bound ไม่ใช่ general 3D robot proof และไม่รวม dynamics หรือ actuator response
 
