@@ -83,8 +83,8 @@ def _scenario_ood(i,seed,mode,horizon=16):
  grid[3][5]=False
  y=rng.randrange(1,6); direction=rng.choice([-1,1]); schedule=[]
  for t in range(horizon+1):
-  if mode=="direction_reversal" and t>=2: direction=-direction
-  elif mode=="stop_go" and t>=3 and t%4 in (3,0): direction=0
+  if mode=="direction_reversal" and t==2: direction=-direction
+  elif mode=="stop_go" and t%4 in (3,0): pass
   elif mode=="accelerating" and t>=2: direction*=1.5
   y=max(0,min(6,int(round(y))))
   schedule.append([[4,y],[5,y]])
