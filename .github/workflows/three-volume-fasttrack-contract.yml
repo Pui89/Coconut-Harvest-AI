@@ -62,3 +62,12 @@ jobs:
               assert hashlib.sha256(result.read_bytes()).hexdigest() == item["sha256"]
           print("PASS: six campaigns completed; all result and manifest hashes verified.")
           PY
+
+      - name: Retain smoke evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-volume-parallel-smoke-${{ github.run_id }}
+          path: ${{ runner.temp }}/parallel-smoke/
+          if-no-files-found: warn
+          retention-days: 30
