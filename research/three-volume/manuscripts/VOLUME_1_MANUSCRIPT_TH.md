@@ -152,7 +152,7 @@ known coverage คือสัดส่วน known test records ที่ได
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
 | ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
 
-ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+รูปเชิงปริมาณ Figure 1 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 7 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ภาพ benchmark ดิบหรือหลักฐานการทดลองเพิ่มเติม
 
 ### 2.14 เอกสารเสริมและชุดหลักฐานทำซ้ำ
 
@@ -176,6 +176,10 @@ baseline class-prior มี accuracy 0.25 สำหรับ histogram มี un
 ![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
 
 *ภาพที่ 1. ผลต่าง paired histogram macro-F1 ระหว่าง palette ที่ hue ผูกกับ class และ label-independent palette ในสาม seeds พร้อมช่วง family-cluster 95%*
+
+![Figure 7. ภาพสังเคราะห์รหัสลักษณะปรากฏของมะพร้าวและ instance mask](../figures/v1_synthetic_scene_and_mask.svg)
+
+*ภาพที่ 7 ตัวอย่าง ellipsoid ที่สร้างจาก geometry แบบกำหนดแน่นอนสำหรับ appearance codes สี่ประเภทและแนวคิด simulator instance mask เป็นภาพประกอบสังเคราะห์ ไม่ใช่ภาพ RGB ดิบจาก benchmark และ mask เป็น oracle illustration ไม่ใช่ผลการตรวจจับ end-to-end*
 
 ### 3.1 Paired palette-independence counterfactual สาม seed
 
