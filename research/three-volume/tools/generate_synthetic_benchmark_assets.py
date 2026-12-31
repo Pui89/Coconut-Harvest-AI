@@ -114,7 +114,7 @@ def main():
     for i in range(a.per_paper): records.append(c03(rng,i,a.out,a.seed))
     (a.out/"ground_truth.jsonl").write_text("".join(json.dumps(r,sort_keys=True)+"\n" for r in records),encoding="utf-8")
     with (a.out/"index.csv").open("w",newline="",encoding="utf-8") as f:
-        fields=["paper_id","scene_id","seed","synthetic_only","generator_version"]; w=csv.DictWriter(f,fieldnames=fields,lineterminator="\\n"); w.writeheader(); w.writerows({k:r.get(k) for k in fields} for r in records)
+        fields=["paper_id","scene_id","seed","synthetic_only","generator_version"]; w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n"); w.writeheader(); w.writerows({k:r.get(k) for k in fields} for r in records)
     files=sorted(p for p in a.out.rglob("*") if p.is_file() and p.name!="SHA256SUMS.json")
     manifest={"schema_version":"1.0","generator_version":VERSION,"seed":a.seed,"per_paper":a.per_paper,"record_count":len(records),"synthetic_only":True,"files":[{"path":p.relative_to(a.out).as_posix(),"bytes":p.stat().st_size,"sha256":sha(p)} for p in files]}
     (a.out/"SHA256SUMS.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
