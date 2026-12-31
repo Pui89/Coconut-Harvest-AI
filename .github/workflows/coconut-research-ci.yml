@@ -5,11 +5,13 @@ on:
     branches:
       - research/three-volume-parallel-plan-20261228
       - docs/full-research-article-standard-20261231
+      - research/synthetic-benchmark-assets-20270101
   pull_request:
     branches:
       - main
       - master
       - research/three-volume-parallel-plan-20261228
+      - docs/full-research-article-standard-20261231
   workflow_dispatch:
 
 permissions:
@@ -231,6 +233,9 @@ jobs:
       - c01-multi-seed-palette
       - c02-multi-seed-noise-sensitivity
       - c03-non-oracle-and-interval
+      - c01-non-oracle-detector-multiseed
+      - c02-correlated-joint-uncertainty-multiseed
+      - c03-prediction-ood-multiseed
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
