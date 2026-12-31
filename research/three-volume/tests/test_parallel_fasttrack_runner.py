@@ -6,8 +6,10 @@ without running scientific campaigns or consuming meaningful CPU time.
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import types
+import tempfile
 import unittest
 from argparse import Namespace
 from pathlib import Path
@@ -94,6 +96,15 @@ class ParallelRunnerContractTests(unittest.TestCase):
                           "depth_sigma_m": 0.020, "dropout": 0.25})
         self.assertEqual(calls[5][1],
                          {"count": 22, "seed": 6, "max_faults": 4})
+
+    def test_atomic_json_writer_replaces_file_with_valid_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "evidence.json"
+            target.write_text("{\"old\": true}\\n", encoding="utf-8")
+            RUNNER._atomic_write_json(target, {"new": [1, 2, 3]})
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")),
+                             {"new": [1, 2, 3]})
+            self.assertFalse(target.with_name(target.name + ".tmp").exists())
 
     def test_unknown_campaign_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "Unknown campaign"):
