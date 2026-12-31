@@ -13,6 +13,11 @@ class TimeExpandedPlannerTests(unittest.TestCase):
         self.assertFalse(_collision_static_path_from_t0(path,schedule))
         self.assertTrue(_collision_static_path_from_t0([[0,0],[2,0]],[[[1,0]],[[2,0]]]))
         self.assertTrue(_collision([[0,0],[2,0]],[[[0,0]],[[2,0]]]))
+        self.assertTrue(_collision_static_path_from_t0([[0,0],[1,0]],[[[0,0]],[[1,0]]]))
+        # A static path remains at its goal through the full evaluation horizon.
+        self.assertTrue(_collision_static_path_from_t0([[0,0],[1,0]],[[[1,0]],[[1,0]],[[1,0]]]))
+        # A start-equals-goal path still occupies that cell at t=1 onward.
+        self.assertTrue(_collision_static_path_from_t0([[1,0]],[[[1,0]],[]]))
 
     def test_waits_for_transient_blocker(self):
         grid=[[False]*4 for _ in range(2)]
