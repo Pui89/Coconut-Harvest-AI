@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from run_v3_predicted_occupancy_campaign import _predict_from_two_observations,run
+from run_v3_predicted_occupancy_campaign import _predict_from_two_observations,run,run_ood_motion_sensitivity
 class PredictedOccupancyTests(unittest.TestCase):
  def test_predictor_accepts_only_two_observed_frames(self):
   observations=[[[4,2],[5,2]],[[4,3],[5,3]]]
@@ -31,6 +31,17 @@ class PredictedOccupancyTests(unittest.TestCase):
   pred,meta=_predict_from_two_observations(observations,horizon=3,width=11,height=7,inflation_cells=0)
   self.assertEqual([frame[0][1] for frame in pred],[1,2,3,4])
   self.assertIn("boundary reflection",meta["prediction_assumption"])
+ def test_out_of_family_motion_sensitivity_is_reported(self):
+  r=run_ood_motion_sensitivity(scenarios_per_mode=3,seed=77)
+  self.assertEqual(set(r["modes"]),{"direction_reversal","stop_go","accelerating"})
+  for result in r["modes"].values():
+   self.assertEqual(result["scenarios"],3)
+   self.assertGreaterEqual(result["mean_forecast_error_cells"],0)
+   self.assertLessEqual(result["paths_found"],3)
+ def test_out_of_family_campaign_is_deterministic(self):
+  a=run_ood_motion_sensitivity(scenarios_per_mode=2,seed=91)
+  b=run_ood_motion_sensitivity(scenarios_per_mode=2,seed=91)
+  self.assertEqual(a,b)
  def test_campaign_separates_oracle_and_predicted(self):
   r=run(20,seed=20261231); self.assertEqual(r["scenarios"],20)
   self.assertIn("predicted_time_expanded_astar",r); self.assertIn("oracle_time_expanded_astar",r)
