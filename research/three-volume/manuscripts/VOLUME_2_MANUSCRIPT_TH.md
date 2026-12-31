@@ -274,3 +274,7 @@ virtual sensor อาจไม่ครอบคลุมความล้ม�
 ### เกณฑ์การปล่อยผลงานวิธีการซอฟต์แวร์
 
 ก่อนกล่าวอ้าง contribution ด้าน software localization ต้องตรึง target/coordinate contract, source และ dependency versions, deterministic family splits, non-oracle inference path, fair baselines, validation-only calibration, locked test results, confidence intervals, failure/abstention accounting และ source-to-artifact hashes หากยังมี failure ต้องรายงานเป็น negative result หรือ limitation ห้ามเปลี่ยน test set หรือ acceptance threshold หลังเห็นผล test เพื่อเปลี่ยน failure ให้เป็น pass
+
+
+## การเพิ่มชุดทดลอง coverage ของ correlated covariance แบบขนาน
+เพิ่ม runner สำหรับ Monte Carlo 5 seeds โดยทดสอบ correlation ระหว่าง u–z ที่ −0.5, 0 และ +0.5 จำนวน 20,000 draws ต่อ seed/correlation และคำนวณ nominal joint 3D ellipsoid coverage ที่ระดับ 50%, 80%, 90%, 95% และ 99% พร้อม Wilson intervals แยกตามรอบทดลอง ชุดทดลองนี้ประเมินพฤติกรรมเชิงตัวเลขภายใต้ Gaussian covariance model ที่ประกาศไว้เท่านั้น ไม่ได้ประมาณ covariance จาก sensor จริงหรือยืนยัน field calibration ขณะนี้ยังไม่มีผล execution ของ runner และ regression tests บน target commit จึงยังไม่อ้างผล campaign
