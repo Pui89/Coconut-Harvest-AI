@@ -157,7 +157,7 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
 | ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
 
-ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+รูปเชิงปริมาณ Figures 4–6 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 9 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ raw campaign frame หรือหลักฐานความปลอดภัยของหุ่นยนต์จริง
 
 ### 2.16 เอกสารเสริมและชุดหลักฐานทำซ้ำ
 
@@ -195,6 +195,10 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 ![Figure 6. ผลลัพธ์ compound-fault supervisor](../figures/v3_compound_fault_outcomes.svg)
 
 *ภาพที่ 4–6. ผลขึ้นกับ synthetic scenarios, oracle information ตามที่ระบุ และ generic geometry*
+
+![Figure 9. ภาพสังเคราะห์ dynamic-hazard grid และ generic two-link arm](../figures/v3_synthetic_hazard_and_arm.svg)
+
+*ภาพที่ 9 แสดง occupancy grid ตามเวลาและ generic planar two-link arm กับ moving hazard เป็นภาพประกอบสังเคราะห์ ไม่ใช่ raw campaign frame ไม่ใช่แบบจำลองหุ่นยนต์ผลิตภัณฑ์ ไม่ใช่ continuous-time proof หรือหลักฐานความปลอดภัยทางกายภาพ*
 
 ### 3.1 การวิเคราะห์ planner แบบ paired
 
