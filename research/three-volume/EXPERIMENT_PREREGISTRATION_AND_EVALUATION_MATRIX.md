@@ -102,6 +102,8 @@ Secondary metrics: per-factor degradation; calibration shift across families; la
 
 A metadata-only classifier must not predict labels above chance on the frozen split; investigate any signal. Report class-prior baseline. Check whether seed, family ID, filename, background, object scale or renderer order encodes class. Test invalid frames, extreme occlusion, truncation, unknown combinations and corrupted metadata. A random-image split may be shown only as a leakage demonstration; family-disjoint is primary.
 
+**Palette counterfactual amendment:** the renderer now supports `palette_mode=label_independent`, in which each object's hue centre is sampled independently of its appearance label while the same geometric and nuisance generation path is retained. The mode is a controlled counterfactual, not evidence that morphology alone identifies the labels. Before confirmatory claims, freeze paired family-disjoint scenes, audit hue distributions/overlap per class, and report colour-only, morphology/texture-only, metadata-only and class-prior controls. Report both `class_correlated` and `label_independent` modes; do not tune the classifier on the locked test families.
+
 **Stop** if label is effectively a palette lookup, class is confounded, family leakage exists or unknown cases are not independently defined. **Proceed** only after coconut-specific 3D appearance geometry/material variation is documented, class mapping is non-trivial, baselines/splits are frozen and integrity tests pass.
 
 **Prohibited claims:** biological maturity, internal quality, harvest readiness, real-image accuracy or sim-to-real transfer.
@@ -140,6 +142,8 @@ Localization: 3D Euclidean error (mean, median, 90th/95th percentile); axis-wise
 Reachability: IK success/failure; joint-limit and collision rejection; minimum link/tool/base clearance; false-safe rate (predicted feasible, model truth infeasible); false-reject rate; UNKNOWN rate when geometry/calibration/obstacle state is missing.
 
 Uncertainty: covariance validity and positive-semidefinite checks; empirical coverage of confidence ellipsoids; calibration error by range/occlusion; correlated-error stress. If propagation assumes independent errors, label that assumption and do not generalize without correlated-error tests.
+
+**Full-covariance implementation amendment:** the analytic first-order pinhole propagator now accepts either the legacy seven independent variances or a full 7×7 covariance matrix ordered `(u,v,z,fx,fy,cx,cy)`. The full matrix is checked for symmetry and positive semidefiniteness before applying `J Σ Jᵀ`. This supports declared correlations but does not estimate them. Freeze independent analytic fixtures and Monte Carlo joint-ellipsoid coverage tests; calibration values must come from a separately justified sensor/error model, not chosen to make coverage pass.
 
 ### 4.5 Stop/go
 
