@@ -58,8 +58,14 @@ def _bias_correct_position(position,bias):
  return [float(position[j])-float(bias[j]) for j in range(3)]
 
 def _empirical_joint_covariance_calibration(validation_residuals,test_residuals,threshold=7.814727903251179,shrinkage=0.15):
- if len(validation_residuals)<4:
+ if not isinstance(validation_residuals,(list,tuple)) or len(validation_residuals)<4:
   raise ValueError("at least four validation residuals are required for empirical covariance")
+ if not isinstance(test_residuals,(list,tuple)) or not test_residuals:
+  raise ValueError("at least one test residual is required for empirical covariance")
+ for row in list(validation_residuals)+list(test_residuals):
+  if not isinstance(row,(list,tuple)) or len(row)!=3 or not all(
+      not isinstance(x,bool) and isinstance(x,(int,float)) and math.isfinite(float(x)) for x in row):
+   raise ValueError("all empirical covariance residuals must be finite 3D numeric vectors")
  if isinstance(shrinkage,bool) or not isinstance(shrinkage,(int,float)) or not 0<=shrinkage<=1:
   raise ValueError("shrinkage must be in [0,1]")
  if isinstance(threshold,bool) or not isinstance(threshold,(int,float)) or not math.isfinite(float(threshold)) or threshold<=0:
@@ -108,7 +114,10 @@ def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_r
          "test_joint_n":len(valid),"raw_joint_coverage":raw_coverage,
          "bias_corrected_calibrated_joint_coverage":calibrated_coverage,"raw_joint_d2":raw_d2,
          "bias_corrected_calibrated_joint_d2":[v/scale if v is not None else None for v in calibrated_d2],
-         "empirical_residual_covariance":_empirical_joint_covariance_calibration(validation_residuals,test_residuals,threshold)}
+         "empirical_residual_covariance":(
+           _empirical_joint_covariance_calibration(validation_residuals,test_residuals,threshold)
+           if len(validation_residuals)>=4 and len(test_residuals)>0
+           else {"status":"not_evaluated","reason":"requires at least four validation residuals and one test residual"})}
 
 def _cluster_bootstrap(rows,seed=20261229,replicates=500):
  test=[r for r in rows if "split" not in r]

@@ -1,4 +1,4 @@
-import sys,unittest
+import sys,unittest,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
 from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals, _calibrate_joint_coverage, _bias_correct_position, _empirical_joint_covariance_calibration
