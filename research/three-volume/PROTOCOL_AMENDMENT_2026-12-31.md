@@ -71,3 +71,17 @@ The CLI must pass `--palette-mode` through to the benchmark runner, the test sui
 - A predictor that performs no better than static A* is a negative result and must remain visible.
 - Zero false-certified-clear outcomes in a finite planar campaign are limited to the declared model and numerical reference.
 - The two campaigns are software experiments; they do not establish product-level safety, actuator safety, field reliability or standards conformity.
+
+
+## Protocol version 1.4 — C02 family-level split-conformal 3D uncertainty
+
+**Status:** frozen before the next full CI campaign on the updated evaluator. This is an internal protocol amendment prompted by the exploratory v1.3 finding that splitting the small validation set again left too few calibration families for a finite 95% family-level threshold. It is not an external preregistration and does not retroactively change earlier results.
+
+1. **Disjoint roles:** use training scene families only to estimate componentwise localization bias; use validation scene families only to calibrate the family-level nonconformity threshold; use held-out test scene families once for evaluation.
+2. **Nonconformity score:** for each matched target, compute the squared Mahalanobis residual using the declared per-candidate first-order pinhole covariance after subtracting the training-estimated bias. The calibration score for each scene family is the maximum target score within that family.
+3. **Finite-sample threshold:** for nominal coverage 1-alpha, use the split-conformal order statistic at rank ceil((n_cal+1)*(1-alpha)). If the rank exceeds the number of validation families, report finite_threshold_available=false and no coverage estimate; do not substitute a chi-square threshold or claim calibrated coverage.
+4. **Reporting:** report fit/calibration/test family counts, matched-target counts, family maximum calibration scores, finite-sample rank, threshold, family-level test coverage and target-level test coverage. Report both 90% and 95% nominal levels.
+5. **No leakage:** family IDs must be disjoint across train, validation and test. Reject any overlap. No test residual may be used to fit bias, covariance or threshold.
+6. **Interpretation:** finite-sample split-conformal validity depends on exchangeability of held-out scene families and the declared score construction. It does not validate the physical sensor model, camera calibration, real orchard transfer or product reachability.
+
+The next campaign is the first run under this v1.4 amendment. Results from v1.3 remain exploratory and must be retained separately.
