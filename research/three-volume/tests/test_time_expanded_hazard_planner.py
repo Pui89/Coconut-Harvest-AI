@@ -2,8 +2,18 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tools.time_expanded_hazard_planner import plan_time_expanded
+from tools.run_v3_predicted_occupancy_campaign import _collision, _collision_static_path_from_t0
 
 class TimeExpandedPlannerTests(unittest.TestCase):
+    def test_static_path_scoring_aligns_t0_path_to_t1_schedule(self):
+        path=[[0,0],[1,0],[2,0]]
+        # Schedule begins at physical t=1; t=0 occupancy must not be
+        # compared against the robot's t=1 path point.
+        schedule=[[[0,0]],[[2,0]],[]]
+        self.assertFalse(_collision_static_path_from_t0(path,schedule))
+        self.assertTrue(_collision_static_path_from_t0([[0,0],[2,0]],[[[1,0]],[[2,0]]]))
+        self.assertTrue(_collision([[0,0],[2,0]],[[[0,0]],[[2,0]]]))
+
     def test_waits_for_transient_blocker(self):
         grid=[[False]*4 for _ in range(2)]
         schedule=[[],[[1,0]],[],[],[],[],[]]
