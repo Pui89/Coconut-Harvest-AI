@@ -85,23 +85,25 @@ class V2DepthStressTests(unittest.TestCase):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
   fit={f"fit-{i:02d}":[([0,0,0],cov)] for i in range(30)}
   cal={f"cal-{i:02d}":[([0,0,0],cov)] for i in range(20)}
-  cal["cal-empty"]=[]
+  cal["cal-partial"]=[([0,0,0],cov)]
   test={f"test-{i:02d}":[([0,0,0],cov)] for i in range(9)}
-  test["test-empty"]=[]
+  test["test-partial"]=[([0,0,0],cov)]
   fit_counts={k:1 for k in fit}
-  cal_counts={k:1 for k in cal}
-  test_counts={k:1 for k in test}
+  cal_counts={k:1 for k in cal}; cal_counts["cal-partial"]=2
+  test_counts={k:1 for k in test}; test_counts["test-partial"]=2
   result=_family_split_conformal_joint_coverage(fit,cal,test,alpha=.05,
    fit_target_counts=fit_counts,calibration_target_counts=cal_counts,test_target_counts=test_counts)
-  self.assertEqual(result["calibration_families_without_matches"],1)
+  self.assertEqual(result["calibration_families_without_matches"],0)
+  self.assertEqual(result["calibration_families_with_missed_targets"],1)
   self.assertFalse(result["finite_threshold_available"])
-  self.assertEqual(result["test_families_without_matches"],1)
+  self.assertEqual(result["test_families_without_matches"],0)
+  self.assertEqual(result["test_families_with_missed_targets"],1)
   self.assertIsNone(result["test_family_coverage"])
   result90=_family_split_conformal_joint_coverage(fit,cal,test,alpha=.10,
    fit_target_counts=fit_counts,calibration_target_counts=cal_counts,test_target_counts=test_counts)
   self.assertTrue(result90["finite_threshold_available"])
   self.assertAlmostEqual(result90["test_family_coverage"],.9)
-  self.assertAlmostEqual(result90["test_target_coverage"],.9)
+  self.assertAlmostEqual(result90["test_target_coverage"],9/11)
  def test_family_split_conformal_rejects_family_overlap(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
   fit={"shared":[([0,0,0],cov)]}
