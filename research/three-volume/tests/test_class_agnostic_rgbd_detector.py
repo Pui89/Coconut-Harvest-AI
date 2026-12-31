@@ -68,6 +68,14 @@ class ClassAgnosticRGBDDetectorTests(unittest.TestCase):
         self.assertEqual(metrics["recall"], 1.0)
         self.assertEqual(metrics["threshold_selection"], "validation-family F1; locked test families used once")
 
+    def test_detector_only_mode_skips_oracle_classifier(self):
+        result = run(30, seed=9104, width=40, height=32, detector_only=True,
+                     detector_bootstrap_replicates=50)
+        self.assertTrue(result["detector_only"])
+        self.assertEqual(result["ablations"], {})
+        self.assertIn("precision", result["non_oracle_detection"])
+        self.assertEqual(result["non_oracle_detection"]["family_cluster_bootstrap_95"]["replicates"], 50)
+
     def test_integrated_benchmark_reports_non_oracle_detection_separately(self):
         result = run(30, seed=9103, width=40, height=32, palette_mode="label_independent")
         detection = result["non_oracle_detection"]
