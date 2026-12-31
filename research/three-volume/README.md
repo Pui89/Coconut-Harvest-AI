@@ -31,6 +31,7 @@
 ## Manuscripts / ต้นฉบับบทความวิจัย
 
 - [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
+- [ชุดภาพสังเคราะห์ที่สร้างซ้ำได้ C01–C03](synthetic_benchmark_assets/README.md) · [Generator](tools/generate_synthetic_benchmark_assets.py) · [Ground truth](synthetic_benchmark_assets/ground_truth.jsonl) · [SHA-256 manifest](synthetic_benchmark_assets/SHA256SUMS.json)
 - [แผนการทดลองแบบลงทะเบียนล่วงหน้าและเกณฑ์ประเมินทั้งสามเล่ม](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
 - **Volume 1:** [English manuscript](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_1_MANUSCRIPT_TH.md)
 - **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
