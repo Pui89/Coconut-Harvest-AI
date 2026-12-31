@@ -145,7 +145,7 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
 | ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
 
-ในขณะนี้เอกสารนี้ยัง **ไม่ได้ยืนยันไฟล์รูปที่เชื่อมใน Markdown** การมี image reference ไม่ได้พิสูจน์ว่าไฟล์มีอยู่ เป็นรุ่นล่าสุด หรือสอดคล้องกับ run ที่รายงาน ห้ามใช้กราฟตัวอย่างหรือตัวเลขสมมติมาแทนรูปที่ขาด
+รูปเชิงปริมาณ Figures 2–3 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 8 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ภาพ benchmark ดิบหรือการวัดจาก sensor จริง
 
 ### 2.14 เอกสารเสริมและชุดหลักฐานทำซ้ำ
 
@@ -171,6 +171,10 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 ![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
 *ภาพที่ 2. Precision, recall และ F1 แบบ pooled พร้อม family-cluster intervals ภาพที่ 3. Raw เทียบกับ validation-only corrected marginal z-axis coverage ซึ่งไม่ใช่ joint 3D coverage*
+
+![Figure 8. ภาพสังเคราะห์ depth raster และ point cloud จาก pinhole model](../figures/v2_synthetic_depth_and_pointcloud.svg)
+
+*ภาพที่ 8 แสดง scene proxy, depth raster และการ back-project ด้วย pinhole model เป็นภาพสังเคราะห์เชิงอธิบาย ไม่ใช่ raw campaign output หรือค่าที่วัดจาก physical sensor; product-specific reachability ยังไม่ทราบ*
 
 ### 3.1 การรวมผลหลาย seed และ uncertainty
 
