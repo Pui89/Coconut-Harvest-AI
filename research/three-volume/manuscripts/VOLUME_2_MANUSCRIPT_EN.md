@@ -18,13 +18,13 @@
 Robotic harvesting requires target localization and robot-specific reachability assessment, but these are distinct problems. A depth-based proposal may identify a plausible target while still producing false proposals, large errors or poorly calibrated uncertainty.
 
 ### Objective
-To evaluate depth-only multi-target localization across synthetic depth-noise and dropout levels, quantify pinhole uncertainty miscalibration, and define the evidence boundary for product-specific reachability.
+To evaluate depth-only multi-target localization across synthetic depth-noise and dropout levels, quantify pinhole uncertainty miscalibration, and define software output and abstention boundaries.
 
 ### Methods
 We generated 180 synthetic orchard scene families per seed, with one to three procedurally modelled fruits. Nominal (5 mm, 5% dropout), intermediate (10 mm, 15%) and stress (20 mm, 25%) depth conditions were tested. A depth connected-component localizer generated proposals without simulator masks during inference; simulator geometry was used only for one-to-one scoring within a 0.35 m tolerance. Two additional seeds were evaluated for all three conditions, supplementing the nominal/stress primary seed. Family-cluster bootstrap intervals were calculated from held-out families.
 
 ### Results
-Pooled nominal performance across 99 held-out families was precision 0.260 (95% family interval 0.243–0.278), recall 0.851 and F1 0.399 (0.375–0.422). Intermediate performance across 70 families was F1 0.317 (0.291–0.343), and stress performance across 99 families was F1 0.267 (0.249–0.286). Raw marginal 95% depth-axis coverage remained near zero (0.006, 0 and 0.017, respectively). Validation-only calibration improved marginal z-axis coverage but did not establish joint 3D calibration. Product-specific reachability was not computed.
+Pooled nominal performance across 99 held-out families was precision 0.260 (95% family interval 0.243–0.278), recall 0.851 and F1 0.399 (0.375–0.422). Intermediate performance across 70 families was F1 0.317 (0.291–0.343), and stress performance across 99 families was F1 0.267 (0.249–0.286). Raw marginal 95% depth-axis coverage remained near zero (0.006, 0 and 0.017, respectively). Validation-only calibration improved marginal z-axis coverage but did not establish joint 3D calibration. Robot-specific reachability is outside scope and was not evaluated.
 
 ### Conclusions
 The component produces many false proposals and poorly calibrated raw depth uncertainty under the tested synthetic conditions. These results support a bounded stress/failure analysis, not a high-accuracy localization or product reachability claim.
@@ -215,7 +215,7 @@ Nominal and stress results pool 99 held-out families across three seeds; interme
 
 ## 6. Conclusion
 
-The depth-only connected-component localizer achieved pooled F1 values of 0.399 nominally, 0.317 at intermediate noise/dropout and 0.267 under stress. Precision remained low and raw marginal depth-axis coverage remained near zero. Validation-only correction improved marginal coverage but did not establish joint 3D calibration. Product-specific reachability was not computed and remains UNKNOWN because the robot model is incomplete. These results identify failure modes in a synthetic localization baseline; they do not demonstrate field localization, harvesting capability or physical reachability.
+The depth-only connected-component localizer achieved pooled F1 values of 0.399 nominally, 0.317 at intermediate noise/dropout and 0.267 under stress. Precision remained low and raw marginal depth-axis coverage remained near zero. Validation-only correction improved marginal coverage but did not establish joint 3D calibration. Robot-specific reachability is outside scope and was not evaluated. These results identify failure modes in a synthetic localization baseline; they do not demonstrate field localization, harvesting capability or physical reachability.
 
 ## Declarations
 
@@ -239,3 +239,40 @@ Funding, conflicts, ethics, author contributions, AI-use disclosure, and data/co
 11. Hu, S., Sun, M., Zhao, C., & Xiong, Y. (2026). Calibration-enhanced multi-view RGB-D vision for robust recognition and 3D localization of strawberries under occlusions. *Computers and Electronics in Agriculture, 241*, 111221. https://doi.org/10.1016/j.compag.2025.111221
 
 **Reference verification:** Author lists, titles, publication years, volume/article numbers, and DOI identifiers were checked against publisher/index records during this revision. Recheck the journal's citation style before submission.
+
+
+## Appendix A: Software-method specification — C02
+
+### Software estimand and output contract
+
+The estimand is the held-out error distribution of depth-only target proposals and camera-frame 3D position estimates under the declared synthetic scene and depth-noise model. A proposal is a software hypothesis, not a confirmed fruit identity or a manipulation command. The benchmark reports matched-target error alongside false proposals, missed targets, abstentions and uncertainty coverage. The target-centre convention is the simulator-defined centre; the visible-surface/centre offset is part of measured estimator error and is not silently corrected using test ground truth.
+
+### Coordinate and measurement contract
+
+Every position must declare its coordinate frame, unit, axis directions, handedness, timestamp and transform provenance. This study uses the camera optical frame (x-right, y-down, z-forward; metres) and the simulator world frame only for deterministic generation and scoring. Transform composition must be testable. Simulator truth is used only for evaluation; inference receives the declared depth observations and camera intrinsics.
+
+Records must retain scene-family/scene IDs, target IDs, simulator truth, depth observation, estimated position, transform parameters, depth-noise/dropout parameters, occlusion, range, split, matching result and validity/abstention flags. Missing, stale or invalid values remain explicit failure cases and must not be silently dropped.
+
+### Localization pipeline and baseline fairness
+
+All methods must receive the same sensor observations, coordinate conventions, target definitions and family-disjoint train/validation/test partitions. Baselines should include a simple depth-component estimator and at least one stronger geometric or robust depth estimator; any oracle upper bound must be labelled separately. Hyperparameters are selected using validation families only. Test families must not select thresholds, filter sizes, depth corrections or model variants. Report error distributions and failure rates, not only means.
+
+### Software output and abstention semantics
+
+The estimator returns camera-frame target candidates and uncertainty summaries under the declared synthetic pinhole/depth model. These outputs do not authorize robot motion, establish grasp feasibility or imply collision-free reachability. A downstream system must abstain on ambiguous, invalid, low-confidence or out-of-distribution observations. No product geometry, arm model, actuator interface or mechanical feasibility checker is required or evaluated in this software study.
+
+### Metrics and statistical interpretation
+
+Report axis-wise bias and absolute error, Euclidean position error, median and upper quantiles, failure-to-estimate, false-proposal and missed-target rates, and both marginal and joint uncertainty coverage. Marginal 95% coverage on each axis does not imply 95% joint 3D coverage. For proposal stages, report precision/recall/F1 with the exact matching tolerance. Resample at scene-family level where scenes share a generator family. Calibration must be fit on validation families only and evaluated once on locked test families.
+
+### Interpretation of current pilot evidence
+
+Low precision/F1 and many false proposals indicate that the current proposal stage does not select targets reliably. Zero raw marginal z-axis coverage indicates calibration failure under the evaluated configuration. Validation-based correction may improve coverage but does not by itself validate the original covariance assumptions; excessive covariance inflation can make intervals uninformative. These are software benchmark findings, not evidence about any physical depth camera or harvesting robot.
+
+### Threats to validity
+
+The virtual sensor may omit reflective-surface failures, sunlight interference, motion blur, temporal correlation, calibration drift and real occlusion. The renderer uses simplified point-splat geometry; the depth-component proposal can merge fruit with trunk/frond clutter. Oracle simulator truth and simple proposals may distort task difficulty. Family counts may be insufficient for narrow uncertainty claims. These limitations restrict claims to the declared synthetic distribution.
+
+### Software-method release criteria
+
+Before claiming a software localization contribution, freeze the target/coordinate contract, source and dependency versions, deterministic family splits, non-oracle inference path, fair baselines, validation-only calibration, locked test results, confidence intervals, failure/abstention accounting and source-to-artifact hashes. Remaining failures must be reported as negative results or limitations; they must not be converted into a pass by changing the test set or acceptance threshold after observing test outcomes.

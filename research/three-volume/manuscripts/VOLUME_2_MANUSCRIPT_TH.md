@@ -179,7 +179,7 @@ Estimator ส่งออก candidate ตำแหน่งเป้าหม�
 
 ![Figure 8. ภาพสังเคราะห์ depth raster และ point cloud จาก pinhole model](../figures/v2_synthetic_depth_and_pointcloud.svg)
 
-*ภาพที่ 8 แสดง scene proxy, depth raster และการ back-project ด้วย pinhole model เป็นภาพสังเคราะห์เชิงอธิบาย ไม่ใช่ raw campaign output หรือค่าที่วัดจาก physical sensor; product-specific reachability ยังไม่ทราบ*
+*ภาพที่ 8 แสดง scene proxy, depth raster และการ back-project ด้วย pinhole model เป็นภาพสังเคราะห์เชิงอธิบาย ไม่ใช่ raw campaign output หรือค่าที่วัดจาก physical sensor; robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน*
 
 ### 3.1 การรวมผลหลาย seed และ uncertainty
 
@@ -209,7 +209,7 @@ nominal/stress pool 99 held-out families จากสาม seeds ส่วน i
 
 ## 6. สรุป
 
-depth-only connected-component localizer ได้ pooled F1 เท่ากับ 0.399 ใน nominal, 0.317 ใน intermediate และ 0.267 ใน stress precision ยังต่ำและ raw marginal depth-axis coverage ใกล้ศูนย์ validation-only correction เพิ่ม marginal coverage แต่ไม่ยืนยัน joint 3D calibration product-specific reachability ไม่ได้คำนวณและยังเป็น UNKNOWN เพราะ robot model ไม่ครบ ผลระบุ failure modes ของ synthetic localization baseline ไม่ได้ยืนยัน field localization, harvesting capability หรือ physical reachability
+depth-only connected-component localizer ได้ pooled F1 เท่ากับ 0.399 ใน nominal, 0.317 ใน intermediate และ 0.267 ใน stress precision ยังต่ำและ raw marginal depth-axis coverage ใกล้ศูนย์ validation-only correction เพิ่ม marginal coverage แต่ไม่ยืนยัน joint 3D calibration robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน ผลระบุ failure modes ของ synthetic localization baseline ไม่ได้ยืนยัน field localization, harvesting capability หรือ physical reachability
 
 ## คำประกาศ
 
@@ -234,44 +234,38 @@ depth-only connected-component localizer ได้ pooled F1 เท่ากั�
 
 **หมายเหตุการตรวจอ้างอิง:** ตรวจสอบชื่อผู้เขียน ชื่อเรื่อง ปี วารสาร เล่ม/เลขบทความ และ DOI จากหน้าผู้จัดพิมพ์/ฐานข้อมูลแล้ว ให้ปรับรูปแบบตามวารสารเป้าหมายก่อนส่ง
 
-## ภาคผนวก A: รายละเอียดเพิ่มเติมด้านวิทยาศาสตร์และระเบียบวิธี — C02
+## ภาคผนวก A: ข้อกำหนดวิธีวิจัยด้านซอฟต์แวร์ — C02
 
-### สิ่งที่ศึกษาและค่าประมาณเป้าหมาย
+### ค่าประมาณเป้าหมายและสัญญาผลลัพธ์ซอฟต์แวร์
 
-งานนี้แยกคำถามสองข้อออกจากกัน ได้แก่ ระบบประมาณตำแหน่งเป้าหมายได้ที่ใด และเครื่องจักรแบบใดสามารถเข้าถึงเป้าหมายนั้นได้จริง ความคลาดเคลื่อนตำแหน่งเป็นตัวชี้วัดของ estimator ส่วน reachability เป็นเงื่อนไขความเป็นไปได้ที่ขึ้นกับ geometry ของหุ่นยนต์ ขีดจำกัดข้อต่อ tool envelope แบบจำลองการชน ตำแหน่งฐาน สถานะ stabilizer น้ำหนักบรรทุก และข้อจำกัดสภาพแวดล้อม ความคลาดเคลื่อนต่ำไม่ได้พิสูจน์ว่าเข้าถึงได้ และผล reachability ของหุ่นยนต์หนึ่งแบบไม่สามารถนำไปใช้กับอีกแบบได้
-
-ค่าประมาณหลักด้าน localization คือการกระจายของ position error ใน scene families ที่กันไว้ทดสอบ ภายใต้ sensor model และ coordinate-frame contract ที่ประกาศไว้ ส่วน reachability จะรายงานได้เมื่อมี robot configuration ที่ระบุครบและ feasibility checker ที่ผ่านการตรวจแยกต่างหาก เนื่องจาก geometry และพารามิเตอร์เชิงกลของผลิตภัณฑ์ยังไม่ครบ สถานะ product-level reachability จึงต้องเป็น UNKNOWN ไม่ใช่อนุมานจาก simulator ทั่วไป
+ค่าประมาณเป้าหมายคือการกระจายของ error บน held-out families สำหรับ depth-only proposals และตำแหน่งสามมิติใน camera frame ภายใต้ scene และ depth-noise model สังเคราะห์ที่ประกาศไว้ proposal เป็นสมมติฐานจากซอฟต์แวร์ ไม่ใช่การยืนยันตัวตนของผลหรือคำสั่ง manipulation การประเมินต้องรายงาน matched-target error ควบคู่กับ false proposals, missed targets, abstentions และ uncertainty coverage นิยาม target centre ใช้จุดศูนย์กลางจาก simulator ดังนั้น offset ระหว่างผิวที่มองเห็นกับจุดศูนย์กลางจะถูกรวมอยู่ใน error ของ estimator และห้ามแก้โดยใช้ test ground truth
 
 ### สัญญาพิกัดและการวัด
 
-ทุกตำแหน่งต้องระบุ frame, หน่วย, ทิศแกน, handedness, timestamp และที่มาของ transform อย่างชัดเจน ต้นฉบับต้องแยก orchard/world, robot base, sensor optical, target และ tool frames การประกอบ transform ต้องตรวจสอบได้ จุดที่มีค่าตัวเลขสมเหตุสมผลแต่ใช้ frame ผิดถือว่าไม่ถูกต้อง ground truth ของเป้าหมายมาจาก geometry ที่กำหนดแน่นอนใน simulator ส่วน sensor observation เกิดจาก virtual-sensor model และห้ามใช้แทน ground truth
+ทุกตำแหน่งต้องระบุ coordinate frame หน่วย ทิศแกน handedness timestamp และที่มาของ transform อย่างชัดเจน งานนี้ใช้ camera optical frame (x-right, y-down, z-forward; เมตร) และใช้ simulator world frame เฉพาะการสร้างฉากกับการให้คะแนน การประกอบ transform ต้องทดสอบได้ simulator truth ใช้เฉพาะการประเมิน ส่วน inference pipeline รับเฉพาะ depth observations และ camera intrinsics ที่กำหนดไว้
 
-ระเบียนข้อมูลควรมี scene-family/scene IDs, target ID, world-frame truth, sensor-frame observation, estimated pose, transform chain, sensor-noise parameters, occlusion, range, timestamp, robot configuration ID และ validity flags ค่าที่ขาดหาย ล้าสมัย หรือไม่ถูกต้องต้องเก็บเป็น failure cases อย่างชัดเจน ไม่ลบทิ้งโดยไม่มีรายงาน
+ระเบียนต้องเก็บ scene-family/scene IDs, target IDs, simulator truth, depth observation, estimated position, transform parameters, depth-noise/dropout parameters, occlusion, range, split, matching result และ validity/abstention flags ค่าที่หาย ล้าสมัย หรือไม่ถูกต้องต้องเก็บเป็น failure cases อย่างชัดเจน ห้ามตัดทิ้งโดยไม่รายงาน
 
 ### Pipeline localization และความเป็นธรรมของ baseline
 
-ทุกวิธีต้องรับ sensor observations, coordinate conventions, target definitions และ train/validation/test partitions ชุดเดียวกัน baseline ควรมี estimator เชิงเรขาคณิตหรือ depth-only, estimator ที่จัดการ outlier อย่างระบุวิธี และ oracle upper bound เฉพาะเมื่อทำเครื่องหมายชัดเจน การปรับพารามิเตอร์ทำจาก validation families เท่านั้น ห้ามใช้ test เลือก threshold, filter size, depth correction หรือ model variant ต้องรายงานการกระจาย error และ failure rate ไม่ใช่เฉพาะค่าเฉลี่ย
+ทุกวิธีต้องรับ sensor observations, coordinate conventions, target definitions และ family-disjoint train/validation/test partitions ชุดเดียวกัน baseline ควรมี depth-component estimator และอย่างน้อยหนึ่ง geometric หรือ robust depth estimator ที่แข็งแรงกว่า หากมี oracle upper bound ต้องแยกรายงานและติดป้ายให้ชัดเจน การเลือก hyperparameters ทำจาก validation families เท่านั้น ห้ามใช้ test families เลือก threshold, filter size, depth correction หรือ model variant ต้องรายงานการกระจาย error และ failure rates ไม่ใช่เฉพาะค่าเฉลี่ย
 
-### นิยาม reachability เฉพาะหุ่นยนต์
+### ขอบเขต output ซอฟต์แวร์และ semantics ของการ abstain
 
-สำหรับ robot configuration q, target pose x, tool geometry G, obstacles O และ operational constraints C ให้ reachability เป็น conjunction ของ inverse-kinematic feasibility, joint-limit compliance, collision-free swept volume, ความเป็นไปได้ของ approach/retreat, base/stabilizer support, payload/torque limits และ safety-zone compliance หากองค์ประกอบที่จำเป็นข้อใดไม่ทราบ ผลรวมระดับผลิตภัณฑ์ต้องเป็น UNKNOWN แขนกลสองข้อต่อทั่วไปใช้ทดสอบ unit tests ของ algorithm ได้ แต่ต้องระบุว่าเป็น generic-fixture feasibility และห้ามถ่ายโอนผลไปยังผลิตภัณฑ์เก็บเกี่ยวมะพร้าว
+Estimator ส่งออก candidate ตำแหน่งเป้าหมายใน camera frame และ uncertainty summaries ภายใต้แบบจำลอง pinhole/depth สังเคราะห์ที่ประกาศไว้ ผลลัพธ์นี้ไม่ใช่คำสั่งอนุญาตให้หุ่นยนต์เคลื่อนที่ ไม่ใช่หลักฐาน grasp feasibility และไม่ยืนยัน collision-free reachability ระบบปลายทางต้อง abstain เมื่อข้อมูลกำกวม ไม่ถูกต้อง confidence ต่ำ หรืออยู่นอก distribution งานซอฟต์แวร์นี้ไม่ต้องใช้หรือประเมิน product geometry, arm model, actuator interface หรือ mechanical feasibility checker
 
 ### ตัวชี้วัดและการตีความทางสถิติ
 
-การประเมิน localization ควรรายงาน axis-wise bias และ absolute error, Euclidean position error, median และ upper quantiles, failure-to-estimate, outlier rate และ coverage ทั้ง marginal และ joint สำหรับ uncertainty intervals ค่า coverage 95% แยกแต่ละแกนไม่ได้หมายความว่า joint 3D coverage เท่ากับ 95% หากมีขั้นตอน target proposal ให้รายงาน precision/recall/F1 พร้อม matching tolerance ที่แน่นอน ตัวชี้วัด reachability ในอนาคตต้องมี false-reachable และ false-unreachable rates สมมติฐาน collision checker และสัดส่วน UNKNOWN การ resampling ต้องทำระดับ family เมื่อ scenes มีแหล่งกำเนิดร่วมกัน
+รายงาน axis-wise bias และ absolute error, Euclidean position error, median และ upper quantiles, failure-to-estimate, false-proposal และ missed-target rates รวมทั้ง marginal และ joint uncertainty coverage ค่า marginal coverage 95% ในแต่ละแกนไม่ได้หมายความว่า joint 3D coverage เท่ากับ 95% ขั้นตอน proposal ต้องรายงาน precision/recall/F1 พร้อม matching tolerance ที่แน่นอน การ resampling ต้องทำระดับ scene family เมื่อ scenes ใช้ generator family ร่วมกัน การ calibration ต้อง fit จาก validation families เท่านั้นและประเมินครั้งเดียวบน locked test families
 
-### การอ่านผล pilot ปัจจุบัน
+### การตีความหลักฐาน pilot ปัจจุบัน
 
-ผล depth-only pilot ที่มี precision/F1 ต่ำและ false proposals สูง แสดงว่าขั้นตอน proposal ยังเลือกเป้าหมายได้ไม่ดีพอ ค่า raw marginal 95% depth-axis coverage ที่เป็นศูนย์เป็นสัญญาณ calibration failure ภายใต้ configuration ที่ประเมิน การแก้ไขที่เลือกจาก validation แล้วทำให้ marginal coverage ดีขึ้น ไม่ได้พิสูจน์ joint 3D calibration และห้ามอธิบายว่าเป็นวิธีแก้ทั่วไป ผลนี้ชี้ให้เห็นความจำเป็นของ sensor modelling และ calibration analysis ที่ดีขึ้น แต่ไม่ใช่หลักฐานเกี่ยวกับกล้อง depth จริงหรือแขนเก็บเกี่ยวที่ทำงานได้
-
-### การส่งผ่านความไม่แน่นอนไปสู่ข้อจำกัดเชิงวิศวกรรม
-
-การวิเคราะห์ต่อไปควรส่งผ่าน target-position uncertainty ผ่าน transform chain ไปยังขอบเขต workspace เฉพาะหุ่นยนต์ และแยก perception uncertainty ออกจาก geometric-model และ mechanical uncertainty เป้าหมายที่อยู่ใกล้ขอบเขต workspace ไม่ควรถูกระบุว่าเข้าถึงได้เพียงเพราะ point estimate อยู่ด้านใน ต้องมีเหตุผลรองรับ conservative margins จากแหล่งความไม่แน่นอนที่วัดหรือจำกัดขอบเขตได้ หากยังไม่มี bounds ระบบควร abstain หรือส่งผล UNKNOWN
+precision/F1 ต่ำและ false proposals จำนวนมากแสดงว่าขั้นตอน proposal ปัจจุบันยังเลือกเป้าหมายได้ไม่น่าเชื่อถือ raw marginal z-axis coverage ที่เป็นศูนย์แสดง calibration failure ภายใต้ configuration ที่ประเมิน การแก้จาก validation อาจเพิ่ม coverage แต่ไม่ได้ยืนยันสมมติฐาน covariance เดิมด้วยตัวมันเอง และการขยาย covariance มากเกินไปอาจทำให้ช่วง uncertainty ไม่มีประโยชน์ ผลเหล่านี้เป็นผล benchmark ซอฟต์แวร์ ไม่ใช่หลักฐานเกี่ยวกับ depth camera หรือหุ่นยนต์เก็บเกี่ยวจริง
 
 ### ภัยคุกคามต่อความเที่ยงตรง
 
-Virtual sensor อาจไม่ครอบคลุม depth failure จากพื้นผิวสะท้อน แสงแดด motion blur calibration drift และ occlusion จริง geometry ทั่วไปไม่แทน link dimensions, joint limits, boom flex, tool envelope, base stability, soil interaction หรือ payload ของผลิตภัณฑ์ oracle target truth และ proposal แบบง่ายอาจทำให้ผลดูดีเกินจริง จำนวน family อาจไม่พอสำหรับข้อสรุปด้าน uncertainty ที่แคบ ข้อจำกัดเหล่านี้ห้ามสรุป physical reachability หรือ field performance
+virtual sensor อาจไม่ครอบคลุมความล้มเหลวจากพื้นผิวสะท้อน แสงแดด motion blur temporal correlation calibration drift และ occlusion จริง renderer ใช้ point-splat geometry แบบง่าย และ depth-component proposal อาจรวมผลเข้ากับ trunk/frond clutter ได้ simulator truth แบบ oracle และ proposal แบบง่ายอาจทำให้ความยากของงานคลาดเคลื่อน จำนวน families อาจไม่เพียงพอสำหรับข้อสรุป uncertainty ที่แคบ ข้อจำกัดเหล่านี้จำกัดข้อกล่าวอ้างให้อยู่ภายใน synthetic distribution ที่ประกาศไว้
 
-### เกณฑ์ก่อนกล่าวอ้าง reachability ของผลิตภัณฑ์
+### เกณฑ์การปล่อยผลงานวิธีการซอฟต์แวร์
 
-ก่อนรายงานผลระดับผลิตภัณฑ์ ต้องตรึง robot model ที่ traceable จาก CAD, joint/actuator limits, tool และ payload geometry, base/stabilizer constraints, mass และ centre of gravity, soil-support assumptions, collision geometry, sensor calibration และ feasibility checker ที่ทดสอบแยกต่างหาก โมเดลทั้งหมดต้องมี version และ provenance จนกว่าจะครบ สถานะ product-specific reachability คือ UNKNOWN และ journal submission ยังคง NO-GO
+ก่อนกล่าวอ้าง contribution ด้าน software localization ต้องตรึง target/coordinate contract, source และ dependency versions, deterministic family splits, non-oracle inference path, fair baselines, validation-only calibration, locked test results, confidence intervals, failure/abstention accounting และ source-to-artifact hashes หากยังมี failure ต้องรายงานเป็น negative result หรือ limitation ห้ามเปลี่ยน test set หรือ acceptance threshold หลังเห็นผล test เพื่อเปลี่ยน failure ให้เป็น pass
