@@ -38,6 +38,18 @@ class PoseUncertaintyTests(unittest.TestCase):
         )
         self.assertGreater(r["covariance_m2"][0][0], independent["covariance_m2"][0][0])
 
+    def test_full_covariance_matches_closed_form_correlated_x_variance(self):
+        cov = [[0.0] * 7 for _ in range(7)]
+        cov[0][0] = 0.25
+        cov[2][2] = 0.0004
+        cov[0][2] = cov[2][0] = 0.005
+        result = propagate_pixel_depth_covariance(
+            322.0, 241.0, 4.0, K, input_covariance=cov
+        )
+        # x=(u-cx)z/fx; dx/du=0.008 and dx/dz=0.004.
+        expected = (0.008**2 * 0.25) + (0.004**2 * 0.0004) + (2 * 0.008 * 0.004 * 0.005)
+        self.assertAlmostEqual(result["covariance_m2"][0][0], expected, places=12)
+
     def test_full_covariance_rejects_non_psd_matrix(self):
         cov = [[0.0] * 7 for _ in range(7)]
         cov[0][0] = cov[2][2] = 1.0
