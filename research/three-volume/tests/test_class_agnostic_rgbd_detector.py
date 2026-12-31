@@ -75,6 +75,7 @@ class ClassAgnosticRGBDDetectorTests(unittest.TestCase):
         self.assertIn("precision", detection)
         self.assertIn("recall", detection)
         self.assertIn("mean_matched_iou", detection)
+        self.assertIn("exact maximum-cardinality one-to-one assignment", detection["matching"])
         self.assertIn("oracle-ROI upper bound for the appearance classifier only", result["roi_policy"])
 
 
