@@ -72,16 +72,19 @@
 4. Select a target journal for each paper only after checking its current aims/scope, article type, submission rules, indexing database/category/year and official journal ranking evidence.
 5. Confirm a no-mandatory-fee subscription route before formatting or preparing cover letters. Optional paid open access must not be selected.
 
-## 4. Preliminary journal-fit screen (not journal selection)
+## 4. Preliminary journal-fit and fee screen (not journal selection)
 
-| Paper | Preliminary venue to investigate | Current fit / caution | Decision |
+The following official publisher pages were checked on 2026-12-31. The subscription routes explicitly state **no publication fee charged to authors**; optional open-access APCs are not compatible with the current zero-cost policy and must not be selected.
+
+| Paper | Venue to investigate | Scope / fee evidence | Current decision |
 |---|---|---|---|
-| C01 / C02 | [Computers and Electronics in Agriculture](https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture) | Hybrid/subscription route may avoid mandatory OA charges, but its guidance cautions that synthetic/prototype-only results are preliminary and expects stronger author-controlled data. Current synthetic-only papers are not yet ready for this venue. | HOLD |
-| C03 | [Robotics and Autonomous Systems](https://www.sciencedirect.com/journal/robotics-and-autonomous-systems) | Potential subscription-route venue for robotics methods, but current predictor and safety evidence do not yet provide sufficient novelty/validation. Current indexing/category/year must be checked from official databases before selection. | HOLD |
-| C03 | [Journal of Field Robotics](https://onlinelibrary.wiley.com/journal/15564967) | Field/experimental evidence expectations make the current simulation-only work a poor fit. | Do not select now |
-| C01 / C02 / C03 | [Journal of Agricultural Engineering](https://www.agroengineering.org/) | Possible no-mandatory-fee route to investigate, but current scope and indexing/rank/category/year have not been verified. | HOLD |
+| C01 | [Computers and Electronics in Agriculture](https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture) | Scope includes agricultural computer vision, AI, sensors, machine vision and simulation. Subscription route: no author publication fee; optional OA APC USD 3,500. The journal explicitly says synthetic/prototype-only ML work is preliminary and encourages a more scientifically rigorous author-generated dataset. | HOLD — C01 still has palette shortcut, oracle ROI and low-fidelity renderer. |
+| C02 | [Biosystems Engineering](https://www.sciencedirect.com/journal/biosystems-engineering) | Scope includes engineering science, quantitative modelling, machinery and instrumentation for biological systems. Subscription route: no author publication fee; optional OA APC USD 3,350. | HOLD — localization precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. |
+| C03 | [Robotics and Autonomous Systems](https://www.sciencedirect.com/journal/robotics-and-autonomous-systems) | Scope includes theoretical, computational and experimental autonomous-system methods. Subscription route: no author publication fee; optional OA APC USD 2,940. | HOLD — non-oracle predictor does not improve static A*; generic planar model only; no product/physical validation. |
+| C03 | [Journal of Field Robotics](https://onlinelibrary.wiley.com/journal/15564967) | Field robotics is a plausible topical venue, but the present simulation-only evidence is not yet a fit for a field-validated claim. Fee route not verified in this screen. | Do not select now |
+| C01 / C02 / C03 | [Journal of Agricultural Engineering](https://www.agroengineering.org/) | Official APC page states EUR 600 per article plus applicable tax; this conflicts with PUI89 strict zero-cost publication policy. | EXCLUDE unless the fee policy changes or a full waiver is confirmed in writing. |
 
-No venue has been selected. No Q1/Q2 or indexing claim is made. The journal screen is a preliminary scope/fee check only; it is not a substitute for official Clarivate/Scopus verification.
+No venue has been selected. No Q1/Q2 or indexing claim is made. Scopus/Clarivate category and ranking year must be verified from official database records immediately before selection; this screen is only scope and author-fee-route evidence. No paid OA option or mandatory APC may be accepted.
 
 ## 5. Release criteria
 
