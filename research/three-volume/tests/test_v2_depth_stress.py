@@ -27,6 +27,9 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("raw_joint_3d_95_coverage",a["test_metrics"])
   self.assertIn("validation_calibrated_joint_3d_95_coverage",a["test_metrics"])
   self.assertIn("family_cluster_bootstrap_95",a)
+  self.assertIn("rgbd_non_oracle_proposal_benchmark",a)
+  self.assertEqual(a["rgbd_non_oracle_proposal_benchmark"]["threshold_selection"],"validation-family F1; locked test families used once")
+  self.assertIn("precision",a["rgbd_non_oracle_proposal_benchmark"]["test_metrics"])
   geometry=a["robot_geometry_reference"]
   self.assertEqual(geometry["stowed_length_midpoint"],2600)
   self.assertEqual(geometry["deployed_stabilizer_width_datum_midpoint"],3200)

@@ -13,11 +13,15 @@ try:
  from .render_nuisance import apply_nuisance
  from .depth_component_localization import localize_depth_components
  from .pose_uncertainty import propagate_pixel_depth_covariance
+ from .class_agnostic_rgbd_detector import detect_fruit_candidates
+ from .rgbd_camera_model import unproject_pixel
 except ImportError:
  from coconut_3d_scene import render_scene
  from render_nuisance import apply_nuisance
  from depth_component_localization import localize_depth_components
  from pose_uncertainty import propagate_pixel_depth_covariance
+ from class_agnostic_rgbd_detector import detect_fruit_candidates
+ from rgbd_camera_model import unproject_pixel
 
 def _p95(values):
  values=sorted(values)
@@ -129,13 +133,40 @@ def _filter_depth_proposals(candidates,*,min_pixels=12,min_fill_ratio=0.20,min_a
    selected.append({**candidate,"bbox_aspect_ratio":aspect,"bbox_fill_ratio":fill})
  return selected
 
+def _evaluate_rgbd_proposals(rows,threshold,tolerance=.35):
+ totals={"tp":0,"fp":0,"fn":0}; errors=[]
+ for row in rows:
+  selected=[c for c in row["candidates"] if c["score"]>=threshold]
+  tp,fp,fn,errs,_=_match(selected,row["truth"],tolerance)
+  totals["tp"]+=tp; totals["fp"]+=fp; totals["fn"]+=fn; errors.extend(errs)
+ p=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0.0
+ r=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0.0
+ return {"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
+  "precision":p,"recall":r,"f1":2*p*r/(p+r) if p+r else 0.0,
+  "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
+  "p95_matched_centre_error_m":_p95(errors) if errors else None,
+  "scenes":len(rows),"candidate_count":sum(sum(c["score"]>=threshold for c in row["candidates"]) for row in rows)}
+
+def _calibrate_rgbd_proposals(rows):
+ validation=[r for r in rows if r["split"]=="validation"]
+ test=[r for r in rows if r["split"]=="test"]
+ if not validation or not test: return {"status":"insufficient_validation_or_test_families"}
+ thresholds=sorted({0.0,*[c["score"] for row in validation for c in row["candidates"]]})
+ scored=[(_evaluate_rgbd_proposals(validation,t),t) for t in thresholds]
+ val,best=max(scored,key=lambda item:(item[0]["f1"],item[0]["precision"],item[1]))
+ test_metrics=_evaluate_rgbd_proposals(test,best)
+ return {"inference":"RGB and noisy depth only; no instance mask or class labels",
+  "threshold_selection":"validation-family F1; locked test families used once",
+  "selected_score_threshold":best,"validation_metrics":val,"test_metrics":test_metrics,
+  "test_families":len({r["scene_family_id"] for r in test})}
+
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
  if isinstance(depth_sigma_m,bool) or not isinstance(depth_sigma_m,(int,float)) or not math.isfinite(float(depth_sigma_m)) or depth_sigma_m<0:
   raise ValueError("depth_sigma_m must be a finite non-negative number")
  if isinstance(dropout,bool) or not isinstance(dropout,(int,float)) or not math.isfinite(float(dropout)) or not 0<=dropout<1:
   raise ValueError("dropout must be a finite number in [0,1)")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]; validation_joint_d2=[]; rgbd_rows=[]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -160,6 +191,13 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
   candidates=_filter_depth_proposals(result["candidates"],min_pixels=12,min_fill_ratio=.20,min_aspect=.45,max_aspect=2.2)
   candidates=[c for c in candidates if c["pixel_count"]<=900]
   truth=[o["center_camera_xyz_m"] for o in scene["ground_truth"]["objects"]]
+  rgbd_result=detect_fruit_candidates(scene["rgb"],depth,min_depth_m=2.5,max_depth_m=4.7)
+  rgbd_candidates=[]
+  for proposal in rgbd_result["candidates"]:
+   x0,y0,x1,y1=proposal["bbox_xyxy"]
+   u=(x0+x1)/2.0; v=(y0+y1)/2.0; z=proposal["median_depth_m"]
+   rgbd_candidates.append({**proposal,"estimate_camera_xyz_m":unproject_pixel(u,v,z,intr)})
+  rgbd_rows.append({"scene_family_id":family,"split":split,"truth":truth,"candidates":rgbd_candidates})
   tp,fp,fn,errs,pairs=_match(candidates,truth,.35)
   if split=="validation":
    for cand,gt in pairs:
@@ -232,6 +270,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "reachability_status":"UNKNOWN","reachability_computation_permitted":False
   },
   "proposal_filter":{"method":"depth-component geometric compactness","min_pixels":12,"min_bbox_fill_ratio":0.20,"bbox_aspect_ratio":[0.45,2.2],"max_pixels":900,"thresholds":"fixed a priori; not selected on test data"},
+  "rgbd_non_oracle_proposal_benchmark":_calibrate_rgbd_proposals(rgbd_rows),
   "matching":"exact maximum-cardinality one-to-one assignment, then minimum total 3D distance within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
