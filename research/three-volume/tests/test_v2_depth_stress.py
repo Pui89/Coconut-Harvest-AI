@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals, _calibrate_joint_coverage, _bias_correct_position
+from run_v2_depth_stress import run, _match, _mahalanobis_squared, _filter_depth_proposals, _calibrate_joint_coverage, _bias_correct_position, _empirical_joint_covariance_calibration
 class V2DepthStressTests(unittest.TestCase):
  def test_proposal_filter_rejects_thin_and_sparse_components(self):
   candidates=[
@@ -28,6 +28,15 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertEqual(result["raw_joint_coverage"],0.5)
   self.assertEqual(result["bias_corrected_calibrated_joint_coverage"],1.0)
   self.assertGreaterEqual(result["covariance_inflation_factor"],1.0)
+ def test_empirical_joint_covariance_calibration_is_validation_only_and_finite(self):
+  validation=[[.2,.0,-.1],[.21,.01,-.11],[.19,-.01,-.09],[.22,.02,-.12],[.18,-.02,-.08],[.2,.01,-.1]]
+  test=[[.2,.0,-.1],[.22,.02,-.12]]
+  result=_empirical_joint_covariance_calibration(validation,test)
+  self.assertEqual(result["validation_n"],6)
+  self.assertEqual(result["test_n"],2)
+  self.assertTrue(all(math.isfinite(x) for row in result["covariance_m2"] for x in row))
+  self.assertIsNotNone(result["test_empirical_joint_coverage"])
+  with self.assertRaises(ValueError): _empirical_joint_covariance_calibration(validation[:3],test)
  def test_bias_corrected_position_removes_validation_estimated_offset(self):
   self.assertEqual(_bias_correct_position([1.2,1.9,3.7],[0.2,-0.1,-0.3]),[1.0,2.0,4.0])
   with self.assertRaises(ValueError): _bias_correct_position([1,2],[0,0])

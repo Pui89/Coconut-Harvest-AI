@@ -57,6 +57,34 @@ def _bias_correct_position(position,bias):
   raise ValueError("position and bias must be finite numeric values")
  return [float(position[j])-float(bias[j]) for j in range(3)]
 
+def _empirical_joint_covariance_calibration(validation_residuals,test_residuals,threshold=7.814727903251179,shrinkage=0.15):
+ if len(validation_residuals)<4:
+  raise ValueError("at least four validation residuals are required for empirical covariance")
+ if isinstance(shrinkage,bool) or not isinstance(shrinkage,(int,float)) or not 0<=shrinkage<=1:
+  raise ValueError("shrinkage must be in [0,1]")
+ if isinstance(threshold,bool) or not isinstance(threshold,(int,float)) or not math.isfinite(float(threshold)) or threshold<=0:
+  raise ValueError("threshold must be finite and positive")
+ bias=[statistics.median([float(row[j]) for row in validation_residuals]) for j in range(3)]
+ centered=[[float(r[j])-bias[j] for j in range(3)] for r in validation_residuals]
+ means=[statistics.mean(row[j] for row in centered) for j in range(3)]
+ covariance=[[sum((row[i]-means[i])*(row[j]-means[j]) for row in centered)/(len(centered)-1)
+              for j in range(3)] for i in range(3)]
+ diagonal=[max(covariance[i][i],1e-9) for i in range(3)]
+ covariance=[[(1.0-float(shrinkage))*covariance[i][j] if i!=j else covariance[i][i]
+              for j in range(3)] for i in range(3)]
+ for i in range(3): covariance[i][i]=max(1e-9,(1.0-float(shrinkage))*covariance[i][i]+float(shrinkage)*diagonal[i])
+ val_d2=[_mahalanobis_squared(row,covariance) for row in centered]
+ val_d2=[v for v in val_d2 if v is not None and math.isfinite(v)]
+ if len(val_d2)<4: raise ValueError("empirical validation covariance is not positive definite")
+ scale=max(1.0,_p95(val_d2)/float(threshold))
+ test_d2=[_mahalanobis_squared([float(r[j])-bias[j] for j in range(3)],covariance) for r in test_residuals]
+ valid=[v for v in test_d2 if v is not None and math.isfinite(v)]
+ coverage=sum(v/scale<=threshold for v in valid)/len(valid) if valid else None
+ return {"bias_m":bias,"covariance_m2":covariance,"shrinkage":float(shrinkage),
+         "covariance_inflation_factor":scale,"validation_n":len(val_d2),"test_n":len(valid),
+         "validation_empirical_joint_coverage":sum(v/scale<=threshold for v in val_d2)/len(val_d2),
+         "test_empirical_joint_coverage":coverage,"test_joint_d2":[v/scale if v is not None else None for v in test_d2]}
+
 def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_residuals,test_covariances,threshold=7.814727903251179):
  if not validation_residuals or len(validation_residuals)!=len(validation_covariances):
   raise ValueError("validation residuals and covariances must be non-empty and paired")
@@ -79,7 +107,8 @@ def _calibrate_joint_coverage(validation_residuals,validation_covariances,test_r
  return {"bias_m":bias,"covariance_inflation_factor":scale,"validation_joint_d2_n":len(validation_d2),
          "test_joint_n":len(valid),"raw_joint_coverage":raw_coverage,
          "bias_corrected_calibrated_joint_coverage":calibrated_coverage,"raw_joint_d2":raw_d2,
-         "bias_corrected_calibrated_joint_d2":[v/scale if v is not None else None for v in calibrated_d2]}
+         "bias_corrected_calibrated_joint_d2":[v/scale if v is not None else None for v in calibrated_d2],
+         "empirical_residual_covariance":_empirical_joint_covariance_calibration(validation_residuals,test_residuals,threshold)}
 
 def _cluster_bootstrap(rows,seed=20261229,replicates=500):
  test=[r for r in rows if "split" not in r]
@@ -280,6 +309,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  calibrated_joint_d2=joint_calibration["bias_corrected_calibrated_joint_d2"]
  raw_joint_coverage=joint_calibration["raw_joint_coverage"]
  calibrated_joint_coverage=joint_calibration["bias_corrected_calibrated_joint_coverage"]
+ empirical_joint=joint_calibration["empirical_residual_covariance"]
  for row,raw_d2,cal_d2 in zip(uncertainty_rows,raw_joint_d2,calibrated_joint_d2):
   row["raw_joint_mahalanobis_squared"]=raw_d2
   row["validation_calibrated_joint_mahalanobis_squared"]=cal_d2
@@ -301,14 +331,18 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
     "p95_matched_centre_error_m":sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,
     "bias_corrected_mean_matched_centre_error_m":statistics.mean(bias_corrected_errors) if bias_corrected_errors else None,
-    "bias_corrected_p95_matched_centre_error_m":sorted(bias_corrected_errors)[math.ceil(.95*len(bias_corrected_errors))-1] if bias_corrected_errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"raw_joint_3d_95_coverage":raw_joint_coverage,"validation_calibrated_joint_3d_95_coverage":calibrated_joint_coverage,"joint_3d_uncertainty_n":joint_calibration["test_joint_n"],"joint_3d_calibration":{"method":"validation-only componentwise median bias correction then scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":joint_calibration["validation_joint_d2_n"],"bias_m":joint_calibration["bias_m"],"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
+    "bias_corrected_p95_matched_centre_error_m":sorted(bias_corrected_errors)[math.ceil(.95*len(bias_corrected_errors))-1] if bias_corrected_errors else None,"marginal_95pct_axis_coverage_xyz":[axis_cover[j]/axis_n if axis_n else None for j in range(3)],"validation_calibrated_marginal_95pct_axis_coverage_xyz":[calibrated_axis_cover[j]/axis_n if axis_n else None for j in range(3)],"raw_joint_3d_95_coverage":raw_joint_coverage,"validation_calibrated_joint_3d_95_coverage":calibrated_joint_coverage,
+    "empirical_residual_covariance_joint_3d_95_coverage":empirical_joint["test_empirical_joint_coverage"],
+    "empirical_residual_covariance_inflation_factor":empirical_joint["covariance_inflation_factor"],
+    "empirical_residual_covariance_matrix_m2":empirical_joint["covariance_m2"],
+    "joint_3d_uncertainty_n":joint_calibration["test_joint_n"],"joint_3d_calibration":{"method":"validation-only componentwise median bias correction then scalar covariance inflation using chi-square df=3 95% threshold","validation_matched_targets":joint_calibration["validation_joint_d2_n"],"bias_m":joint_calibration["bias_m"],"covariance_inflation_factor":joint_scale,"chi_square_df3_95_threshold":joint_threshold_95},"uncertainty_matched_targets":axis_n,"uncertainty_calibration":{"validation_matched_targets_per_axis":[len(v) for v in calibration_residuals],"bias_m":[statistics.median(v) if v else 0.0 for v in calibration_residuals],"scale_factor":[max(1.0,_p95([abs(residual-(statistics.median(calibration_residuals[j]) if calibration_residuals[j] else 0.0))/max(1e-9,sigma) for residual,sigma in zip(calibration_residuals[j],calibration_sigmas[j])])/1.96) if calibration_residuals[j] else 1.0 for j in range(3)],"method":"median axis bias and 95th percentile standardized absolute residual, fit on validation families only"}},
   "software_scope":"3D localization and uncertainty estimation only; robot-specific reachability, mechanical geometry and physical integration are outside this software study",
   "proposal_filter":{"method":"depth-component geometric compactness","min_pixels":12,"min_bbox_fill_ratio":0.20,"bbox_aspect_ratio":[0.45,2.2],"max_pixels":900,"thresholds":"fixed a priori; not selected on test data"},
   "rgbd_non_oracle_proposal_benchmark":_calibrate_rgbd_proposals(rgbd_rows),
   "matching":"exact maximum-cardinality one-to-one assignment, then minimum total 3D distance within 0.35 m; simulator truth used only for scoring",
   "scenario_log":rows,"uncertainty_log":uncertainty_rows,
   "family_cluster_bootstrap_95":_cluster_bootstrap(rows,seed+7),
-  "uncertainty_note":"Raw joint 3D Mahalanobis coverage and validation-calibrated joint coverage are reported using a chi-square df=3 reference. Calibration estimates componentwise residual bias on validation families only, then inflates covariance using validation joint residuals; it remains a synthetic first-order model with independent pixel/depth/intrinsic input variances, not a physical sensor calibration.",
+  "uncertainty_note":"Raw analytic joint coverage, bias-corrected analytic covariance coverage and empirical validation-residual covariance coverage are reported using a chi-square df=3 reference. Both calibrations use validation families only; empirical covariance is a software-model calibration, not a physical sensor calibration.",
   "limitations":["synthetic pinhole point-splat depth only","component proposals may include trunk/frond clutter",
    "no semantic target association or real sensor calibration","no robot-specific reachability claim; this study evaluates software localization only"]}
 def main():
