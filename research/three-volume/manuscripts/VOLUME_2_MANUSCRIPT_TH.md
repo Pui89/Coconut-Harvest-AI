@@ -3,7 +3,7 @@
 **ชื่อเรื่อง:** การระบุตำแหน่งทะลายมะพร้าว 3 มิติและความไม่แน่นอนของการวัด  
 **ผู้เขียน:** Nuanmanee Phromnil; Olarik Surinta  
 **สังกัด, ORCID และผู้ประสานงานบทความ:** [รอยืนยันจากผู้เขียน]  
-**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผล depth-only stress pilot และ CI artifact ล่าสุด precision และ uncertainty calibration ยังไม่เพียงพอ และ reachability ของหุ่นยนต์ผลิตภัณฑ์ยังเป็น UNKNOWN **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผล depth-only stress pilot และ CI artifact ล่าสุด precision และ uncertainty calibration ยังไม่เพียงพอ ส่วน reachability ของหุ่นยนต์จริงอยู่นอกขอบเขตงานซอฟต์แวร์นี้และไม่ได้ทำการประเมิน **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 
@@ -11,7 +11,7 @@
 การเก็บเกี่ยวด้วยหุ่นยนต์ต้องแยกการระบุตำแหน่งเป้าหมายออกจาก reachability เฉพาะหุ่นยนต์ ข้อเสนอจาก depth อาจระบุตำแหน่งที่เป็นไปได้แต่ยังมี false proposals จำนวนมาก ความคลาดเคลื่อนสูง หรือ uncertainty ที่ไม่ calibrated
 
 ### วัตถุประสงค์
-ประเมิน depth-only multi-target localization ภายใต้ระดับ depth noise และ dropout หลายระดับ วิเคราะห์ความไม่ calibrated ของ pinhole uncertainty และกำหนดขอบเขตหลักฐานสำหรับ product-specific reachability
+ประเมิน depth-only multi-target localization ภายใต้ระดับ depth noise และ dropout หลายระดับ วิเคราะห์ความไม่ calibrated ของ pinhole uncertainty และกำหนดขอบเขตการใช้งานของผลประมาณตำแหน่งและเงื่อนไขที่ซอฟต์แวร์ต้อง abstain
 
 ### วิธีการ
 สร้าง synthetic orchard 180 scene families ต่อ seed มีผล 1–3 ผลต่อฉาก ทดสอบ nominal (5 มม., dropout 5%), intermediate (10 มม., 15%) และ stress (20 มม., 25%) ใช้ depth connected components สร้าง proposals โดยไม่ใช้ simulator mask ระหว่าง inference และใช้ geometry จาก simulator เฉพาะตอนให้คะแนนแบบ one-to-one ภายใน tolerance 0.35 ม. เพิ่มอีกสอง seed สำหรับทั้งสามเงื่อนไข และใช้ family-cluster bootstrap จาก held-out families
@@ -26,11 +26,11 @@
 
 ## 1. บทนำ
 
-หุ่นยนต์เก็บเกี่ยวทางการเกษตรทำงานในสภาพแวดล้อมที่ซับซ้อน เป้าหมายอาจถูกใบ กิ่ง และผลอื่นบดบัง ระบบที่เชื่อถือได้ต้องประมาณตำแหน่งเป้าหมายใน coordinate frame ที่สอดคล้องกัน และตรวจสอบว่าฐานเคลื่อนที่กับแขนกลรุ่นที่กำหนดสามารถเข้าถึงเป้าหมายโดยไม่ชนสิ่งกีดขวางได้หรือไม่ จึงไม่ควรรวมงานเหล่านี้ไว้ในคะแนน object detection เพียงค่าเดียว
+หุ่นยนต์เก็บเกี่ยวทางการเกษตรทำงานในสภาพแวดล้อมที่ซับซ้อน เป้าหมายอาจถูกใบ กิ่ง และผลอื่นบดบัง pipeline ซอฟต์แวร์ด้าน perception ต้องประมาณตำแหน่งเป้าหมายใน coordinate frame ที่สอดคล้องกัน แสดงความไม่แน่นอน และ abstain เมื่อข้อมูล depth ไม่เพียงพอ ส่วนความสามารถในการเข้าถึงเป้าหมายของกลไกจริงเป็นงานวิศวกรรมปลายทางที่อยู่นอกขอบเขตบทความนี้
 
-งานก่อนหน้าได้ศึกษาการประมาณ grasp pose โดยคำนึงถึงเรขาคณิตและ workspace ของสวนผลไม้ Liu และคณะ (2024) ใช้ RGB-D point-cloud obstacle geometry, แบบจำลองแขนกล Denavit–Hartenberg, Levenberg–Marquardt inverse kinematics และ Bi-RRT ในสวนจำลอง ส่วน Han และคณะ (2025) ผสาน reachability/inverse-reachability maps กับ camera/hand–eye calibration, ROS 2 และ simulated orchard ขณะที่ Zhang และคณะ (2024) รายงานระบบหุ่นยนต์เก็บแอปเปิลพร้อมการทดสอบภาคสนาม ดังนั้นการอ้าง novelty จาก RGB-D localization, DH kinematics, collision checking หรือ reachability maps โดยทั่วไปจึงไม่เพียงพอ งานนี้จำกัด contribution ที่จะทดสอบไว้ที่ deterministic scene-graph ground-truth contract, ความหมายของ coordinate transforms และ invalid-depth ที่ชัดเจน, การประเมินกับ scene families ที่กันออกจากชุดพัฒนา และการวิเคราะห์ false-safe ที่เชื่อม localization เข้ากับ feasibility เฉพาะหุ่นยนต์อย่างตรวจสอบได้ การทดสอบกล้องหรือแขนกล fixture ขนาดเล็กเพียงอย่างเดียวไม่สามารถยืนยัน contribution ดังกล่าวได้
+งานก่อนหน้าได้ศึกษาการประมาณ grasp pose โดยคำนึงถึงเรขาคณิตและ workspace ของสวนผลไม้ Liu และคณะ (2024) ใช้ RGB-D point-cloud obstacle geometry, แบบจำลองแขนกล Denavit–Hartenberg, Levenberg–Marquardt inverse kinematics และ Bi-RRT ในสวนจำลอง ส่วน Han และคณะ (2025) ผสาน reachability/inverse-reachability maps กับ camera/hand–eye calibration, ROS 2 และ simulated orchard ขณะที่ Zhang และคณะ (2024) รายงานระบบหุ่นยนต์เก็บแอปเปิลพร้อมการทดสอบภาคสนาม ดังนั้นการอ้าง novelty จาก RGB-D localization, DH kinematics, collision checking หรือ reachability maps โดยทั่วไปจึงไม่เพียงพอ งานนี้จำกัด contribution ด้านซอฟต์แวร์ไว้ที่ deterministic scene-graph ground-truth contract, ความหมายของ coordinate transforms และ invalid-depth ที่ชัดเจน, การประเมินกับ scene families ที่แยกจากชุดพัฒนา, การวัด non-oracle depth proposal และการปรับเทียบ uncertainty ด้วย validation เท่านั้น โดยไม่กล่าวอ้าง mechanical reachability หรือ physical integration
 
-มีงานที่เกี่ยวข้องกับมะพร้าวโดยตรงเผยแพร่แล้ว Fu และคณะ (2026) รายงานการแบ่งส่วนภาพหลายเป้าหมายในเรือนยอดมะพร้าว ครอบคลุมทะลาย ก้านทะลาย และใบ พร้อมวิธีระบุตำแหน่งจุดตัด/จุดเก็บเกี่ยวจากเรขาคณิต งานดังกล่าวใช้ภาพเรือนยอดที่ติดป้ายกำกับโดยมนุษย์และรายงานผลการแบ่งส่วนกับการระบุตำแหน่งจุดเก็บเกี่ยว โครงการนี้จะไม่นำข้อมูลหรือ annotation ดังกล่าวมาใช้ เนื่องจากนโยบายปัจจุบันกำหนด synthetic-only และไม่ใช้ human annotations อย่างไรก็ตาม งานนี้ทำให้การอ้าง novelty แบบกว้าง ๆ ว่าเป็นผู้ริเริ่ม coconut target recognition หรือ picking-point localization ไม่สามารถป้องกันได้อีกต่อไป ความแตกต่างที่อาจพิสูจน์ได้ต้องอยู่ที่ deterministic 3D scene truth, ความหมายของ camera/coordinate ที่ชัดเจน, non-oracle depth localization และ robot-specific reachability ที่มี independent false-safe accounting
+มีงานที่เกี่ยวข้องกับมะพร้าวโดยตรงเผยแพร่แล้ว Fu และคณะ (2026) รายงานการแบ่งส่วนภาพหลายเป้าหมายในเรือนยอดมะพร้าว ครอบคลุมทะลาย ก้านทะลาย และใบ พร้อมวิธีระบุตำแหน่งจุดตัด/จุดเก็บเกี่ยวจากเรขาคณิต งานดังกล่าวใช้ภาพเรือนยอดที่ติดป้ายกำกับโดยมนุษย์และรายงานผลการแบ่งส่วนกับการระบุตำแหน่งจุดเก็บเกี่ยว โครงการนี้จะไม่นำข้อมูลหรือ annotation ดังกล่าวมาใช้ เนื่องจากนโยบายปัจจุบันกำหนด synthetic-only และไม่ใช้ human annotations อย่างไรก็ตาม งานนี้ทำให้การอ้าง novelty แบบกว้าง ๆ ว่าเป็นผู้ริเริ่ม coconut target recognition หรือ picking-point localization ไม่สามารถป้องกันได้อีกต่อไป ความแตกต่างที่อาจพิสูจน์ได้ต้องอยู่ที่ deterministic 3D scene truth, ความหมายของ camera/coordinate ที่ชัดเจน, non-oracle depth localization, validation-only uncertainty calibration และการวิเคราะห์ error แบบแยก family
 
 ### 1.1 คำถามวิจัย
 
@@ -54,7 +54,7 @@ simulator สวนมะพร้าวเชิง procedural สามาร�
 
 ### 1.4 งานวิจัยที่เกี่ยวข้องและการกำหนดขอบเขต novelty
 
-การระบุตำแหน่งผลไม้จาก RGB-D ที่มีสมรรถนะสูงมีงานวิจัยรองรับแล้ว Bhattacharya et al. (2025) รวม vision-language detection, instance segmentation และ DBSCAN โดยรายงาน mean absolute localization error 7.7 มม. จากแอปเปิล 219 ผลและทดสอบบนระบบเก็บเกี่ยวภาคสนาม Hossain et al. (2026) ผสาน YOLOv8, Mask R-CNN และ depth-aware back-projection โดยรายงาน F1 93.3% และ 86.42 FPS ส่วน Hu et al. (2026) รายงาน 3D localization 6.3 มม. ด้วย calibrated multi-view RGB-D ภายใต้ occlusion งานเหล่านี้ใช้ sensor/dataset และนิยามงานต่างกัน จึงไม่ใช่การเปรียบเทียบแบบ head-to-head แต่แสดงระดับสมรรถนะของงาน localization ที่พัฒนาแล้ว ซึ่งสูงกว่าผล depth-only baseline ปัจจุบันมาก (F1 0.427 nominal, 0.270 stress; mean error 148–159 มม.) ดังนั้นบทความนี้วางตำแหน่งเป็นการ stress-audit แบบแยก family ของ depth-only proposal failure และ pinhole uncertainty miscalibration ไม่ใช่วิธี localization ที่แม่นยำระดับ state-of-the-art สมมติฐาน contribution คือการแยก deterministic 3D simulator truth, non-oracle depth proposals, validation-only uncertainty correction และ fail-closed robot-geometry gate อย่างชัดเจน reachability ของผลิตภัณฑ์ยังคง UNKNOWN
+การระบุตำแหน่งผลไม้จาก RGB-D ที่มีสมรรถนะสูงมีงานวิจัยรองรับแล้ว Bhattacharya et al. (2025) รวม vision-language detection, instance segmentation และ DBSCAN โดยรายงาน mean absolute localization error 7.7 มม. จากแอปเปิล 219 ผลและทดสอบบนระบบเก็บเกี่ยวภาคสนาม Hossain et al. (2026) ผสาน YOLOv8, Mask R-CNN และ depth-aware back-projection โดยรายงาน F1 93.3% และ 86.42 FPS ส่วน Hu et al. (2026) รายงาน 3D localization 6.3 มม. ด้วย calibrated multi-view RGB-D ภายใต้ occlusion งานเหล่านี้ใช้ sensor/dataset และนิยามงานต่างกัน จึงไม่ใช่การเปรียบเทียบแบบ head-to-head แต่แสดงระดับสมรรถนะของงาน localization ที่พัฒนาแล้ว ซึ่งสูงกว่าผล depth-only baseline ปัจจุบันมาก (F1 0.427 nominal, 0.270 stress; mean error 148–159 มม.) ดังนั้นบทความนี้วางตำแหน่งเป็นการ stress-audit แบบแยก family ของ depth-only proposal failure และ pinhole uncertainty miscalibration ไม่ใช่วิธี localization ที่แม่นยำระดับ state-of-the-art สมมติฐาน contribution คือการแยก deterministic 3D simulator truth, non-oracle depth proposals, validation-only uncertainty correction และการรายงาน false proposals/uncertainty อย่างตรวจสอบได้ โดยไม่กล่าวอ้าง reachability ของผลิตภัณฑ์
 
 ### การทบทวนงานที่เกี่ยวข้องเพิ่มเติม
 
@@ -101,9 +101,9 @@ covariance utility แพร่กระจาย variance ที่กำหน
 
 candidate จะนับเป็น true positive เฉพาะเมื่อจับคู่กับ simulator target ที่ไม่ซ้ำกันภายในระยะ 0.35 m คำนวณ precision, recall และ F1 จากยอดรวม TP/FP/FN ส่วน mean และ 95th-percentile Euclidean centre error คำนวณเฉพาะ matched targets จึงไม่รวม localization errors ของเป้าหมายที่พลาดหรือ false proposals รายงาน raw และ validation-corrected marginal 95% coverage แยกตามแกนพิกัด ชุด held-out test มี 29 scene families ต่อเงื่อนไข ช่วงความเชื่อมั่นคำนวณด้วยการสุ่ม test scene families แบบ replacement (500 replicates ในการวิเคราะห์ดั้งเดิม และ 10,000 replicates ใน retained-prediction post-hoc audit) โดยคง targets ภายใน family เดียวกันไว้ด้วยกันระหว่าง resampling
 
-### 2.7 ประตูตรวจ reachability เฉพาะหุ่นยนต์
+### 2.7 ขอบเขตผลลัพธ์ซอฟต์แวร์และ semantics ของการ abstain
 
-ไม่ได้ประเมิน reachability มีเพียงข้อมูลอ้างอิง base-envelope เบื้องต้น ได้แก่ stowed length 2.4–2.8 m, width 1.35–1.60 m, height 1.65–1.95 m, deployed stabilizer width 2.8–3.6 m และ ground clearance 0.35–0.50 m ข้อมูล envelope นี้ระบุชัดว่าเป็น preliminary ยังไม่ตรึงแบบ และห้ามใช้เพื่อการผลิต ยังขาด boom sections, joints, tool และ actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model ดังนั้นจึงปิด solver และคง product reachability เป็น **UNKNOWN** ไม่มีการนำผลจาก generic arm fixture มาใช้แทนหุ่นยนต์ผลิตภัณฑ์
+Estimator ส่งออก candidate ตำแหน่งเป้าหมายใน camera frame พร้อมค่าความไม่แน่นอนภายใต้แบบจำลอง pinhole/depth สังเคราะห์ที่ประกาศไว้ ผลลัพธ์นี้เป็นค่าประมาณจากซอฟต์แวร์เท่านั้น ไม่ใช่คำสั่งอนุญาตให้หุ่นยนต์เคลื่อนที่ ไม่ใช่หลักฐาน grasp feasibility และไม่ยืนยัน collision-free reachability ระบบปลายทางต้อง abstain เมื่อ confidence ต่ำ มี candidate กำกวม หรือเป็นข้อมูลนอก distribution และห้ามอนุมานความเป็นไปได้เชิงกลจากพิกัดเป้าหมาย งานนี้ไม่ต้องใช้หรือประเมิน product geometry, arm model หรือ actuator interface
 
 ### 2.8 การทำซ้ำและการนำไปใช้
 
@@ -185,9 +185,9 @@ candidate จะนับเป็น true positive เฉพาะเมื่�
 
 การ bootstrap แบบ pooled สุ่ม held-out scene families ภายในแต่ละ condition โดยรักษา seed/family เป็น cluster ช่วง F1 95% ของ nominal, intermediate และ stress เท่ากับ 0.375–0.422, 0.291–0.343 และ 0.249–0.286 ช่วง mean matched-centre-error เท่ากับ 0.147–0.156 ม., 0.143–0.159 ม. และ 0.148–0.159 ม. ตามลำดับ ค่าประมาณ pooled คำนวณจาก proposals ที่ match และไม่ match ทั้งหมด โดยไม่มีการปรับแต่งบน test set
 
-### 3.2 Product-specific reachability ยังไม่พร้อม
+### 3.2 ขอบเขตการตีความผลซอฟต์แวร์
 
-ข้อมูลเรขาคณิตของหุ่นยนต์ยังเป็น preliminary และไม่ครบทั้ง boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model จึงยังไม่คำนวณ product-specific reachability และคงสถานะ UNKNOWN
+campaign นี้ประเมินเฉพาะการระบุตำแหน่งจาก depth และการประมาณ uncertainty ของซอฟต์แวร์ ไม่ได้ประเมิน robot-specific reachability, mechanical feasibility, physical integration หรือ field deployment ซึ่งอยู่นอกขอบเขตงานวิจัยนี้ จึงไม่สรุปผลใด ๆ เกี่ยวกับประเด็นดังกล่าวจากพิกัด localization
 
 ## 4. อภิปรายผล
 
@@ -197,15 +197,15 @@ matched-centre error อยู่ประมาณ 0.15 ม. แต่คำน
 
 raw marginal 95% coverage บนแกน depth ใกล้ศูนย์ทุกเงื่อนไข (0.006 nominal, 0 intermediate, 0.017 stress) validation-only correction เพิ่ม marginal z-axis coverage แต่ต้องใช้ axis-wise adjustments สูงและยังไม่ยืนยัน joint 3D calibration marginal coverage ไม่เท่ากับ joint coverage
 
-งานแยก localization จาก reachability อย่างชัดเจน พิกัดเป้าหมายไม่ใช่ผล feasibility สำหรับ manipulation ข้อมูลเรขาคณิตหุ่นยนต์ยังไม่ครบ จึงไม่คำนวณ product-specific reachability และคง UNKNOWN ซึ่งเป็นการควบคุมหลักฐาน ไม่ใช่ผลบวกที่ขาดหาย
+งานรายงาน localization ในฐานะผลลัพธ์ของซอฟต์แวร์ perception ไม่ใช่ผล manipulation feasibility พิกัดเป้าหมายเพียงอย่างเดียวไม่สามารถยืนยันว่าหุ่นยนต์จริงเข้าถึงหรือเก็บเกี่ยวเป้าหมายได้ ประเด็นปลายทางดังกล่าวอยู่นอกขอบเขตการศึกษานี้และไม่ใช้เป็นเกณฑ์ตัดสิน contribution ด้านซอฟต์แวร์
 
-contribution จำกัดอยู่ที่ multi-seed synthetic stress evaluation ของ depth-only connected-component baseline การรายงาน false proposals และ pooled family-level uncertainty audit ไม่ใช่วิธี localization ความแม่นยำสูงหรือระบบเก็บเกี่ยวที่ทดสอบภาคสนาม งานต่อไปควรเพิ่ม proposal selectivity, sensor-specific calibration, joint 3D uncertainty และคง reachability gate จนกว่าจะมี product geometry กับ feasibility checker ที่ตรวจสอบอิสระ
+contribution จำกัดอยู่ที่ multi-seed synthetic stress evaluation ของ depth-only connected-component baseline การรายงาน false proposals และ pooled family-level uncertainty audit ไม่ใช่วิธี localization ความแม่นยำสูงหรือระบบเก็บเกี่ยวที่ทดสอบภาคสนาม งานซอฟต์แวร์ในอนาคตควรเพิ่ม proposal selectivity, ประเมิน depth failure model ที่สมจริงขึ้น, ลดการขยาย uncertainty, ทดสอบ calibration บน scene families อิสระ และเปรียบเทียบกับ depth/RGB-D baselines ที่แข็งแรงกว่า
 
 ## 5. ข้อจำกัด
 
 scene generator และ virtual depth process เป็น synthetic approximation แบบง่าย Gaussian perturbation และ pixel dropout อิสระไม่แทน multipath, reflective surfaces, sunlight interference, motion, temporal correlation หรือ calibration drift ของ sensor จริง localizer ใช้ depth discontinuities และ size filters โดยไม่ reject trunk/frond clutter แบบ semantic tolerance 0.35 ม. เป็น evaluation convention ไม่ใช่ manipulation tolerance และ matched-centre error ไม่รวม unmatched targets กับ false proposals
 
-nominal/stress pool 99 held-out families จากสาม seeds ส่วน intermediate pool 70 families จากสอง seeds ช่วง bootstrap สะท้อนความแปรปรวนภายใน synthetic generator เท่านั้น uncertainty model ใช้ first-order Jacobian และ independent input variances; correction เป็น axis-wise ไม่ใช่ joint 3D calibration ไม่มี physical sensor, orchard, robot หรือ harvesting trial product-specific reachability ยังคง UNKNOWN เพราะ mechanical model ไม่ครบ
+nominal/stress pool 99 held-out families จากสาม seeds ส่วน intermediate pool 70 families จากสอง seeds ช่วง bootstrap สะท้อนความแปรปรวนภายใน synthetic generator เท่านั้น uncertainty model ใช้ first-order Jacobian และ independent input variances; correction เป็น axis-wise ไม่ใช่ joint 3D calibration ไม่มี physical sensor, orchard, robot หรือ harvesting trial robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน
 
 ## 6. สรุป
 
