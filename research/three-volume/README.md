@@ -60,7 +60,7 @@
 ## CPU-only implementation modules / โมดูลทดลอง
 
 - Volume 1: [2D procedural renderer](tools/render_procedural_scenes.py), [deterministic 3D geometric renderer](tools/coconut_3d_scene.py), [illumination/texture/foreground-occlusion nuisance renderer](tools/render_nuisance.py), [synthetic appearance training/evaluation](tools/train_synthetic_appearance.py), [classification metrics](tools/evaluate_classification.py), [scene-family cluster bootstrap](tools/cluster_bootstrap_metrics.py), [calibration/Brier/ECE and selective-risk metrics](tools/appearance_calibration.py).
-- Volume 2: [pinhole RGB-D camera model](tools/rgbd_camera_model.py), [seeded Monte Carlo pose-covariance consistency evaluator](tools/validate_pose_uncertainty.py), [oracle-mask depth localization](tools/depth_mask_localization.py), [depth-only component localization](tools/depth_component_localization.py), [first-order 3D pose covariance propagation](tools/pose_uncertainty.py), [DH kinematics/IK/collision fixture](tools/robot_kinematics.py), [sampled workspace voxelization](tools/sample_workspace.py), [localization/reachability metrics](tools/evaluate_localization_reachability.py).
+- Volume 2: [pinhole RGB-D camera model](tools/rgbd_camera_model.py), [seeded Monte Carlo and joint 3D ellipsoid-coverage evaluator](tools/validate_pose_uncertainty.py), [oracle-mask depth localization](tools/depth_mask_localization.py), [depth-only component localization](tools/depth_component_localization.py), [first-order 3D pose covariance propagation](tools/pose_uncertainty.py), [DH kinematics/IK/collision fixture](tools/robot_kinematics.py), [sampled workspace voxelization](tools/sample_workspace.py), [localization/reachability metrics](tools/evaluate_localization_reachability.py).
 - Volume 3: [time-aligned 3D robot-link retreat verifier](tools/dynamic_robot_retreat.py), [500-scenario dynamic retreat pilot](tools/run_dynamic_retreat_campaign.py), [A* grid hazard planner](tools/grid_hazard_planner.py), [time-expanded dynamic-occupancy planner](tools/time_expanded_hazard_planner.py), [sampled swept-volume trajectory checker](tools/swept_volume_verifier.py), [compound-fault campaign](tools/compound_fault_campaign.py), [integrated grid hazard/fault campaign](tools/run_grid_safety_campaign.py), [fault campaign](tools/fault_campaign.py), [safety/recovery metrics](tools/evaluate_safety_recovery.py).
   - [Non-oracle occupancy predictor campaign](tools/run_v3_predicted_occupancy_campaign.py) now includes a separate out-of-family motion sensitivity suite (direction reversal, stop-go, acceleration); implementation only, execution pending.
 
@@ -106,7 +106,7 @@ The new DH-arm dynamic-hazard verifier has eight focused GPT-side regression tes
 
 
 ## Integrated experiment runners
-- Volume 1 3D nuisance-integrated appearance benchmark: [run_v1_3d_benchmark.py](tools/run_v1_3d_benchmark.py)
+- Volume 1 3D nuisance-integrated appearance benchmark: [run_v1_3d_benchmark.py](tools/run_v1_3d_benchmark.py)\n- Volume 1 non-oracle RGB-D detector-only multi-seed campaign: [run_v1_detector_campaign.py](tools/run_v1_detector_campaign.py)
 - Volume 2 depth-only multi-target noise/dropout benchmark: [run_v2_depth_stress.py](tools/run_v2_depth_stress.py)
 - Volume 3 paired dynamic planner comparison: [run_v3_planner_comparison.py](tools/run_v3_planner_comparison.py)
 - Execution commands, limits and evidence gates: [EXPERIMENT_EXECUTION_PLAN.md](EXPERIMENT_EXECUTION_PLAN.md)
