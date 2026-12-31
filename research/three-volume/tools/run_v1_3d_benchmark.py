@@ -12,10 +12,12 @@ try:
     from .coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from .render_nuisance import apply_nuisance
     from .cluster_bootstrap_metrics import family_cluster_bootstrap
+    from .class_agnostic_rgbd_detector import detect_fruit_candidates
 except ImportError:
     from coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from render_nuisance import apply_nuisance
     from cluster_bootstrap_metrics import family_cluster_bootstrap
+    from class_agnostic_rgbd_detector import detect_fruit_candidates
 
 KNOWN=tuple(c for c in CLASSES if c!="unknown")
 def _split(family):
@@ -38,6 +40,40 @@ def _features(scene):
         mean=sum(vals)/len(vals)
         feats.append(math.sqrt(sum((v-mean)**2 for v in vals)/len(vals)))
     return feats,len(pixels)
+def _bbox_iou(a,b):
+    if not a or not b: return 0.0
+    ix0,iy0=max(a[0],b[0]),max(a[1],b[1])
+    ix1,iy1=min(a[2],b[2]),min(a[3],b[3])
+    inter=max(0,ix1-ix0+1)*max(0,iy1-iy0+1)
+    area_a=max(0,a[2]-a[0]+1)*max(0,a[3]-a[1]+1)
+    area_b=max(0,b[2]-b[0]+1)*max(0,b[3]-b[1]+1)
+    union=area_a+area_b-inter
+    return inter/union if union else 0.0
+
+def _score_non_oracle_detection(rows,iou_threshold=0.10):
+    tp=fp=fn=0; matched_ious=[]
+    for row in rows:
+        truth=row["truth_boxes"]; candidates=row["candidate_boxes"]
+        pairs=[]
+        for ci,candidate in enumerate(candidates):
+            for ti,target in enumerate(truth):
+                iou=_bbox_iou(candidate,target)
+                if iou>=iou_threshold: pairs.append((iou,ci,ti))
+        used_c=set(); used_t=set()
+        for iou,ci,ti in sorted(pairs,reverse=True):
+            if ci not in used_c and ti not in used_t:
+                used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
+        tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
+    precision=tp/(tp+fp) if tp+fp else 0.0
+    recall=tp/(tp+fn) if tp+fn else 0.0
+    return {"inference":"RGB and depth only; no simulator instance mask or labels",
+      "iou_threshold":iou_threshold,"true_positive":tp,"false_positive":fp,"false_negative":fn,
+      "precision":precision,"recall":recall,
+      "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,
+      "mean_matched_iou":statistics.mean(matched_ious) if matched_ious else None,
+      "scenes":len(rows),"candidate_count":sum(len(r["candidate_boxes"]) for r in rows),
+      "truth_object_count":sum(len(r["truth_boxes"]) for r in rows)}
+
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
     if mode=="moments": return f[24:]
@@ -113,7 +149,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
     if palette_mode not in ("class_correlated","label_independent"):
         raise ValueError("palette_mode must be class_correlated or label_independent")
-    rng=random.Random(seed); records=[]; feature_by_scene={}
+    rng=random.Random(seed); records=[]; feature_by_scene={}; detection_rows=[]
     kcam={"width":width,"height":height,"fx":72.0,"fy":72.0,"cx":(width-1)/2,"cy":(height-1)/2}
     for fi in range(families):
         family=f"v1-family-{seed}-{fi:06d}"; split=_split(family)
@@ -130,6 +166,12 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             nuisance={"illumination_level":rng.uniform(.20,1.0),"occlusion_fraction":rng.uniform(0,.24),
               "texture_strength":rng.uniform(.02,.20)}
             scene=apply_nuisance(base,**nuisance,seed=scene_seed)
+            # Independent detector inference: RGB-D only. Instance masks are used
+            # below solely to score proposals, never to generate them.
+            proposals=detect_fruit_candidates(scene["rgb"],scene["depth_m"],min_depth_m=2.5,max_depth_m=4.7)
+            truth_boxes=[obj["bbox_xyxy_pixels"] for obj in scene["ground_truth"]["objects"] if obj.get("bbox_xyxy_pixels")]
+            detection_rows.append({"scene_id":sid,"truth_boxes":truth_boxes,
+                "candidate_boxes":[p["bbox_xyxy"] for p in proposals["candidates"]]})
             feat,npix=_features(scene)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
@@ -190,7 +232,9 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
-      "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
+      "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
+      "non_oracle_detection":_score_non_oracle_detection(detection_rows),
+      "detector":"class_agnostic_rgbd_connected_components_v1",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
         "class appearance codes remain simulator-defined, not botanical labels",
