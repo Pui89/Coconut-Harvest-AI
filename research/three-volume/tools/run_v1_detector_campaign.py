@@ -21,7 +21,7 @@ def run_campaign(families=200,seeds=(20270111,20270112,20270113,20270114,2027011
         raise ValueError("seeds must be unique non-negative integers")
     runs=[]
     for seed in seeds:
-        result=run(families,seed,width=width,height=height,detector_only=True)
+        result=run(families,seed,width=width,height=height,detector_only=True,detector_bootstrap_replicates=bootstrap_replicates)
         metrics=result["non_oracle_detection"]
         runs.append({"seed":seed,"families":families,"scenes":result["scenes"],
           "split_counts":result["split_counts"],"metrics":metrics})
