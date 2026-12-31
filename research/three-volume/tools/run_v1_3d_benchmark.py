@@ -12,10 +12,14 @@ try:
     from .coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from .render_nuisance import apply_nuisance
     from .cluster_bootstrap_metrics import family_cluster_bootstrap
+    from .depth_component_localization import localize_depth_components
+    from .depth_component_proposal_filter import filter_depth_components
 except ImportError:
     from coconut_3d_scene import CLASSES, CLASS_HUE, render_scene
     from render_nuisance import apply_nuisance
     from cluster_bootstrap_metrics import family_cluster_bootstrap
+    from depth_component_localization import localize_depth_components
+    from depth_component_proposal_filter import filter_depth_components
 
 KNOWN=tuple(c for c in CLASSES if c!="unknown")
 def _split(family):
@@ -38,6 +42,14 @@ def _features(scene):
         mean=sum(vals)/len(vals)
         feats.append(math.sqrt(sum((v-mean)**2 for v in vals)/len(vals)))
     return feats,len(pixels)
+def _bbox_iou(a,b):
+    if a is None or b is None: return 0.0
+    ax0,ay0,ax1,ay1=a; bx0,by0,bx1,by1=b
+    iw=max(0,min(ax1,bx1)-max(ax0,bx0)+1); ih=max(0,min(ay1,by1)-max(ay0,by0)+1)
+    inter=iw*ih; area_a=(ax1-ax0+1)*(ay1-ay0+1); area_b=(bx1-bx0+1)*(by1-by0+1)
+    union=area_a+area_b-inter
+    return inter/union if union else 0.0
+
 def _mode(f,mode):
     if mode=="histogram": return f[:24]
     if mode=="moments": return f[24:]
@@ -111,7 +123,7 @@ def _score(rows):
 def run(families=200,seed=20261229,*,width=80,height=60):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
-    rng=random.Random(seed); records=[]; feature_by_scene={}
+    rng=random.Random(seed); records=[]; feature_by_scene={}; proposal_rows=[]
     kcam={"width":width,"height":height,"fx":72.0,"fy":72.0,"cx":(width-1)/2,"cy":(height-1)/2}
     for fi in range(families):
         family=f"v1-family-{seed}-{fi:06d}"; split=_split(family)
@@ -128,6 +140,18 @@ def run(families=200,seed=20261229,*,width=80,height=60):
             nuisance={"illumination_level":rng.uniform(.20,1.0),"occlusion_fraction":rng.uniform(0,.24),
               "texture_strength":rng.uniform(.02,.20)}
             scene=apply_nuisance(base,**nuisance,seed=scene_seed)
+            # Non-oracle proposal stage: depth and intrinsics only; instance IDs are scoring-only.
+            proposal_result=localize_depth_components(scene["depth_m"],kcam,depth_jump_abs_m=.04,
+                depth_jump_rel=.02,min_component_pixels=8,max_component_pixels=2000,
+                expected_depth_range_m=[2.5,5.5])
+            proposal_filter=filter_depth_components(proposal_result["candidates"],min_pixels=8,max_pixels=900,
+                min_fill_ratio=.08,max_aspect_ratio=4.0)
+            gt_bbox=scene["ground_truth"]["objects"][0]["bbox_xyxy_pixels"]
+            proposal_ious=[_bbox_iou(p["bbox_xyxy"],gt_bbox) for p in proposal_filter["accepted"]]
+            best_iou=max(proposal_ious,default=0.0)
+            proposal_rows.append({"scene_id":sid,"scene_family_id":family,"split":split,
+                "ground_truth_class":label,"proposal_count":len(proposal_filter["accepted"]),
+                "best_iou":best_iou,"target_visible":gt_bbox is not None})
             feat,npix=_features(scene)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
@@ -185,10 +209,21 @@ def run(families=200,seed=20261229,*,width=80,height=60):
                     "unknown_false_acceptance_rate":sm["unknown_false_acceptance_rate"]}
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
+    proposal_test=[r for r in proposal_rows if r["split"]=="test"]
+    proposal_tp=sum(1 for r in proposal_test if r["best_iou"]>=.10)
+    proposal_fp=sum(max(0,r["proposal_count"]-(1 if r["best_iou"]>=.10 else 0)) for r in proposal_test)
+    proposal_fn=sum(1 for r in proposal_test if r["target_visible"] and r["best_iou"]<.10)
+    proposal_metrics={"method":"depth_only_components_plus_fixed_geometry_filter","iou_match_threshold":.10,
+      "test_scenes":len(proposal_test),"true_positive":proposal_tp,"false_positive":proposal_fp,"false_negative":proposal_fn,
+      "precision":proposal_tp/(proposal_tp+proposal_fp) if proposal_tp+proposal_fp else 0.0,
+      "recall":proposal_tp/(proposal_tp+proposal_fn) if proposal_tp+proposal_fn else 0.0,
+      "mean_best_iou":statistics.mean(r["best_iou"] for r in proposal_test) if proposal_test else None,
+      "per_scene":proposal_test,
+      "scope":"non-oracle proposal stage; simulator instance IDs used only for held-out scoring; classifier ablations remain oracle-ROI upper bound"}
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
-      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
+      "families":families,"scenes":len(records),"split_counts":split_counts,"non_oracle_proposal_metrics":proposal_metrics,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
-      "roi_policy":"simulator instance mask defines an oracle-ROI upper bound; not end-to-end detection",
+      "roi_policy":"non-oracle depth proposal metrics are reported separately; classifier ablations remain an oracle-ROI upper bound",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
         "class appearance codes remain simulator-defined, not botanical labels",
