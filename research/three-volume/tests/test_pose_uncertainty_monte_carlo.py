@@ -36,6 +36,11 @@ class PoseUncertaintyMonteCarloTests(unittest.TestCase):
         empirical=result["empirical_covariance_m2"][0][0]
         self.assertGreater(analytic,0)
         self.assertLess(abs(empirical/analytic-1.0),0.05)
+        coverage=result["joint_ellipsoid_coverage"]
+        self.assertEqual(coverage["status"],"computed")
+        self.assertEqual(coverage["valid_samples"],20000)
+        self.assertLess(abs(coverage["coverage"]["95_percent"]-0.95),0.02)
+
 
     def test_rejects_small_sample(self):
         with self.assertRaises(ValueError):
