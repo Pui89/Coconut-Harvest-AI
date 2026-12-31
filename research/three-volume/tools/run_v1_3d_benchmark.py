@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """End-to-end 3D synthetic appearance benchmark with family-disjoint splits.
 
-Uses simulator instance masks only to define an ROI upper bound. The nuisance
-renderer modifies RGB/depth/masks. Results are synthetic appearance evidence,
-not biological maturity, real-orchard accuracy, or end-to-end detection.
+Classifier input is a depth-only proposal crop selected without ground truth.
+Simulator instance masks are used only for supervised training labels and
+held-out scoring. Results are synthetic evidence, not biological maturity,
+real-orchard accuracy, or proof of field end-to-end detection.
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, random, statistics
@@ -241,7 +242,7 @@ def run(families=200,seed=20261229,*,width=80,height=60):
       "recall":proposal_tp/(proposal_tp+proposal_fn) if proposal_tp+proposal_fn else 0.0,
       "mean_best_iou":statistics.mean(r["best_iou"] for r in proposal_test) if proposal_test else None,
       "per_scene":proposal_test,
-      "scope":"non-oracle proposal stage; simulator instance IDs used only for held-out scoring; classifier ablations remain oracle-ROI upper bound"}
+      "scope":"non-oracle depth proposal stage; instance IDs used only for supervised training-label assignment and held-out scoring; classifier consumes proposal crops"}
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"non_oracle_proposal_metrics":proposal_metrics,"known_classes":list(KNOWN),"appearance_hue_policy":"known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]",
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",

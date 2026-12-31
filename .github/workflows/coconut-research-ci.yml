@@ -12,7 +12,7 @@ permissions:
 jobs:
   stdlib-research-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -57,6 +57,10 @@ jobs:
           python research/three-volume/tools/run_dynamic_retreat_campaign.py --count 500 --seed 902 --output /tmp/coconut-ci/integrated/v3-dynamic-retreat.json
           python research/three-volume/tools/run_compound_fault_campaign.py --count 500 --seed 20261231 --max-faults 4 --output-jsonl /tmp/coconut-ci/integrated/v3-compound-faults.jsonl --summary /tmp/coconut-ci/integrated/v3-compound-fault-summary.json
           git rev-parse HEAD > /tmp/coconut-ci/integrated/commit.txt
+      - name: Run five-seed coordinated three-paper Fast Track
+        run: |
+          python research/three-volume/tools/run_three_paper_multiseed.py --output-dir /tmp/coconut-ci/multi-seed
+          sha256sum research/three-volume/tools/run_three_paper_multiseed.py research/three-volume/tests/test_three_paper_multiseed.py /tmp/coconut-ci/multi-seed/multi_seed_results.json /tmp/coconut-ci/multi-seed/MULTI_SEED_RESULTS_APPENDIX.md /tmp/coconut-ci/multi-seed/figure_C01_multiseed.svg /tmp/coconut-ci/multi-seed/figure_C02_multiseed.svg /tmp/coconut-ci/multi-seed/figure_C03_multiseed.svg > /tmp/coconut-ci/multi-seed/source-and-output-sha256.txt
           sha256sum research/three-volume/EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md research/three-volume/tools/coconut_3d_scene.py research/three-volume/tools/render_nuisance.py research/three-volume/tools/run_v1_3d_benchmark.py research/three-volume/tools/run_v2_depth_stress.py research/three-volume/tools/run_v3_planner_comparison.py research/three-volume/tools/observed_motion_forecast.py research/three-volume/tools/run_v3_observed_forecast_campaign.py research/three-volume/tools/run_dynamic_retreat_campaign.py research/three-volume/tools/run_compound_fault_campaign.py research/three-volume/tools/compound_fault_campaign.py > /tmp/coconut-ci/integrated/source-sha256.txt
       - name: Upload reproducibility evidence
         if: always()
