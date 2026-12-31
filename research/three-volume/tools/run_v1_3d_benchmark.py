@@ -214,6 +214,7 @@ def _score_non_oracle_detection(rows,iou_threshold=0.50,*,seed=0,bootstrap_repli
                         "upper_97_5":_percentile(values,.975)}
                    for key,values in samples.items()}
         return {"inference":"RGB and depth only; no simulator instance mask or labels",
+          "matching":"exact maximum-cardinality one-to-one assignment; maximum total IoU tie-break",
           "threshold_selection":"validation-family F1; locked test families used once",
           "selected_score_threshold":best_threshold,"iou_threshold":float(iou_threshold),
           **test_metrics,"validation_metrics":best_metrics,
@@ -222,6 +223,7 @@ def _score_non_oracle_detection(rows,iou_threshold=0.50,*,seed=0,bootstrap_repli
             "replicates":bootstrap_replicates,"families":len(families),"intervals":intervals}}
     metrics=evaluate(rows,0.0)
     return {"inference":"RGB and depth only; no simulator instance mask or labels",
+      "matching":"exact maximum-cardinality one-to-one assignment; maximum total IoU tie-break",
       "threshold_selection":"not performed; caller supplied no validation/test split",
       "iou_threshold":float(iou_threshold),**metrics}
 
