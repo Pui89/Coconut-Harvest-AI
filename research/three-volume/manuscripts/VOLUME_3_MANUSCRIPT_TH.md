@@ -237,6 +237,11 @@ synthetic campaigns แสดงว่า static และ predicted occupancy �
 
 ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องกรอกตามข้อเท็จจริงและกฎวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือการอนุมัติ
 
+
+## ชุดภาพสังเคราะห์เพื่อการทำซ้ำและขอบเขตของข้อมูล
+
+มีชุดภาพฉาก occupancy สังเคราะห์ที่สร้างซ้ำได้ใน `synthetic_benchmark_assets/C03/` (ภาพ SVG จำนวน 6 ภาพสำหรับ seed ที่ระบุ) แต่ละระเบียนเก็บขนาด grid, จุดเริ่ม/เป้าหมาย, กำแพงและสิ่งกีดขวางคงที่ และตำแหน่ง dynamic hazard ณ เวลาเริ่มต้น พร้อม generator และ SHA-256 manifest เส้นทางที่แสดงเป็นเพียงภาพประกอบ (`planner_verified=false`) ไม่ใช่ผลลัพธ์จาก planner และห้ามนับเป็นผลยืนยันว่าเส้นทางไม่ชน ภาพเหล่านี้ **ไม่ใช่ raw scenarios ที่ใช้ใน planner, retreat หรือ fault campaigns ที่รายงานในบทความ** และไม่ยืนยันการไม่ชนใน 3 มิติของผลิตภัณฑ์ ความปลอดภัยทางกายภาพ หรือความน่าเชื่อถือภาคสนาม
+
 ## เอกสารอ้างอิง
 
 1. International Organization for Standardization. (2010). *ISO 12100:2010 Safety of machinery — General principles for design — Risk assessment and risk reduction*. https://www.iso.org/standard/51528.html
