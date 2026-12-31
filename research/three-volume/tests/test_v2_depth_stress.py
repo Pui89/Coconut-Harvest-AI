@@ -52,7 +52,7 @@ class V2DepthStressTests(unittest.TestCase):
  def test_family_split_conformal_refuses_unattainable_95pct_threshold(self):
   cov=[[1,0,0],[0,1,0],[0,0,1]]
   validation={f"val-{i:02d}":[([0.0,0.0,0.0],cov)] for i in range(20)}
-  test={"test-0":[([0.0,0.0,0.0],cov)]}
+  test={"test-0":[([0.0,0.0,0.0],cov)],"test-1":[([0.0,0.0,0.0],cov)]}
   result=_family_split_conformal_joint_coverage(validation,test,alpha=.05,seed=3)
   self.assertFalse(result["finite_threshold_available"])
   self.assertIsNone(result["squared_mahalanobis_threshold"])
