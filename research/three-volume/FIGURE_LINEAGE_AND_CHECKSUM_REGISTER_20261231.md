@@ -1,6 +1,6 @@
 # Figure Raw-Output Lineage and Checksum Register — 2026-12-31
 
-**Scope:** six publication figures referenced by C01/C02/C03.  
+**Scope:** six quantitative publication figures plus three separately classified illustrative synthetic figures (Figures 7–9) referenced by C01/C02/C03.  
 **Status:** raw-source lineage **PASS (21/21)**; final SVG checksums **PASS (6/6)**; deterministic regeneration **PASS** on primary and fresh-runner CI jobs at commit `86e868c54d5026d4957b460bc746328acde99d3d`. A separate `sha256sum -c` CI assertion has been added in the following commit and awaits its own run result.
 
 ## Reproducible generation chain
