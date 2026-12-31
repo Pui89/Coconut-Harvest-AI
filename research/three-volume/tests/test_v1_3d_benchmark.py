@@ -13,6 +13,10 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   self.assertTrue(all(v["n"]>0 and v["prior"]==[0.02,0.24] for v in texture.values()))
   means=[v["mean"] for v in texture.values()]
   self.assertLess(max(means)-min(means),0.08)
+  shape=r["shape_aspect_by_class"]
+  self.assertEqual(set(shape),{"young_green","mature_green","yellow","brown_aging","unknown"})
+  self.assertTrue(all(v["n"]>0 for v in shape.values()))
+  self.assertIn("shape",r["ablations"]); self.assertIn("without_shape",r["ablations"])
 
   self.assertGreater(r["split_counts"]["train"],0); self.assertGreater(r["split_counts"]["test"],0)
   self.assertTrue(all(v["test_families"]>0 for v in r["ablations"].values()))
@@ -22,6 +26,13 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
    self.assertIn("unknown_false_acceptance_rate",next(iter(result["nuisance_slices"].values())))
    self.assertTrue({"illumination_low","illumination_mid","illumination_high","occlusion_low","occlusion_high"}.issuperset(result["nuisance_slices"].keys()))
    for row in result["nuisance_slices"].values(): self.assertGreater(row["scenes"],0)
+ def test_shape_prior_is_independent_when_intervention_selected(self):
+  r=run(40,seed=74,width=48,height=40,shape_mode="label_independent")
+  shape=r["shape_aspect_by_class"]
+  self.assertTrue(all(v["prior"]==[0.65,1.60] for v in shape.values()))
+  means=[v["mean"] for v in shape.values()]
+  self.assertLess(max(means)-min(means),0.15)
+  self.assertEqual(r["shape_mode"],"label_independent")
  def test_default_texture_rate_is_independent_of_appearance_class(self):
   rates=[]
   for label in ("young_green","mature_green","yellow","brown_aging","unknown"):

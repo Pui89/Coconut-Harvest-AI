@@ -229,11 +229,13 @@ def _score(rows):
       "unknown_records":unknown_n,"unknown_rejection_rate":unknown_rej/unknown_n if unknown_n else None,
       "unknown_false_acceptance_rate":(unknown_n-unknown_rej)/unknown_n if unknown_n else None,
       "confusion_matrix":matrix,"known_abstentions_by_class":abstain}
-def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated"):
+def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated",shape_mode="class_correlated"):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
     if palette_mode not in ("class_correlated","label_independent"):
         raise ValueError("palette_mode must be class_correlated or label_independent")
+    if shape_mode not in ("class_correlated","label_independent"):
+        raise ValueError("shape_mode must be class_correlated or label_independent")
     rng=random.Random(seed); records=[]; feature_by_scene={}; detection_rows=[]
     kcam={"width":width,"height":height,"fx":72.0,"fy":72.0,"cx":(width-1)/2,"cy":(height-1)/2}
     for fi in range(families):
@@ -243,7 +245,8 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             scene_seed=seed+fi*17+ci
             shape_ranges={"young_green":(.75,1.05),"mature_green":(.90,1.20),
               "yellow":(1.05,1.35),"brown_aging":(1.20,1.50),"unknown":(.65,1.60)}
-            lateral=rng.uniform(.18,.26); shape_aspect=rng.uniform(*shape_ranges[label])
+            lateral=rng.uniform(.18,.26)
+            shape_aspect=rng.uniform(*(shape_ranges[label] if shape_mode=="class_correlated" else (0.65,1.60)))
             radii=[lateral,lateral*shape_aspect,lateral*rng.uniform(.85,1.15)]
             hue_center=rng.random() if label=="unknown" or palette_mode=="label_independent" else (CLASS_HUE[label]+rng.uniform(-.055,.055))%1.0
             config={"scene_id":sid,"scene_family_id":family,"seed":scene_seed,"width":width,"height":height,
@@ -319,16 +322,26 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
                     "unknown_false_acceptance_rate":sm["unknown_false_acceptance_rate"]}
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
+    shape_ranges={"young_green":(.75,1.05),"mature_green":(.90,1.20),
+      "yellow":(1.05,1.35),"brown_aging":(1.20,1.50),"unknown":(.65,1.60)}
+    shape_prior=(0.65,1.60) if shape_mode=="label_independent" else None
+    shape_summary={label:{"n":sum(r["ground_truth"]==label for r in records),
+      "prior":list(shape_prior if shape_prior is not None else shape_ranges[label]),
+      "mean":statistics.mean([r["shape_aspect_ratio"] for r in records if r["ground_truth"]==label]),
+      "minimum":min([r["shape_aspect_ratio"] for r in records if r["ground_truth"]==label]),
+      "maximum":max([r["shape_aspect_ratio"] for r in records if r["ground_truth"]==label])}
+      for label in CLASSES}
     texture_summary={label:{"n":sum(r["ground_truth"]==label for r in records),"prior":list(TEXTURE_BLEMISH_PRIOR),
       "mean":statistics.mean([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
       "minimum":min([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
       "maximum":max([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label])}
       for label in CLASSES}
     return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
-      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
+      "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"shape_mode":shape_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; validation threshold maximizes unknown rejection subject to at least 90% known acceptance",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
-      "appearance_shape_policy":"overlapping simulator-defined elongation ranges with depth-derived 3D covariance eigenvalue ratios; synthetic appearance codes only, not botanical maturity evidence",
+      "appearance_shape_policy":("class-overlapping simulator-defined elongation ranges with depth-derived 3D covariance eigenvalue ratios; synthetic codes only" if shape_mode=="class_correlated" else "one shared class-independent elongation prior [0.65,1.60] with depth-derived 3D covariance eigenvalue ratios; synthetic codes only"),
+      "shape_aspect_by_class":shape_summary,
       "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB moments plus local texture and 3D shape","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios","combined":"all available appearance features"},
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
@@ -341,6 +354,6 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
         "simple foreground-bar occlusion and multiplicative lighting are not calibrated natural image formation",
         "no real camera, cultivar, season, orchard or sensor transfer evidence"]}
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--shape-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode,shape_mode=a.shape_mode); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
 if __name__=="__main__": main()

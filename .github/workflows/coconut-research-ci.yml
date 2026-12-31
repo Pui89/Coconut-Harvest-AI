@@ -102,8 +102,10 @@ jobs:
       - name: Run matched class-correlated and label-independent palette conditions
         run: |
           mkdir -p reports/c01
-          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode class_correlated --output reports/c01/class-correlated-${{ matrix.seed }}.json
-          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode label_independent --output reports/c01/label-independent-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode class_correlated --shape-mode class_correlated --output reports/c01/hue-correlated_shape-correlated-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode label_independent --shape-mode class_correlated --output reports/c01/hue-independent_shape-correlated-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode class_correlated --shape-mode label_independent --output reports/c01/hue-correlated_shape-independent-${{ matrix.seed }}.json
+          python research/three-volume/tools/run_v1_3d_benchmark.py --families 180 --seed ${{ matrix.seed }} --palette-mode label_independent --shape-mode label_independent --output reports/c01/hue-independent_shape-independent-${{ matrix.seed }}.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
