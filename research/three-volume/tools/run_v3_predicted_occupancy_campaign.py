@@ -75,7 +75,12 @@ def _predict_from_two_observations(observations,*,horizon,width,height,inflation
   "estimated_velocity_cells_per_step":velocity,"inflation_cells":inflation_cells,
   "prediction_assumption":"constant velocity with deterministic boundary reflection; fixed spatial inflation; no calibrated probability bound"}
 def _collision(path,schedule):
- return any(step<len(schedule) and p in schedule[step] for step,p in enumerate(path))
+ """Score a path whose first point is at schedule time t=0."""
+ return any(step<len(schedule) and point in schedule[step] for step,point in enumerate(path))
+
+def _collision_static_path_from_t0(path,schedule_from_t1):
+ """Align static A* path (t=0 start) with occupancy beginning at physical t=1."""
+ return _collision(path[1:],schedule_from_t1) if path else False
 def _summary(rows,status_key,collision_key):
  selected=[r for r in rows if r[status_key]=="PATH_FOUND"]; collisions=sum(bool(r[collision_key]) for r in selected)
  return {"paths_found":len(selected),"no_path":len(rows)-len(selected),"actual_future_collisions":collisions,
@@ -100,13 +105,13 @@ def run(scenarios=200,seed=20261231,inflation_cells=1):
   forecast=plan_time_expanded(grid,start,goal,predicted,horizon=horizon,allow_wait=True)
   op=[[p["x"],p["y"]] for p in oracle["path"]]; fp=[[p["x"],p["y"]] for p in forecast["path"]]
   rows.append({"scenario_id":f"v3-predict-{seed}-{i:06d}","scene_family_id":f"v3-predict-family-{seed}-{i//4:06d}",
-   "static_status":static["status"],"static_actual_collision":_collision(static["path"],actual),
+   "static_status":static["status"],"static_actual_collision":_collision_static_path_from_t0(static["path"],actual),
    "oracle_status":oracle["status"],"oracle_actual_collision":_collision(op,actual),
    "predicted_status":forecast["status"],"predicted_actual_collision":_collision(fp,actual),"forecast":meta})
   errors.append(meta["mean_abs_y_forecast_error_cells"])
  return {"experiment":"V3_non_oracle_constant_velocity_occupancy_forecast","seed":seed,"scenarios":scenarios,
   "scenario_families":math.ceil(scenarios/4),"prediction_inputs":"only obstacle positions at t=0 and t=1; no future occupancy supplied to predictor",
-  "planning_origin":"t=1; scoring uses hidden actual schedule from t=1 onward","predictor":"constant-velocity extrapolation with boundary-reflection model and fixed spatial occupancy inflation",
+  "planning_origin":"static A* path starts at t=0 and is scored from path index 1 against occupancy t=1 onward; time-expanded planners start at schedule t=0 representing physical t=1","predictor":"constant-velocity extrapolation with boundary-reflection model and fixed spatial occupancy inflation",
   "scenario_motion_model":"bounded-speed one-dimensional reflection between grid boundaries; predictor receives only two observed positions",
   "inflation_cells":inflation_cells,"mean_forecast_error_cells":sum(errors)/len(errors),"max_forecast_error_cells":max(errors),
   "static_astar":_summary(rows,"static_status","static_actual_collision"),
