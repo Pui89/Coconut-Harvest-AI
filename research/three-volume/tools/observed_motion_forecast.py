@@ -76,7 +76,7 @@ def forecast_grid_occupancy(
         means=[sum(p[k] for p in points)/len(points) for k in (1,2)]
         slopes=[]
         for axis in (1,2):
-            slopes.append(sum((ts[i]-mean_t)*(points[i][axis]-means[axis]) for i in range(len(points)))/denom)
+            slopes.append(sum((ts[i]-mean_t)*(points[i][axis]-means[axis-1]) for i in range(len(points)))/denom)
         intercept=[means[i]-slopes[i]*mean_t for i in range(2)]
         residuals=[]
         for t,x,y in points:
