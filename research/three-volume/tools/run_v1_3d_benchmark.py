@@ -97,6 +97,8 @@ def _mode(f,mode):
     if mode=="moments": return f[24:]
     if mode=="texture": return f[30:33]
     if mode=="morphology": return f[33:36]
+    if mode=="without_morphology": return f[:33]
+    if mode=="without_texture": return f[:30]+f[33:]
     if mode=="combined": return f
     raise ValueError("unknown feature mode")
 def _bbox_iou(a,b):
@@ -272,7 +274,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
-    for mode in ("histogram","moments","texture","morphology","combined"):
+    for mode in ("histogram","moments","texture","morphology","without_morphology","without_texture","combined"):
         train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN]
         val=[r for r in records if r["split"]=="validation"]
         test=[r for r in records if r["split"]=="test"]
