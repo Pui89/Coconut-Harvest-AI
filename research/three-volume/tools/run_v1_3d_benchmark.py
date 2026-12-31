@@ -20,6 +20,10 @@ except ImportError:
     from class_agnostic_rgbd_detector import detect_fruit_candidates
 
 KNOWN=tuple(c for c in CLASSES if c!="unknown")
+TEXTURE_BLEMISH_PRIOR=(0.02,0.24)
+def _sample_texture_blemish_rate(rng):
+    """Sample one class-independent synthetic texture nuisance parameter."""
+    return rng.uniform(*TEXTURE_BLEMISH_PRIOR)
 def _split(family):
     bucket=int(hashlib.sha256(family.encode()).hexdigest()[:8],16)%100
     return "train" if bucket<70 else ("validation" if bucket<85 else "test")
@@ -201,7 +205,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
               "intrinsics":kcam,"trunk_z_m":5.0,"fruits":[{"object_id":"fruit","center_m":[rng.uniform(-.22,.22),rng.uniform(-.16,.16),rng.uniform(3.2,4.2)],
               "radii_m":radii,"euler_xyz_rad":[rng.uniform(-.5,.5),rng.uniform(-.5,.5),rng.uniform(-math.pi,math.pi)],
               "appearance_class":label,"appearance_hue_center":hue_center,
-              "blemish_probability":rng.uniform(*( {"young_green":(.02,.10),"mature_green":(.04,.13),"yellow":(.06,.18),"brown_aging":(.10,.24),"unknown":(0.0,.28)}[label] ))}]}
+              "blemish_probability":_sample_texture_blemish_rate(rng)}]}
             base=render_scene(config)
             nuisance={"illumination_level":rng.uniform(.20,1.0),"occlusion_fraction":rng.uniform(0,.24),
               "texture_strength":rng.uniform(.02,.20)}
@@ -215,7 +219,8 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             feat,npix=_features(scene)
             feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
-              "nuisance":nuisance,"roi_pixels":npix,"seed":scene_seed})
+              "nuisance":nuisance,"roi_pixels":npix,"seed":scene_seed,
+              "texture_blemish_probability":config["fruits"][0]["blemish_probability"]})
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
@@ -269,10 +274,16 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
                     "unknown_false_acceptance_rate":sm["unknown_false_acceptance_rate"]}
         metrics["nuisance_slices"]=slices
         results[mode]=metrics; prediction_bundle[mode]=preds
-    return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
+    texture_summary={label:{"n":sum(r["ground_truth"]==label for r in records),"prior":list(TEXTURE_BLEMISH_PRIOR),
+      "mean":statistics.mean([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
+      "minimum":min([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
+      "maximum":max([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label])}
+      for label in CLASSES}
+        return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; threshold is selected on validation known and unknown nearest-neighbour distances by balanced accuracy",
-      "appearance_texture_policy":"stochastic class-overlapping synthetic blemish-rate ranges; RGB histogram, channel moments and within-ROI local texture cues are measured; these are simulator appearance codes, not botanical maturity labels",
+      "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
+      "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
       "non_oracle_detection":_score_non_oracle_detection(detection_rows),
       "detector":"class_agnostic_rgbd_connected_components_v1",

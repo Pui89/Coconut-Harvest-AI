@@ -8,6 +8,12 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   r=run(40,seed=71,width=48,height=40)
   self.assertEqual(r["scenes"],200)
   self.assertEqual(set(r["ablations"]),{"histogram","moments","combined"})
+  texture=r["texture_blemish_by_class"]
+  self.assertEqual(set(texture),{"young_green","mature_green","yellow","brown_aging","unknown"})
+  self.assertTrue(all(v["n"]>0 and v["prior"]==[0.02,0.24] for v in texture.values()))
+  means=[v["mean"] for v in texture.values()]
+  self.assertLess(max(means)-min(means),0.08)
+
   self.assertGreater(r["split_counts"]["train"],0); self.assertGreater(r["split_counts"]["test"],0)
   self.assertTrue(all(v["test_families"]>0 for v in r["ablations"].values()))
   for result in r["ablations"].values():
