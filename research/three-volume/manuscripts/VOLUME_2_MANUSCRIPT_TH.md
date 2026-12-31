@@ -76,28 +76,31 @@ benchmark สร้าง 180 scene families แต่ละ family มีผล
 
 ### 2.3 การรบกวน depth sensor
 
-ประเมินสองเงื่อนไขแยกจากกันบน protocol การสร้าง family เดียวกัน ได้แก่
+ประเมินสามเงื่อนไขสำหรับ fresh seeds 20270113, 20270114 และ 20270115 โดยแต่ละ seed สร้าง 180 scene families:
 
-- **Nominal:** เพิ่ม Gaussian depth noise โดยมี standard deviation 0.005 m และ independent per-pixel dropout probability 0.05
-- **Stress:** เพิ่ม Gaussian depth noise โดยมี standard deviation 0.020 m และ independent per-pixel dropout probability 0.25
+- **Nominal:** additive Gaussian depth noise σ = 0.005 ม. และ independent pixel dropout 0.05
+- **Intermediate:** σ = 0.010 ม. และ dropout 0.15
+- **Stress:** σ = 0.020 ม. และ dropout 0.25
 
-สำหรับ depth pixels ที่ valid จะเพิ่ม noise และจำกัดค่าต่ำสุดไว้ที่ 0.05 m ส่วน invalid/background pixels คงค่าเป็นศูนย์ พารามิเตอร์เหล่านี้เป็นการรบกวนสังเคราะห์ ไม่ใช่ค่าที่วัดจาก commercial depth camera หรือแบบจำลอง noise ของ sensor ที่ผ่านการสอบเทียบ
+แต่ละ condition มี held-out 72 scene families pooled จากสาม seeds seed campaigns ก่อนหน้าเก็บเป็น development evidence และไม่นำมารวมใน confirmatory result ค่ารบกวนเป็น synthetic assumptions ไม่ใช่ค่าที่วัดจาก depth camera เชิงพาณิชย์
 
-### 2.4 การสร้างข้อเสนอเป้าหมายจาก depth เพียงอย่างเดียว
+### 2.4 การสร้างข้อเสนอจาก depth-only และ RGB-D
 
-localizer แบ่งภาพ depth เป็น connected components โดยใช้ absolute depth-jump threshold เท่ากับ max(0.025 m, 4σ), relative depth-jump threshold 0.02, ขนาด component ต่ำสุด 6 pixels, สูงสุด 1,200 pixels และ accepted depth range 2.5–5.5 m จากนั้นจำกัด candidate components ไว้ที่ 8–900 pixels ตำแหน่ง candidate ประมาณจากขอบเขตภาพของ component และ median depth โดยใช้ pinhole intrinsics ที่ประกาศไว้ โครงสร้างลำต้นและทางใบไม่ได้ถูกจำแนกเชิงความหมาย จึงอาจสร้าง false proposals ได้
+depth-only localizer แบ่ง depth image เป็น connected components โดยใช้ absolute depth-jump threshold max(0.025 ม., 4σ), relative depth-jump 0.02, minimum component size 6 pixels, maximum 1,200 pixels และ accepted depth range 2.5–5.5 ม. จากนั้นจำกัด candidate components ที่ 8–900 pixels และประมาณตำแหน่งจาก image bounds กับ median depth ตาม pinhole intrinsics trunk/frond ยังไม่ได้ semantic classification จึงสร้าง false proposals ได้
 
-ระหว่างสร้าง proposal ไม่มีการใช้ simulator mask หรือ target identity หลัง inference จะเรียง candidates ตามจำนวน pixels และจับคู่แบบ greedy ทีละหนึ่งกับ simulator target centre ที่เหลือซึ่งใกล้ที่สุด หากระยะ Euclidean centre ไม่เกิน 0.35 m กฎการจับคู่นี้ใช้เพื่อคำนวณ true positives, false positives, false negatives และ localization errors เท่านั้น ไม่ใช่ operational target-association algorithm
+การสร้าง depth-only proposals ไม่ใช้ simulator mask หรือ target identity หลัง inference จึงใช้ simulator target centres เฉพาะ scoring ด้วย exact one-to-one assignment ภายใน tolerance 0.35 ม.
 
-### 2.5 การแพร่กระจายความไม่แน่นอนแบบ first-order
+RGB-D comparator แบบ non-oracle ใช้ RGB และ depth เท่านั้น เลือก detector score threshold จาก validation families และประเมินครั้งเดียวบน locked test families ไม่มี simulator instance mask หรือ labels ระหว่าง inference การ matching ทั้งสองวิธีเป็น offline evaluation ไม่ใช่ temporal tracking algorithm
 
-covariance utility แพร่กระจาย variance ที่กำหนดของ image coordinates, depth และ camera intrinsics ผ่าน Jacobian ของ pinhole projection input variances สำหรับ matched proposals คือ 0.25 pixel² สำหรับ u และ v, σ² สำหรับ depth และ 0.04 สำหรับ fx, fy, cx และ cy แต่ละค่า วิธีนี้ตั้งอยู่บนสมมติฐานว่า input errors เป็นอิสระต่อกันและมี local linearity ไม่ได้จำลอง correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty หรือ non-Gaussian tails
+### 2.5 First-order uncertainty และ validation calibration
 
-สำหรับ matched validation targets แต่ละรายการ เก็บ residual ระหว่าง estimated camera-frame position กับ simulator centre แยกตามแกน จากนั้น fit validation-only correction แยกสำหรับ x, y และ z โดย bias คือ median residual และ scale factor คือค่าที่มากกว่าระหว่าง 1 กับ percentile ที่ 95 ของ absolute bias-corrected standardized residual หารด้วย 1.96 แล้วนำ correction เดิมไปใช้กับ held-out test matches โดยไม่ปรับอีกครั้ง corrected marginal axis coverage ไม่ใช่ joint 3D coverage และไม่ยืนยัน calibrated multivariate confidence region
+analytic covariance utility แพร่กระจาย variances ของ image coordinates, depth และ camera intrinsics ผ่าน Jacobian ของ pinhole projection โดยใช้ input variances 0.25 pixel² สำหรับ u/v, σ² สำหรับ depth และ 0.04 สำหรับ fx, fy, cx, cy สมมติฐานคือ input errors เป็นอิสระและ local linearity ไม่ครอบคลุม correlated calibration errors, lens distortion, segmentation uncertainty, target-shape uncertainty หรือ non-Gaussian tails
+
+สำหรับ matched validation targets เก็บ residual vector 3D แล้วประมาณ componentwise median bias จาก validation families และลบ bias นี้จาก test position estimates โดยรายงาน raw และ corrected matched-centre errors แยกกัน ประเมิน joint uncertainty สามแบบ ได้แก่ (1) raw analytic pinhole covariance (2) bias-corrected analytic covariance ที่เพิ่ม scalar inflation จาก validation-only เทียบ chi-square df=3 95% threshold และ (3) empirical residual covariance จาก validation residuals พร้อม diagonal shrinkage 15% และ validation-only inflation ห้ามใช้ test residual fit bias, covariance หรือ scale empirical covariance เป็น software-model calibration ไม่ใช่ physical sensor calibration
 
 ### 2.6 ตัวชี้วัด localization และการวิเคราะห์ทางสถิติ
 
-candidate จะนับเป็น true positive เฉพาะเมื่อจับคู่กับ simulator target ที่ไม่ซ้ำกันภายในระยะ 0.35 m คำนวณ precision, recall และ F1 จากยอดรวม TP/FP/FN ส่วน mean และ 95th-percentile Euclidean centre error คำนวณเฉพาะ matched targets จึงไม่รวม localization errors ของเป้าหมายที่พลาดหรือ false proposals รายงาน raw และ validation-corrected marginal 95% coverage แยกตามแกนพิกัด ชุด held-out test มี 29 scene families ต่อเงื่อนไข ช่วงความเชื่อมั่นคำนวณด้วยการสุ่ม test scene families แบบ replacement (500 replicates ในการวิเคราะห์ดั้งเดิม และ 10,000 replicates ใน retained-prediction post-hoc audit) โดยคง targets ภายใน family เดียวกันไว้ด้วยกันระหว่าง resampling
+depth-only candidate เป็น true positive เมื่อ match กับ simulator target ที่ไม่ซ้ำกันภายใน 0.35 ม. คำนวณ precision, recall และ F1 จาก aggregate TP/FP/FN mean และ p95 Euclidean centre error รายงานเฉพาะ matched targets จึงไม่รวม missed targets และ false proposals RGB-D comparator รายงาน precision/recall/F1 ที่ validation-selected threshold แยกต่างหาก รายงาน raw analytic joint coverage, bias-corrected analytic joint coverage และ empirical residual-covariance joint coverage แยกกัน แต่ละ condition pool held-out 72 families จากสาม fresh seeds family-cluster bootstrap ใช้ 10,000 resamples ของ (seed, scene-family) และอธิบายเฉพาะ synthetic generator ที่กำหนดไว้
 
 ### 2.7 ขอบเขตผลลัพธ์ซอฟต์แวร์และ semantics ของการ abstain
 
