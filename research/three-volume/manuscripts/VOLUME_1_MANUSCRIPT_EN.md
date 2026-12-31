@@ -259,3 +259,7 @@ A supplementary, deterministic demonstration bundle can be generated under `synt
 7. Fu, Y., Zheng, H., Wang, Z., Huang, J., & Fu, W. (2025). Detection of multi-class coconut clusters for robotic picking under occlusion conditions. *International Journal of Agricultural and Biological Engineering, 18*(1), 267–278. https://doi.org/10.25165/j.ijabe.20251801.9031
 
 8. Ushiroji, T., & Fujinaga, T. (2026). Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision. *Smart Agricultural Technology, 14*, article 101947. https://doi.org/10.1016/j.atech.2026.101947
+
+
+## Parallel confirmatory detector campaign (implementation update)
+A detector-only five-seed campaign runner has been added. Its preregistered defaults are 200 synthetic scene families per seed, seeds 20270111–20270115, and 1,000 family-cluster bootstrap replicates per seed. It bypasses the oracle-ROI appearance classifier, selects the detector score threshold using validation families only, and evaluates locked test families once. Per-seed results and intervals are retained; pooled counts are descriptive only and have no pooled confidence interval. The runner and tests have not yet completed an execution on the target commit, so this update reports no new detector performance result. Synthetic-only and baseline-detector limitations remain.
