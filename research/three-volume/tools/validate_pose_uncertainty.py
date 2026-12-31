@@ -24,20 +24,40 @@ def _covariance(rows):
     n=len(rows); means=[sum(r[j] for r in rows)/n for j in range(3)]
     return [[sum((r[i]-means[i])*(r[j]-means[j]) for r in rows)/(n-1) for j in range(3)] for i in range(3)]
 
-def run_monte_carlo(u,v,z,intrinsics,input_variances,*,samples=10000,seed=20261229):
+def run_monte_carlo(u,v,z,intrinsics,input_variances=None,*,input_covariance=None,samples=10000,seed=20261229):
     if isinstance(samples,bool) or not isinstance(samples,int) or samples<100:
         raise ValueError("samples must be an integer >= 100")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
         raise ValueError("seed must be a non-negative integer")
-    analytic=propagate_pixel_depth_covariance(u,v,z,intrinsics,input_variances)
+    analytic=propagate_pixel_depth_covariance(u,v,z,intrinsics,input_variances,input_covariance=input_covariance)
     names=("u","v","z","fx","fy","cx","cy")
     nominal=dict(zip(names,(u,v,z,intrinsics["fx"],intrinsics["fy"],intrinsics["cx"],intrinsics["cy"])))
     rng=random.Random(seed); points=[]
+    if input_covariance is None:
+        factor=[[math.sqrt(float(input_variances[name])) if i==j else 0.0
+                 for j,name in enumerate(names)] for i in range(7)]
+        covariance_model="independent_input_variances"
+    else:
+        # Cholesky-like factorization that also accepts positive-semidefinite
+        # singular matrices. The analytic propagator validates symmetry/PSD.
+        A=[[float(v) for v in row] for row in input_covariance]
+        factor=[[0.0]*7 for _ in range(7)]
+        tol=1e-10*max(1.0,max(abs(v) for row in A for v in row))
+        for i in range(7):
+            for j in range(i+1):
+                value=A[i][j]-sum(factor[i][k]*factor[j][k] for k in range(j))
+                if i==j:
+                    if value < -tol: raise ValueError("input_covariance is not positive semidefinite")
+                    factor[i][j]=math.sqrt(max(0.0,value))
+                elif factor[j][j]>tol:
+                    factor[i][j]=value/factor[j][j]
+                elif abs(value)>tol:
+                    raise ValueError("input_covariance is not positive semidefinite")
+        covariance_model="full_correlated_input_covariance"
     for _ in range(samples):
-        draw={}
-        for name in names:
-            sd=math.sqrt(float(input_variances[name]))
-            draw[name]=nominal[name]+sd*_normal(rng)
+        independent=[_normal(rng) for __ in range(7)]
+        draws=[nominal[names[i]]+sum(factor[i][j]*independent[j] for j in range(7)) for i in range(7)]
+        draw=dict(zip(names,draws))
         if draw["z"]<=0 or draw["fx"]<=0 or draw["fy"]<=0:
             continue
         k={"fx":draw["fx"],"fy":draw["fy"],"cx":draw["cx"],"cy":draw["cy"]}
@@ -49,11 +69,12 @@ def run_monte_carlo(u,v,z,intrinsics,input_variances,*,samples=10000,seed=202612
     for i in range(3):
         p=predicted[i][i]; e=empirical[i][i]
         ratios.append(None if p<=0 else e/p)
-    return {"method":"seeded_independent_gaussian_input_monte_carlo",
+    return {"method":"seeded_gaussian_input_monte_carlo",
+      "input_covariance_model":covariance_model,
       "seed":seed,"requested_samples":samples,"valid_samples":len(points),
       "analytic_covariance_m2":predicted,"empirical_covariance_m2":empirical,
       "empirical_to_analytic_variance_ratio_xyz":ratios,
-      "limitations":"Numerical consistency under the assumed independent Gaussian pinhole input model only; no real sensor calibration, correlated errors, distortion, segmentation, occlusion, or non-Gaussian validation."}
+      "limitations":"Numerical consistency under the declared Gaussian pinhole input covariance only; no real sensor calibration, field error distribution, distortion, segmentation, occlusion, or non-Gaussian validation."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
