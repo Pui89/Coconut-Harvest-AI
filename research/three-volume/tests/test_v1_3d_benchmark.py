@@ -30,8 +30,8 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   r=run(40,seed=75,width=48,height=40,shape_mode="class_correlated")
   shape=r["shape_aspect_by_class"]
   for label in ("young_green","mature_green","yellow","brown_aging"):
-   self.assertLessEqual(shape[label]["maximum"],1.50)
-   self.assertGreaterEqual(shape[label]["minimum"],0.75)
+   self.assertLessEqual(shape[label]["maximum"],{"young_green":.95,"mature_green":1.10,"yellow":1.25,"brown_aging":1.40}[label])
+   self.assertGreaterEqual(shape[label]["minimum"],{"young_green":.75,"mature_green":.90,"yellow":1.05,"brown_aging":1.20}[label])
   self.assertTrue(shape["unknown"]["maximum"]>=1.70 or shape["unknown"]["minimum"]<=0.60)
   self.assertEqual(shape["unknown"]["prior"],[0.50,1.90])
  def test_shape_prior_is_independent_when_intervention_selected(self):
