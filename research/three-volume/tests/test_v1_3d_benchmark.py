@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/"tools"))
-from run_v1_3d_benchmark import run, _select_ood_threshold, _features
+from run_v1_3d_benchmark import run, _select_ood_threshold, _features, _score_non_oracle_detection
 from coconut_3d_scene import render_scene
 class V1IntegratedBenchmarkTests(unittest.TestCase):
  def test_small_family_disjoint_3d_run_and_ablation(self):
@@ -33,6 +33,22 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   means=[v["mean"] for v in shape.values()]
   self.assertLess(max(means)-min(means),0.15)
   self.assertEqual(r["shape_mode"],"label_independent")
+ def test_non_oracle_detector_uses_strict_iou_and_family_bootstrap(self):
+  rows=[
+   {"scene_id":"v","scene_family_id":"validation-family","split":"validation",
+    "truth_boxes":[[0,0,9,9]],"candidates":[{"bbox_xyxy":[0,0,9,9],"score":1.0}]},
+   {"scene_id":"t","scene_family_id":"test-family","split":"test",
+    "truth_boxes":[[0,0,9,9]],"candidates":[{"bbox_xyxy":[0,0,2,2],"score":1.0}]}
+  ]
+  result=_score_non_oracle_detection(rows,iou_threshold=0.5,seed=5,bootstrap_replicates=50)
+  self.assertEqual(result["true_positive"],0)
+  self.assertEqual(result["false_positive"],1)
+  self.assertEqual(result["false_negative"],1)
+  self.assertEqual(result["iou_threshold"],0.5)
+  self.assertEqual(result["family_cluster_bootstrap_95"]["families"],1)
+  with self.assertRaises(ValueError): _score_non_oracle_detection(rows,iou_threshold=0.1,bootstrap_replicates=0)
+  with self.assertRaises(ValueError): _score_non_oracle_detection(rows,iou_threshold=1.1)
+
  def test_default_texture_rate_is_independent_of_appearance_class(self):
   rates=[]
   for label in ("young_green","mature_green","yellow","brown_aging","unknown"):

@@ -111,7 +111,13 @@ def _bbox_iou(a,b):
     union=area_a+area_b-inter
     return inter/union if union else 0.0
 
-def _score_non_oracle_detection(rows,iou_threshold=0.10):
+def _score_non_oracle_detection(rows,iou_threshold=0.50,*,seed=0,bootstrap_replicates=500):
+    if isinstance(iou_threshold,bool) or not isinstance(iou_threshold,(int,float)) or not math.isfinite(float(iou_threshold)) or not 0.0<float(iou_threshold)<=1.0:
+        raise ValueError("iou_threshold must be finite and in (0,1]")
+    if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
+        raise ValueError("seed must be a non-negative integer")
+    if isinstance(bootstrap_replicates,bool) or not isinstance(bootstrap_replicates,int) or bootstrap_replicates<1:
+        raise ValueError("bootstrap_replicates must be a positive integer")
     def evaluate(selected_rows,threshold):
         tp=fp=fn=0; matched_ious=[]
         for row in selected_rows:
@@ -150,15 +156,33 @@ def _score_non_oracle_detection(rows,iou_threshold=0.10):
         best_metrics,best_threshold=max(evaluated,key=lambda item:(
             item[0]["f1"],item[0]["precision"],item[1]))
         test_metrics=evaluate(test,best_threshold)
+        grouped={}
+        for row in test:
+            family=row.get("scene_family_id",row["scene_id"])
+            grouped.setdefault(family,[]).append(row)
+        families=sorted(grouped)
+        rng=random.Random(seed+991)
+        samples={"precision":[],"recall":[],"f1":[]}
+        for _ in range(bootstrap_replicates):
+            selected=[]
+            for family in (rng.choice(families) for _ in families):
+                selected.extend(grouped[family])
+            metrics=evaluate(selected,best_threshold)
+            for key in samples: samples[key].append(metrics[key])
+        intervals={key:{"lower_2_5":_percentile(values,.025),
+                        "upper_97_5":_percentile(values,.975)}
+                   for key,values in samples.items()}
         return {"inference":"RGB and depth only; no simulator instance mask or labels",
           "threshold_selection":"validation-family F1; locked test families used once",
-          "selected_score_threshold":best_threshold,"iou_threshold":iou_threshold,
+          "selected_score_threshold":best_threshold,"iou_threshold":float(iou_threshold),
           **test_metrics,"validation_metrics":best_metrics,
-          "test_family_count":len({r.get("scene_family_id",r["scene_id"]) for r in test})}
+          "test_family_count":len(families),
+          "family_cluster_bootstrap_95":{"method":"test-family percentile bootstrap",
+            "replicates":bootstrap_replicates,"families":len(families),"intervals":intervals}}
     metrics=evaluate(rows,0.0)
     return {"inference":"RGB and depth only; no simulator instance mask or labels",
       "threshold_selection":"not performed; caller supplied no validation/test split",
-      "iou_threshold":iou_threshold,**metrics}
+      "iou_threshold":float(iou_threshold),**metrics}
 
 def _standardize(train,rows):
     n=len(train[0]); mu=[sum(x[j] for x in train)/len(train) for j in range(n)]
@@ -347,7 +371,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "feature_ablation_definitions":{"histogram":"RGB channel histograms","moments":"RGB moments plus local texture and 3D shape","texture":"within-ROI local RGB contrast nuisance features","morphology":"depth-derived 3D covariance eigenvalue ratios","combined":"all available appearance features"},
       "texture_blemish_by_class":texture_summary,
       "roi_policy":"simulator instance mask defines an oracle-ROI upper bound for the appearance classifier only",
-      "non_oracle_detection":_score_non_oracle_detection(detection_rows),
+      "non_oracle_detection":_score_non_oracle_detection(detection_rows,seed=seed),
       "detector":"class_agnostic_rgbd_connected_components_v1",
       "renderer":"coconut_3d_scene + render_nuisance","ablations":results,"predictions_by_ablation":prediction_bundle,
       "limitations":["synthetic only; no biological maturity or field validity",
