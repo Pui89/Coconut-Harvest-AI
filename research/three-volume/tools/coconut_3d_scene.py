@@ -149,6 +149,9 @@ def render_scene(config):
         blemish_probability=spec.get("blemish_probability")
         if blemish_probability is not None and (not _finite(blemish_probability) or not 0.0<=float(blemish_probability)<=1.0):
             raise ValueError("blemish_probability must be finite and in [0,1]")
+        if blemish_probability is None:
+            # Draw and retain the actual class-independent nuisance parameter.
+            blemish_probability=rng.uniform(0.02,0.24)
         for p,color in _coconut_points(center,radii,angles,420,rng,appearance,hue_center,blemish_probability):
             q=_project(p,k)
             if q is None: continue
@@ -158,7 +161,7 @@ def render_scene(config):
             projected.append((u,v,z))
         objects.append({"object_id":oid,"instance_id":oid_num,"class":appearance,"appearance_hue_center":hue_center,
           "center_camera_xyz_m":center,"radii_m":radii,"euler_xyz_rad":angles,
-          "blemish_probability":blemish_probability if blemish_probability is not None else None,
+          "blemish_probability":blemish_probability,
           "projected_surface_samples_in_frame":full,"projected_samples":projected,
           "ground_truth_source":"deterministic_simulator_geometry"})
     for obj in objects:

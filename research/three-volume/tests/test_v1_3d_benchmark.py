@@ -24,7 +24,11 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
     "fruits":[{"object_id":"fruit","center_m":[0.0,0.0,3.8],"radii_m":[.25,.30,.22],
      "euler_xyz_rad":[0.0,0.0,0.0],"appearance_class":label,"appearance_hue_center":.3}]}
    rendered=render_scene(cfg)
-   rates.append(rendered["ground_truth"]["objects"][0]["blemish_probability"])
+   rate=rendered["ground_truth"]["objects"][0]["blemish_probability"]
+   self.assertIsInstance(rate,float)
+   self.assertGreaterEqual(rate,0.02)
+   self.assertLessEqual(rate,0.24)
+   rates.append(rate)
   self.assertEqual(len(set(rates)),1)
 
  def test_surface_blemish_cue_changes_texture_features_without_hue_change(self):
