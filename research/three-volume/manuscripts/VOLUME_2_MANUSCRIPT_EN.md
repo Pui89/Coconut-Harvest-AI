@@ -1,14 +1,15 @@
-# Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes
+# 3D Localization of Coconut Bunches and Measurement Uncertainty
 
 **Manuscript ID:** PUI89-PSP-C02  
 **Article type:** Original Research Article  
-**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Authors:** Nuanmanee Phromnil; Olarik Surinta  
+**Affiliations, ORCIDs and corresponding author:** [AUTHOR CONFIRMATION REQUIRED]  
 **Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C02`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
+**Title:** 3D Localization of Coconut Bunches and Measurement Uncertainty  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
 
 ## Abstract

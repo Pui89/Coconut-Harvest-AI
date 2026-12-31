@@ -1,14 +1,15 @@
-# Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments
+# Safety Planning and Operational Recovery of a Robot in a Simulated Orchard
 
 **Manuscript ID:** PUI89-PSP-C03  
 **Article type:** Original Research Article  
-**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Authors:** Nuanmanee Phromnil; Olarik Surinta  
+**Affiliations, ORCIDs and corresponding author:** [AUTHOR CONFIRMATION REQUIRED]  
 **Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C03`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments  
+**Title:** Safety Planning and Operational Recovery of a Robot in a Simulated Orchard  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on current synthetic planner, retreat and compound-fault campaigns. Oracle occupancy, generic geometry and sampled verification remain limitations. **Not approved for submission.**
 
 ## Abstract

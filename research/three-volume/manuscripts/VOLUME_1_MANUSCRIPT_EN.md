@@ -1,14 +1,15 @@
-# Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention
+# Coconut Appearance Classification from Synthetic Images
 
 **Manuscript ID:** PUI89-PSP-C01  
 **Article type:** Original Research Article  
-**Author details:** [AUTHOR NAMES, AFFILIATIONS, ORCIDs AND CORRESPONDING AUTHOR — AUTHOR CONFIRMATION REQUIRED]  
+**Authors:** Nuanmanee Phromnil; Olarik Surinta  
+**Affiliations, ORCIDs and corresponding author:** [AUTHOR CONFIRMATION REQUIRED]  
 **Submission status:** Journal-neutral working manuscript; not yet approved for submission
 
 **Permanent Research ID:** `PUI89-PSP-C01`  
 **Research series:** PUI89 Synthetic-Only Coconut Research (PSP)  
 
-**Title:** Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention  
+**Title:** Coconut Appearance Classification from Synthetic Images  
 **Document status:** Manuscript Draft C — evidence-locked working manuscript based on the current integrated synthetic pilot and current-head CI artifact. Results remain exploratory; independent reproduction and journal-specific review remain open. **Not approved for submission.**
 
 ## Abstract
