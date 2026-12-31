@@ -92,7 +92,7 @@ For valid depth pixels, noise was added and values were lower-bounded at 0.05 m.
 
 The localizer segmented the depth image into connected components using an absolute depth-jump threshold of max(0.025 m, 4σ), a relative depth-jump threshold of 0.02, a minimum component size of six pixels, a maximum component size of 1,200 pixels and an accepted depth range of 2.5–5.5 m. Candidate components were subsequently restricted to 8–900 pixels. Candidate positions were estimated from component image bounds and median depth using the declared pinhole intrinsics. Trunk and frond structures were not semantically classified, so they could contribute false proposals.
 
-No simulator mask or target identity was used during proposal generation. After inference, candidates were sorted by pixel count and greedily matched one-to-one to the nearest remaining simulator target centre if the Euclidean centre distance was no greater than 0.35 m. This matching rule was used only to calculate true positives, false positives, false negatives and localization errors. It is not an operational target-association algorithm.
+No simulator mask or target identity was used during proposal generation. After inference, candidates were evaluated against simulator target centres only for scoring. The evaluator uses an exact bitmask dynamic-programming assignment that first maximizes the number of one-to-one matches within the 0.35 m Euclidean tolerance and then minimizes total matched distance; it supports up to 16 ground-truth targets. This assignment is an offline evaluation procedure, not an operational temporal target-association or tracking algorithm.
 
 ### 2.5 First-order uncertainty propagation
 
