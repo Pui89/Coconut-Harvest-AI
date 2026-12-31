@@ -40,6 +40,19 @@ class ClassAgnosticRGBDDetectorTests(unittest.TestCase):
         self.assertEqual(metrics["precision"], 0.5)
         self.assertEqual(metrics["recall"], 0.5)
 
+    def test_exact_iou_matching_preserves_maximum_cardinality(self):
+        # Greedy highest-IoU matching chooses candidate 0 -> truth 0 (0.75),
+        # leaving candidate 1 unmatched. Exact assignment chooses 0 -> truth 1
+        # (0.50) and 1 -> truth 0 (0.60), recovering both valid objects.
+        metrics = _score_non_oracle_detection([{
+            "truth_boxes": [[2, 3, 5, 6], [2, 3, 3, 5]],
+            "candidate_boxes": [[2, 3, 4, 6], [1, 3, 4, 6]],
+        }], iou_threshold=0.50)
+        self.assertEqual(metrics["true_positive"], 2)
+        self.assertEqual(metrics["false_positive"], 0)
+        self.assertEqual(metrics["false_negative"], 0)
+        self.assertAlmostEqual(metrics["mean_matched_iou"], 0.55)
+
     def test_validation_threshold_is_selected_without_using_test_labels(self):
         rows = [
             {"scene_id": "val-a", "split": "validation", "truth_boxes": [[0, 0, 4, 4]],
