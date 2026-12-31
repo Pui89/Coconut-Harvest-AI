@@ -6,7 +6,7 @@
 **Title:** Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes  
 **Document status:** Manuscript Draft D — evidence-locked working manuscript based on the current depth-only stress pilot and current-head CI artifact. Precision, uncertainty calibration and product-specific reachability remain inadequate/unknown. **Not approved for submission.**
 
-**International-journal author line (provisional; contribution and author-order confirmation required):** Nuanmanee Phromnil; Olarik Wichai Opanukul.
+**International-journal author line (provisional; contribution and author-order confirmation required):** Nuanmanee Phromnil; Olarik Surinta.
 
 **Affiliations and CRediT contributions:** Pending direct confirmation from each named author. No affiliation, contribution role, ORCID, funding, or approval is inferred here. This journal-track author line does not apply to the separate promotion-track manuscripts.
 
