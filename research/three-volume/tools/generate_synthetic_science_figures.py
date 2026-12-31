@@ -21,10 +21,15 @@ manifest = {"generator":"generate_synthetic_science_figures.py","version":"1.0.0
  "classification":"illustrative synthetic visualizations; not raw benchmark samples or empirical observations",
  "source_commit":"eff9760a110b65a5931ac35381243250bbcf6981",
  "figures":{}}
+FIGURE_META = {
+ "v1_synthetic_scene_and_mask.svg":{"paper_id":"PUI89-PSP-C01","figure_id":"Figure 7","type":"illustrative_synthetic_visualization","seed":20261231},
+ "v2_synthetic_depth_and_pointcloud.svg":{"paper_id":"PUI89-PSP-C02","figure_id":"Figure 8","type":"illustrative_synthetic_visualization","seed":20261232},
+ "v3_synthetic_hazard_and_arm.svg":{"paper_id":"PUI89-PSP-C03","figure_id":"Figure 9","type":"illustrative_synthetic_visualization","seed":20261233},
+}
 for name, content in ASSETS.items():
     payload = content + "\n"
     (FIG/name).write_text(payload, encoding="utf-8")
-    manifest["figures"][name] = {"sha256":hashlib.sha256(payload.encode()).hexdigest(),
+    manifest["figures"][name] = {**FIGURE_META[name], "sha256":hashlib.sha256(payload.encode()).hexdigest(),
                                  "git_blob_sha1":hashlib.sha1(f"blob {len(payload.encode())}\0".encode()+payload.encode()).hexdigest(),
                                  "bytes":len(payload.encode())}
 (FIG/"synthetic_figure_manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
