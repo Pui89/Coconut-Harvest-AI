@@ -85,3 +85,8 @@ The CLI must pass `--palette-mode` through to the benchmark runner, the test sui
 6. **Interpretation:** finite-sample split-conformal validity depends on exchangeability of held-out scene families and the declared score construction. It does not validate the physical sensor model, camera calibration, real orchard transfer or product reachability.
 
 The next campaign is the first run under this v1.4 amendment. Results from v1.3 remain exploratory and must be retained separately.
+
+
+### Protocol v1.4 clarification — unmatched families and target denominators
+
+A scene family with zero matched localization targets must not be silently omitted from conformal calibration or test coverage. Such a family has no finite target score and is assigned a nonconformity score of +infinity for the family-level maximum. If the finite-sample order statistic selects +infinity, report finite_threshold_available=false and no coverage estimate. Test families with no matches count as uncovered. Target-level test coverage uses the total number of simulator ground-truth targets across all held-out test families as its denominator; missed targets therefore count as uncovered. Report the number of fit, calibration and test families with zero matches and the total/matched target counts for each split.
