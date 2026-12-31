@@ -13,6 +13,17 @@ class PoseUncertaintyMonteCarloTests(unittest.TestCase):
         self.assertEqual(a,b)
         self.assertEqual(a["valid_samples"],500)
         self.assertEqual(len(a["empirical_covariance_m2"]),3)
+    def test_correlated_covariance_monte_carlo_is_deterministic(self):
+        k={"fx":500.0,"fy":500.0,"cx":320.0,"cy":240.0}
+        cov=[[0.0]*7 for _ in range(7)]
+        cov[0][0]=0.25; cov[2][2]=0.0004
+        cov[0][2]=cov[2][0]=0.005
+        a=run_monte_carlo(322.0,241.0,4.0,k,input_covariance=cov,samples=1000,seed=91)
+        b=run_monte_carlo(322.0,241.0,4.0,k,input_covariance=cov,samples=1000,seed=91)
+        self.assertEqual(a,b)
+        self.assertEqual(a["input_covariance_model"],"full_correlated_input_covariance")
+        self.assertEqual(a["valid_samples"],1000)
+
     def test_rejects_small_sample(self):
         with self.assertRaises(ValueError):
             run_monte_carlo(320,240,4,{"fx":500,"fy":500,"cx":320,"cy":240},
