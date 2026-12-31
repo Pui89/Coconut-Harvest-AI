@@ -266,3 +266,7 @@ A supplementary deterministic occupancy-scene bundle can be generated under `syn
 
 13. Fu, H., Li, T., Feng, Q., & Chen, L. (2026). Push-or-Avoid: Deep reinforcement learning of obstacle-aware harvesting for orchard robots. *Agriculture, 16*(6), 670. https://doi.org/10.3390/agriculture16060670
 14. Zhao, J., Yu, Y., Wu, G., Chen, L., & Zhu, Q. (2026). Path planning for agricultural harvesting manipulators under environmental uncertainty: Optimization objectives, engineering trade-offs, and learning-based adaptation. *Smart Agricultural Technology, 14*, 102418. https://doi.org/10.1016/j.atech.2026.102418
+
+
+## Parallel multi-seed prediction and OOD campaign (implementation update)
+A five-seed runner has been added for the non-oracle two-frame occupancy predictor, with 200 synthetic scenarios per seed and separate direction-reversal, stop-go and accelerating OOD sensitivity reports. Per-seed scenario logs and descriptive across-seed means are retained. These are synthetic 2D distribution-shift experiments; they do not establish orchard motion validity, calibrated predictive uncertainty, 3D collision avoidance or physical robot safety. The campaign and regression tests have not yet completed execution on the target commit, so no new C03 performance result is claimed.
