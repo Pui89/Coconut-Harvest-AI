@@ -106,7 +106,9 @@ The new DH-arm dynamic-hazard verifier has eight focused GPT-side regression tes
 
 
 ## Integrated experiment runners
-- Volume 1 3D nuisance-integrated appearance benchmark: [run_v1_3d_benchmark.py](tools/run_v1_3d_benchmark.py)\n- Volume 1 non-oracle RGB-D detector-only multi-seed campaign: [run_v1_detector_campaign.py](tools/run_v1_detector_campaign.py)
+- Volume 1 3D nuisance-integrated appearance benchmark: [run_v1_3d_benchmark.py](tools/run_v1_3d_benchmark.py)\n- Volume 1 non-oracle RGB-D detector-only five-seed campaign: [run_v1_detector_campaign.py](tools/run_v1_detector_campaign.py)
+- Volume 2 correlated-input joint 3D ellipsoid coverage campaign: [run_v2_joint_uncertainty_campaign.py](tools/run_v2_joint_uncertainty_campaign.py)
+- Volume 3 non-oracle prediction and OOD motion five-seed campaign: [run_v3_parallel_campaign.py](tools/run_v3_parallel_campaign.py)
 - Volume 2 depth-only multi-target noise/dropout benchmark: [run_v2_depth_stress.py](tools/run_v2_depth_stress.py)
 - Volume 3 paired dynamic planner comparison: [run_v3_planner_comparison.py](tools/run_v3_planner_comparison.py)
 - Execution commands, limits and evidence gates: [EXPERIMENT_EXECUTION_PLAN.md](EXPERIMENT_EXECUTION_PLAN.md)
