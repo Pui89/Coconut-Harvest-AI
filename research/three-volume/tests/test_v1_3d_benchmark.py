@@ -7,6 +7,8 @@ class V1IntegratedBenchmarkTests(unittest.TestCase):
   r=run(40,seed=71,width=48,height=40)
   self.assertEqual(r["scenes"],200)
   self.assertEqual(set(r["ablations"]),{"histogram","moments","combined"})
+  self.assertIn("non_oracle_proposal_metrics",r)
+  self.assertIn("scope",r["non_oracle_proposal_metrics"])
   self.assertGreater(r["split_counts"]["train"],0); self.assertGreater(r["split_counts"]["test"],0)
   self.assertTrue(all(v["test_families"]>0 for v in r["ablations"].values()))
   for result in r["ablations"].values():
