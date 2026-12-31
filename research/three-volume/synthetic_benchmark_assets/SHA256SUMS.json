@@ -1,0 +1,15 @@
+{
+  "files": [
+    {"bytes": 2636, "path": "C01/000.svg", "sha256": "3713b761b4850d0d0121d867c44c0d3a47d078cd8b37d11f7f21662555383ccd"},
+    {"bytes": 4355, "path": "C02/000.svg", "sha256": "dae2b261e219df891a687f747023927914d836a873d6da8891855deb47bd60fe"},
+    {"bytes": 6030, "path": "C03/000.svg", "sha256": "5be9f95026d4f97e608d772579ec9d7b4e496679076de120f9430f2ab0d9b7df"},
+    {"bytes": 1553, "path": "ground_truth.jsonl", "sha256": "a21cbe07f97053f762110d46f024be3bb59a2d5946f7a9f836e3dd25d205ffdc"},
+    {"bytes": 186, "path": "index.csv", "sha256": "bb1959b4b8964d394c273d3de159bd36f662579af2e96cfc96da7f6fb479b08"}
+  ],
+  "generator_version": "1.0.0",
+  "per_paper": 1,
+  "record_count": 3,
+  "schema_version": "1.0",
+  "seed": 20270101,
+  "synthetic_only": true
+}
