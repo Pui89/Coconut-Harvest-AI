@@ -160,57 +160,59 @@ Estimator ส่งออก candidate ตำแหน่งเป้าหม�
 
 ## 3. ผลการศึกษา
 
-การทดลอง depth-only localization ใช้ 180 scene families ต่อ seed และประเมินสามระดับ sensor condition โดย nominal และ stress ทำสาม seeds ส่วน intermediate ทำสอง additional seeds proposals สร้างจาก depth connected components และใช้ geometry จาก simulator เฉพาะเพื่อ scoring ผลด้านล่าง pool held-out families ข้าม seed และใช้ family-cluster bootstrap 10,000 รอบ โดย cluster คือคู่ seed/family
+confirmatory depth-only campaign ใช้ 180 scene families ต่อ seed และสาม fresh seeds (20270113–20270115) แต่ละ condition มี held-out 72 families pooled จากสาม seeds RGB-D comparator ใช้ locked test families ชุดเดียวกัน
 
-**ตารางที่ 1 ผล depth-only localization และ uncertainty แบบ pooled จาก held-out families**
+**ตารางที่ 1 ผล depth-only localization, RGB-D comparator และ uncertainty แบบ pooled**
 
-| เงื่อนไข | Depth noise / dropout | Held-out families | Precision (95% CI) | Recall (95% CI) | F1 (95% CI) | Mean centre error (95% CI) | p95 centre error | Raw z-axis 95% coverage |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Nominal | 5 มม. / 5% | 99 | 0.260 (0.243–0.278) | 0.851 (0.807–0.898) | 0.399 (0.375–0.422) | 0.152 ม. (0.147–0.156) | 0.223 ม. | 0.006 |
-| Intermediate | 10 มม. / 15% | 70 | 0.195 (0.177–0.213) | 0.849 (0.787–0.908) | 0.317 (0.291–0.343) | 0.151 ม. (0.143–0.159) | 0.249 ม. | 0.000 |
-| Stress | 20 มม. / 25% | 99 | 0.157 (0.145–0.170) | 0.887 (0.847–0.927) | 0.267 (0.249–0.286) | 0.153 ม. (0.148–0.159) | 0.241 ม. | 0.017 |
+| เงื่อนไข | Held-out families | Depth-only P/R/F1 | RGB-D P/R/F1 | Raw mean centre error | Bias-corrected mean error | Bias-corrected p95 error | Raw analytic joint coverage | Empirical joint coverage (mean) | Empirical covariance inflation (mean) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nominal (5 มม. / 5%) | 72 | 0.375 / 0.804 / 0.511 | 0.891 / 0.722 / 0.797 | 0.155 ม. | 0.058 ม. | 0.226 ม. | 0.000 | 0.916 | 1.74 |
+| Intermediate (10 มม. / 15%) | 72 | 0.306 / 0.816 / 0.446 | 0.845 / 0.759 / 0.800 | 0.157 ม. | 0.067 ม. | 0.250 ม. | 0.000 | 0.948 | 2.27 |
+| Stress (20 มม. / 25%) | 72 | 0.238 / 0.747 / 0.361 | 0.701 / 0.684 / 0.692 | 0.163 ม. | 0.080 ม. | 0.249 ม. | 0.000 | 0.846 | 1.74 |
 
-จำนวน false proposals รวมเท่ากับ 472 ใน nominal, 488 ใน intermediate และ 926 ใน stress แม้ recall ค่อนข้างสูง แต่ precision และ F1 ยังต่ำ การ calibration ด้วย validation-only bias/scale เพิ่ม pooled marginal z-axis coverage เป็น 0.928, 0.949 และ 0.983 ตามลำดับ อย่างไรก็ตามค่านี้เป็น marginal รายแกน ไม่ใช่ joint 3D coverage และ correction factor ที่สูงไม่ควรถูกตีความว่าเป็นความเชื่อมั่นตำแหน่ง 3D ที่ calibrated แล้ว
+depth-only false proposals รวม 212 nominal, 292 intermediate และ 377 stress raw analytic joint coverage เป็นศูนย์ทุก condition empirical residual covariance เพิ่ม mean test joint coverage เป็น 0.916 nominal, 0.948 intermediate และ 0.846 stress ซึ่ง stress ยังต่ำกว่าเป้าหมาย 95% bias correction ลด mean matched-centre error แต่ p95 ยังสูง RGB-D comparator เพิ่ม precision/F1 แต่ stress recall อยู่ที่ 0.684
 
 ![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise หลายระดับ](../figures/v2_localization_precision_recall.svg)
 
 ![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
 
-*ภาพที่ 2. Precision, recall และ F1 แบบ pooled พร้อม family-cluster intervals ภาพที่ 3. Raw เทียบกับ validation-only corrected marginal z-axis coverage ซึ่งไม่ใช่ joint 3D coverage*
+*ภาพที่ 2 และ 3 ใช้ figure lineage ที่ลงทะเบียนไว้ ภาพที่ 3 แสดง marginal z-axis coverage เท่านั้น ไม่ใช่ joint 3D coverage*
 
 ![Figure 8. ภาพสังเคราะห์ depth raster และ point cloud จาก pinhole model](../figures/v2_synthetic_depth_and_pointcloud.svg)
 
-*ภาพที่ 8 แสดง scene proxy, depth raster และการ back-project ด้วย pinhole model เป็นภาพสังเคราะห์เชิงอธิบาย ไม่ใช่ raw campaign output หรือค่าที่วัดจาก physical sensor; robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน*
+*ภาพที่ 8 เป็นภาพสังเคราะห์ประกอบ ไม่ใช่ raw campaign frame หรือค่าที่วัดจาก physical sensor*
 
 ### 3.1 การรวมผลหลาย seed และ uncertainty
 
-การ bootstrap แบบ pooled สุ่ม held-out scene families ภายในแต่ละ condition โดยรักษา seed/family เป็น cluster ช่วง F1 95% ของ nominal, intermediate และ stress เท่ากับ 0.375–0.422, 0.291–0.343 และ 0.249–0.286 ช่วง mean matched-centre-error เท่ากับ 0.147–0.156 ม., 0.143–0.159 ม. และ 0.148–0.159 ม. ตามลำดับ ค่าประมาณ pooled คำนวณจาก proposals ที่ match และไม่ match ทั้งหมด โดยไม่มีการปรับแต่งบน test set
+การวิเคราะห์ pooled ใช้ held-out scene families 72 families ต่อ condition จากสาม fresh seeds 20270113–20270115 depth-only F1 เท่ากับ 0.511 nominal, 0.446 intermediate และ 0.361 stress ส่วน RGB-D comparator F1 เท่ากับ 0.797, 0.800 และ 0.692 bias correction ลด mean matched-centre error แต่ p95 ยัง 0.226–0.250 ม. empirical residual covariance coverage เฉลี่ย 0.916, 0.948 และ 0.846 โดย stress ยังไม่ถึง 95% bias/covariance fit จาก validation families เท่านั้น ไม่มีการ tune บน test families
 
 ### 3.2 ขอบเขตการตีความผลซอฟต์แวร์
 
-campaign นี้ประเมินเฉพาะการระบุตำแหน่งจาก depth และการประมาณ uncertainty ของซอฟต์แวร์ ไม่ได้ประเมิน robot-specific reachability, mechanical feasibility, physical integration หรือ field deployment ซึ่งอยู่นอกขอบเขตงานวิจัยนี้ จึงไม่สรุปผลใด ๆ เกี่ยวกับประเด็นดังกล่าวจากพิกัด localization
+campaign นี้ประเมิน depth/RGB-D localization และ uncertainty estimation ของซอฟต์แวร์เท่านั้น ไม่ได้ประเมิน robot-specific reachability, mechanical feasibility, physical integration หรือ field deployment ซึ่งอยู่นอกขอบเขตและไม่สรุปผลจากพิกัด localization
 
 ## 4. อภิปรายผล
 
-ผลหลักคือ recall สูงแต่ precision ต่ำในทุกระดับ noise pooled nominal F1 เท่ากับ 0.399, intermediate 0.317 และ stress 0.267 false proposals เพิ่มจาก 472 ใน nominal เป็น 926 ใน stress แสดงว่า proposal mechanism permissive และเพิ่มภาระ downstream association/planning ในระบบเก็บเกี่ยว
+depth-only baseline มี recall สูงแต่ precision ต่ำ: pooled F1 เท่ากับ 0.511 nominal, 0.446 intermediate และ 0.361 stress ส่วน RGB-D comparator เพิ่ม F1 เป็น 0.797, 0.800 และ 0.692 ตามลำดับ แต่ stress recall ยังอยู่ที่ 0.684 การเพิ่ม RGB information และ validation-selected detector scoring ช่วยเพิ่ม proposal selectivity ภายใน synthetic generator นี้ แต่ไม่ได้ยืนยัน field generalization
 
-matched-centre error อยู่ประมาณ 0.15 ม. แต่คำนวณเฉพาะ proposals ที่ match และไม่รวม missed targets กับ false proposals จึงไม่ใช่ end-to-end localization error และไม่ใช่หลักฐานความแม่นยำระดับ manipulation tolerance
+raw analytic joint 3D coverage ยังคงเป็นศูนย์ validation-only bias correction ลด mean matched-centre error และ empirical residual covariance ให้ mean joint coverage 0.916 nominal, 0.948 intermediate และ 0.846 stress จึงยัง under-covered ใน stress empirical covariance inflation ประมาณ 1.0–2.5 ต่อ seed/condition เป็น software calibration จาก validation ไม่ใช่ physical sensor calibration
 
-raw marginal 95% coverage บนแกน depth ใกล้ศูนย์ทุกเงื่อนไข (0.006 nominal, 0 intermediate, 0.017 stress) validation-only correction เพิ่ม marginal z-axis coverage แต่ต้องใช้ axis-wise adjustments สูงและยังไม่ยืนยัน joint 3D calibration marginal coverage ไม่เท่ากับ joint coverage
+matched-centre error คำนวณเฉพาะ matched proposals ไม่รวม missed targets และ false proposals จึงไม่ใช่ end-to-end localization error และไม่ใช่หลักฐาน manipulation-grade accuracy tolerance 0.35 ม. เป็น evaluation convention ไม่ใช่ robot task tolerance
 
-งานรายงาน localization ในฐานะผลลัพธ์ของซอฟต์แวร์ perception ไม่ใช่ผล manipulation feasibility พิกัดเป้าหมายเพียงอย่างเดียวไม่สามารถยืนยันว่าหุ่นยนต์จริงเข้าถึงหรือเก็บเกี่ยวเป้าหมายได้ ประเด็นปลายทางดังกล่าวอยู่นอกขอบเขตการศึกษานี้และไม่ใช้เป็นเกณฑ์ตัดสิน contribution ด้านซอฟต์แวร์
+งานรายงาน localization ในฐานะผลลัพธ์ของซอฟต์แวร์ perception ไม่ใช่ manipulation-feasibility result พิกัดเป้าหมายเพียงอย่างเดียวไม่สามารถยืนยันว่าหุ่นยนต์จริงเข้าถึงหรือเก็บเกี่ยวเป้าหมายได้ ประเด็นดังกล่าวอยู่นอกขอบเขตและไม่ใช้เป็นเกณฑ์ตัดสิน contribution ด้านซอฟต์แวร์
 
-contribution จำกัดอยู่ที่ multi-seed synthetic stress evaluation ของ depth-only connected-component baseline การรายงาน false proposals และ pooled family-level uncertainty audit ไม่ใช่วิธี localization ความแม่นยำสูงหรือระบบเก็บเกี่ยวที่ทดสอบภาคสนาม งานซอฟต์แวร์ในอนาคตควรเพิ่ม proposal selectivity, ประเมิน depth failure model ที่สมจริงขึ้น, ลดการขยาย uncertainty, ทดสอบ calibration บน scene families อิสระ และเปรียบเทียบกับ depth/RGB-D baselines ที่แข็งแรงกว่า
+contribution คือ multi-seed synthetic stress evaluation ของ depth-only connected-component baseline, RGB-D non-oracle comparator, false-proposal accounting, validation-only position-bias correction และ empirical joint-covariance calibration ไม่ใช่วิธี localization ความแม่นยำสูงภาคสนาม งานซอฟต์แวร์ต่อไปควรเพิ่ม depth proposal selectivity, stronger RGB-D baselines, ลด p95 error, ประเมิน depth failure model ที่สมจริงขึ้น และทดสอบ joint coverage บน synthetic families อิสระที่หลากหลายกว่า
 
 ## 5. ข้อจำกัด
 
-scene generator และ virtual depth process เป็น synthetic approximation แบบง่าย Gaussian perturbation และ pixel dropout อิสระไม่แทน multipath, reflective surfaces, sunlight interference, motion, temporal correlation หรือ calibration drift ของ sensor จริง localizer ใช้ depth discontinuities และ size filters โดยไม่ reject trunk/frond clutter แบบ semantic tolerance 0.35 ม. เป็น evaluation convention ไม่ใช่ manipulation tolerance และ matched-centre error ไม่รวม unmatched targets กับ false proposals
+scene generator และ virtual depth process เป็น synthetic approximations แบบง่าย Gaussian perturbation และ pixel dropout อิสระไม่แทน multipath, reflective surfaces, sunlight interference, motion, temporal correlation หรือ calibration drift ของ sensor จริง depth-only localizer ใช้ depth discontinuities และ size filters โดยไม่ reject trunk/frond clutter แบบ semantic tolerance 0.35 ม. เป็น evaluation convention ไม่ใช่ manipulation tolerance และ matched-centre error ไม่รวม unmatched targets กับ false proposals
 
-nominal/stress pool 99 held-out families จากสาม seeds ส่วน intermediate pool 70 families จากสอง seeds ช่วง bootstrap สะท้อนความแปรปรวนภายใน synthetic generator เท่านั้น uncertainty model ใช้ first-order Jacobian และ independent input variances; correction เป็น axis-wise ไม่ใช่ joint 3D calibration ไม่มี physical sensor, orchard, robot หรือ harvesting trial robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน
+แต่ละ condition pool held-out 72 families จากสาม fresh seeds family-cluster intervals สะท้อนความแปรปรวนภายใน synthetic generator เท่านั้น analytic first-order covariance under-cover อย่างรุนแรง ส่วน validation bias correction และ empirical residual covariance ช่วยลด mean error/เพิ่ม coverage แต่ stress joint coverage ยังต่ำกว่า 95% ไม่มี physical sensor, orchard, robot หรือ harvesting trial; robot-specific reachability อยู่นอกขอบเขต
+
+RGB-D comparator เป็น software detector ที่ประเมินบน synthetic RGB/depth observations ไม่ใช่โมเดลที่ฝึกหรือ calibrate สำหรับภาพสวนจริง และห้ามถ่ายโอน metrics ไปอ้าง field performance
 
 ## 6. สรุป
 
-depth-only connected-component localizer ได้ pooled F1 เท่ากับ 0.399 ใน nominal, 0.317 ใน intermediate และ 0.267 ใน stress precision ยังต่ำและ raw marginal depth-axis coverage ใกล้ศูนย์ validation-only correction เพิ่ม marginal coverage แต่ไม่ยืนยัน joint 3D calibration robot-specific reachability อยู่นอกขอบเขตและไม่ได้ประเมิน ผลระบุ failure modes ของ synthetic localization baseline ไม่ได้ยืนยัน field localization, harvesting capability หรือ physical reachability
+depth-only connected-component localizer ได้ pooled F1 เท่ากับ 0.511 nominal, 0.446 intermediate และ 0.361 stress ส่วน RGB-D comparator ได้ F1 0.797, 0.800 และ 0.692 validation-only bias correction ลด mean matched-centre error และ empirical residual covariance เพิ่ม joint coverage เป็น 0.916, 0.948 และ 0.846 แต่ stress ยังต่ำกว่า 95% และ raw analytic joint coverage เป็นศูนย์ ผลระบุ failure modes ของซอฟต์แวร์ภายใน synthetic benchmark ไม่ได้ยืนยัน field localization หรือ harvesting capability
 
 ## คำประกาศ
 
