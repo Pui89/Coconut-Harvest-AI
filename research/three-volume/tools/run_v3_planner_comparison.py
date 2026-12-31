@@ -10,9 +10,11 @@ from pathlib import Path
 try:
  from .grid_hazard_planner import plan as static_plan
  from .time_expanded_hazard_planner import plan_time_expanded
+ from .non_oracle_hazard_predictor import predict_occupancy
 except ImportError:
  from grid_hazard_planner import plan as static_plan
  from time_expanded_hazard_planner import plan_time_expanded
+ from non_oracle_hazard_predictor import predict_occupancy
 
 def _wilson(successes,total,z=1.96):
  if total<=0: return None
@@ -54,9 +56,9 @@ def _scenario(i,seed,horizon=16):
   y=max(0,min(6,y0+direction*((t+variant)%5-2)))
   schedule[t]=[[4,y],[5,y]]
  return grid,[0,3],[10,3],schedule
-def _collides(path,schedule):
+def _collides(path,schedule,offset=0):
  for step,p in enumerate(path):
-  t=min(step,len(schedule)-1)
+  t=min(step+offset,len(schedule)-1)
   if p in schedule[t]: return True
  return False
 def run(scenarios=200,seed=20261229):
@@ -65,31 +67,40 @@ def run(scenarios=200,seed=20261229):
  for i in range(scenarios):
   grid,start,goal,schedule=_scenario(i,seed)
   static=static_plan(grid,start,goal)
-  with_wait=plan_time_expanded(grid,start,goal,schedule,horizon=len(schedule)-1,allow_wait=True)
-  no_wait=plan_time_expanded(grid,start,goal,schedule,horizon=len(schedule)-1,allow_wait=False)
+  # The first two occupancy observations are the only predictor inputs.
+  history=[{"t":0,"cells":schedule[0]},{"t":1,"cells":schedule[1]}]
+  forecast=predict_occupancy(history,horizon=len(schedule)-2,uncertainty_growth=0.5,max_uncertainty_radius=2)
+  future_truth=schedule[2:]
+  oracle=plan_time_expanded(grid,start,goal,future_truth,horizon=len(future_truth)-1,allow_wait=True)
+  if forecast["status"]=="PREDICTED":
+   predicted=plan_time_expanded(grid,start,goal,forecast["predicted_blocked_by_t"],horizon=len(forecast["predicted_blocked_by_t"])-1,allow_wait=True)
+  else:
+   predicted={"status":"NO_PATH","path":[],"reason":"predictor_abstained_fail_closed"}
   static_path=static["path"]
-  wait_path=[[p["x"],p["y"]] for p in with_wait["path"]]
-  no_wait_path=[[p["x"],p["y"]] for p in no_wait["path"]]
+  oracle_path=[[p["x"],p["y"]] for p in oracle["path"]]
+  predicted_path=[[p["x"],p["y"]] for p in predicted["path"]]
   rows.append({"scenario_id":f"v3-{seed}-{i:06d}","scene_family_id":f"v3-family-{seed}-{i//4:06d}",
-   "family_variant":i%4,
-   "static_status":static["status"],"static_dynamic_collision":_collides(static_path,schedule),
-   "time_wait_status":with_wait["status"],"time_wait_collision":_collides(wait_path,schedule),
-   "time_wait_steps":with_wait.get("wait_steps",0),
-   "time_no_wait_status":no_wait["status"],"time_no_wait_collision":_collides(no_wait_path,schedule)})
+   "family_variant":i%4,"predictor_status":forecast["status"],
+   "predictor_uses_future_occupancy":forecast["uses_future_occupancy"],
+   "static_status":static["status"],"static_dynamic_collision":_collides(static_path,schedule,offset=2),
+   "oracle_diagnostic_status":oracle["status"],"oracle_diagnostic_collision":_collides(oracle_path,future_truth),
+   "non_oracle_status":predicted["status"],"non_oracle_collision":_collides(predicted_path,future_truth),
+   "non_oracle_wait_steps":predicted.get("wait_steps",0)})
  def summary(status,collision):
   selected=[r for r in rows if r[status]=="PATH_FOUND"]
   return {"scenarios":len(rows),"paths_found":len(selected),"dynamic_collisions":sum(r[collision] for r in selected),
    "collision_rate_among_found":sum(r[collision] for r in selected)/len(selected) if selected else None,"collision_rate_wilson_95":_wilson(sum(r[collision] for r in selected),len(selected))}
  return {"experiment":"V3_paired_dynamic_planner_comparison","seed":seed,"scenarios":scenarios,
   "static_astar":summary("static_status","static_dynamic_collision"),
-  "time_expanded_astar_wait":summary("time_wait_status","time_wait_collision"),
-  "time_expanded_astar_no_wait":summary("time_no_wait_status","time_no_wait_collision"),
+  "oracle_future_occupancy_diagnostic":summary("oracle_diagnostic_status","oracle_diagnostic_collision"),
+  "non_oracle_constant_velocity_predictor":summary("non_oracle_status","non_oracle_collision"),
   "family_cluster_bootstrap_95":{
    "static_astar":_family_cluster_collision_bootstrap(rows,"static_status","static_dynamic_collision",seed=seed+11),
-   "time_expanded_astar_wait":_family_cluster_collision_bootstrap(rows,"time_wait_status","time_wait_collision",seed=seed+13),
-   "time_expanded_astar_no_wait":_family_cluster_collision_bootstrap(rows,"time_no_wait_status","time_no_wait_collision",seed=seed+17)},
+   "oracle_future_occupancy_diagnostic":_family_cluster_collision_bootstrap(rows,"oracle_diagnostic_status","oracle_diagnostic_collision",seed=seed+13),
+   "non_oracle_constant_velocity_predictor":_family_cluster_collision_bootstrap(rows,"non_oracle_status","non_oracle_collision",seed=seed+17)},
   "scenario_log":rows,
-  "limitations":["known future occupancy is supplied to time-expanded planners","discrete grid only; no robot kinematics or swept-volume proof",
+  "limitations":["oracle diagnostic receives future occupancy; it is not an implementable predictor",
+   "non-oracle predictor uses only two past observations and a constant-velocity baseline","discrete grid only; no robot kinematics or swept-volume proof",
    "not physical safety evidence or an estimate of real-world collision risk"]}
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument("--scenarios",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--output",type=Path,required=True)
