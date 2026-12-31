@@ -298,7 +298,7 @@ def _score(rows):
       "unknown_records":unknown_n,"unknown_rejection_rate":unknown_rej/unknown_n if unknown_n else None,
       "unknown_false_acceptance_rate":(unknown_n-unknown_rej)/unknown_n if unknown_n else None,
       "confusion_matrix":matrix,"known_abstentions_by_class":abstain}
-def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated",shape_mode="class_correlated"):
+def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_correlated",shape_mode="class_correlated",detector_only=False):
     if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
     if isinstance(seed,bool) or not isinstance(seed,int) or seed<0: raise ValueError("seed must be non-negative")
     if palette_mode not in ("class_correlated","label_independent"):
@@ -340,15 +340,18 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
             truth_boxes=[obj["bbox_xyxy_pixels"] for obj in scene["ground_truth"]["objects"] if obj.get("bbox_xyxy_pixels")]
             detection_rows.append({"scene_id":sid,"scene_family_id":family,"split":split,"truth_boxes":truth_boxes,
                 "candidates":proposals["candidates"]})
-            feat,npix=_features(scene)
-            feature_by_scene[sid]=feat
+            if detector_only:
+                npix=sum(1 for row in scene["instance_id"] for object_id in row if object_id==1)
+            else:
+                feat,npix=_features(scene)
+                feature_by_scene[sid]=feat
             records.append({"scene_id":sid,"scene_family_id":family,"split":split,"ground_truth":label,
               "nuisance":nuisance,"roi_pixels":npix,"seed":scene_seed,
               "texture_blemish_probability":config["fruits"][0]["blemish_probability"],"shape_aspect_ratio":shape_aspect})
     split_counts={s:sum(r["split"]==s for r in records) for s in ("train","validation","test")}
     if not all(split_counts.values()): raise ValueError("family split produced an empty partition")
     results={}; prediction_bundle={}
-    for mode in ("histogram","moments","texture","morphology","without_morphology","without_texture","combined"):
+    for mode in (() if detector_only else ("histogram","moments","texture","morphology","without_morphology","without_texture","combined")):
         train=[r for r in records if r["split"]=="train" and r["ground_truth"] in KNOWN]
         val=[r for r in records if r["split"]=="validation"]
         test=[r for r in records if r["split"]=="test"]
@@ -413,7 +416,7 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
       "minimum":min([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label]),
       "maximum":max([r["texture_blemish_probability"] for r in records if r["ground_truth"]==label])}
       for label in CLASSES}
-    return {"experiment":"V1_3D_nuisance_integrated_appearance_benchmark","seed":seed,
+    return {"experiment":"V1_non_oracle_rgbd_detector_campaign" if detector_only else "V1_3D_nuisance_integrated_appearance_benchmark","detector_only":bool(detector_only),"seed":seed,
       "families":families,"scenes":len(records),"split_counts":split_counts,"known_classes":list(KNOWN),"palette_mode":palette_mode,"shape_mode":shape_mode,"appearance_hue_policy":("all classes including unknown draw hue independently of label" if palette_mode=="label_independent" else "known classes sample overlapping per-object hue centres around class priors; unknown samples draw hue uniformly across [0,1]"),
       "unknown_policy":"unknown is never forced into a known class; validation threshold maximizes unknown rejection subject to at least 90% known acceptance",
       "appearance_texture_policy":"one shared class-independent synthetic blemish-rate prior [0.02,0.24]; nuisance is sampled per scene and recorded; texture cues are not botanical maturity labels",
@@ -432,6 +435,6 @@ def run(families=200,seed=20261229,*,width=80,height=60,palette_mode="class_corr
         "simple foreground-bar occlusion and multiplicative lighting are not calibrated natural image formation",
         "no real camera, cultivar, season, orchard or sensor transfer evidence"]}
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--shape-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode,shape_mode=a.shape_mode); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--families",type=int,default=200); p.add_argument("--seed",type=int,default=20261229); p.add_argument("--palette-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--shape-mode",choices=("class_correlated","label_independent"),default="class_correlated"); p.add_argument("--detector-only",action="store_true"); p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args(); result=run(a.families,a.seed,palette_mode=a.palette_mode,shape_mode=a.shape_mode,detector_only=a.detector_only); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8"); print(json.dumps({k:v for k,v in result.items() if k!="ablations"},indent=2,sort_keys=True))
 if __name__=="__main__": main()
