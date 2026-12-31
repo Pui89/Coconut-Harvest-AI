@@ -21,6 +21,7 @@
 - C01: added a depth-only, fixed-geometry proposal stage to the 3D benchmark. It reports held-out proposal precision/recall/IoU separately; classifier ablations remain explicitly labelled oracle-ROI upper bounds.
 - C02: added a fixed geometry-only depth-component proposal filter and changed the stress runner to report raw unfiltered baseline metrics alongside filtered metrics; test-family scores remain held out.
 - Added regression assertions for the new C01/C02 outputs.
+- Follow-up CI run 53015095265 failed 1 of 127 regression tests: forecast rasterization omitted a cell when a hazard disk intersected a cell corner but not its centre. Corrected the implementation by conservatively expanding the rasterized radius by half the cell diagonal. A fresh CI run is triggered by this fix; not yet verified.
 - Enabled push-triggered Coconut Research CI on isolated recovery branches so the exact recovery head can be verified without relying on PR readiness state.
 - This is an implementation building block for C03; it does not by itself close C03 or replace the integrated planner comparison.
 
@@ -60,6 +61,7 @@
 - First exact-head regression run exposed a coordinate-axis indexing defect in the new motion regression (x/y means indexed as 1/2 into a two-element vector). Fixed by mapping point axes 1/2 to mean indices 0/1.
 - The next run exposed a test expectation error: the expected occupied cells were calculated from the first observation rather than the last observed position. Corrected the expected cells using the recorded track.
 - The Volume 2 test also assumed the first scenario log row belonged to the test split. Corrected the assertion to check all split rows and made raw/filtered candidate counts available in every split.
+- A later CI run (53015095265) still failed the forecast-cell assertion (1 failure / 127 tests). Root cause: centre-only cell inclusion under-approximated the occupied cell area. Fixed in commit b12e4b30a7cb33a821133de14d0dcde9293defc5 by adding a conservative half-cell-diagonal coverage margin. This correction awaits a fresh CI result.
 - These are recorded as FAIL-then-FIX events; no failed run is erased or represented as PASS. The latest recovery head still requires a fresh CI result after these fixes.
 
 ## Current decision
