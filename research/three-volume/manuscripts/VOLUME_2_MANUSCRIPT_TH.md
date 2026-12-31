@@ -3,26 +3,24 @@
 **ชื่อเรื่อง:** การระบุตำแหน่งทะลายมะพร้าว 3 มิติและความไม่แน่นอนของการวัด  
 **ผู้เขียน:** Nuanmanee Phromnil; Olarik Surinta  
 **สังกัด, ORCID และผู้ประสานงานบทความ:** [รอยืนยันจากผู้เขียน]  
-**สถานะเอกสาร:** ร่างบทความ Draft C — ปรับให้ตรงกับผล depth-only stress pilot และ CI artifact ล่าสุด precision และ uncertainty calibration ยังไม่เพียงพอ ส่วน reachability ของหุ่นยนต์จริงอยู่นอกขอบเขตงานซอฟต์แวร์นี้และไม่ได้ทำการประเมิน **ยังไม่อนุมัติให้ส่งวารสาร**
+**สถานะเอกสาร:** ร่างบทความ Draft D — manuscript ด้านซอฟต์แวร์ที่ตรึงหลักฐานแล้ว depth-only proposal ยังมี precision ต่ำ; raw analytic joint 3D coverage เป็นศูนย์ การแก้ bias จาก validation และ empirical residual covariance ช่วยลด mean error/เพิ่ม coverage แต่ยังมีข้อจำกัดใน stress condition **ยังไม่อนุมัติให้ส่งวารสาร**
 
 ## บทคัดย่อ
 
 ### ที่มาและความสำคัญ
-การเก็บเกี่ยวด้วยหุ่นยนต์ต้องแยกการระบุตำแหน่งเป้าหมายออกจาก reachability เฉพาะหุ่นยนต์ ข้อเสนอจาก depth อาจระบุตำแหน่งที่เป็นไปได้แต่ยังมี false proposals จำนวนมาก ความคลาดเคลื่อนสูง หรือ uncertainty ที่ไม่ calibrated
+ซอฟต์แวร์ perception ต้องประมาณตำแหน่งเป้าหมายใน coordinate frame ที่กำหนด วัด uncertainty และแสดง false proposals/abstentions เมื่อมี depth noise หรือข้อมูลขาดหาย บทความนี้ประเมินผลลัพธ์ซอฟต์แวร์เท่านั้น ส่วน mechanical reachability อยู่นอกขอบเขต
 
 ### วัตถุประสงค์
-ประเมิน depth-only multi-target localization ภายใต้ระดับ depth noise และ dropout หลายระดับ วิเคราะห์ความไม่ calibrated ของ pinhole uncertainty และกำหนดขอบเขตการใช้งานของผลประมาณตำแหน่งและเงื่อนไขที่ซอฟต์แวร์ต้อง abstain
+ประเมิน depth-only localization ของทะลายมะพร้าว, RGB-D proposal comparator แบบ non-oracle, validation-only position-bias correction และ joint 3D uncertainty calibration ในฉากสวนจำลอง
 
 ### วิธีการ
-สร้าง synthetic orchard 180 scene families ต่อ seed มีผล 1–3 ผลต่อฉาก ทดสอบ nominal (5 มม., dropout 5%), intermediate (10 มม., 15%) และ stress (20 มม., 25%) ใช้ depth connected components สร้าง proposals โดยไม่ใช้ simulator mask ระหว่าง inference และใช้ geometry จาก simulator เฉพาะตอนให้คะแนนแบบ one-to-one ภายใน tolerance 0.35 ม. เพิ่มอีกสอง seed สำหรับทั้งสามเงื่อนไข และใช้ family-cluster bootstrap จาก held-out families
+สร้าง synthetic scene families 180 families ต่อ seed จากสาม fresh seeds (20270113–20270115) มีผล 1–3 ผลต่อฉาก ทดสอบ nominal (5 มม., dropout 5%), intermediate (10 มม., 15%) และ stress (20 มม., 25%) ใช้ depth connected components สร้าง proposals โดยไม่ใช้ simulator mask ระหว่าง inference เพิ่ม RGB-D detector ที่ใช้ RGB และ depth โดยเลือก threshold จาก validation families และประเมินบน locked test families ใช้ validation-only median bias correction และเปรียบเทียบ joint covariance สองวิธี ได้แก่ analytic covariance inflation และ empirical residual covariance ที่ shrink diagonal 15%
 
 ### ผลการศึกษา
-ผลรวม nominal จาก 99 held-out families ได้ precision 0.260 (family interval 95% 0.243–0.278), recall 0.851 และ F1 0.399 (0.375–0.422) intermediate จาก 70 families ได้ F1 0.317 (0.291–0.343) และ stress จาก 99 families ได้ F1 0.267 (0.249–0.286) raw marginal 95% coverage บนแกน depth ยังคงใกล้ศูนย์ (0.006, 0 และ 0.017 ตามลำดับ) การ calibration จาก validation ช่วยเพิ่ม marginal z-axis coverage แต่ยังไม่ยืนยัน joint 3D calibration และยังไม่ได้คำนวณ product-specific reachability
+จาก held-out 72 families ต่อ condition depth-only precision/recall/F1 เท่ากับ 0.375/0.804/0.511 (nominal), 0.306/0.816/0.446 (intermediate) และ 0.238/0.747/0.361 (stress) mean matched-centre error ลดจาก raw 0.155–0.163 ม. เป็น 0.058–0.080 ม. หลัง bias correction แต่ p95 ยัง 0.226–0.250 ม. raw analytic joint 3D coverage เป็นศูนย์ทุก condition empirical residual covariance ให้ mean held-out joint coverage 0.916, 0.948 และ 0.846 ตามลำดับ ส่วน RGB-D comparator ได้ F1 0.797, 0.800 และ 0.692
 
 ### สรุป
-ระบบมี false proposals จำนวนมากและ raw depth uncertainty ที่ยังไม่ calibrated ภายใต้เงื่อนไขสังเคราะห์ ผลรองรับการวิเคราะห์ข้อจำกัดและ stress test ไม่ใช่ข้อกล่าวอ้าง localization accuracy สูงหรือ reachability ของผลิตภัณฑ์
-
-**คำสำคัญ:** หุ่นยนต์เก็บเกี่ยวมะพร้าว; 3D localization; depth sensing; synthetic orchard; pinhole camera; uncertainty calibration; family-disjoint evaluation; robotic reachability
+depth-only baseline ยังมีข้อจำกัดด้าน proposal precision; RGB-D ช่วยเพิ่ม selectivity และ empirical residual covariance ช่วยเพิ่ม uncertainty coverage แต่ stress coverage ยังต่ำกว่า 95% ทั้งหมดเป็นผลซอฟต์แวร์สังเคราะห์ ไม่ใช่ผลภาคสนามหรือการสอบเทียบเซนเซอร์จริง
 
 ## 1. บทนำ
 
