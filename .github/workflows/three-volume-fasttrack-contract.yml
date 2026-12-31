@@ -32,3 +32,33 @@ jobs:
         run: python -m py_compile research/three-volume/tools/run_all_three_volumes_parallel.py research/three-volume/tests/test_parallel_fasttrack_runner.py
       - name: Run isolated orchestrator contract tests
         run: python -m unittest discover -s research/three-volume/tests -p "test_parallel_fasttrack_runner.py" -v
+      - name: Execute six-campaign parallel smoke run
+        run: |
+          python research/three-volume/tools/run_all_three_volumes_parallel.py \
+            --workers 2 --v1-families 30 --v2-families 30 \
+            --v3-scenarios 20 --seed 20270101 \
+            --output "$RUNNER_TEMP/parallel-smoke"
+      - name: Verify smoke evidence and SHA-256 manifest
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/parallel-smoke
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["EVIDENCE_DIR"])
+          manifest_path = root / "EVIDENCE_MANIFEST.json"
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest["overall_status"] == "COMPLETED", manifest
+          assert manifest["completed_campaigns"] == 6, manifest
+          assert manifest["failed_campaigns"] == 0, manifest
+          expected = (root / "EVIDENCE_MANIFEST.sha256").read_text().split()[0]
+          actual = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+          assert expected == actual, (expected, actual)
+          for item in manifest["campaigns"]:
+              result = root / item["result_file"]
+              assert hashlib.sha256(result.read_bytes()).hexdigest() == item["sha256"]
+          print("PASS: six campaigns completed; all result and manifest hashes verified.")
+          PY
