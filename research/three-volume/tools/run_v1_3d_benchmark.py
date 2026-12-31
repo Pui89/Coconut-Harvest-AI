@@ -59,6 +59,65 @@ def _mode(f,mode):
     if mode=="moments": return f[24:]
     if mode=="combined": return f
     raise ValueError("unknown feature mode")
+def _bbox_iou(a,b):
+    if not a or not b: return 0.0
+    ix0,iy0=max(a[0],b[0]),max(a[1],b[1])
+    ix1,iy1=min(a[2],b[2]),min(a[3],b[3])
+    inter=max(0,ix1-ix0+1)*max(0,iy1-iy0+1)
+    area_a=max(0,a[2]-a[0]+1)*max(0,a[3]-a[1]+1)
+    area_b=max(0,b[2]-b[0]+1)*max(0,b[3]-b[1]+1)
+    union=area_a+area_b-inter
+    return inter/union if union else 0.0
+
+def _score_non_oracle_detection(rows,iou_threshold=0.10):
+    def evaluate(selected_rows,threshold):
+        tp=fp=fn=0; matched_ious=[]
+        for row in selected_rows:
+            truth=row["truth_boxes"]
+            proposals=row.get("candidates")
+            if proposals is None:
+                proposals=[{"bbox_xyxy":b,"score":1.0} for b in row.get("candidate_boxes",[])]
+            candidates=[p["bbox_xyxy"] for p in proposals if p.get("score",1.0)>=threshold]
+            pairs=[]
+            for ci,candidate in enumerate(candidates):
+                for ti,target in enumerate(truth):
+                    iou=_bbox_iou(candidate,target)
+                    if iou>=iou_threshold: pairs.append((iou,ci,ti))
+            used_c=set(); used_t=set()
+            for iou,ci,ti in sorted(pairs,reverse=True):
+                if ci not in used_c and ti not in used_t:
+                    used_c.add(ci); used_t.add(ti); matched_ious.append(iou)
+            tp+=len(used_c); fp+=len(candidates)-len(used_c); fn+=len(truth)-len(used_t)
+        precision=tp/(tp+fp) if tp+fp else 0.0
+        recall=tp/(tp+fn) if tp+fn else 0.0
+        return {"true_positive":tp,"false_positive":fp,"false_negative":fn,
+          "precision":precision,"recall":recall,
+          "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,
+          "mean_matched_iou":statistics.mean(matched_ious) if matched_ious else None,
+          "scenes":len(selected_rows),"candidate_count":sum(
+              sum(p.get("score",1.0)>=threshold for p in (r.get("candidates") or
+                  [{"bbox_xyxy":b,"score":1.0} for b in r.get("candidate_boxes",[])]))
+              for r in selected_rows),
+          "truth_object_count":sum(len(r["truth_boxes"]) for r in selected_rows)}
+    validation=[r for r in rows if r.get("split")=="validation"]
+    test=[r for r in rows if r.get("split")=="test"]
+    if validation and test:
+        scores={p.get("score",1.0) for row in validation for p in row.get("candidates",[])}
+        thresholds=sorted({0.0,*scores})
+        evaluated=[(evaluate(validation,t),t) for t in thresholds]
+        best_metrics,best_threshold=max(evaluated,key=lambda item:(
+            item[0]["f1"],item[0]["precision"],item[1]))
+        test_metrics=evaluate(test,best_threshold)
+        return {"inference":"RGB and depth only; no simulator instance mask or labels",
+          "threshold_selection":"validation-family F1; locked test families used once",
+          "selected_score_threshold":best_threshold,"iou_threshold":iou_threshold,
+          **test_metrics,"validation_metrics":best_metrics,
+          "test_family_count":len(test)}
+    metrics=evaluate(rows,0.0)
+    return {"inference":"RGB and depth only; no simulator instance mask or labels",
+      "threshold_selection":"not performed; caller supplied no validation/test split",
+      "iou_threshold":iou_threshold,**metrics}
+
 def _standardize(train,rows):
     n=len(train[0]); mu=[sum(x[j] for x in train)/len(train) for j in range(n)]
     sd=[max(1e-6,math.sqrt(sum((x[j]-mu[j])**2 for x in train)/len(train))) for j in range(n)]
