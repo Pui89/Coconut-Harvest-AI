@@ -30,6 +30,21 @@ class Coconut3DSceneTests(unittest.TestCase):
                          rb["ground_truth"]["objects"][0]["center_camera_xyz_m"])
         bad=self.config(); bad["fruits"][0]["appearance_hue_center"]=1.5
         with self.assertRaises(ValueError): render_scene(bad)
+    def test_label_independent_palette_breaks_class_hue_shortcut(self):
+        a=self.config(); b=self.config()
+        a["palette_mode"]="label_independent"; b["palette_mode"]="label_independent"
+        a["fruits"]= [dict(a["fruits"][0], appearance_class="mature_green")]
+        b["fruits"]= [dict(b["fruits"][0], appearance_class="yellow")]
+        ra,rb=render_scene(a),render_scene(b)
+        self.assertEqual(ra["ground_truth"]["objects"][0]["appearance_hue_center"],
+                         rb["ground_truth"]["objects"][0]["appearance_hue_center"])
+        self.assertEqual(ra["rgb"],rb["rgb"])
+        self.assertEqual(ra["ground_truth"]["palette_mode"],"label_independent")
+
+    def test_palette_mode_rejects_unknown_values(self):
+        c=self.config(); c["palette_mode"]="secret_oracle"
+        with self.assertRaises(ValueError): render_scene(c)
+
     def test_unknown_robot_reachability_is_fail_closed(self):
         self.assertEqual(render_scene(self.config())["ground_truth"]["robot_reachability"],"UNKNOWN_NO_DIMENSIONED_ROBOT_MODEL")
     def test_bad_dimensions_and_radii_rejected(self):
