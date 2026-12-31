@@ -85,19 +85,18 @@ def c03(rng, i, out, seed):
     w,h=18,12; sx,sy=1,6; gx,gy=16,6; hx,hy=rng.randint(6,12),rng.randint(2,9)
     walls={(8,y) for y in range(1,11) if y not in (5,6)}
     obstacles={(rng.randint(3,14),rng.randint(1,10)) for _ in range(8)}-walls-{(sx,sy),(gx,gy)}
-    cell_paths={}
-    for y in range(h):
-        for x in range(w):
-            fill="#fff"
-            if (x,y) in walls: fill="#64748b"
-            elif (x,y) in obstacles: fill="#cbd5e1"
-            elif (x,y)==(sx,sy): fill="#7dbb88"
-            elif (x,y)==(gx,gy): fill="#7aa7d8"
-            elif (x,y)==(hx,hy): fill="#dc7777"
-            cell_paths.setdefault(fill,[]).append(f'M{45+x*28} {100+y*28}h27v27h-27z')
-    cells=''.join(f'<path d="{"".join(parts)}" fill="{fill}" stroke="#d5dbe3"/>' for fill,parts in sorted(cell_paths.items()))
+    grid=[]
+    for x in range(w+1): grid.append(f'M{45+x*28} 100v336')
+    for y in range(h+1): grid.append(f'M45 {100+y*28}h504')
+    def cells_path(items):
+        return ''.join(f'M{45+x*28} {100+y*28}h27v27h-27z' for x,y in sorted(items))
     route=f'M {59+sx*28} {114+sy*28} L {59+5*28} {114+sy*28} L {59+5*28} {114+4*28} L {59+9*28} {114+4*28} L {59+9*28} {114+gy*28} L {59+gx*28} {114+gy*28}'
-    body=(f'<text x="35" y="55" font-family="Arial" font-size="22">C03 dynamic occupancy scene {i:03d}</text>'+cells
+    body=(f'<text x="35" y="55" font-family="Arial" font-size="22">C03 dynamic occupancy scene {i:03d}</text>'
+          +f'<path d="{"".join(grid)}" fill="none" stroke="#d5dbe3" stroke-width="1"/>'
+          +f'<path d="{cells_path(walls)}" fill="#64748b" stroke="#d5dbe3"/>'
+          +f'<path d="{cells_path(obstacles)}" fill="#cbd5e1" stroke="#d5dbe3"/>'
+          +f'<rect x="{45+sx*28}" y="{100+sy*28}" width="27" height="27" fill="#7dbb88"/>'
+          +f'<rect x="{45+gx*28}" y="{100+gy*28}" width="27" height="27" fill="#7aa7d8"/>'
           +f'<path d="{route}" fill="none" stroke="#286eaa" stroke-width="5" stroke-dasharray="7 5"/>'
           +f'<circle cx="{59+hx*28}" cy="{114+hy*28}" r="10" fill="#b91c1c" stroke="#fff" stroke-width="3"/>'
           +'<text x="590" y="155" font-family="Arial" font-size="19">Legend</text><text x="590" y="195" font-family="Arial" font-size="16">Green: start | Blue: goal</text><text x="590" y="230" font-family="Arial" font-size="16">Grey: static obstacle / wall</text><text x="590" y="265" font-family="Arial" font-size="16">Red: dynamic hazard at t</text><text x="590" y="315" font-family="Arial" font-size="15">Route is an illustrative path only.</text><text x="590" y="345" font-family="Arial" font-size="15">No collision-free claim is made.</text>')
