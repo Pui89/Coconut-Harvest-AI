@@ -16,6 +16,9 @@
 ## Implemented in this recovery branch
 - Added tools/observed_motion_forecast.py: past-observation-only constant-velocity hazard forecasting, residual/process-noise inflation, conservative grid rasterization, and fail-closed behavior when observations are absent/invalid.
 - Added tests/test_observed_motion_forecast.py for velocity, horizon progression, uncertainty inflation, missing history, duplicate timestamps, and invalid parameters.
+- Added tools/run_v3_observed_forecast_campaign.py: paired static, observation-only forecast, and explicitly labelled oracle upper-bound benchmark.
+- Added tests/test_v3_observed_forecast_campaign.py and wired the new campaign into Coconut Research CI.
+- Enabled push-triggered Coconut Research CI on isolated recovery branches so the exact recovery head can be verified without relying on PR readiness state.
 - This is an implementation building block for C03; it does not by itself close C03 or replace the integrated planner comparison.
 
 ## Remaining implementation queue — do not mark PASS
@@ -50,4 +53,4 @@
 10. Independent final readiness audit. Any unmet criterion remains FAIL/HOLD.
 
 ## Current decision
-RECOVERY IN PROGRESS — NOT PUBLICATION READY. The new module is not claimed PASS until the repository CI executes on the exact recovery commit and all test evidence is inspected.
+RECOVERY IN PROGRESS — NOT PUBLICATION READY. The new modules are not claimed PASS until the repository CI executes on the exact recovery commit and all test evidence is inspected. C01 and C02 implementation are still outstanding; this is a partial technical implementation, not a completed three-paper recovery.
