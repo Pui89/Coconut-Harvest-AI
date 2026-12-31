@@ -152,10 +152,10 @@ campaigns implement ด้วย Python modules ที่พึ่งพา depe
 
 | รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
 |---|---|---|
-| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| Figures 1–6 และ Figure 9 | กราฟผลเชิงปริมาณและภาพสังเคราะห์ประกอบ | กราฟ 4–6 มี raw-output lineage/checksum; Figure 9 มี generator/seed/hash แยกและเป็น generic arm schematic |
 | ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
-| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+| Figure 9 | `v3_synthetic_hazard_and_arm.svg` | SVG สังเคราะห์จาก generator v1.0.0, seed 20261233; ไม่ใช่ product robot หรือหลักฐานความปลอดภัย |
 
 รูปเชิงปริมาณ Figures 4–6 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 9 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ raw campaign frame หรือหลักฐานความปลอดภัยของหุ่นยนต์จริง
 
