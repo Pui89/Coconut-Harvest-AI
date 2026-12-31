@@ -27,7 +27,7 @@ class PoseUncertaintyMonteCarloTests(unittest.TestCase):
     def test_correlated_monte_carlo_agrees_with_analytic_covariance(self):
         k={"fx":500.0,"fy":500.0,"cx":320.0,"cy":240.0}
         cov=[[0.0]*7 for _ in range(7)]
-        cov[0][0]=0.25; cov[2][2]=0.0004
+        cov[0][0]=0.25; cov[1][1]=0.25; cov[2][2]=0.0004
         cov[0][2]=cov[2][0]=0.005
         result=run_monte_carlo(
             322.0,241.0,4.0,k,input_covariance=cov,samples=20000,seed=1701
