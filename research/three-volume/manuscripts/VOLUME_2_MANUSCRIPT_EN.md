@@ -281,3 +281,7 @@ The virtual sensor may omit reflective-surface failures, sunlight interference, 
 ### Software-method release criteria
 
 Before claiming a software localization contribution, freeze the target/coordinate contract, source and dependency versions, deterministic family splits, non-oracle inference path, fair baselines, validation-only calibration, locked test results, confidence intervals, failure/abstention accounting and source-to-artifact hashes. Remaining failures must be reported as negative results or limitations; they must not be converted into a pass by changing the test set or acceptance threshold after observing test outcomes.
+
+
+## Parallel correlated-covariance coverage campaign (implementation update)
+A five-seed Monte Carlo campaign runner has been added for u–z input correlations of −0.5, 0 and +0.5, with 20,000 draws per seed/correlation and nominal joint 3D ellipsoid coverage at 50%, 80%, 90%, 95% and 99%. It reports per-run coverage and Wilson intervals. The campaign evaluates numerical behavior under the declared Gaussian covariance model only; it does not estimate covariance from physical sensors or establish field calibration. The runner and its regression tests have not yet completed execution on the target commit, so no campaign result is claimed.
