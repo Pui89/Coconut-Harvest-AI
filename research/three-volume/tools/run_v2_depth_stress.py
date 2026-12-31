@@ -13,11 +13,13 @@ try:
  from .render_nuisance import apply_nuisance
  from .depth_component_localization import localize_depth_components
  from .pose_uncertainty import propagate_pixel_depth_covariance
+ from .depth_component_proposal_filter import filter_depth_components
 except ImportError:
  from coconut_3d_scene import render_scene
  from render_nuisance import apply_nuisance
  from depth_component_localization import localize_depth_components
  from pose_uncertainty import propagate_pixel_depth_covariance
+ from depth_component_proposal_filter import filter_depth_components
 
 def _p95(values):
  values=sorted(values)
@@ -91,7 +93,7 @@ def _match(candidates,truth,tolerance):
 def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
  if isinstance(families,bool) or not isinstance(families,int) or families<30: raise ValueError("families must be >=30")
  if not math.isfinite(depth_sigma_m) or depth_sigma_m<0 or not 0<=dropout<1: raise ValueError("invalid sensor stress parameters")
- rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]
+ rng=random.Random(seed); rows=[]; totals={"tp":0,"fp":0,"fn":0}; raw_totals={"tp":0,"fp":0,"fn":0}; errors=[]; axis_cover=[0,0,0]; calibrated_axis_cover=[0,0,0]; axis_n=0; uncertainty_rows=[]; calibration_residuals=[[],[],[]]; calibration_sigmas=[[],[],[]]
  width,height=96,72; intr={"width":width,"height":height,"fx":85.0,"fy":85.0,"cx":47.5,"cy":35.5}
  for i in range(families):
   family=f"v2-family-{seed}-{i:06d}"; split=_split(family); count=1+(i%3)
@@ -113,8 +115,11 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
    depth.append(out)
   result=localize_depth_components(depth,intr,depth_jump_abs_m=max(.025,depth_sigma_m*4),
     depth_jump_rel=.02,min_component_pixels=6,max_component_pixels=1200,expected_depth_range_m=[2.5,5.5])
-  candidates=[c for c in result["candidates"] if 8<=c["pixel_count"]<=900]
+  raw_candidates=[c for c in result["candidates"] if 8<=c["pixel_count"]<=900]
+  proposal_filter=filter_depth_components(raw_candidates,min_pixels=8,max_pixels=900,min_fill_ratio=.08,max_aspect_ratio=4.0)
+  candidates=proposal_filter["accepted"]
   truth=[o["center_camera_xyz_m"] for o in scene["ground_truth"]["objects"]]
+  raw_tp,raw_fp,raw_fn,raw_errs,raw_pairs=_match(raw_candidates,truth,.35)
   tp,fp,fn,errs,pairs=_match(candidates,truth,.35)
   if split=="validation":
    for cand,gt in pairs:
@@ -126,6 +131,7 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
      calibration_residuals[j].append(residual)
      calibration_sigmas[j].append(sigma[j])
   if split=="test":
+   raw_totals["tp"]+=raw_tp; raw_totals["fp"]+=raw_fp; raw_totals["fn"]+=raw_fn
    totals["tp"]+=tp; totals["fp"]+=fp; totals["fn"]+=fn; errors.extend(errs)
    for cand,gt in pairs:
     x0,y0,x1,y1=cand["bbox_xyxy"]; u=(x0+x1)/2; v=(y0+y1)/2; z=cand["median_depth_m"]
@@ -137,7 +143,8 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
     axis_n+=1
     uncertainty_rows.append({"scene_family_id":family,"prediction_xyz_m":cov["position_m"],"truth_xyz_m":gt,
       "raw_axis_abs_error_m":raw_delta,"axis_sigma_m":sigma,"raw_axis_covered_95":raw_covered})
-   rows.append({"scene_family_id":family,"targets":len(truth),"candidate_count":len(candidates),
+   rows.append({"scene_family_id":family,"targets":len(truth),"candidate_count":len(raw_candidates),
+     "filtered_candidate_count":len(candidates),"proposal_rejected_count":len(proposal_filter["rejected"]),
      "tp":tp,"fp":fp,"fn":fn,"matched_errors_m":errs,"localizer_status":result["status"]})
   else:
    rows.append({"scene_family_id":family,"split":split,"targets":len(truth),"candidate_count":len(candidates),
@@ -150,11 +157,15 @@ def run(families=180,seed=20261229,*,depth_sigma_m=.005,dropout=.05):
    row.setdefault("calibrated_axis_sigma_m",[]).append(row["axis_sigma_m"][j]*scale)
    row.setdefault("calibrated_axis_covered_95",[]).append(abs(row["prediction_xyz_m"][j]-bias-row["truth_xyz_m"][j])<=1.96*row["axis_sigma_m"][j]*scale)
   calibrated_axis_cover[j]=sum(int(row["calibrated_axis_covered_95"][j]) for row in uncertainty_rows)
+ raw_precision=raw_totals["tp"]/(raw_totals["tp"]+raw_totals["fp"]) if raw_totals["tp"]+raw_totals["fp"] else 0
+ raw_recall=raw_totals["tp"]/(raw_totals["tp"]+raw_totals["fn"]) if raw_totals["tp"]+raw_totals["fn"] else 0
  precision=totals["tp"]/(totals["tp"]+totals["fp"]) if totals["tp"]+totals["fp"] else 0
  recall=totals["tp"]/(totals["tp"]+totals["fn"]) if totals["tp"]+totals["fn"] else 0
  return {"experiment":"V2_depth_only_multi_target_noise_dropout","seed":seed,"families":families,
   "heldout_test_families":sum(1 for r in rows if "split" not in r),
   "sensor_model":{"depth_sigma_m":depth_sigma_m,"dropout_probability":dropout},
+  "raw_unfiltered_test_metrics":{"true_positive":raw_totals["tp"],"false_positive":raw_totals["fp"],"false_negative":raw_totals["fn"],"precision":raw_precision,"recall":raw_recall,"f1":2*raw_precision*raw_recall/(raw_precision+raw_recall) if raw_precision+raw_recall else 0},
+  "proposal_filter":{"method":"fixed_geometry_only_predeclared_thresholds","min_pixels":8,"max_pixels":900,"min_bbox_fill_ratio":0.08,"max_aspect_ratio":4.0},
   "test_metrics":{"true_positive":totals["tp"],"false_positive":totals["fp"],"false_negative":totals["fn"],
     "precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0,
     "mean_matched_centre_error_m":statistics.mean(errors) if errors else None,
