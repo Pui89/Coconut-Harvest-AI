@@ -46,11 +46,8 @@ class V2DepthStressTests(unittest.TestCase):
   self.assertIn("rgbd_non_oracle_proposal_benchmark",a)
   self.assertEqual(a["rgbd_non_oracle_proposal_benchmark"]["threshold_selection"],"validation-family F1; locked test families used once")
   self.assertIn("precision",a["rgbd_non_oracle_proposal_benchmark"]["test_metrics"])
-  geometry=a["robot_geometry_reference"]
-  self.assertEqual(geometry["stowed_length_midpoint"],2600)
-  self.assertEqual(geometry["deployed_stabilizer_width_datum_midpoint"],3200)
-  self.assertEqual(geometry["reachability_status"],"UNKNOWN")
-  self.assertFalse(geometry["reachability_computation_permitted"])
+  self.assertIn("3D localization and uncertainty estimation only",a["software_scope"])
+  self.assertNotIn("robot_geometry_reference",a)
   self.assertGreaterEqual(a["test_metrics"]["uncertainty_matched_targets"],0)
  def test_matching_finds_global_maximum_not_greedy_local_match(self):
   candidates=[
