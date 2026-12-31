@@ -147,10 +147,10 @@ known coverage คือสัดส่วน known test records ที่ได
 
 | รายการ | เนื้อหา | หลักฐานที่ต้องตรวจ |
 |---|---|---|
-| Figure 1–6 ตามที่อ้างในต้นฉบับ | กราฟผล SVG ที่เชื่อมจาก manuscript | ตรวจว่าไฟล์ SVG มีจริงตรง path สร้างจาก raw outputs ของ run ที่อ้าง และมี checksum |
+| Figures 1–6 และ Figure 7 | กราฟผลเชิงปริมาณและภาพสังเคราะห์ประกอบ | กราฟ 1 มี raw-output lineage/checksum; Figure 7 มี generator/seed/hash แยกและไม่ใช่ภาพ benchmark ดิบ |
 | ตารางผลทดลอง | ตัวเลขในส่วนผลการศึกษา | ตรวจทุกค่ากับ raw outputs, ตัวหาร และ analysis scripts |
 | แผนภาพ workflow/architecture | แผนภาพแนวคิด หากมี | ระบุว่าเป็นแผนภาพการออกแบบ ไม่ใช่ผลทดลอง |
-| ตัวอย่างภาพสังเคราะห์ | ภาพที่สร้างจาก generator หากเพิ่ม | ระบุชัดว่าเป็น synthetic และบันทึก generator/seed |
+| Figure 7 | `v1_synthetic_scene_and_mask.svg` | SVG สังเคราะห์จาก generator v1.0.0, seed 20261231; เป็นภาพอธิบาย ไม่ใช่ผลทดลองเพิ่ม |
 
 รูปเชิงปริมาณ Figure 1 มีทะเบียน raw-output lineage และ checksum แยกไว้แล้ว ส่วน Figure 7 เป็น SVG ภาพประกอบสังเคราะห์จาก `tools/generate_synthetic_science_figures.py` ไม่ใช่ภาพ benchmark ดิบหรือหลักฐานการทดลองเพิ่มเติม
 
