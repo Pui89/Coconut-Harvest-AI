@@ -34,6 +34,8 @@ jobs:
           python -VV > /tmp/coconut-ci/environment/python-version.txt 2>&1
           python -m pip freeze --all > /tmp/coconut-ci/environment/pip-freeze.txt
           git rev-parse HEAD > /tmp/coconut-ci/environment/source-commit.txt
+      - name: Verify illustrative synthetic figure generator and manifest
+        run: python research/three-volume/tools/generate_synthetic_science_figures.py --check
       - name: Verify deterministic publication figures
         run: python research/three-volume/tools/generate_paper_figures.py --inputs research/three-volume/figure_inputs_20261231.json --output-dir research/three-volume/figures --check
       - name: Verify publication figure SHA-256 manifest
@@ -188,6 +190,8 @@ jobs:
           python -VV > reports/replay/environment/python-version.txt 2>&1
           python -m pip freeze --all > reports/replay/environment/pip-freeze.txt
           git rev-parse HEAD > reports/replay/environment/source-commit.txt
+      - name: Verify illustrative synthetic figure generator and manifest
+        run: python research/three-volume/tools/generate_synthetic_science_figures.py --check
       - name: Verify deterministic publication figures
         run: python research/three-volume/tools/generate_paper_figures.py --inputs research/three-volume/figure_inputs_20261231.json --output-dir research/three-volume/figures --check
       - name: Verify publication figure SHA-256 manifest

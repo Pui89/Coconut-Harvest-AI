@@ -65,10 +65,10 @@ These are separate from the six quantitative figures above. They are explanatory
 
 | Figure | Asset | SHA-256 | Git blob SHA-1 | Bytes |
 |---|---|---|---|---:|
-| 7 (C01) | `v1_synthetic_scene_and_mask.svg` | `ca71d9c203d7afd5ac3d7ededf6bf5fcdd124bcb224737bad715657fc01daa2c` | `f2762010e2fbddcaf7d4df5d36539420bf2beec5` | 3,216 |
-| 8 (C02) | `v2_synthetic_depth_and_pointcloud.svg` | `bce0c97f8c47bc7992f1721b3705040c041b01cd155a5d029e56dc0814779366` | `f8329a2b2c30fade4e7b292ec166a9c2905ac97a` | 4,490 |
-| 9 (C03) | `v3_synthetic_hazard_and_arm.svg` | `2a0655c89e5ef9ee1b9e6fb2539912d140c79c47a49aa4da7425146a766366d9` | `3cd79746f4de76924b0e647e69726906eaed37dd` | 3,625 |
+| 7 (C01) | `v1_synthetic_scene_and_mask.svg` | `bb1cd9eb11c9a4a8fc82207f486263464769b347c46d430a08a3b8b2313df069` | `dad00b393b0ef42ba2ec0f068d3d180b7e3d4739` | 3,200 |
+| 8 (C02) | `v2_synthetic_depth_and_pointcloud.svg` | `060f8ccfe2360ce0cb78362587debc42c3433373dacf8d68508433f9114a7eb0` | `e887b076a17f8bdfff2d7928903d132468d93fba` | 4,474 |
+| 9 (C03) | `v3_synthetic_hazard_and_arm.svg` | `de0e754ea72e88c8c779e311debee48cbab3aa4df28008b473b2c98d80fc5800` | `af399e6a885f3d922eaddfb95838df739a99df67` | 3,609 |
 
-Generator: `tools/generate_synthetic_science_figures.py`, v1.0.0. The generator is deterministic and writes the SVGs and `figures/synthetic_figure_manifest.json`. The source baseline is `eff9760a110b65a5931ac35381243250bbcf6981`. The embedded SVG metadata records the permanent paper ID, figure ID, fixed seed and illustrative classification.
+Generator: `tools/generate_synthetic_science_figures.py`, v1.0.0. The generator is deterministic and writes the SVGs and `figures/synthetic_figure_manifest.json`. The generator's `--check` mode is enforced in both the primary CI and clean-runner replay. The embedded SVG metadata records the permanent paper ID, figure ID, generator version and illustrative classification. No RNG seed applies to these deterministic templates.
 
 **Interpretation boundary:** Figure 7 uses simulator appearance-code palettes and an oracle-mask schematic; Figure 8 is a schematic depth raster and pinhole point cloud, not a sensor capture; Figure 9 uses a generic planar arm and illustrative moving hazard. None is raw benchmark imagery, field measurement, product geometry, reachability proof or physical safety evidence. The six quantitative plots remain the only figures reporting the current numeric campaign outcomes.

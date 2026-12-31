@@ -13,10 +13,10 @@
 ## Provenance and interpretation
 
 - Generator: `tools/generate_synthetic_science_figures.py` (Python standard library only).
-- Generator version: 1.0.0.
+- Generator version: 1.0.0; CI runs the generator in read-only `--check` mode.
 - Source baseline: `eff9760a110b65a5931ac35381243250bbcf6981`.
-- Fixed illustrative seeds: C01 20261231; C02 20261232; C03 20261233.
-- The SVGs are editable vector assets and include embedded metadata with permanent paper ID, figure ID, seed and evidence classification.
+- No random seed applies: these are deterministic hand-authored vector templates; previous seed fields were metadata-only and have been removed.
+- The SVGs are editable vector assets and include embedded metadata with permanent paper ID, figure ID, generator version and evidence classification.
 - These panels are **not raw benchmark RGB/depth frames**, not new experimental observations, not field photographs and not physical robot or sensor evidence. They explain simulator concepts and coordinate conventions only.
 - The six existing quantitative figures remain unchanged. Do not interpret these three illustrations as adding accuracy, calibration, biological validity, product reachability or safety evidence.
 - C01's instance mask is an oracle/simulator illustration; it does not establish end-to-end detection.
@@ -29,6 +29,7 @@ From the repository root:
 
 ```bash
 python research/three-volume/tools/generate_synthetic_science_figures.py
+python research/three-volume/tools/generate_synthetic_science_figures.py --check
 ```
 
-The script rewrites the three SVG assets and `figures/synthetic_figure_manifest.json`, including SHA-256 hashes and byte counts. The generator is deterministic; no network, paid API, external model or third-party image service is required.
+The default command rewrites the three SVG assets and `figures/synthetic_figure_manifest.json`, including SHA-256, Git blob SHA-1 and byte counts. `--check` verifies exact byte identity without modifying files. no network, paid API, external model or third-party image service is required.

@@ -1,35 +1,32 @@
 {
-  "generator": "generate_synthetic_science_figures.py",
-  "version": "1.0.0",
-  "source_commit": "eff9760a110b65a5931ac35381243250bbcf6981",
-  "classification": "illustrative synthetic visualizations; not raw benchmark samples or empirical observations",
+  "classification": "illustrative synthetic vector schematics; not raw benchmark samples or empirical observations",
   "figures": {
     "v1_synthetic_scene_and_mask.svg": {
+      "bytes": 3200,
       "figure_id": "Figure 7",
+      "git_blob_sha1": "dad00b393b0ef42ba2ec0f068d3d180b7e3d4739",
       "paper_id": "PUI89-PSP-C01",
-      "type": "illustrative_synthetic_visualization",
-      "seed": 20261231,
-      "sha256": "ca71d9c203d7afd5ac3d7ededf6bf5fcdd124bcb224737bad715657fc01daa2c",
-      "git_blob_sha1": "f2762010e2fbddcaf7d4df5d36539420bf2beec5",
-      "bytes": 3216
+      "sha256": "bb1cd9eb11c9a4a8fc82207f486263464769b347c46d430a08a3b8b2313df069",
+      "type": "illustrative_synthetic_visualization"
     },
     "v2_synthetic_depth_and_pointcloud.svg": {
+      "bytes": 4474,
       "figure_id": "Figure 8",
+      "git_blob_sha1": "e887b076a17f8bdfff2d7928903d132468d93fba",
       "paper_id": "PUI89-PSP-C02",
-      "type": "illustrative_synthetic_visualization",
-      "seed": 20261232,
-      "sha256": "bce0c97f8c47bc7992f1721b3705040c041b01cd155a5d029e56dc0814779366",
-      "git_blob_sha1": "f8329a2b2c30fade4e7b292ec166a9c2905ac97a",
-      "bytes": 4490
+      "sha256": "060f8ccfe2360ce0cb78362587debc42c3433373dacf8d68508433f9114a7eb0",
+      "type": "illustrative_synthetic_visualization"
     },
     "v3_synthetic_hazard_and_arm.svg": {
+      "bytes": 3609,
       "figure_id": "Figure 9",
+      "git_blob_sha1": "af399e6a885f3d922eaddfb95838df739a99df67",
       "paper_id": "PUI89-PSP-C03",
-      "type": "illustrative_synthetic_visualization",
-      "seed": 20261233,
-      "sha256": "2a0655c89e5ef9ee1b9e6fb2539912d140c79c47a49aa4da7425146a766366d9",
-      "git_blob_sha1": "3cd79746f4de76924b0e647e69726906eaed37dd",
-      "bytes": 3625
+      "sha256": "de0e754ea72e88c8c779e311debee48cbab3aa4df28008b473b2c98d80fc5800",
+      "type": "illustrative_synthetic_visualization"
     }
-  }
+  },
+  "generation_method": "deterministic_hand_authored_vector_templates",
+  "generator": "generate_synthetic_science_figures.py",
+  "version": "1.0.0"
 }
