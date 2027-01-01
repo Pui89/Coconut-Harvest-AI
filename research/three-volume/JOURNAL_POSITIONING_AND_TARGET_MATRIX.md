@@ -31,4 +31,4 @@ PSP-C01/Volume 1 and PSP-C02/Volume 2 journal targets are withdrawn with their m
 - Robotics and Autonomous Systems https://www.sciencedirect.com/journal/robotics-and-autonomous-systems
 - Safety Science https://www.sciencedirect.com/journal/safety-science
 
-**Decision:** target shortlist completed; no journal selected. All three manuscripts remain NO-GO.
+**Decision:** PSP-C03/Volume 3 target shortlist completed; no journal selected. The retained manuscript remains NO-GO.
