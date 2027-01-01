@@ -1,0 +1,32 @@
+# PUI89-PSP-C01 — Submission Blockers and Journal Checklist
+
+**Decision: BLOCKED — do not submit yet.**
+
+## Candidate journal
+- **Q1 stretch:** *Computers and Electronics in Agriculture* (Elsevier). SJR 2025 reports Q1 in listed categories; publisher scope includes AI, sensors, machine vision, robotics and simulation. However, publisher guidance explicitly treats synthetic/prototyping datasets as preliminary and recommends author-collected controlled data before submission. The current low-fidelity synthetic-only pilot therefore has a serious desk-rejection risk. Subscription route exists; optional OA only. Recheck exact APC and subscription conditions at submission.
+- **Q2 fallback:** *Journal of Agricultural Engineering* (verify current indexing/quartile and author instructions before selecting). Do not assume current quartile from the older matrix.
+
+## Scientific blockers
+- [ ] Generate real renderer-derived RGB/mask/GT image plates with seed and provenance.
+- [ ] Package raw predictions, raw scene records, split manifest and source hashes.
+- [ ] Independent clean-checkout CPU reproduction of the reported benchmark.
+- [ ] Resolve and explicitly defend oracle instance-mask ROI limitation; no end-to-end detector claim.
+- [ ] Strengthen or appropriately narrow novelty after final literature screening.
+- [ ] Report subgroup denominators and full open-set confusion/abstention counts.
+- [ ] Verify every citation and DOI against publisher/Crossref records; current first-pass audit is not final.
+
+## Editorial and journal checks
+- [ ] Confirm article type, word/figure/table limits, reference style, graphical abstract requirement and supplementary-file rules from live author guide.
+- [ ] Format title page, abstract, keywords, headings, tables and references to selected journal.
+- [ ] Prepare cover letter, highlights and graphical abstract from final evidence.
+- [ ] Check current Scopus Sources coverage and exact category/year quartile independently; SJR Q1 is not the same as JCR quartile.
+- [ ] Confirm subscription/no-mandatory-APC route and any page, colour, overlength or optional charges.
+
+## Author and declarations
+- [ ] Nuanmanee Phromnil confirms first authorship, exact display name, affiliation, correspondence and final version.
+- [ ] Olarik Surinta only if documented substantial contribution meets journal criteria and he approves.
+- [ ] All authors confirm contributions, ORCID (if supplied), funding/no-funding, conflicts, ethics applicability, acknowledgements, data/code availability and AI-use disclosure.
+- [ ] Obtain all-author approval and exclusive-submission confirmation.
+
+## Submission-ready definition
+No item above may be silently treated as complete. Status remains BLOCKED until scientific, provenance, editorial and author gates are all closed.
