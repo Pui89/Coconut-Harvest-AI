@@ -69,3 +69,25 @@ The Abstract section of each existing English manuscript was replaced with a str
 - C03 manuscript update: `0ce584e0ba2e428571b8078b35bc91b9fa639d51`
 
 **Readiness decision:** editorial abstract revision completed for all three manuscripts; scientific submission gates remain OPEN / NO-GO.
+
+
+## Additional method corrections and visual-asset audit
+
+A source-to-manuscript cross-check identified stale prospective wording in Draft D. The following were corrected on this branch:
+
+- **C01 §2.3:** now describes the actual seed-20261231 3D point-splat V1 pipeline (pinhole projection, ellipsoid surface samples, z-buffer, trunk/frond proxies, instance masks, and nuisance ranges). It explicitly distinguishes the legacy 2D renderer and states the oracle-ROI boundary.
+- **C02 §1.4:** updates the nominal/stress F1 comparison to the current rerun values (0.408 / 0.259) rather than older pilot values.
+- **C02 §2.3–2.4:** now describe the executed 96 × 72 pinhole scene, coordinate convention, synthetic fruit/trunk/frond scene, depth-noise/dropout settings, nuisance settings, component proposal parameters, and the limited virtual-sensor model.
+
+### Figure and synthetic-image audit
+
+The repository figure directory contains six SVG statistical plots:
+- C01: macro-F1 confidence interval.
+- C02: localization precision/recall and uncertainty coverage.
+- C03: planner collision rate, retreat outcomes, and compound-fault outcomes.
+
+It does **not** currently contain representative synthetic image plates / RGB-depth-mask-GT examples / 3D hazard-and-trajectory image sets. Those are an IMPORTANT visual deliverable for the three manuscripts and should be generated reproducibly from the existing simulator code, not invented or hand-painted.
+
+### File-format status
+
+The canonical English manuscripts remain Markdown files in the repository. DOCX exports have not been generated in this execution. Journal-template formatting, final reference-by-reference DOI audit, independent clean-checkout reproduction, and author-confirmed declarations remain outstanding.
