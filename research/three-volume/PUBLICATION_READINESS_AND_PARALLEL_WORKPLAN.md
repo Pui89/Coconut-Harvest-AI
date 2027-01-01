@@ -1,21 +1,21 @@
 # Three-Volume Manuscript & Publication Readiness Plan
 
 **Review date:** 2026-12-31  
-**Status:** All six English/Thai full-text working manuscripts are Draft D and synchronized to the fresh-seed 2026-12-31 integrated rerun. The code corrections and new regression tests passed 140/140 in GitHub CI; the scientific results still leave all three papers NO-GO for submission.
+**Status:** Only the Volume 3 (PSP-C03) English/Thai manuscript pair remains in the international-journal publication plan. PSP-C01/Volume 1 and PSP-C02/Volume 2 have been withdrawn from the manuscript/publication plan; their protocols, code, tests, datasets and technical evidence are retained. The historical 140/140 CI result is software verification, not journal readiness.
 
 ## 1. Manuscript inventory
 
-| Volume | English manuscript | Thai manuscript | Current manuscript status |
+| Retained publication manuscript | English manuscript | Thai manuscript | Current manuscript status |
 |---|---|---|---|
-| 1 | [VOLUME_1_MANUSCRIPT_EN.md](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [VOLUME_1_MANUSCRIPT_TH.md](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | English/Thai Draft D; 300-family fresh-seed rerun; macro-F1 0.575, unknown false acceptance 0.372; submission NO-GO |
-| 2 | [VOLUME_2_MANUSCRIPT_EN.md](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [VOLUME_2_MANUSCRIPT_TH.md](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | English/Thai Draft D; corrected one-to-one matcher; nominal/stress F1 0.408/0.259; reachability UNKNOWN; submission NO-GO |
-| 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft D; fresh planner/retreat/fault campaigns; oracle occupancy and sampled reference remain; submission NO-GO |
+| PSP-C03 / Volume 3 | [VOLUME_3_MANUSCRIPT_EN.md](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [VOLUME_3_MANUSCRIPT_TH.md](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | English/Thai Draft D; fresh planner/retreat/fault campaigns; oracle occupancy and sampled reference remain; submission NO-GO |
+
+PSP-C01/Volume 1 and PSP-C02/Volume 2 are not publication manuscripts in the current plan. Their technical research assets remain in the repository.
 
 The Thai and English drafts are parallel working texts, not certified translations. Their methods, discussion and evidence boundaries have been harmonized; terminology, references and journal style still require final editorial review.
 
 ## 2. Publication-readiness decision
 
-**Current decision for all three manuscripts: NO-GO FOR SUBMISSION.**
+**Current decision for the retained PSP-C03/Volume 3 manuscript: NO-GO FOR SUBMISSION.**
 
 A full journal article requires executed experiments, complete results, a verified novelty contribution, a current related-work review, complete references, reproducible code/data, and journal-specific compliance. Drafting prose cannot replace missing scientific evidence.
 
@@ -126,7 +126,7 @@ Earlier full run (historical): [CI 52333402010](https://github.com/Pui89/Coconut
 
 A safe-stop metric denominator defect in the first grid campaign report was corrected and regression-tested. The corrected rate is 20/39 (0.5128), not the earlier invalid value above 1.0. All tests passed after correction.
 
-**Publication decision remains NO-GO for all three volumes.** Smoke-test outputs do not replace the full scientific experiments, novelty validation, 3D/robot models, independent validation, or journal-specific compliance.
+**Publication decision for retained PSP-C03/Volume 3 remains NO-GO.** Smoke-test outputs do not replace the full scientific experiments, novelty validation, 3D/robot models, independent validation, or journal-specific compliance.
 
 
 ## 10. Draft B full-text revision — 2026-12-29
@@ -140,8 +140,7 @@ The three English manuscripts have been revised in parallel as complete narrativ
 | 3 | Time-expanded A* with supplied dynamic occupancy; sampled joint-trajectory capsule/sphere collision screening; guarded retreat interpretation | Utilities and focused tests implemented; no integrated 3D orchard dynamics or continuous collision proof |
 
 The English manuscripts are located at:
-- [Volume 1 full text](manuscripts/VOLUME_1_MANUSCRIPT_EN.md)
-- [Volume 2 full text](manuscripts/VOLUME_2_MANUSCRIPT_EN.md)
+- PSP-C01/Volume 1 and PSP-C02/Volume 2 manuscript targets were withdrawn; technical protocols and implementation remain retained.
 - [Volume 3 full text](manuscripts/VOLUME_3_MANUSCRIPT_EN.md)
 
 The Thai companions were harmonized to Draft B in commit `e361ee66bf2ff157d7597d2a3b086cb7c03e8ed2`. These manuscripts are complete working narratives, not submission-ready papers. Author declarations, journal-specific formatting, final citation verification, complete figures/tables, raw experiment bundles, novelty review and independent reproduction remain open.
@@ -171,7 +170,7 @@ The GPT-authored documentation pass for the current evidence baseline is complet
 
 Latest verified research-code evidence (2026-12-31): [Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) on tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114), SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`. The run passed 24/24 standard-library tests and 116/116 three-volume regression tests (140/140 total); all 12 PR workflows succeeded and the fresh-seed integrated campaigns completed. Full metrics: [INTEGRATED_RERUN_REPORT_2026-12-31.md](INTEGRATED_RERUN_REPORT_2026-12-31.md).
 
-**No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, all three papers remain **NO-GO for submission**.
+**No further GPT-only document formatting or status-synchronization task is currently open for this evidence snapshot.** New numerical results, independent reproduction, physical validation, exhaustive systematic review, complete publisher/Crossref audit, journal selection, and author-confirmed declarations are substantive external gates. Accordingly, the retained PSP-C03/Volume 3 manuscript remains **NO-GO for submission**.
 
 
 ## 2026-12-29 journal positioning update
