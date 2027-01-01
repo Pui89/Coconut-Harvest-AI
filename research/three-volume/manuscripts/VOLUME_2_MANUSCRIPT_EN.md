@@ -72,7 +72,9 @@ Each record must retain the complete transform chain and version identifiers. No
 
 ### 2.3 Deterministic scene and target truth
 
-Procedural scenes should vary palm/trunk/canopy geometry, bunch pose, fruit cluster geometry, foliage occlusion, terrain, target range, and camera pose. Exact target centre, surface geometry, bounding volume, visible mask, and scene-graph object ID are exported from the simulator. Scene-family IDs and fixed seeds support leakage-controlled splits.
+In the reported V2 experiment, each of the 180 deterministic scene families contains one to three synthetic fruit ellipsoids placed in front of a simplified trunk/frond background. Fruit centres are sampled within the declared camera-frame volume (x approximately −0.50 to +0.50 m, y approximately −0.12 to +0.12 m, z 3.3–4.5 m); ellipsoid radii are sampled within the ranges encoded by the runner. The scene renderer projects surface samples into the pinhole image and records simulator-derived object centres, radii, instance masks, and scene-family identifiers. Family assignment uses a deterministic SHA-256-derived bucket split, with 70% train, 15% validation and 15% test allocation at family level.
+
+The current V2 scenes do not model a complete coconut palm canopy, realistic bunch/stalk topology, terrain, wind, or a physical orchard. They use a simplified trunk/frond proxy and synthetic ellipsoid targets. The exact target centre is ground truth only within this declared scene geometry. The localizer generates proposals from depth connected components; simulator object geometry is used only after inference for scoring and uncertainty evaluation.
 
 ### 2.4 Virtual sensor model
 
