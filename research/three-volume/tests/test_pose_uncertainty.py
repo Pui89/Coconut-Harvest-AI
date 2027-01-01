@@ -1,0 +1,34 @@
+import unittest
+from tools.pose_uncertainty import propagate_pixel_depth_covariance
+
+K={"fx":100.0,"fy":100.0,"cx":10.0,"cy":20.0}
+V={k:0.0 for k in ("u","v","z","fx","fy","cx","cy")}
+
+class PoseUncertaintyTests(unittest.TestCase):
+    def test_zero_variance_has_zero_covariance(self):
+        r=propagate_pixel_depth_covariance(10,20,2,K,V)
+        self.assertEqual(r["position_m"],[0.0,0.0,2.0])
+        self.assertEqual(r["covariance_m2"],[[0.0]*3 for _ in range(3)])
+
+    def test_depth_variance_propagates_to_all_axes_off_axis(self):
+        v=dict(V,z=0.04)
+        r=propagate_pixel_depth_covariance(20,30,2,K,v)
+        self.assertGreater(r["covariance_m2"][2][2],0)
+        self.assertGreater(r["covariance_m2"][0][0],0)
+        self.assertGreater(r["covariance_m2"][1][1],0)
+
+    def test_pixel_variance_scales_with_depth(self):
+        v=dict(V,u=1.0)
+        near=propagate_pixel_depth_covariance(10,20,1,K,v)
+        far=propagate_pixel_depth_covariance(10,20,3,K,v)
+        self.assertAlmostEqual(far["covariance_m2"][0][0],9*near["covariance_m2"][0][0])
+
+    def test_rejects_invalid_variance_and_rotation(self):
+        with self.assertRaises(ValueError):
+            propagate_pixel_depth_covariance(1,2,3,K,dict(V,u=-1))
+        bad=[[1,0,0],[0,2,0],[0,0,1]]
+        with self.assertRaises(ValueError):
+            propagate_pixel_depth_covariance(1,2,3,K,V,bad)
+
+if __name__ == "__main__":
+    unittest.main()

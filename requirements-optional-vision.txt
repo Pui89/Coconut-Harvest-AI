@@ -1,0 +1,6 @@
+# Intentionally no installable dependencies in this file.
+# Pillow is required by some legacy image-preview/inspection utilities, but the latest
+# audited release in this repository (13.0.0) is affected by CVE-2026-137940.
+# The advisory reports no fixed upstream release as of 2026-12-28.
+# Do not add or install Pillow here until a patched release is available and pip-audit passes.
+# The synthetic research pipeline uses standard-library PPM/PGM readers and does not require Pillow.

@@ -1,0 +1,61 @@
+# Reference Metadata Audit — 2026-12-29
+
+## Scope and limitations
+
+A GPT-assisted first-pass DOI/title audit covered 26 unique DOI records cited across the three English manuscripts. Exact-identifier searches were checked against publisher/index records; selected author, year, volume/article-number and publication-status fields were cross-checked where exposed. This is not a Crossref API export and is not final bibliographic sign-off. The systematic-review search is separately documented in `SYSTEMATIC_REVIEW_PROTOCOL_AND_EVIDENCE_MAP.md`.
+
+## DOI/title crosswalk
+
+| DOI | Matched title |
+|---|---|
+| 10.1016/j.compag.2017.12.001 | Data synthesis methods for semantic segmentation in agriculture: A Capsicum annuum dataset |
+| 10.1016/j.cviu.2020.103009 | Scalable learning for bridging the species gap in image-based plant phenotyping |
+| 10.1016/j.cviu.2023.103907 | Indoor Synthetic Data Generation: A Systematic Review |
+| 10.3390/agriengineering8100414 | Synthetic Data for Data-Efficient Agricultural Computer Vision: Three Datasets and a Multi-Task Benchmark Across Real and Simulated Domains |
+| 10.1016/j.atech.2026.102605 | Designing effective synthetic datasets for fruit detection in agriculture |
+| 10.1016/j.matpr.2023.09.071 | Identifying the maturity level of coconuts using deep learning algorithms |
+| 10.25165/j.ijabe.20251801.9031 | Detection of multi-class coconut clusters for robotic picking under occlusion conditions |
+| 10.1016/j.atech.2026.101947 | Automatic generation of synthetic data and object detection datasets in virtual environments based on tomato-harvesting robot vision |
+| 10.1016/j.compag.2022.106716 | Geometry-aware fruit grasping estimation for robotic harvesting in apple orchards |
+| 10.3390/s24248113 | Development of a Collision-Free Path Planning Method for a 6-DoF Orchard Harvesting Manipulator Using RGB-D Camera and Bi-RRT Algorithm |
+| 10.1002/rob.22268 | An automated apple harvesting robot — From system design to field evaluation |
+| 10.3390/agriengineering7120417 | Design of Fruit Harvesting Robot System Based on a Reachability and Inverse Reachability Map |
+| 10.1016/j.compag.2026.111429 | Multi-target recognition and picking point location for intelligent coconut picking |
+| 10.1016/j.atech.2024.100617 | Design and experiment of coconut picking robot with climbing |
+| 10.1016/j.compag.2026.112552 | From visual perception to actionable information for autonomous harvesting robots: A review |
+| 10.1016/j.atech.2025.101642 | Detect, segment, cluster: Apple localization for robotic harvesting in complex orchards |
+| 10.3390/robotics15020047 | Dual-Detector Vision and Depth-Aware Back-Projection for Accurate Apple Detection and 3D Localisation for Robotic Harvesting |
+| 10.1016/j.compag.2025.111221 | Calibration-enhanced multi-view RGB-D vision for robust recognition and 3D localization of strawberries under occlusions |
+| 10.13031/jash.15756 | Safety Risk Assessment of an Autonomous Agricultural Machine |
+| 10.1016/j.compag.2026.112015 | Risk-aware Neural Lazy-Theta* path planning for orchard picking robots in complex terrains |
+| 10.3390/agronomy16191915 | Research Status and Challenges of Robot Arms and Motion Path Planning for Ground-Based Fruit and Vegetable Harvesting Robots |
+| 10.1016/j.aiia.2026.05.009 | Vision-based early fault diagnosis and self-recovery for strawberry harvesting robots |
+| 10.3389/frobt.2026.2033499 | Morphology-Aware Model Predictive Path Integral Control for Agricultural Robot Navigation |
+| 10.3389/fmech.2026.1741396 | Harvesting target positioning and robotic arm obstacle avoidance algorithm based on improved YOLOv8 and BIT* |
+| 10.3390/agriculture16060670 | Push-or-Avoid: Deep Reinforcement Learning of Obstacle-Aware Harvesting for Orchard Robots |
+| 10.1016/j.atech.2026.102418 | Path planning for agricultural harvesting manipulators under environmental uncertainty: Optimization objectives, engineering trade-offs, and learning-based adaptation |
+
+## Metadata corrections applied
+
+1. **Volume 1 reference 8:** publisher/index record identifies *Smart Agricultural Technology*, volume 14 (2026), article 101947; the manuscript now includes volume 14.
+2. **Volume 3 reference 10:** publisher page currently exposes the paper as *In Press, Corrected Proof*, available online 2 June 2026. The previously listed volume/issue/pages (16(3), 1552–1566) were unsupported and have been removed.
+3. **Volume 3 reference 14:** publisher full text confirms author order Jiamuyang Zhao, Yang Yu, Guangwei Wu, Liping Chen and Qingzhen Zhu.
+4. Bilingual reference numbering is consistent at 8 / 11 / 14 entries for Volumes 1 / 2 / 3.
+
+## Targeted citation-to-reference crosswalk
+
+- **Volume 1:** Barth et al. (2018) → 1; Ward & Moghadam (2020) → 2; Schieber et al. (2024) → 3; Moonen et al. (2026) → 4; Hueller et al. (2026) / Antonelli (2026) → 5; Mandava et al. (2024) → 6; Fu et al. (2025) → 7; Ushiroji & Fujinaga (2026) → 8.
+- **Volume 2:** Wang et al. (2022) → 1; Liu et al. (2024) → 2; Zhang et al. (2024) → 3; Han et al. (2025) → 4; Fu et al. (2026) → 5; Fu et al. (2025) → 6; Zheng et al. (2024) → 7; Gao et al. (2026) → 8; Bhattacharya et al. (2025) → 9; Hossain et al. (2026) → 10; Hu et al. (2026) → 11.
+- **Volume 3:** ISO 12100 and ISO 18497 parts 1–4 → 1–5; Aby et al. (2024) → 6; Liu et al. (2024) → 7; Song et al. (2026) → 8; Wu et al. (2026) → 9; Sun et al. (2026) → 10; Ge et al. (2026) → 11; Xu (2026) → 12; Fu et al. (2026) → 13; Zhao et al. (2026) → 14.
+
+This is a targeted author-year/reference-list crosswalk, not a guarantee that every sentence-level citation in every revision is error-free. Final line-by-line human checking remains required.
+
+## Still open
+
+- Verify all author names/diacritics, final issue/article metadata, page ranges and every in-text citation against the publisher's final record.
+- Verify ISO 12100:2010 and all four ISO 18497:2024 parts' status/edition directly with ISO immediately before submission.
+- Verify third-party figure/table/data/code reuse rights; citation does not grant reuse rights.
+- Complete systematic database searches and independent screening; GPT-only searching is not an independent second reviewer.
+- Apply each target journal's reference style and declarations.
+
+**Status:** DOI/title first-pass and targeted crosswalk completed; final bibliographic sign-off remains OPEN.
