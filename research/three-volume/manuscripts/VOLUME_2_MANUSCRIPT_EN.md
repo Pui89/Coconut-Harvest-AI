@@ -76,7 +76,11 @@ Procedural scenes should vary palm/trunk/canopy geometry, bunch pose, fruit clus
 
 ### 2.4 Virtual sensor model
 
-A calibrated virtual RGB-D model must specify projection, intrinsics/extrinsics, depth units, quantization, noise distribution, dropout, invalid-pixel codes, and range limits. Ideal-depth and perturbed-depth conditions should be retained as separate experimental arms. The current 2D renderer's constant-per-fruit depth proxy is insufficient for this stage and must not be described as RGB-D ground truth.
+The reported seed-20261231 V2 run uses the deterministic 3D point-splat scene renderer and a pinhole camera raster of 96 × 72 pixels. The declared intrinsics are fx = fy = 85 pixels, cx = 47.5 pixels, and cy = 35.5 pixels. The camera coordinate convention is x-right, y-down, z-forward, with distances in metres. The renderer generates a z-buffer from projected ellipsoid surface samples; this provides exact depth only relative to the synthetic scene geometry, not a calibrated physical sensor.
+
+The stress wrapper perturbs valid depth samples with zero-mean Gaussian noise and independently drops valid pixels to zero. The nominal condition uses σ = 0.005 m and 5% dropout; the stress condition uses σ = 0.020 m and 25% dropout. A nuisance pass uses fixed illumination level 0.75, texture strength 0.05, and a scene-specific occlusion fraction sampled from 0–0.12. The depth-component localizer receives the declared intrinsics, an absolute depth-jump threshold of max(0.025 m, 4σ), a 2% relative depth-jump threshold, component-size limits, and an expected depth range of 2.5–5.5 m. Proposals outside the subsequent 8–900 pixel count range are excluded. Simulator instance geometry is used only for evaluation matching; proposals are generated from depth components, not from simulator masks.
+
+The 2D orthographic renderer and its constant-per-fruit depth proxy are legacy fixtures and are not used to generate the reported V2 point-splat depth scenes. The virtual sensor remains simplified: no physical sensor calibration, lens distortion, temporal correlation, multipath, reflective-surface failure model, or measured orchard noise distribution is represented. The results therefore quantify performance under the declared synthetic pinhole/noise model only.
 
 ### 2.5 Localization methods
 
