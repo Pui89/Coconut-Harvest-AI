@@ -3,9 +3,8 @@
 **Decision: BLOCKED — do not submit yet.**
 
 ## Candidate journal
-- **Q1 stretch:** *Computers and Electronics in Agriculture* (Elsevier). SJR 2025 reports Q1 in listed categories; publisher scope includes AI, sensors, machine vision, robotics and simulation. However, publisher guidance explicitly treats synthetic/prototyping datasets as preliminary and recommends author-collected controlled data before submission. The current low-fidelity synthetic-only pilot therefore has a serious desk-rejection risk. Subscription route exists; optional OA only. Recheck exact APC and subscription conditions at submission.
-- **Q2 fallback:** *Journal of Agricultural Engineering* (verify current indexing/quartile and author instructions before selecting). Do not assume current quartile from the older matrix.
-
+- **Q1 stretch:** *Computers and Electronics in Agriculture* (Elsevier). SJR 2025 reports Q1; the publisher scope includes AI, sensors, machine vision, robotics and simulation. The publisher's subscription information explicitly says synthetic/prototyping work is preliminary and advises authors to produce a more rigorous author-collected dataset under controlled conditions before submission. This is a serious fit/desk-rejection risk for the current synthetic-only pilot. A subscription route is available; optional OA is separate. Verify current Scopus Sources coverage and all charges at submission.
+- **Q2 fallback:** *Journal of Agricultural Engineering* (Page Press). SJR 2025 reports Q2 in Industrial and Manufacturing Engineering and Mechanical Engineering (Q3 in Bioengineering). It is fully open access, so do not assume a no-fee subscription route; confirm the current APC/waiver policy before selecting.
 ## Scientific blockers
 - [ ] Generate real renderer-derived RGB/mask/GT image plates with seed and provenance.
 - [ ] Package raw predictions, raw scene records, split manifest and source hashes.
