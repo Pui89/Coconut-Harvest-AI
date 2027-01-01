@@ -22,6 +22,9 @@
 - [First-pass 26-DOI audit](../REFERENCE_AUDIT_LOG.md)
 - [Latest integrated rerun report](../INTEGRATED_RERUN_REPORT_2026-12-31.md)
 
+## Consolidated completion status
+- [Paper Completion Status — all six manuscripts](PAPER_COMPLETION_STATUS_20270101.md)
+
 ## Evidence status and key results
 
 ### C01
