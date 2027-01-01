@@ -8,23 +8,17 @@
 
 ## Abstract
 
-### Background
-Agricultural vision systems are constrained by the cost and inconsistency of collecting images and producing reliable annotations. Synthetic data can provide repeatable labels from scene state, but its usefulness depends on whether the simulated appearance distribution is sufficiently specified and whether claims remain bounded by the simulator.
+**Background:** Synthetic imagery can provide deterministic labels for agricultural vision experiments, but simulator-internal performance must not be conflated with botanical truth or field validity. Open-set rejection and family-level separation are particularly important when images share scene-generation factors.
 
-### Objective
-This study is designed to establish a reproducible benchmark for classifying four operational coconut-fruit appearance categories from procedurally generated images, with simulator-derived labels, explicit unknown handling, family-level data splits, and robustness evaluation.
+**Objective:** This study evaluates a reproducible, family-disjoint synthetic benchmark for four operational coconut-fruit visible-appearance codes, with explicit unknown handling and nuisance-stratified analysis.
 
-### Methods
-A parameterized synthetic orchard generator is used to produce scene metadata and appearance codes. The proposed pipeline records generator and rule versions, fixed random seeds, scene-family identifiers, camera range, occlusion, illumination, coordinate metadata, and content hashes. A deterministic rendering pipeline produces RGB images and instance masks. Models were evaluated against simulator-native appearance labels using frozen scene-family train/validation/test splits. Baselines include colour/texture descriptors and CPU-feasible classifiers; abstention and controlled stress slices are included in the evaluation.
+**Methods:** A deterministic generator produced 300 scene families and 1,500 low-resolution point-splat scenes. The frozen family-disjoint partitions contained 1,095 training, 190 validation, and 215 test scenes, including 43 held-out test families (172 known and 43 unknown records). A 7-nearest-neighbour classifier with train-only standardization was evaluated using RGB-histogram, RGB-moment, and combined descriptors. Open-set thresholds were selected using known and unknown validation examples only. Uncertainty intervals were estimated by 500 family-cluster bootstrap replicates.
 
-### Results
+**Results:** RGB moments achieved the highest held-out macro-F1 with abstention penalty (0.575; 95% family-cluster interval 0.494–0.658), with known coverage 0.820 and accepted-known accuracy 0.638. Unknown rejection was 0.628, while unknown false acceptance remained 0.372 (16/43 unknown records). For RGB moments, macro-F1 declined from 0.682 in the low-illumination slice to 0.492 in the high-illumination slice. The pipeline uses simulator-provided instance masks as oracle regions of interest; it therefore does not evaluate end-to-end detection.
 
-**Fresh 3D synthetic rerun (seed 20261231; exploratory, not confirmatory).** Three hundred scene families produced 1,500 point-splat scenes with family-disjoint train/validation/test partitions of 1,095/190/215 scenes and 43 held-out test families (172 known and 43 unknown records). Validation-only OOD thresholds were calibrated using both known and unknown validation examples by balanced accuracy. RGB moments achieved the highest held-out macro-F1 (0.575; 95% family-cluster interval 0.494–0.658), with known coverage 0.820, accepted-known accuracy 0.638, unknown rejection 0.628 and false acceptance 0.372. The simulator instance mask still supplies an oracle ROI; classes remain simulator-defined appearance codes, not botanical maturity labels.
+**Conclusions:** The results quantify limitations of the current synthetic benchmark rather than demonstrate a deployable coconut classifier. The present renderer, weak unknown rejection, illumination sensitivity, and oracle-ROI assumption preclude claims about botanical maturity, harvest readiness, natural-orchard performance, or sim-to-real transfer. The evidence supports a bounded simulator-internal pilot and identifies the experiments required before submission.
 
-### Conclusions
-The work may support a reproducible *within-simulator appearance benchmark* if the generator, rendering, split isolation, baselines, and tests are completed and independently reproduced. It cannot establish botanical maturity, internal fruit quality, harvest readiness, or real-orchard accuracy without separately approved and scientifically appropriate validation.
-
-**Keywords:** coconut; agricultural computer vision; synthetic data; deterministic ground truth; domain randomization; appearance classification; abstention; reproducibility
+**Keywords:** coconut; agricultural computer vision; synthetic benchmark; family-disjoint evaluation; open-set recognition; abstention; illumination robustness; reproducibility
 
 ## 1. Introduction
 
