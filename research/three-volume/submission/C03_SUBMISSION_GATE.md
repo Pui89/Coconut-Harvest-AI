@@ -3,9 +3,9 @@
 **Decision: BLOCKED — do not submit yet.**
 
 ## Candidate journal
-- **Q1 target:** *Safety Science* (Elsevier). SJR 2025 reports Q1 in Safety, Risk, Reliability and Quality and other listed categories. Publisher scope includes engineering safety and risk assessment/management. Current generic synthetic planner/supervisor evidence is not yet a machine-specific safety argument and is a weak fit for a safety-science submission.
-- **Q2 fallback:** *Proceedings of the Institution of Mechanical Engineers, Part O: Journal of Risk and Reliability*. Verify live Scopus coverage, quartile by category/year, article types, author guide and subscription/Open Access route before selection.
-
+- **Q1 target:** *Safety Science* (Elsevier). SJR 2025 reports Q1 in Safety, Risk, Reliability and Quality. Publisher scope includes engineering safety and risk assessment/management. The current generic synthetic planner/supervisor evidence is not yet a machine-specific safety argument and is a weak fit until the hazard model, system boundary, risk method and control effectiveness are strengthened. Subscription route exists; optional OA is separate.
+- **Q2 fallback (preferred practical fit):** *Proceedings of the Institution of Mechanical Engineers, Part O: Journal of Risk and Reliability* (Sage). SJR 2025 reports Q2 in Safety, Risk, Reliability and Quality. Sage author instructions identify subscription access and state there are no fees to submit or publish under the standard route; optional Sage Choice OA is paid. Sage's journal description explicitly welcomes risk/reliability methods based on mathematical/probabilistic analysis, simulation and optimisation. This may fit the current simulation-based methodology better than Safety Science, but scientific blockers still apply.
+- For both journals, verify the live Scopus Sources record and exact category/year immediately before submission; SJR quartile is not JCR quartile.
 ## Scientific blockers
 - [ ] Package raw scenario/family records, hazard schedules, trajectories, fault logs and source hashes.
 - [ ] Independent clean-checkout CPU reproduction.
