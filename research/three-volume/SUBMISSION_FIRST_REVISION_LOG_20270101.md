@@ -1,0 +1,71 @@
+# PUI89 Submission-First Manuscript Revision Log — 2027-01-01
+
+**Working branch:** `research/submission-first-fullpapers-20270101`  
+**Canonical source branch:** `research/three-volume-parallel-plan-20261228` (unchanged)  
+**Revision scope:** manuscript-first editorial revision of the three existing English Draft D manuscripts.  
+**No experiments were rerun.** All numbers below are carried forward from the integrated report dated 2026-12-31 and remain synthetic-pilot evidence.
+
+## Revision actions completed
+
+The Abstract section of each existing English manuscript was replaced with a structured, evidence-bounded abstract. The rest of each Draft D manuscript was retained unchanged.
+
+| Paper | Manuscript | Change |
+|---|---|---|
+| C01 | `manuscripts/VOLUME_1_MANUSCRIPT_EN.md` | Rewrote abstract to foreground family-disjoint design, validation-only thresholding, held-out performance, unknown false acceptance, illumination sensitivity and oracle ROI. |
+| C02 | `manuscripts/VOLUME_2_MANUSCRIPT_EN.md` | Rewrote abstract to distinguish localization from reachability, state matching/noise protocol, false proposals, raw depth-axis coverage and UNKNOWN reachability. |
+| C03 | `manuscripts/VOLUME_3_MANUSCRIPT_EN.md` | Rewrote abstract to separate campaign denominators, disclose oracle future occupancy, retain failed recoveries and bound sampled retreat verification. |
+
+## Evidence lock — do not alter without a new traceable run
+
+### C01
+- 300 scene families / 1,500 scenes; family-disjoint split 1,095 / 190 / 215.
+- 43 held-out test families: 172 known and 43 unknown records.
+- RGB-moments macro-F1 0.575 (95% family-cluster interval 0.494–0.658).
+- Known coverage 0.820; accepted-known accuracy 0.638.
+- Unknown rejection 0.628; false acceptance 0.372 (16/43).
+- High-illumination macro-F1 0.492.
+- Oracle instance-mask ROI remains; no end-to-end detector evaluation.
+
+### C02
+- 180 scene families; 29 held-out test families per condition.
+- Nominal precision / recall / F1: 0.266 / 0.875 / 0.408.
+- Stress precision / recall / F1: 0.152 / 0.893 / 0.259.
+- False proposals: 135 nominal; 280 stress.
+- Raw marginal depth-axis 95% coverage: 0.020 nominal; 0.000 stress.
+- Corrected intervals are marginal axis-wise, not joint 3D calibration.
+- Product-specific reachability remains UNKNOWN.
+
+### C03
+- Static A*: 74/200 dynamic collisions (0.370; family-cluster interval 0.335–0.405).
+- Time-expanded A*: 0/200 under exact oracle future occupancy (Wilson upper 95% bound 0.0188).
+- Fault/recovery campaign: 122/122 injected faults detected; 14/18 recovery attempts succeeded.
+- Retreat verifier: 252/500 verified; 248/500 STOP_HOLD; zero false-safe against a finite sampled reference.
+- Compound-fault supervisor: STOP_HOLD 500/500 after 1,400 injected events.
+- No physical safety, continuous-time collision proof or standards-compliance claim.
+
+## Submission blockers retained
+
+**C01 — BLOCKER:** low-fidelity renderer and oracle ROI; unknown false acceptance 0.372; high-illumination macro-F1 0.492; independent clean-checkout reproduction; systematic literature/reference audit.
+
+**C02 — BLOCKER:** low precision and high false proposals; raw depth-axis uncertainty failure; no joint 3D calibration; robot-specific reachability UNKNOWN; independent clean-checkout reproduction.
+
+**C03 — BLOCKER:** oracle future occupancy in planner comparison; generic two-link robot fixture; sampled rather than continuous/conservatively bounded collision verification; four unsuccessful recoveries; no physical safety evidence.
+
+**Cross-paper — BLOCKER:** final systematic literature search and DOI verification; target-journal current indexing/quartile/scope/fee/author-guide check; author-confirmed names, affiliations, contributions and declarations; provenance/licence/dependency audit; independent reproduction.
+
+## What this revision does not claim
+
+- No new experiment or CI run was performed.
+- No new numerical result was generated.
+- No reference or DOI was newly certified by this revision.
+- No author affiliation, ORCID, funding, ethics approval or contribution was invented.
+- The papers are not yet submission-ready.
+- DOCX production and journal-template formatting remain outstanding.
+
+## Revision commit trail
+
+- C01 manuscript update: `eb57be1fcae991b6614ed4f758adc8412d3d3f7f`
+- C02 manuscript update: `dd47cb75b07eb15993d6e3e4f02314c2fbc72b77`
+- C03 manuscript update: `0ce584e0ba2e428571b8078b35bc91b9fa639d51`
+
+**Readiness decision:** editorial abstract revision completed for all three manuscripts; scientific submission gates remain OPEN / NO-GO.
