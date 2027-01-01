@@ -91,3 +91,20 @@ It does **not** currently contain representative synthetic image plates / RGB-de
 ### File-format status
 
 The canonical English manuscripts remain Markdown files in the repository. DOCX exports have not been generated in this execution. Journal-template formatting, final reference-by-reference DOI audit, independent clean-checkout reproduction, and author-confirmed declarations remain outstanding.
+
+## Submission production work — 2027-01-01
+
+A per-paper submission-support package was added on the working branch under `research/three-volume/submission/`:
+- Three claim-to-evidence indexes (C01–C03).
+- Three supplementary-material specifications with missing evidence explicitly marked.
+- Three per-paper submission blocker registers and checklists.
+- Three highlights and cover-letter drafts with author/journal placeholders.
+- Three editable SVG graphical-abstract summaries (conceptual evidence summaries, not renderer-generated experimental image plates).
+- Consolidated package index and live journal screening.
+- Research README updated with links to the package.
+
+Live SJR 2025 screening observed: CEA Q1, Robotics and Autonomous Systems Q1, Safety Science Q1; Journal of Agricultural Engineering Q2 in selected categories, Advanced Robotics Q2, and PIMechE Part O: Journal of Risk and Reliability Q2. Sage's Part O author instructions state subscription access and no standard submission/publication fees; optional OA is paid. Direct Scopus Sources status and current exact article fees remain to be checked before submission. See `submission/LIVE_JOURNAL_SCREENING_20270101.md`.
+
+**Not completed in this production turn:** DOCX exports; renderer-produced RGB/depth/mask/GT/trajectory plates; raw JSON/JSONL evidence bundles and immutable release hashes; independent clean-checkout reproduction; final line-by-line reference/DOI sign-off; final journal typesetting; and author approvals/declarations. Existing statistical SVG plots and reported metrics are carried forward from the 2026-12-31 integrated rerun; no experiments were rerun. The three graphical-abstract SVGs are authored summaries and must not be presented as raw experimental image evidence.
+
+**Submission decision remains BLOCKED / NO-GO for C01, C02 and C03.**
