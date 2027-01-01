@@ -8,23 +8,17 @@
 
 ## Abstract
 
-### Background
-Robotic harvesting requires more than detecting a fruit in an image. Image-space detection, 3D localization, and mechanical reachability are distinct inference and feasibility problems. A visible target may still be outside a robot's collision-free workspace.
+**Background:** Robotic harvesting requires target localization in three dimensions, but a detected target is not necessarily reachable by a particular robot. Depth noise, missing measurements, false proposals, coordinate-frame errors, and uncertainty calibration can all affect actionability.
 
-### Objective
-This study proposes a reproducible synthetic benchmark that derives exact target geometry from a simulator scene graph and evaluates 3D localization separately from robot reachability.
+**Objective:** This study evaluates a depth-only synthetic benchmark for coconut-bunch localization, explicitly separating simulator-ground-truth localization from robot-specific reachability.
 
-### Methods
-The synthetic evaluation protocol defines world, tree, base, camera, and tool coordinate frames; SI units; transform conventions; virtual RGB-D calibration; depth validity; and deterministic scene seeds. Ground-truth target positions and geometry are derived directly from scene state. Localization estimates are compared with simulator coordinates. Reachability is evaluated only when a named, complete robot model is available; otherwise the result is UNKNOWN. Any future model must include joint limits, inverse kinematics, collision geometry, workspace constraints, and clearance margins. Reachability labels are restricted to reachable, unreachable, or unknown.
+**Methods:** A deterministic simulator generated 180 scene families. Nominal and stress conditions were evaluated on family-disjoint test partitions with 29 held-out families per condition. Candidate-to-ground-truth matching used exact maximum-cardinality one-to-one assignment followed by minimum total 3D distance, with a fixed 0.35 m centre tolerance. The nominal condition used 5 mm depth noise and 5% dropout; the stress condition used 20 mm noise and 25% dropout. Family-cluster bootstrap intervals were computed from the recorded evaluation protocol. Validation-only bias and scale corrections were assessed separately from raw uncertainty.
 
-### Results
+**Results:** Nominal precision, recall, and F1 were 0.266, 0.875, and 0.408, respectively; stress-condition values were 0.152, 0.893, and 0.259. False proposals numbered 135 in the nominal condition and 280 in the stress condition. Raw marginal 95% axis-wise uncertainty coverage in the depth axis was 0.020 nominally and 0.000 under stress. Validation-derived corrections improved held-out marginal axis coverage, but did not establish joint 3D calibration. Product-specific robot reachability remains UNKNOWN because the complete robot, tool, stabilizer, payload, centre-of-gravity, and soil-interaction model is not defined.
 
-**Fresh depth-only stress rerun (seed 20261231; exploratory, not confirmatory).** The 180-family benchmark retained 29 held-out test families per condition. After replacing candidate-ordered greedy matching with exact maximum-cardinality one-to-one matching, nominal precision was 0.266 (95% family-cluster interval 0.235–0.299), recall 0.875 (0.800–0.944), F1 0.408 (0.370–0.448), and mean matched-centre error 0.152 m (0.143–0.161). Under stress, precision was 0.152 (0.128–0.173), recall 0.893 (0.810–0.965), F1 0.259 (0.223–0.291), and mean error 0.152 m (0.139–0.167). False proposals remained 135 nominal and 280 stress. Raw depth-axis marginal coverage remained 0.020 nominal and 0.000 stress; product-specific reachability remains UNKNOWN.
+**Conclusions:** The current results expose substantial precision and uncertainty-calibration limitations in the depth-only proposal pipeline. They do not establish reliable picking-point localization, collision-free actionability, or reachability for a physical robot. The benchmark is a simulator-bounded engineering evaluation, not real-world validation.
 
-### Conclusions
-The intended contribution is an auditable benchmark contract that separates perception/localization from mechanical feasibility and explicitly measures false-safe reachability decisions. The contribution will require a validated 3D simulator and a documented robot model before it can support a journal submission.
-
-**Keywords:** agricultural robotics; coconut harvesting; 3D localization; ground truth; RGB-D; inverse kinematics; reachability; collision checking; synthetic benchmark
+**Keywords:** coconut harvesting; depth-only localization; 3D coordinates; synthetic benchmark; uncertainty calibration; false proposals; robot reachability; family-disjoint evaluation
 
 ## 1. Introduction
 
