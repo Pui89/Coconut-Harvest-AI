@@ -14,6 +14,10 @@
 - Other contributors, affiliations, ORCID, funding, ethics, conflicts and contribution statements require factual confirmation.
 - These files are adapted copies of existing Thai Draft D manuscripts, not newly conducted research and not proof of eligibility under any specific promotion regulation.
 
+## Current DOA form requirement
+
+The DOA HR downloads page lists the current full research report format, academic promotion assessment forms, work scoring form, concept-proposal form and contributor-share declaration. These promotion drafts are not yet transposed into those official forms. Use the live DOA HR download page and verify the form revision applicable to the promotion round: https://www.doa.go.th/human/?page_id=28646
+
 ## Official promotion eligibility gate
 
 - [OCSC/DOA promotion eligibility and evidence gate](PROMOTION_ELIGIBILITY_GATE_20270101.md)

@@ -54,6 +54,10 @@
 - [C02 Thai manuscript](../promotion/C02_PROMOTION_MANUSCRIPT_TH.md) · [DOCX](../promotion/C02_PROMOTION_MANUSCRIPT_TH.docx)
 - [C03 Thai manuscript](../promotion/C03_PROMOTION_MANUSCRIPT_TH.md) · [DOCX](../promotion/C03_PROMOTION_MANUSCRIPT_TH.docx)
 
+## Word export limitations
+
+The six `.docx` files are valid editable Word text exports generated from the current Markdown manuscripts. They preserve manuscript prose, headings and content, but Markdown tables are currently flattened to editable text rows; referenced figures are captions/placeholders rather than embedded experimental plates. These are working editable exports, not final journal-template typesetting. The Word package should be re-typeset and figures/tables inserted after the renderer evidence and target journal are frozen.
+
 ## Explicitly not delivered / still blocking
 - Editable Word `.docx` exports for all three papers.
 - Renderer-produced RGB/depth/mask/GT/trajectory visual evidence plates (the three SVG graphical abstracts are conceptual summaries, not substitutes).

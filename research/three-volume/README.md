@@ -34,6 +34,12 @@
 - [Live journal screening](submission/LIVE_JOURNAL_SCREENING_20270101.md)
 - Per-paper evidence indexes, supplementary materials, submission gates, cover-letter/highlights drafts and graphical abstracts are linked from the package index.
 
+## Promotion Track — three Thai manuscripts
+
+- [Promotion register](promotion/README_PROMOTION_TRACK.md)
+- [Promotion eligibility gate (OCSC/DOA)](promotion/PROMOTION_ELIGIBILITY_GATE_20270101.md)
+- [C01](promotion/C01_PROMOTION_MANUSCRIPT_TH.md) · [C02](promotion/C02_PROMOTION_MANUSCRIPT_TH.md) · [C03](promotion/C03_PROMOTION_MANUSCRIPT_TH.md)
+
 ## Manuscripts / ต้นฉบับบทความวิจัย
 
 - [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
