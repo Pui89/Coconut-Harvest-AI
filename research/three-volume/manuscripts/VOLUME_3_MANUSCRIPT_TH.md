@@ -1,5 +1,6 @@
-# Volume 3 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
+# PUI89-PSP-C03 — Volume 3 — ร่างบทความวิจัยฉบับเต็ม (ภาษาไทย)
 
+**Permanent Research ID:** `PUI89-PSP-C03`  
 **ชื่อเรื่อง:** การตรวจสอบอันตรายแบบ fail-closed และการวางแผนกู้คืนสำหรับหุ่นยนต์เก็บเกี่ยวมะพร้าวในสภาพแวดล้อมสวนจำลอง  
 **สถานะเอกสาร:** ร่างบทความ Draft D — ปรับให้ตรงกับผล synthetic planner, retreat และ compound-fault campaigns ล่าสุด ยังมีข้อจำกัดเรื่อง oracle occupancy, generic geometry และ sampled verification **ยังไม่อนุมัติให้ส่งวารสาร**
 
