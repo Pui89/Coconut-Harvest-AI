@@ -63,3 +63,15 @@ Quartiles in this update are **SCImago SJR 2025** (Scopus-derived), not a claim 
 **Indexing caveat:** SJR 2025 is evidence of inclusion in the SCImago/Scopus-derived ranking dataset, but it is not a substitute for checking the live Scopus Sources title record and the exact coverage dates immediately before submission. JCR quartiles have not been independently verified for every title in this matrix.
 
 **Decision:** these are ranked candidates, not final submission approvals. Do not submit any of the three current manuscripts until the paper-specific BLOCKER items in the revision log are closed and all authors approve the final version.
+
+## Live screening refresh — 2027-01-01
+
+This refresh uses **SCImago SJR 2025** as the visible quartile source. SJR quartile must not be described as Clarivate JCR quartile. Direct Scopus Sources confirmation, exact subject category accepted by the user's promotion rules, and current article fees must still be checked at submission.
+
+| Paper | Q1 candidate (SJR 2025) | Q2 fallback (SJR 2025) | Submission judgement on current evidence |
+|---|---|---|---|
+| C01 | *Computers and Electronics in Agriculture* — Q1, SJR 2.165 | *Journal of Agricultural Engineering* — Q2 in Industrial and Manufacturing Engineering / Mechanical Engineering; Q3 Bioengineering | CEA is a stretch only: its publisher explicitly describes synthetic/prototyping dataset work as preliminary and recommends controlled author-collected datasets. Current synthetic-only C01 is a serious desk-rejection risk. JAE is fully OA; verify mandatory APC/waiver. |
+| C02 | *Robotics and Autonomous Systems* — Q1, SJR 1.436 | *Advanced Robotics* — Q2, SJR 0.441 | RAS is the best scope match, but current low precision, false proposals and failed raw z-axis uncertainty coverage are major blockers. Product reachability remains UNKNOWN. |
+| C03 | *Safety Science* — Q1, SJR 1.443 | *Proceedings of the Institution of Mechanical Engineers, Part O: Journal of Risk and Reliability* — Q2, SJR 0.466 | Safety Science needs a stronger machine-specific risk argument. Part O may be the more practical simulation/risk-method fit; Sage states subscription access and no fees to submit/publish under standard route, optional paid OA. |
+
+See `submission/LIVE_JOURNAL_SCREENING_20270101.md` for the publisher and SCImago URLs and outstanding checks. No journal is selected for submission until author approval, final scope/format check, direct Scopus Sources verification and fee confirmation.
