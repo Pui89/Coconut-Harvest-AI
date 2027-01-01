@@ -29,3 +29,9 @@ The existing Figure 1 is a statistical summary, not the requested image plate. A
 
 ## Reproduction package required
 Freeze commit SHA, Python version, command line, seeds, config, raw JSON/JSONL outputs, split manifest, source hashes, stdout/stderr and exit codes. Run a clean-checkout reproduction on local CPU before submission. No such reproduction is claimed by this index.
+
+
+## Recovered raw evidence — 2027-01-01
+See [Recovered Experimental Evidence Audit](RECOVERED_EXPERIMENTAL_EVIDENCE_AUDIT_20270101.md) for the recovered Actions artifact ID, ZIP SHA-256, exact source/merge commits, raw JSON provenance, and cross-paper limitations.
+
+**Data-derived result figure:** [C01 raw results figure](evidence_figures/C01_RAW_RESULTS_FIGURE.svg). This is a statistical plot from recovered raw JSON, not a new experiment or renderer image plate.

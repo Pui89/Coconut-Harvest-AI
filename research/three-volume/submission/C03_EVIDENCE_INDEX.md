@@ -28,3 +28,9 @@ Add reproducible hazard scenario snapshots, paired static/time-expanded trajecto
 
 ## Reproduction package required
 Freeze exact source commit, scenario seeds/families, hazard schedules, planner configurations, robot fixture, fault event logs, trajectory samples, dense-reference settings, raw JSONL, stdout/stderr and hashes. Independent clean-checkout reproduction remains open.
+
+
+## Recovered raw evidence — 2027-01-01
+See [Recovered Experimental Evidence Audit](RECOVERED_EXPERIMENTAL_EVIDENCE_AUDIT_20270101.md) for the recovered Actions artifact ID, ZIP SHA-256, exact source/merge commits, raw JSON provenance, and cross-paper limitations.
+
+**Data-derived result figure:** [C03 raw results figure](evidence_figures/C03_RAW_RESULTS_FIGURE.svg). This is a statistical plot from recovered raw JSON, not a new experiment or renderer image plate.

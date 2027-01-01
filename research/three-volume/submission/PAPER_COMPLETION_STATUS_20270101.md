@@ -52,3 +52,7 @@ The official OCSC/DOA gate is in `promotion/PROMOTION_ELIGIBILITY_GATE_20270101.
 - New experimental results: **none**.
 
 Do not report PASS, publication-ready or promotion-eligible until all gates are evidenced and approved.
+
+
+## Evidence recovery update — 2027-01-01
+Recovered and audited the existing completed CI artifact (ID 18270791114; ZIP SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`). It contains the integrated raw JSON outputs for C01–C03 and a separate 800-scene procedural render-integrity bundle. Added three raw-data-derived SVG result plots and a provenance/limitations audit. This is historical evidence, not a new experiment. The separate 800-scene procedural RGB/depth/mask bundle is not the C01 3D benchmark imagery. C02's raw artifact matcher label/version discrepancy is explicitly recorded. Scientific submission statuses remain unchanged.

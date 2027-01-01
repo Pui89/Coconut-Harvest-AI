@@ -29,3 +29,9 @@ RGB/depth/GT coordinate overlays, depth-only proposals including false positives
 
 ## Reproduction package required
 Freeze commit SHA, commands, seeds, configs, camera intrinsics, raw scene records, predictions, one-to-one matching output, per-axis residuals, calibration split, bootstrap records, logs and hashes. Clean-checkout reproduction remains open.
+
+
+## Recovered raw evidence — 2027-01-01
+See [Recovered Experimental Evidence Audit](RECOVERED_EXPERIMENTAL_EVIDENCE_AUDIT_20270101.md) for the recovered Actions artifact ID, ZIP SHA-256, exact source/merge commits, raw JSON provenance, and cross-paper limitations.
+
+**Data-derived result figure:** [C02 raw results figure](evidence_figures/C02_RAW_RESULTS_FIGURE.svg). This is a statistical plot from recovered raw JSON, not a new experiment or renderer image plate.
