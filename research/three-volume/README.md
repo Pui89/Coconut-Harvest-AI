@@ -32,13 +32,11 @@
 
 - [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
 - [แผนการทดลองแบบลงทะเบียนล่วงหน้าและเกณฑ์ประเมินทั้งสามเล่ม](EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md)
-- **Volume 1:** [English manuscript](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_1_MANUSCRIPT_TH.md)
-- **Volume 2:** [English manuscript](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_2_MANUSCRIPT_TH.md)
 - **Volume 3:** [English manuscript](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) · [ต้นฉบับภาษาไทย](manuscripts/VOLUME_3_MANUSCRIPT_TH.md)
 
-ต้นฉบับภาษาอังกฤษและภาษาไทยทั้งสามเล่มปรับเป็น Full-text Working Draft D ตามผล benchmark ล่าสุดและบันทึกขอบเขตหลักฐานแล้ว งานเอกสารที่ GPT ทำได้จากหลักฐานปัจจุบันปิดแล้ว แต่ทุกเล่มยังเป็น exploratory synthetic research และยังไม่พร้อมส่งวารสาร
+คงต้นฉบับภาษาอังกฤษและภาษาไทยเฉพาะ Volume 3 (PSP-C03) เป็น Full-text Working Draft D ตามหลักฐานล่าสุด ส่วน PSP-C01/Volume 1 และ PSP-C02/Volume 2 ถูกนำออกจากแผนต้นฉบับสำหรับตีพิมพ์วารสารนานาชาติแล้ว โดยเก็บ protocol, source code, tests, datasets และ technical evidence ของทั้งสอง workstream ไว้เป็นทรัพย์สินงานวิจัย/วิศวกรรม ไม่ถือเป็น manuscript targets
 
-- [ทะเบียนปิดงานเอกสารและสถานะการตีพิมพ์ทั้งสามเล่ม](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
+- [ทะเบียนสถานะต้นฉบับตีพิมพ์และงานเอกสาร](DOCUMENTATION_COMPLETION_REGISTER.md)\n\n## เอกสารควบคุม
 
 - [ทะเบียนตรวจสอบความครบถ้วนทางเทคนิค](MASTER_COMPLETENESS_AUDIT.md)
 - [นโยบายตรวจสอบวารสารและค่าใช้จ่าย](JOURNAL_SCREENING_ZERO_COST_POLICY.md)
@@ -46,7 +44,7 @@
 
 ## สถานะการตีพิมพ์
 
-บทความทั้งสามเรื่องเป็นเป้าหมายการพัฒนา ไม่ใช่สถานะตีพิมพ์ ต้องตรวจ Q1/Q2/Q3 ตามฐานข้อมูล สาขาวิชา และปีที่จัดอันดับ รวมทั้งค่าใช้จ่ายทุกประเภทก่อนส่ง ไม่มีการรับประกันการตอบรับหรือการตีพิมพ์ฟรี
+เฉพาะ PSP-C03/Volume 3 คงเป็นเป้าหมายต้นฉบับสำหรับพิจารณาตีพิมพ์ โดยยังไม่ใช่สถานะตีพิมพ์และยังต้องผ่าน scientific, novelty, reproducibility, author และ journal gates ก่อนส่ง
 
 ## CPU-only implementation modules / โมดูลทดลอง
 
