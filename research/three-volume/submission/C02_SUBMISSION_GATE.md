@@ -3,9 +3,8 @@
 **Decision: BLOCKED — do not submit yet.**
 
 ## Candidate journal
-- **Q1 target:** *Robotics and Autonomous Systems* (Elsevier). Publisher scope covers fundamental robotics and autonomous systems, including theoretical, computational and experimental aspects. SJR 2025 reports Q1 across its listed categories. Current work is presently too weak for this target because localization precision is low, uncertainty is not adequately calibrated, and product-specific reachability is UNKNOWN.
-- **Q2 fallback:** *Advanced Robotics* (Taylor & Francis). Verify live Scopus source status, category quartile, article type, current author guide, and subscription/Open Select costs before committing.
-
+- **Q1 target:** *Robotics and Autonomous Systems* (Elsevier). SJR 2025 reports Q1 across its listed subject categories; the publisher scope emphasizes fundamental robotics and autonomous systems, including theoretical, computational and experimental work. The current manuscript has a robotics-relevant problem, but weak localization precision, failed raw depth-axis calibration and UNKNOWN product reachability are serious scientific blockers. Subscription route exists; optional OA is separate. Verify current Scopus Sources coverage and current charges before submission.
+- **Q2 fallback:** *Advanced Robotics* (Taylor & Francis). SJR 2025 reports Q2 (best quartile Q2); publisher information describes a peer-reviewed robotics journal. Verify current Scopus Sources record, article type, full author instructions and the subscription/Open Select fee route before selection.
 ## Scientific blockers
 - [ ] Package raw scene-family manifest, predictions, proposals, match records and calibration records.
 - [ ] Independent clean-checkout CPU reproduction.
