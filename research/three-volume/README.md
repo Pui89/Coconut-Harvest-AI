@@ -160,7 +160,7 @@ The latest PR-head research run is [52487767811](https://github.com/Pui89/Coconu
 **GitHub Actions:** [Coconut Research CI run 52801095714](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714) — success; [evidence artifact 18262511435](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52801095714/artifacts/18262511435).  
 **Regression tests:** 24/24 standard-library tests + 110/110 three-volume tests = **134/134 passed**.  
 **Executed campaigns:** shared synthetic metadata and split audit; 800-scene render audit; V1 appearance, V2 nominal/stress depth, V3 planner comparison, dynamic retreat and compound-fault campaigns.  
-**Evidence boundary:** this is a successful software/simulator rerun on the current branch head. It is not independent clean-checkout reproduction, real-orchard validation, physical robot safety evidence or journal approval. All three manuscripts remain **NO-GO for submission**.
+**Evidence boundary:** this is a successful software/simulator rerun on the current branch head. It is not independent clean-checkout reproduction, real-orchard validation, physical robot safety evidence or journal approval. The retained PSP-C03/Volume 3 manuscript remains **NO-GO for submission**.
 
 
 ## Latest integrated rerun — 2026-12-31
