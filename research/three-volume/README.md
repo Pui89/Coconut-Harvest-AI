@@ -28,6 +28,12 @@
 - ตรวจสอบแหล่งที่มา ใบอนุญาต การควบคุม/แหล่งกำเนิด และ SHA-256 ของข้อมูลและ dependency
 - ไม่อ้างว่าระบบผ่านการรับรองหรือพร้อมใช้งานจริง
 
+## Submission production package — 2027-01-01
+
+- [Consolidated submission package index](submission/README_SUBMISSION_PACKAGE.md)
+- [Live journal screening](submission/LIVE_JOURNAL_SCREENING_20270101.md)
+- Per-paper evidence indexes, supplementary materials, submission gates, cover-letter/highlights drafts and graphical abstracts are linked from the package index.
+
 ## Manuscripts / ต้นฉบับบทความวิจัย
 
 - [แผนความพร้อมตีพิมพ์และการดำเนินงานคู่ขนาน](PUBLICATION_READINESS_AND_PARALLEL_WORKPLAN.md)
