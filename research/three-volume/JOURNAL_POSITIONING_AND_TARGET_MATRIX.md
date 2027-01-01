@@ -38,3 +38,28 @@ Quartiles below are **SCImago SJR 2025 category quartiles**, not a guarantee of 
 - Safety Science https://www.sciencedirect.com/journal/safety-science
 
 **Decision:** target shortlist completed; no journal selected. All three manuscripts remain NO-GO.
+
+
+## Submission-first journal shortlist update — 2027-01-01
+
+Quartiles in this update are **SCImago SJR 2025** (Scopus-derived), not a claim about Clarivate JCR. Quartile is category-specific; check the category required by the institution before submission. Publisher fee/access details were checked on current publisher pages on 2027-01-01 where indicated.
+
+| Paper | Q1 first target | Fit assessment / decisive caveat | Q2 fallback | Access and fee route |
+|---|---|---|---|---|
+| C01 | **Computers and Electronics in Agriculture** — SJR 2025 Q1 | Excellent subject scope for agricultural AI, machine vision and simulation, but the publisher explicitly calls synthetic/prototyping-only work preliminary and recommends author-collected, controlled datasets. The current low-fidelity synthetic-only pilot is therefore a weak fit and high desk-rejection risk. Do not submit until the scientific contribution and renderer are substantially strengthened. | **Journal of Agricultural Engineering** — SJR 2025 Q2 in Industrial and Manufacturing Engineering / Mechanical Engineering; agricultural/biosystems engineering scope. | Q1 subscription route: publisher currently states no author publication fee; optional OA APC USD 3,500. Q2 JAE is fully OA and lists APC EUR 600 (+ applicable VAT). |
+| C02 | **Robotics and Autonomous Systems** — SJR 2025 Q1 | Robotics/localization scope is relevant, but current low precision and UNKNOWN robot reachability make the manuscript unready. Needs non-oracle estimator and complete robot-specific model. | **Advanced Robotics** — SJR 2025 Q2 in Control and Systems Engineering; scope explicitly includes field and agricultural robotics. | Q1 subscription route: publisher states no author publication fee; optional OA APC USD 2,940. Q2 Advanced Robotics: no APC if not choosing Open Select OA; optional OA fee depends on current APC finder. |
+| C03 | **Safety Science** — SJR 2025 Q1 | Relevant risk/safety scope, but current evidence is synthetic software testing with oracle occupancy and generic geometry, not a machine-specific safety argument. High desk-rejection risk until hazard model and assurance reasoning are strengthened. | **Proceedings of the Institution of Mechanical Engineers, Part O: Journal of Risk and Reliability** — SJR 2025 Q2 in Safety, Risk, Reliability and Quality. | Q1 subscription route: publisher states no author publication fee; optional OA APC USD 4,150. Q2 Sage subscription: publisher states no submission/publication fee; optional Sage Choice OA is chargeable. |
+
+### Publisher and ranking checks
+
+- CEA scope and its explicit warning about preliminary synthetic/prototyping work: https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture ; author guide https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture/publish/guide-for-authors
+- CEA SJR 2025 Q1: https://www.scimagojr.com/journalsearch.php?q=30441&tip=sid
+- Robotics and Autonomous Systems scope, access and APC: https://www.sciencedirect.com/journal/robotics-and-autonomous-systems ; SJR 2025 Q1: https://www.scimagojr.com/journalsearch.php?q=18079&tip=sid
+- Safety Science scope, access and APC: https://www.sciencedirect.com/journal/safety-science ; SJR 2025 Q1: https://www.scimagojr.com/journalsearch.php?q=12332&tip=sid
+- Journal of Agricultural Engineering scope: https://www.agroengineering.org/jae/index ; APC: https://www.agroengineering.org/jae/charge ; SJR 2025 Q2 record: https://www.scimagojr.com/journalsearch.php?clean=0&q=21100320405&tip=sid
+- Advanced Robotics scope: https://www.tandfonline.com/journals/tadr20 ; subscription/no-APC-if-not-OA statement: https://www.tandfonline.com/action/journalInformation?journalCode=tadr20&show=editorialBoard ; SJR 2025 Q2 in Control and Systems Engineering: https://www.scimagojr.com/journalsearch.php?clean=0&q=18003&tip=sid
+- Journal of Risk and Reliability submission/fees: https://journals.sagepub.com/author-instructions/pio ; SJR 2025 Q2: https://www.scimagojr.com/journalsearch.php?clean=0&q=19300157022&tip=sid
+
+**Indexing caveat:** SJR 2025 is evidence of inclusion in the SCImago/Scopus-derived ranking dataset, but it is not a substitute for checking the live Scopus Sources title record and the exact coverage dates immediately before submission. JCR quartiles have not been independently verified for every title in this matrix.
+
+**Decision:** these are ranked candidates, not final submission approvals. Do not submit any of the three current manuscripts until the paper-specific BLOCKER items in the revision log are closed and all authors approve the final version.
