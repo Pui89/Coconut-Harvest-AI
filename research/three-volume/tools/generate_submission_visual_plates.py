@@ -147,8 +147,18 @@ def make_c02(root, seed):
     coords = [{"object_id": o["object_id"], "instance_id": o["instance_id"],
                "ground_truth_camera_xyz_m": o["center_camera_xyz_m"],
                "bbox_xyxy_pixels": o["bbox_xyxy_pixels"]} for o in gt["objects"]]
+    uncertainty_examples = []
+    for cand in proposals.get("candidates", []):
+        x0, y0, x1, y1 = cand["bbox_xyxy"]
+        u, v, z = (x0+x1)/2.0, (y0+y1)/2.0, cand["median_depth_m"]
+        cov = propagate_pixel_depth_covariance(u, v, z, intr,
+            {"u":0.25, "v":0.25, "z":0.005**2, "fx":0.04, "fy":0.04, "cx":0.04, "cy":0.04})
+        uncertainty_examples.append({"bbox_xyxy":cand["bbox_xyxy"],
+            "estimate_xyz_m":cov["position_m"], "standard_deviation_m":cov["standard_deviation_m"],
+            "method":cov["method"], "limitations":cov["limitations"]})
     payload = {"seed": seed, "intrinsics": intr, "coordinate_frame": gt["coordinate_frame"],
                "ground_truth_objects": coords, "depth_only_proposals": proposals,
+               "first_order_covariance_examples": uncertainty_examples,
                "warning": "One deterministic illustrative scene, not the held-out benchmark aggregate.",
                "limitations": ["synthetic point-splat depth", "depth noise/dropout are illustrative",
                               "proposals may include trunk/frond clutter", "no robot reachability claim"]}

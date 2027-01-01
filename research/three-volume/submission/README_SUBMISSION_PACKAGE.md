@@ -42,6 +42,12 @@
 - Compound-fault supervisor: 500/500 STOP_HOLD after 1,400 synthetic fault events; no actuator commands.
 - No physical validation or safety certification.
 
+## Reproducible visual evidence generator
+- [Renderer-backed plate generator source](../tools/generate_submission_visual_plates.py)
+- [Execution instructions and evidence boundaries](VISUAL_EVIDENCE_GENERATOR.md)
+
+The generator is committed but not executed; no RGB/depth/mask/trajectory plates are claimed as generated yet.
+
 ## Editable Word exports — created on this branch
 - [C01 English full paper DOCX](C01_INTERNATIONAL_FULL_PAPER.docx)
 - [C02 English full paper DOCX](C02_INTERNATIONAL_FULL_PAPER.docx)

@@ -117,3 +117,12 @@ Three separate Thai Promotion Track manuscript copies were created from the exis
 The official OCSC March 2026 consolidated handbook and DOA HR forms were checked. The promotion portfolio is limited to up to three works (subject to committee rules), at least one must relate to the position, works must match those nominated at person-assessment stage, be produced at the level one step below and within five years (subject to stated exceptions), not be part of degree/thesis/training, and require truthful contribution proportions and certifications. The OCSC Q&A clarifies that eligible work must result from assigned duties. See `promotion/PROMOTION_ELIGIBILITY_GATE_20270101.md`.
 
 **Promotion eligibility remains CONDITIONAL / BLOCKED:** PUI89 independent activity is not presumed to be assigned DOA work; the applicant's grade/time window, DOA work assignment, contribution share, relevance to target position, official DOA forms, concept proposal and author approvals remain unverified.
+
+
+## Word exports and visual-generator source — 2027-01-01
+
+Six editable Word text exports were committed: three English International Track manuscripts and three Thai Promotion Track manuscripts. All six DOCX ZIP containers were fetched back from the repository and checked: expected OOXML package parts present, local ZIP entries have matching CRC-32 values, and central-directory signatures are present. These are editable text exports, not final journal typesetting: Markdown tables are flattened into editable text rows and referenced figures are not embedded.
+
+Added `tools/generate_submission_visual_plates.py`, which calls the repository's deterministic 3D renderer, nuisance renderer, depth-only localizer, first-order covariance propagator, paired planners, 3D hazard schedule generator and generic-arm retreat campaign. It emits source-linked PPM/PGM/SVG and JSON/GT evidence with SHA-256 manifest. **The script has not been executed** in this environment; no generated visual plates or fresh experiment results are claimed. Local repository clone failed because GitHub DNS/network access was unavailable; no Actions run was started.
+
+Added OCSC/DOA promotion eligibility gate. The three promotion manuscripts remain conditional drafts and do not establish eligibility as assigned-duty work, within service-level/time-window requirements, or as the applicant's genuine contribution.
