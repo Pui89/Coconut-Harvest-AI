@@ -5,15 +5,15 @@
 **Working branch:** `research/three-volume-parallel-plan-20261228`  
 **Current source/documentation baseline:** `cac943b6e199012009cb142f83e3099a35c2ece8`  
 **Document state:** GPT documentation pass complete for the current evidence snapshot.  
-**Submission state:** NO-GO — all three manuscripts remain working drafts.
+**Submission state:** NO-GO — only the retained PSP-C03/Volume 3 manuscript remains in the publication plan.
 
-## 1. The three papers
+## 1. Retained publication manuscript
 
 | Paper | Final working title | English manuscript | Thai manuscript | Evidence boundary / outstanding scientific gate |
 |---|---|---|---|---|
-| 1 | *Family-Disjoint Synthetic Benchmarking of Coconut Appearance-State Recognition with Open-Set Abstention* | [EN](manuscripts/VOLUME_1_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_1_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: 300 families / 1,500 scenes; best RGB-moments macro-F1 0.575 (0.494–0.658), unknown false acceptance 0.372. Oracle ROI, simplified renderer and illumination sensitivity remain; no botanical maturity or field-performance claim. |
-| 2 | *Family-Disjoint Stress Evaluation of Depth-Only Coconut-Bunch Localization and Pinhole Uncertainty in Synthetic Orchard Scenes* | [EN](manuscripts/VOLUME_2_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_2_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: nominal F1 0.408 / precision 0.266; stress F1 0.259 / precision 0.152; false proposals 135/280. Raw depth-axis coverage 0.020/0.000; product reachability remains UNKNOWN. |
-| 3 | *Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments* | [EN](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: static planner 74/200 collisions vs time-expanded 0/200 (oracle occupancy); retreat 252/500 verified; compound-fault STOP_HOLD 500/500. Generic geometry and sampled reference remain; no physical safety proof. |
+| PSP-C03 / Volume 3 | *Scenario-Based Fail-Closed Dynamic-Hazard Verification and Recovery Planning for Robotic Coconut Harvesting in Synthetic Orchard Environments* | [EN](manuscripts/VOLUME_3_MANUSCRIPT_EN.md) | [TH](manuscripts/VOLUME_3_MANUSCRIPT_TH.md) | Fresh seed-20261231 run: static planner 74/200 collisions vs time-expanded 0/200 (oracle occupancy); retreat 252/500 verified; compound-fault STOP_HOLD 500/500. Generic geometry and sampled reference remain; no physical safety proof. |
+
+PSP-C01/Volume 1 and PSP-C02/Volume 2 have been removed from the publication manuscript plan. Their protocols, source code, tests, datasets, figures and historical evidence are retained as technical research assets, not deleted.
 
 The Thai manuscripts are harmonized working companions, not certified translations. All numerical results are synthetic and must be read with the limitations stated in each paper.
 
@@ -21,8 +21,9 @@ The Thai manuscripts are harmonized working companions, not certified translatio
 
 | Document family | Location | Status |
 |---|---|---|
-| Three English full-text manuscripts | `manuscripts/VOLUME_1..3_MANUSCRIPT_EN.md` | Complete working drafts; evidence-bounded; not submission-ready |
-| Three Thai companion manuscripts | `manuscripts/VOLUME_1..3_MANUSCRIPT_TH.md` | Corrected and harmonized working drafts; not submission-ready |
+| Retained English manuscript | `manuscripts/VOLUME_3_MANUSCRIPT_EN.md` | Draft D; evidence-bounded; not submission-ready |
+| Retained Thai companion manuscript | `manuscripts/VOLUME_3_MANUSCRIPT_TH.md` | Corrected and harmonized working draft; not submission-ready |
+| Withdrawn publication drafts | PSP-C01/Volume 1 and PSP-C02/Volume 2 manuscript files removed; underlying technical research assets retained | Not publication targets |
 | Volume protocols (EN/TH) | `VOLUME_1/2/3_PROTOCOL*.md` | Present; research design and scope contracts |
 | Preregistration and evaluation matrix | `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` | Present; prospective protocol |
 | Shared synthetic-data contract | `common/SYNTHETIC_DATA_CONTRACT.md` | Present; deterministic simulator-truth boundary |
@@ -50,16 +51,15 @@ CI validates the tested software paths and the declared synthetic campaigns. It 
 **Closed by GPT for this evidence snapshot:** manuscript structure and bilingual working drafts; synchronization of current titles, numerical results and limitations; cross-links and document inventory; recorded benchmark/CI evidence; focused novelty positioning; six exploratory figures; and explicit submission gates. No current-evidence-only prose/status synchronization remains open.
 
 **Not closable by document editing alone:**
-1. V1 non-oracle fruit detection, stronger OOD rejection, robust illumination/material/occlusion experiments, and a higher-fidelity validated appearance model.
-2. V2 improved candidate association and precision, credible sensor-noise/correlation calibration, and a frozen product-specific robot model including boom, tool, stabilizers, mass, centre of gravity and payload. Until then reachability remains UNKNOWN.
-3. V3 non-oracle hazard perception/prediction, product-specific 3D robot geometry/dynamics, and continuous or conservatively bounded collision verification.
+1. Retained PSP-C03/Volume 3: non-oracle hazard perception/prediction, product-specific 3D robot geometry/dynamics, and continuous or conservatively bounded collision verification.
+2. PSP-C01/Volume 1 and PSP-C02/Volume 2 remain engineering/research assets only; they are not journal manuscript targets.
 4. Independent clean-checkout reproduction and complete data/dependency provenance, rights, licence and origin audit.
 5. Systematic literature searches and screening, complete publisher/Crossref reference verification, and final journal-specific scope, ranking, fee, format and ethics checks.
 6. Author-confirmed affiliations, contributions, funding, conflicts, ethics, AI-use and data/code declarations. These must not be invented by GPT.
 
 ## 5. Publication decision
 
-**NO-GO for submission for all three papers.** The documents are prepared as international-journal working manuscripts, but they do not yet meet the scientific, independent-reproduction, literature, author-declaration or journal-compliance gates. No Q1/Q2/Q3 claim, zero-fee guarantee, acceptance prediction, field performance, physical safety, conformity or certification claim is made.
+**NO-GO for submission for retained PSP-C03/Volume 3 only.** The documents are prepared as international-journal working manuscripts, but they do not yet meet the scientific, independent-reproduction, literature, author-declaration or journal-compliance gates. No Q1/Q2/Q3 claim, zero-fee guarantee, acceptance prediction, field performance, physical safety, conformity or certification claim is made.
 
 A new manuscript revision is warranted only when new verified evidence, an independently completed audit, or an actual target-journal requirement changes the content. Until then, the current documentation pass is closed.
 
