@@ -8,23 +8,17 @@
 
 ## Abstract
 
-### Background
-Autonomous agricultural machinery operates around people, animals, overhead infrastructure, uneven terrain, environmental hazards, and uncertain crop geometry. A planner that produces a geometrically short path is not necessarily safe, especially when sensor data are missing, stale, contradictory, or invalid.
+**Background:** Dynamic-hazard planning and fault recovery for agricultural robots require more than geometric path generation. Claims about safety depend on the information available to the planner, the fidelity of the robot and hazard models, and the independence and conservatism of collision verification.
 
-### Objective
-This study is designed to evaluate a fail-closed planning and recovery supervisor in deterministic synthetic orchard scenarios, with explicit hazard injection, safe-stop states, and auditable recovery decisions.
+**Objective:** This study evaluates synthetic scenario campaigns for dynamic-grid planning, fail-closed fault supervision, and retreat verification, with explicit accounting for oracle information and unsuccessful recovery outcomes.
 
-### Methods
-A simulator-only architecture separates task objectives from safety constraints. The proposed state machine validates safety inputs before planning, rejects invalid or stale states, checks exclusion zones and obstacle clearance, and permits retreat only when the retreat path is independently verified. Fault injection covers sensor dropout, stale timestamps, localization jumps, blocked paths, communication loss, and modelled actuator faults. The planner and supervisor are evaluated using raw transition logs and predeclared safety metrics.
+**Methods:** Separate deterministic campaigns evaluated (i) paired static and time-expanded A* planning across 200 scenarios in 50 hazard families, (ii) a 120-scenario grid hazard/fault campaign, (iii) a 140-scenario fault/recovery event campaign, (iv) 500 generic two-link DH-arm retreat scenarios, and (v) 500 compound-fault supervisor scenarios. Collision and recovery outcomes were retained by campaign with their own denominators. The time-expanded planner received exact future occupancy. Retreat verification used finite temporal sampling against a separately implemented reference.
 
-### Results
+**Results:** Static A* collided with dynamic hazards in 74/200 scenarios (0.370; family-cluster 95% interval 0.335–0.405), whereas time-expanded A* recorded 0/200 collisions under oracle future occupancy (Wilson upper 95% bound 0.0188). The separate 140-scenario event campaign detected 122/122 injected faults, but only 14/18 recovery attempts succeeded. The retreat verifier accepted 252/500 retreats and entered STOP_HOLD in 248/500 scenarios, with zero false-safe decisions against its sampled reference. The compound-fault supervisor entered STOP_HOLD in 500/500 scenarios after 1,400 injected events.
 
-**Fresh synthetic simulation rerun (seed 20261231; not physical safety evidence).** In 200 paired grid scenarios across 50 hazard families, static A* produced 74/200 dynamic-occupancy collisions (0.370; Wilson 95% interval 0.306–0.439; family-cluster interval 0.335–0.405), while time-expanded A* with and without waiting produced 0/200 collisions when supplied exact future occupancy. A 500-scenario generic DH-arm retreat campaign recorded 173 dense-reference collision scenarios, 252 verified retreats, 248 STOP_HOLD outcomes, 75 conservative stops and zero false-safe decisions against a 50-subdivision sampled reference (exact one-sided 95% upper bound 0.00597). A 500-scenario compound-fault campaign injected 1,400 events and entered STOP_HOLD in all 500 scenarios, with zero false-safe scenarios and no actuator commands. A separate 120-scenario grid campaign and 140-scenario fault/recovery campaign also recorded zero collision/unsafe outcomes under their declared synthetic definitions. Oracle occupancy, generic geometry and sampled verification remain decisive limitations.
+**Conclusions:** These results support bounded software-level observations about the declared synthetic campaigns only. Oracle future occupancy, generic robot geometry, finite collision-check sampling, and the absence of hardware, actuator dynamics, and physical hazard sensing prevent claims of physical safety, continuous-time collision freedom, field effectiveness, or standards compliance.
 
-### Conclusions
-The intended contribution is a reproducible simulation protocol for testing fault handling and conservative recovery decisions. It cannot certify a physical machine or establish field safety. A submission requires executable planner/simulator integration, adversarial tests, quantitative results, and a clear comparison with existing agricultural machinery safety principles.
-
-**Keywords:** agricultural robotics; autonomous machinery; safety supervision; fail-closed control; fault injection; recovery planning; synthetic orchard; risk assessment
+**Keywords:** agricultural robotics; dynamic hazards; fail-closed supervision; fault recovery; synthetic scenarios; collision screening; retreat verification; safety evaluation
 
 ## 1. Introduction
 
