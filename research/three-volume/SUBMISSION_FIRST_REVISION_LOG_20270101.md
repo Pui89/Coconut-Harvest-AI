@@ -108,3 +108,12 @@ Live SJR 2025 screening observed: CEA Q1, Robotics and Autonomous Systems Q1, Sa
 **Not completed in this production turn:** DOCX exports; renderer-produced RGB/depth/mask/GT/trajectory plates; raw JSON/JSONL evidence bundles and immutable release hashes; independent clean-checkout reproduction; final line-by-line reference/DOI sign-off; final journal typesetting; and author approvals/declarations. Existing statistical SVG plots and reported metrics are carried forward from the 2026-12-31 integrated rerun; no experiments were rerun. The three graphical-abstract SVGs are authored summaries and must not be presented as raw experimental image evidence.
 
 **Submission decision remains BLOCKED / NO-GO for C01, C02 and C03.**
+
+
+## Promotion track creation and official eligibility review — 2027-01-01
+
+Three separate Thai Promotion Track manuscript copies were created from the existing Thai Draft D source manuscripts, with Olarik Surinta excluded and author/affiliation/contribution declarations left pending factual confirmation. Editable DOCX exports were generated for all three English international manuscripts and all three Thai promotion manuscripts. These Word files are editable text exports; Markdown tables are rendered as editable text rows, and journal-specific final typesetting/figure embedding is not complete.
+
+The official OCSC March 2026 consolidated handbook and DOA HR forms were checked. The promotion portfolio is limited to up to three works (subject to committee rules), at least one must relate to the position, works must match those nominated at person-assessment stage, be produced at the level one step below and within five years (subject to stated exceptions), not be part of degree/thesis/training, and require truthful contribution proportions and certifications. The OCSC Q&A clarifies that eligible work must result from assigned duties. See `promotion/PROMOTION_ELIGIBILITY_GATE_20270101.md`.
+
+**Promotion eligibility remains CONDITIONAL / BLOCKED:** PUI89 independent activity is not presumed to be assigned DOA work; the applicant's grade/time window, DOA work assignment, contribution share, relevance to target position, official DOA forms, concept proposal and author approvals remain unverified.

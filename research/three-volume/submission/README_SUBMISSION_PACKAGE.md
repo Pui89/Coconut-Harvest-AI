@@ -42,6 +42,18 @@
 - Compound-fault supervisor: 500/500 STOP_HOLD after 1,400 synthetic fault events; no actuator commands.
 - No physical validation or safety certification.
 
+## Editable Word exports — created on this branch
+- [C01 English full paper DOCX](C01_INTERNATIONAL_FULL_PAPER.docx)
+- [C02 English full paper DOCX](C02_INTERNATIONAL_FULL_PAPER.docx)
+- [C03 English full paper DOCX](C03_INTERNATIONAL_FULL_PAPER.docx)
+
+## Promotion Track — separate Thai manuscripts
+- [Promotion register](../promotion/README_PROMOTION_TRACK.md)
+- [Promotion eligibility gate](../promotion/PROMOTION_ELIGIBILITY_GATE_20270101.md)
+- [C01 Thai manuscript](../promotion/C01_PROMOTION_MANUSCRIPT_TH.md) · [DOCX](../promotion/C01_PROMOTION_MANUSCRIPT_TH.docx)
+- [C02 Thai manuscript](../promotion/C02_PROMOTION_MANUSCRIPT_TH.md) · [DOCX](../promotion/C02_PROMOTION_MANUSCRIPT_TH.docx)
+- [C03 Thai manuscript](../promotion/C03_PROMOTION_MANUSCRIPT_TH.md) · [DOCX](../promotion/C03_PROMOTION_MANUSCRIPT_TH.docx)
+
 ## Explicitly not delivered / still blocking
 - Editable Word `.docx` exports for all three papers.
 - Renderer-produced RGB/depth/mask/GT/trajectory visual evidence plates (the three SVG graphical abstracts are conceptual summaries, not substitutes).

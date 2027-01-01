@@ -14,6 +14,14 @@
 - Other contributors, affiliations, ORCID, funding, ethics, conflicts and contribution statements require factual confirmation.
 - These files are adapted copies of existing Thai Draft D manuscripts, not newly conducted research and not proof of eligibility under any specific promotion regulation.
 
+## Official promotion eligibility gate
+
+- [OCSC/DOA promotion eligibility and evidence gate](PROMOTION_ELIGIBILITY_GATE_20270101.md)
+- [DOA current HR forms and instructions](https://www.doa.go.th/human/?page_id=28646)
+- [OCSC consolidated handbook, March 2026](https://www.ocsc.go.th/wp-content/uploads/2026/03/หนังสือเวียน-ฉบับรวม-มี.ค.-69-1.pdf)
+
+**Important:** three manuscripts do not by themselves establish promotion eligibility. Verify work age, service level, assigned duties, relevance, genuine contribution shares and DOA-specific formats.
+
 ## Outstanding administrative evidence
 1. Obtain the exact current promotion regulation and category applicable to the target civil-service rank.
 2. Confirm applicant identity, author order, contribution statement and ownership of each work.
