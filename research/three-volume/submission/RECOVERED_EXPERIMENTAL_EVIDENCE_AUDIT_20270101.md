@@ -51,7 +51,7 @@ Raw sources: `integrated/v2-nominal.json` and `integrated/v2-stress.json`; seed 
 | Raw marginal z-axis 95% coverage | 0.0204 | 0.0000 |
 | Validation-calibrated marginal z coverage | 0.8980 | 1.0000 |
 
-The raw JSON identifies greedy one-to-one nearest-centre matching within 0.35 m. The later run report records a corrected exact maximum-cardinality/minimum-distance matcher at a different tested source snapshot; the downloaded artifact is from the earlier tested commit. **Do not silently attribute the later matcher to these JSON metrics.** Reconcile the matcher implementation and output provenance before submission. Marginal axis coverage is not joint 3D calibration; reachability remains UNKNOWN.
+The raw JSON `matching` descriptor is stale and says greedy matching. I inspected `tools/run_v2_depth_stress.py` at the workflow's tested source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853` (Git blob SHA `41340c9f498926fdf7cae67c8f1e878f1d282108`): its actual `_match` implementation is exact maximum-cardinality one-to-one assignment followed by minimum total 3D distance, and the same implementation is present in post-run synchronization commit `7ae83aa139e7eaaf56940ccfada53310457975f9` and current working branch (blob SHA `03203f4e7f92470b652da6f49adb37cc3468281d`). Therefore the numeric V2 outputs are attributable to the exact matcher in the tested source; only the JSON metadata string is stale. This correction is source-inspected, not a new rerun. Marginal axis coverage is not joint 3D calibration; reachability remains UNKNOWN.
 
 ### C03 — dynamic planning, retreat and fail-closed supervision
 

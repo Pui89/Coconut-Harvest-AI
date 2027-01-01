@@ -35,3 +35,7 @@ Freeze commit SHA, commands, seeds, configs, camera intrinsics, raw scene record
 See [Recovered Experimental Evidence Audit](RECOVERED_EXPERIMENTAL_EVIDENCE_AUDIT_20270101.md) for the recovered Actions artifact ID, ZIP SHA-256, exact source/merge commits, raw JSON provenance, and cross-paper limitations.
 
 **Data-derived result figure:** [C02 raw results figure](evidence_figures/C02_RAW_RESULTS_FIGURE.svg). This is a statistical plot from recovered raw JSON, not a new experiment or renderer image plate.
+
+
+## Matcher provenance correction — 2027-01-01
+The recovered V2 JSON contains a stale `matching` descriptor ("greedy"). Source inspection at tested commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853` verified that the actual `_match` implementation performs exact maximum-cardinality one-to-one assignment, then minimum total 3D distance (source blob `41340c9f498926fdf7cae67c8f1e878f1d282108`). The same implementation exists at post-run synchronization commit `7ae83aa139e7eaaf56940ccfada53310457975f9` and current branch source blob `03203f4e7f92470b652da6f49adb37cc3468281d`. This resolves the metadata/source discrepancy by source inspection; no new experiment is claimed.
