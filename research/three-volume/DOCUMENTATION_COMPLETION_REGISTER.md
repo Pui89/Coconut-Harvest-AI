@@ -71,7 +71,7 @@ A first-pass audit checked 26 unique DOI/title pairings against publisher/index 
 
 ## GPT-side additions — 2026-12-29
 
-- Reanalysed the retained raw CI artifact with 10,000 family-cluster bootstrap replicates and updated all six bilingual manuscripts with supplementary results.
+- Reanalysed the retained raw CI artifact with 10,000 family-cluster bootstrap replicates and updated the six bilingual manuscripts that existed before PSP-C01/PSP-C02 were withdrawn from the publication plan.
 - Corrected Volume 1 synthetic tomato-harvesting reference volume and Volume 3 in-press fault-recovery reference metadata.
 - Added a structured systematic-review protocol/evidence map, journal target matrix and author-confirmation checklist.
 - The post-hoc statistical analysis does not close new confirmatory experiments, independent reproduction, PRISMA screening or author declarations.
