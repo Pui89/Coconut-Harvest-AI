@@ -137,6 +137,18 @@ The Office of the Civil Service Commission's general criteria in Circular ว 5/
 **Release control:** The three manuscripts are a maximum-three-work candidate package, not evidence that three journal publications are required. Before formatting the final promotion volume, the DOA Human Resources Division must confirm in writing the applicable announcement, job family/group, accepted work type, date eligibility, contribution forms and whether each of the three works is eligible. Do not treat the general OCSC circular as a substitute for the Department's current internal announcement.
 
 
+
+
+## 10. Raw artifact reanalysis — 2 January 2027
+
+Downloaded artifact 18270791114 from run 52820934589 and verified ZIP SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`. Independently recomputed V1 coverage/accepted-known accuracy/unknown rejection from prediction rows; recomputed V2 precision/recall/F1 from retained TP/FP/FN; and recomputed V3 collision, retreat and compound-fault counts from scenario logs. Full report, JSON and standard-library script are indexed in README.
+
+**V2 matching reconciliation:** the source runner at integrated source commit `567a4e1b8f269dfa977e555997c99b4413ae85e1` implements exact maximum-cardinality one-to-one assignment, followed by minimum total distance. The raw V2 JSON still contains a stale hard-coded descriptor saying “greedy one-to-one”. The Thai Work 02 manuscript discloses this mismatch. Do not cite the descriptor as the executed algorithm; retain the discrepancy in provenance. Reanalysis recomputes aggregate ratios from recorded TP/FP/FN but does not regenerate proposals or geometric assignments.
+
+The source commit is a merge commit with `0c7dd505fb6a7ac3f5e90d6782855ea86c175853` as its second parent, matching the Coconut Research CI pull-request run head. The run artifact's integrated commit is therefore explicitly distinguished from the PR head SHA.
+
+**Reanalysis boundary:** aggregation checks are completed; generator/renderer/planner source reruns, full geometric rematching, and physical/field validation are not claimed.
+
 ## 9. Promotion package status audit — 2 January 2027
 
 ### Confirmed repository artifacts
