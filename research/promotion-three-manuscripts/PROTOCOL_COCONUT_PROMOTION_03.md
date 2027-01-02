@@ -35,3 +35,7 @@ Use the exact commands and pinned source commit. Preserve per-scenario logs, all
 
 ## Deviations / limitations
 This file maps an executed synthetic campaign; it is not a post-hoc preregistration. The original protocol amendment was recorded before the fresh-seed CI campaign. Results remain exploratory and simulator-bounded.
+
+
+## Supplementary observable dynamic-hazard prediction benchmark — post-CI extension
+A separate 20×20 grid experiment was run using only two observations of the moving hazard at t−1=(10,0) and t=0=(10,1). A constant-velocity predictor generated future occupancy, expanded by a Chebyshev uncertainty radius selected on validation. Fifty scenario families with four scripted motion variants each were split by family into 10 validation families (40 scenarios) and 40 test families (160 scenarios). Radius 2 was selected as the shortest radius with zero validation collisions. Held-out static A* collided 88/160; predicted time-expanded A* 0/160; oracle time-expanded A* 0/160. Predicted mean path length was 22 steps versus 17 static and 17.55 oracle. This is an additional exploratory synthetic benchmark, not part of the original CI run or a preregistered confirmatory campaign. The oracle still receives true future occupancy. Full report/raw logs/script are in README.
