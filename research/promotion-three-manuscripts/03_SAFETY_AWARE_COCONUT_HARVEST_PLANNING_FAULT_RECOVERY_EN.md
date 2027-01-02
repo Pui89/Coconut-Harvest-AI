@@ -195,3 +195,28 @@ This English document is a translation working draft based on the separate Thai 
 **Actions required before submission:** inspect raw logs and hashes; conduct an independent clean-checkout reproduction; verify each reference; complete claim-to-evidence mapping; confirm actual author roles, rights, and permissions; and obtain the current DOA position-specific requirements. Physical validation is required for any real-world safety claim.
 
 **Status: ENGLISH TRANSLATION DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE.**
+
+
+## 7. Experimental design, preregistration, and protocol status
+The experiment followed the existing protocol matrix and Amendment 1.1, which specified separate false-safe and unsafe-outcome metrics, deterministic family splits, and fresh seeds before the integrated CI campaign. Separate campaigns comprised dynamic grid (200 scenarios), grid hazard/fault (120), fault/recovery (140), dynamic retreat (500), and compound fault (500). Denominators must not be pooled across campaigns.
+
+## 8. Error and robustness analysis
+Static A* collided in 74/200 dynamic scenarios; time-expanded A* recorded 0/200 but received known future occupancy in advance. The fault/recovery campaign had four unsuccessful recovery attempts out of 18. Dynamic retreat produced 248 STOP_HOLD outcomes and 75 conservative stops. A zero observed false-safe count in synthetic scenarios is not a zero-risk guarantee or a continuous-time safety proof.
+
+## 9. Scientific contributions and practical implications
+Current evidence supports a simulation protocol for fail-closed state handling and conservative recovery accounting. It is not a safety case for a real robot and does not validate braking, dynamics, actuator latency, stability, payload, human/animal interaction, or certification.
+
+## 10. Data availability statement
+Per-scenario logs and summaries are retained in artifact 18270791114; hashes and aggregation checks are documented in `RAW_ARTIFACT_REANALYSIS_20270102.md`. Release of raw scenario logs is subject to rights and licence review.
+
+## 11. Code availability statement
+Planner, supervisor, fault-injection and retreat-verification tools are retained under `research/three-volume/tools/`. Public release and contributor permissions must be confirmed before external distribution.
+
+## 12. Funding, conflict of interest, authorship, and AI-use disclosure
+- **Funding:** [Confirm from actual records.]
+- **Conflict of interest:** [All authors to confirm.]
+- **Author contributions:** [Enter only actual roles and agreed proportions, with evidence and signatures.]
+- **AI-use disclosure:** Generative AI was used to assist drafting/editing and support analysis/review within the workflow. Human authors must verify results, standards, references and conclusions and remain responsible for the final manuscript under applicable policy.
+
+## 13. Appendices and supplementary materials
+A. Hazard taxonomy and state-machine specification; B. planner/supervisor configurations; C. per-scenario logs including unsuccessful recovery outcomes; D. retreat-verifier settings and sampled-reference limitations; E. compound-fault event logs; F. ISO standards mapping and claim-to-evidence matrix.
