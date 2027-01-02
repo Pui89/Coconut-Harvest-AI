@@ -29,3 +29,7 @@ Use the exact command above from a clean checkout at the pinned integrated sourc
 
 ## Deviations / limitations
 This promotion-track protocol maps an already executed synthetic campaign. It does not claim a new experiment or preregistration after data inspection. Real-image validation is absent by project constraint; claims remain simulator-bounded.
+
+
+## Supplementary non-oracle detection audit — separate renderer, post hoc
+A separate RGB-only pixel-segmentation baseline was evaluated on the 800-scene 2D render audit (not the 3D integrated V1 dataset). A diagonal Gaussian RGB model was trained from training split pixels using masks as supervision; inference used RGB only. Validation selected log-likelihood threshold 8 and minimum component area 4 pixels. The family split was 635/85/80 images (127/17/16 families). Held-out object detection was 80/80 TP, 0 FP, 0 FN; pixel IoU 0.825. This exploratory supplemental audit was performed after the main CI artifact and is not a preregistered or confirmatory result. It demonstrates toy-renderer separability and does not remove the oracle ROI from the 3D V1 experiment. See `NON_ORACLE_2D_RENDER_AUDIT_20270102.md`.
