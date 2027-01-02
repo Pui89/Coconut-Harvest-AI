@@ -73,3 +73,7 @@ Synthetic run seed 20261231, 180 scene families และ held-out test 29 famil
 - Author-contribution, rights and permission forms
 
 **สถานะ:** TECHNICAL WORK SUMMARY DRAFT / รอข้อมูลผู้ยื่น ผู้ร่วมงาน การอนุญาต และหลักฐานภายนอก
+
+
+## ผลเสริมจาก reference-arm benchmark (ไม่ใช่ผลิตภัณฑ์จริง)
+จัดทำ illustrative fixed-base 3-DOF reference arm (link 1.40+1.00 m, tool 0.25 m, yaw ±90°, shoulder −20°–110°, elbow 5°–145°, base yaw height 1.20 m, assumed base 90 kg/CoG [0,0,0.55] m, outriggers 0.65 m, tool 3 kg, payload 2 kg). มวลและ CoG ไม่ได้ถูกใช้คำนวณ torque/tipping/soil bearing. จาก target grid จำลอง 100 จุด: 59 reachable ภายใต้แบบจำลอง, 41 unknown (40 IK/joint limits, 1 sampled path collision), 0 proven unreachable; workspace 392 configurations, 390 collision-free, 367 voxels. ไม่ใช่ product reachability และไม่ได้ผูกกับ target coordinates จาก V2 artifact.
