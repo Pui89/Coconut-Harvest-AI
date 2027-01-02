@@ -230,3 +230,9 @@ source runner และ geometry tools อยู่ใน `research/three-volume
 
 ## ภาคผนวกและเอกสารเสริม
 A. Coordinate-frame/units contract; B. camera and depth-noise configuration; C. raw candidate/ground-truth match logs; D. uncertainty calibration and bootstrap outputs; E. robot geometry and reachability UNKNOWN register; F. code, tests, source hashes and claim-to-evidence mapping.
+
+
+## การทดลองเสริม: illustrative reference-arm reachability benchmark
+เนื่องจากยังไม่มี geometry ของหุ่นยนต์ผลิตภัณฑ์ จึงจัดทำแบบจำลองอ้างอิงเพื่อทดสอบวิธีการเท่านั้น: fixed-base 3-DOF (base yaw/shoulder pitch/elbow pitch), link 1.40 m + 1.00 m, tool extension 0.25 m, joint limits yaw ±90°, shoulder −20° ถึง 110°, elbow 5° ถึง 145°, base yaw-axis height 1.20 m, base mass สมมติ 90 kg, CoG [0,0,0.55] m, outriggers 4 จุด/support radius 0.65 m, tool 3 kg และ payload 2 kg. มวล/CoG/stabilizer ถูกบันทึกเป็นสมมติฐาน แต่ไม่ได้ใช้คำนวณ torque, tipping หรือ soil bearing. ใช้ obstacle proxies แบบ sphere และ sampled path 21 จุด.
+
+สุ่ม target grid 100 จุด (radial 0.8–2.4 m, azimuth −60° ถึง 60°, height 2.0–3.8 m). Workspace sampling 392 joint configurations ได้ 390 configurations ที่ผ่าน collision check และ 367 occupied voxels ที่ขนาด 0.1 m. ผล target: 59 reachable ภายใต้แบบจำลองนี้, 41 unknown (40 IK/joint-limit search ไม่พบคำตอบ, 1 sampled path collision), 0 proven unreachable. คำว่า reachable หมายถึงผ่านเฉพาะ kinematic/obstacle assumptions ที่ระบุ; unknown ไม่ใช่ unreachable. ผลนี้เป็น reference benchmark ไม่ใช่ reachability ของผลิตภัณฑ์จริง และไม่ได้เชื่อม target positions จาก V2 localization artifact โดยตรง. รายละเอียดอยู่ใน `REFERENCE_ROBOT_BENCHMARK_REPORT_20270102.md`.
