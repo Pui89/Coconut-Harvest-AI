@@ -109,7 +109,7 @@ The class-prior baseline had accuracy 0.25. Although RGB moments achieved the hi
 
 For RGB moments, macro-F1 in nuisance slices was 0.682 under low illumination, 0.530 under medium illumination, and 0.492 under high illumination. High- and low-occlusion slices yielded 0.593 and 0.541, respectively. These are descriptive slices from the same test set, not independent cohorts. The renderer uses simplified illumination, texture, and foreground-bar occlusion rather than calibrated natural-orchard image formation.
 
-![Figure 1. Macro-F1 and family-cluster confidence interval](../figures/v1_macro_f1_ci.svg)
+![Figure 1. Macro-F1 and family-cluster confidence interval](../three-volume/figures/v1_macro_f1_ci.svg)
 
 *Figure 1. Macro-F1 with abstention penalty and family-cluster 95% interval across 43 held-out test families.*
 
