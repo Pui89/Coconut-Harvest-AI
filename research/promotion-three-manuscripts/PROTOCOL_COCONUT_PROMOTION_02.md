@@ -29,3 +29,7 @@ Run both commands from a clean checkout at the pinned integrated source commit. 
 
 ## Deviations / limitations
 No actual RGB-D sensor or selected production robot was evaluated. The renderer is synthetic pinhole point-splat depth. High false-proposal counts and low precision remain. Marginal axis coverage is not joint 3D coverage. No product reachability or harvest-success claim is permitted.
+
+
+## Supplementary illustrative reference-arm model
+An explicit fixed-base 3-DOF reference arm was added because actual product geometry is unavailable. Model parameters, obstacle proxies, target grid and all limitations are frozen in `REFERENCE_ROBOT_BENCHMARK_MODEL_20270102.json`. The reproducible run evaluates 100 synthetic target points: 59 reachable within the model, 41 UNKNOWN (40 IK/joint-limit search failures; one sampled path collision), zero proven unreachable. Workspace sampling evaluates 392 configurations, 390 collision-free and 367 0.1 m voxels. This is a separate exploratory benchmark, not part of the V2 localization test set, and not a product reachability result. Torque, tipping, soil bearing, payload deflection and continuous swept-volume proof are not modelled.
