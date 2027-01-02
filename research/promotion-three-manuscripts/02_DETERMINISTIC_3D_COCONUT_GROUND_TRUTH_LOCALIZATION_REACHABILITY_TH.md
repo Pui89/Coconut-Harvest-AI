@@ -131,9 +131,9 @@ Reachability metrics ได้แก่ confusion matrix ของ reachable/unr
 
 preliminary base-envelope geometry reference ยังขาด boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload และ soil-bearing model จึงยังปิดการคำนวณ reachability และคงสถานะ product reachability เป็น **UNKNOWN**
 
-![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../figures/v2_localization_precision_recall.svg)
+![Figure 2. Precision, recall และ F1 ของ localization ภายใต้ depth noise ปกติและ stress](../three-volume/figures/v2_localization_precision_recall.svg)
 
-![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../figures/v2_uncertainty_coverage.svg)
+![Figure 3. Marginal uncertainty coverage ก่อนและหลัง validation-only correction](../three-volume/figures/v2_uncertainty_coverage.svg)
 
 *ภาพที่ 2–3. Marginal coverage ไม่ใช่ joint 3D coverage; calibration ใช้ validation families เท่านั้น*
 
