@@ -199,3 +199,28 @@ implementation ปัจจุบันยังใช้ renderer 2 มิต�
 7. ตรวจหลักเกณฑ์การประเมินตำแหน่งที่หน่วยงานใช้จริงก่อนจัดรูปแบบฉบับยื่น
 
 **สถานะ:** DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE. การมีร่างฉบับนี้ไม่ใช่การรับรองว่าผลงานผ่านการประเมินหรือตีพิมพ์แล้ว.
+
+
+## การออกแบบการทดลองและสถานะ protocol
+การทดลอง integrated ใช้ protocol matrix และ Amendment 1.1 ซึ่งกำหนด validation-only OOD threshold ก่อน fresh-seed campaign ใช้ master seed 20261231, 300 scene families, 1,500 scenes และ family-disjoint split 1,095/190/215 scenes. Threshold เลือกจาก known/unknown validation examples ด้วย balanced accuracy; ไม่ใช้ held-out test เพื่อเลือก threshold. การทดลองนี้เป็น exploratory synthetic campaign ไม่ใช่การทดลองภาคสนามหรือการยืนยันทางชีววิทยา.
+
+## การวิเคราะห์ข้อผิดพลาดและ robustness
+ข้อผิดพลาดหลักคือ unknown false acceptance 16/43 (0.372), high-illumination macro-F1 0.492 และการพึ่ง oracle instance-mask ROI. Slice ตาม illumination/occlusion เป็นการวิเคราะห์เชิงพรรณนาจาก test set เดียวกัน ไม่ใช่ independent cohorts. ต้องรักษา unknown ที่ถูกจัดผิดและกรณี abstention ไว้ใน denominator.
+
+## ผลงานทางวิทยาศาสตร์และนัยเชิงปฏิบัติ
+ส่วนสนับสนุนที่มีหลักฐานในปัจจุบันคือ pipeline สำหรับ synthetic appearance-code benchmark, family-disjoint evaluation และ selective/unknown reporting. ยังไม่ใช่ algorithm ใหม่ที่ผ่านการเปรียบเทียบกับ field datasets. นัยเชิงปฏิบัติจำกัดอยู่ที่แนวทางเตรียม/ตรวจชุดข้อมูลจำลอง; ยังไม่มีหลักฐานใช้คัดความสุกหรือเก็บเกี่ยวในสวนจริง.
+
+## คำแถลงความพร้อมใช้ข้อมูล
+มี prediction bundle และผลทดลองใน GitHub Actions artifact 18270791114 พร้อม ZIP SHA-256 ที่ระบุใน raw-artifact reanalysis report. การเปิดเผยหรือแจกจ่ายข้อมูลดิบเพิ่มเติมขึ้นกับสิทธิและการอนุญาตที่ยังต้องตรวจสอบ. ไม่มี real orchard data ในการทดลองนี้.
+
+## คำแถลงความพร้อมใช้รหัส
+source code และ protocol อยู่ใน repository branch `promotion/coconut-three-manuscripts-20270102` และต้นทางการทดลองอยู่ใน `research/three-volume/tools/`. สถานะการเผยแพร่สาธารณะ ใบอนุญาต และสิทธิของผู้ร่วมพัฒนายังต้องยืนยันก่อน release.
+
+## ทุนวิจัย ผลประโยชน์ทับซ้อน และผู้มีส่วนร่วม
+- ทุนวิจัย: [ผู้เขียนตรวจสอบและระบุจากเอกสารจริง; ห้ามสมมติว่าไม่มีทุน]
+- ผลประโยชน์ทับซ้อน: [ผู้เขียนทุกคนยืนยันตามข้อเท็จจริง]
+- ผู้มีส่วนร่วม: [กรอกเฉพาะบทบาทจริง สัดส่วนที่ตกลง และหลักฐาน; ให้ผู้เกี่ยวข้องรับรอง]
+- การใช้ AI: มีการใช้ generative AI ช่วยงานร่าง/เรียบเรียงและสนับสนุนการวิเคราะห์/ตรวจสอบใน workflow นี้ ผู้เขียนที่เป็นมนุษย์ต้องตรวจสอบเนื้อหา ตัวเลข แหล่งอ้างอิง และรับผิดชอบฉบับสุดท้าย พร้อมปรับ disclosure ตามกฎของหน่วยงาน/วารสารที่ใช้จริง.
+
+## ภาคผนวกและเอกสารเสริม
+A. Protocol matrix และ Amendment 1.1; B. generator/renderer/label schema และ scene-family split manifest; C. raw predictions, confusion matrices และ family-cluster interval; D. source/test/environment manifests และ SHA-256; E. figures และ nuisance-slice/error analysis; F. claim-to-evidence matrix. ภาคผนวกจะถือว่าส่งครบเมื่อไฟล์ที่ระบุอยู่ใน release package พร้อม hash และตรวจสอบย้อนกลับได้.
