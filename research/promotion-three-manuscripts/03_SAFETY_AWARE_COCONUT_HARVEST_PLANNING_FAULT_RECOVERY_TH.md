@@ -138,11 +138,11 @@ integrated rerun ใช้ source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c1758
 | Dynamic retreat verifier | 500 | verified 252; STOP_HOLD 248; false-safe 0; conservative stops 75 | Generic DH arm; sampled temporal reference |
 | Compound-fault supervisor | 500 | 1,400 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; ไม่มี actuator output |
 
-![Figure 4. อัตรา collision ของ dynamic-grid planner ใน Paper 3](../figures/v3_planner_collision_rate.svg)
+![Figure 4. อัตรา collision ของ dynamic-grid planner ใน Paper 3](../three-volume/figures/v3_planner_collision_rate.svg)
 
-![Figure 5. ผลลัพธ์ dynamic retreat verifier](../figures/v3_dynamic_retreat_outcomes.svg)
+![Figure 5. ผลลัพธ์ dynamic retreat verifier](../three-volume/figures/v3_dynamic_retreat_outcomes.svg)
 
-![Figure 6. ผลลัพธ์ compound-fault supervisor](../figures/v3_compound_fault_outcomes.svg)
+![Figure 6. ผลลัพธ์ compound-fault supervisor](../three-volume/figures/v3_compound_fault_outcomes.svg)
 
 *ภาพที่ 4–6. ผลขึ้นกับสถานการณ์สังเคราะห์, oracle occupancy และ generic arm geometry*
 
