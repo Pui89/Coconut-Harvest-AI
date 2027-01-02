@@ -208,3 +208,10 @@ The DOA HR rule page records the 23 July 2024 internal special-professional proc
 A separate RGB-only pixel segmentation baseline was implemented and executed on the 800-image 2D toy-render audit (not the 3D integrated V1 dataset). It used a diagonal Gaussian RGB pixel model and 8-connected components; masks were used for supervised training/evaluation only, never as inference input. Family-disjoint split: train 635 images/127 families, validation 85/17, test 80/16. Validation selected likelihood threshold 8 and minimum component area 4 pixels. Test object detection: 80 TP, 0 FP, 0 FN (precision/recall/F1 all 1.0); pixel IoU 0.825.
 
 **Interpretation:** perfect object-level performance reveals a highly separable and overly simple 2D renderer. This is a supplementary non-oracle baseline for that 2D render audit only; it is not a detector for the primary 3D V1 dataset, must not be pooled with V1 3D results, and does not resolve the primary 3D oracle-ROI limitation. Report and script are indexed in README. No field generalization is claimed.
+
+
+## 14. Supplementary reference-arm reachability benchmark for Work 02
+
+An illustrative fixed-base 3-DOF reference manipulator was specified because actual product geometry is unavailable. The model documents link lengths, joint limits, base height/mass/CoG, stabilizer, tool/payload assumptions, obstacles, level-ground assumption, and explicit omissions. The run evaluates 392 workspace configurations (390 collision-free, 367 0.1 m voxels) and 100 synthetic targets: 59 reachable within the declared model, 41 UNKNOWN (40 IK/joint-limit search failures, 1 sampled-path collision), zero proven unreachable.
+
+This is a separate method-development benchmark, not a product model, not a result on the V2 localization target coordinates, and not evidence of physical reachability. Mass/CoG/stabilizer/payload are documented but not used in torque, tipping, soil-bearing or dynamics calculations. Path checking uses 21 interpolants and is not continuous swept-volume proof. Product reachability remains UNKNOWN.
