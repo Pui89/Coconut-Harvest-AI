@@ -1,0 +1,9 @@
+{
+  "model_id":"PUI89-REF-ARM-3DOF-001",
+  "workspace_sample":{"sampled_configurations":392,"collision_free_configurations":390,"collision_free_fraction":0.9948979591836735,"occupied_reachable_voxels":367,"voxel_size_m":0.1},
+  "target_count":100,
+  "status_counts":{"reachable":59,"unreachable":0,"unknown":41},
+  "unknown_reasons":{"IK_no_solution_within_joint_limits":40,"sampled_path_collides_with_obstacle_proxy":1},
+  "collision_check":{"path_samples":21,"obstacle_geometry":"spheres","link_geometry":"capsules","clearance_margin_m":0.02},
+  "interpretation":"Synthetic reference-arm feasibility only. UNKNOWN is not UNREACHABLE. This does not represent any actual coconut-harvesting product."
+}
