@@ -61,5 +61,5 @@ report["results"]["V3_compound_faults"]={"scenarios":len(rows),"fail_closed_reco
 "decisions":dict(collections.Counter(x["decision"] for x in rows))}
 for p in sorted(ir.iterdir()):
  if p.is_file(): report["file_sha256"][p.name]={"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
-out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 print(json.dumps(report,indent=2,sort_keys=True))
