@@ -178,3 +178,28 @@ This English document is a translation working draft based on the separate Thai 
 **Actions required before submission:** verify raw logs, source commit, artifact hashes, and denominators; conduct an independent clean-checkout reproduction; audit each DOI and bibliographic field; complete claim-to-evidence mapping; confirm author roles, rights, and resource permissions; and verify the current official promotion rules and work relevance.
 
 **Status: ENGLISH TRANSLATION DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE.**
+
+
+## 7. Experimental design, preregistration, and protocol status
+The experiment followed the existing protocol matrix and Amendment 1.1, which specified exact maximum-cardinality one-to-one assignment within a 0.35 m tolerance, coordinate-frame integrity, and family-cluster bootstrap before the fresh-seed campaign. The run used seed 20261231, 180 scene families, and 29 held-out test families per condition. Nominal depth sigma/dropout were 0.005 m/0.05; stress values were 0.020 m/0.25. This is an exploratory synthetic benchmark.
+
+## 8. Error and robustness analysis
+Main errors were 135 nominal and 280 stress false proposals, with raw depth-axis marginal coverage of 0.020 and 0.000. Validation-only correction changes marginal coverage but does not establish joint 3D calibration. The JSON matching descriptor still says “greedy one-to-one” although the source runner uses exact assignment; this metadata discrepancy is disclosed in the manuscript, protocol and reanalysis report and the raw artifact has not been rewritten.
+
+## 9. Scientific contributions and practical implications
+The evidence supports a stress-audit benchmark for depth-only localization and a separation between localization and robot-specific reachability. It does not establish localization with a physical sensor or an actual robot. Product reachability remains UNKNOWN because boom/joint/tool/actuator geometry, stabilizer geometry, mass, centre of gravity, payload and soil-bearing model are incomplete.
+
+## 10. Data availability statement
+Raw nominal/stress JSON, scenario logs and uncertainty logs are retained in artifact 18270791114; hashes and reanalysis are documented in `RAW_ARTIFACT_REANALYSIS_20270102.md`. Further distribution requires rights and permission review.
+
+## 11. Code availability statement
+Source runners and geometry tools are retained under `research/three-volume/tools/` on the branch listed in the repository README. Public-release status, licensing, and contributor rights must be confirmed before distribution.
+
+## 12. Funding, conflict of interest, authorship, and AI-use disclosure
+- **Funding:** [Confirm from actual records.]
+- **Conflict of interest:** [All authors to confirm.]
+- **Author contributions:** [Enter only actual roles, agreed proportions, evidence and certifications.]
+- **AI-use disclosure:** Generative AI was used to assist drafting/editing and support analysis/review in the workflow. Human authors must verify methods, numbers, references and conclusions and remain responsible for the final manuscript under applicable policy.
+
+## 13. Appendices and supplementary materials
+A. Coordinate-frame/units contract; B. camera and depth-noise configuration; C. raw candidate/ground-truth match logs; D. uncertainty calibration and bootstrap outputs; E. robot-geometry and UNKNOWN-reachability register; F. code, tests, source hashes and claim-to-evidence mapping.
