@@ -217,3 +217,28 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 7. ตรวจหลักเกณฑ์การประเมินตำแหน่งที่หน่วยงานใช้จริงก่อนจัดรูปแบบฉบับยื่น
 
 **สถานะ:** DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE. การมีร่างฉบับนี้ไม่ใช่การรับรองว่าผลงานผ่านการประเมินหรือตีพิมพ์แล้ว.
+
+
+## การออกแบบการทดลองและสถานะ protocol
+ใช้ protocol matrix และ Amendment 1.1 ซึ่งกำหนดการแยก false-safe จาก unsafe outcomes, deterministic family splits และ fresh seeds ก่อน integrated CI. Campaigns แยกกัน ได้แก่ dynamic-grid 200 scenarios, grid hazard/fault 120, fault/recovery 140, dynamic retreat 500 และ compound-fault 500. ห้ามรวม denominator ข้าม campaign.
+
+## การวิเคราะห์ข้อผิดพลาดและ robustness
+Static A* ชน dynamic occupancy 74/200; time-expanded A* 0/200 แต่ได้รับ known future occupancy ล่วงหน้า. Fault/recovery มี recovery ไม่สำเร็จ 4/18; dynamic retreat มี STOP_HOLD 248/500 และ conservative stops 75; compound fault 500/500 STOP_HOLD. Zero observed false-safe ใน simulator ไม่ใช่หลักฐานว่า risk เป็นศูนย์หรือเป็น continuous-time safety proof.
+
+## ผลงานทางวิทยาศาสตร์และนัยเชิงปฏิบัติ
+หลักฐานปัจจุบันสนับสนุน simulation protocol สำหรับ fail-closed state handling และ conservative recovery accounting. ยังไม่ใช่ safety case ของหุ่นยนต์จริง ไม่ยืนยัน braking, dynamics, actuator latency, stability, payload, human/animal interaction หรือ certification.
+
+## คำแถลงความพร้อมใช้ข้อมูล
+Per-scenario logs และ summaries อยู่ใน artifact 18270791114; hash และการรวมผลซ้ำอยู่ใน `RAW_ARTIFACT_REANALYSIS_20270102.md`. การเผยแพร่ raw scenario logs ต้องตรวจสิทธิและใบอนุญาตก่อน.
+
+## คำแถลงความพร้อมใช้รหัส
+Planner, supervisor, fault and retreat tools อยู่ใน `research/three-volume/tools/`. สถานะ public release และสิทธิของผู้ร่วมพัฒนาต้องยืนยันก่อนเผยแพร่.
+
+## ทุนวิจัย ผลประโยชน์ทับซ้อน และผู้มีส่วนร่วม
+- ทุนวิจัย: [ยืนยันจากเอกสารจริง]
+- ผลประโยชน์ทับซ้อน: [ผู้เขียนยืนยัน]
+- ผู้มีส่วนร่วม/สัดส่วน: [กรอกเฉพาะงานที่ทำจริงและรับรองโดยผู้เกี่ยวข้อง]
+- การใช้ AI: ใช้ generative AI ช่วยร่าง/เรียบเรียงและสนับสนุนการตรวจวิเคราะห์ใน workflow; ผู้เขียนมนุษย์ต้องตรวจสอบผล/มาตรฐาน/แหล่งอ้างอิงและรับผิดชอบฉบับสุดท้าย.
+
+## ภาคผนวกและเอกสารเสริม
+A. Hazard taxonomy and state-machine specification; B. planner and supervisor configurations; C. per-scenario logs and all failed recovery outcomes; D. retreat verifier settings and sampled-reference limitations; E. compound-fault event logs; F. ISO standards mapping and claim-to-evidence matrix.
