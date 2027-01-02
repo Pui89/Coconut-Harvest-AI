@@ -87,5 +87,6 @@
 - [Experiment protocol — Work 01](PROTOCOL_COCONUT_PROMOTION_01.md)
 - [Experiment protocol — Work 02](PROTOCOL_COCONUT_PROMOTION_02.md)
 - [Experiment protocol — Work 03](PROTOCOL_COCONUT_PROMOTION_03.md)
+- [Reference verification register — 33 entries](REFERENCE_VERIFICATION_REGISTER_20270102.md)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
