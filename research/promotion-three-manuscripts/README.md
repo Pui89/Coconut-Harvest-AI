@@ -74,5 +74,6 @@
 - [เรื่อง 1 — การจำแนกลักษณะปรากฏภายนอกจากภาพสังเคราะห์](01_SYNTHETIC_IMAGE_COCONUT_APPEARANCE_CLASSIFICATION_TH.md)
 - [เรื่อง 2 — 3D ground truth, localization และ reachability](02_DETERMINISTIC_3D_COCONUT_GROUND_TRUTH_LOCALIZATION_REACHABILITY_TH.md)
 - [เรื่อง 3 — safety-aware planning และ fault recovery](03_SAFETY_AWARE_COCONUT_HARVEST_PLANNING_FAULT_RECOVERY_TH.md)
+- [Claim-to-evidence and completion matrix — 2 January 2027](CLAIM_TO_EVIDENCE_AND_COMPLETION_MATRIX_20270102.md)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
