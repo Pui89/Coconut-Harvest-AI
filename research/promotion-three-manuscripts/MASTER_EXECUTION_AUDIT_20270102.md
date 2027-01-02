@@ -2,7 +2,7 @@
 **Audit update:** 2 January 2027  
 **Repository:** `Pui89/Coconut-Harvest-AI`  
 **Branch:** `promotion/coconut-three-manuscripts-20270102`  
-**Audited implementation snapshot:** `158a702f7bb008519e32ce03255d4ec703c95468`  
+**Audited implementation snapshot:** `404f02ce9a5fa971cb554d4741b4a8f58e9765bf`  
 **Scope lock:** exactly the three promotion works. No edits to PUI89-Research Q1 (12 topics) or the separate PSP-C03 journal track.
 
 ## 1. Executive result
@@ -185,3 +185,10 @@ These are software checks and small synthetic benchmark tests. They do not rerun
 - Final official DOA form assembly and authorized signatures.
 
 **Release label: NOT READY TO SUBMIT.** No FULLY COMPLETE, READY TO SUBMIT, or global PASS claim is made.
+
+
+## 13. Exact input-gap closure audit
+
+The [Input-Gap Audit](INPUT_GAP_AUDIT_20270102.md) records the actual schema of the retained artifact and the missing data that blocks further primary-experiment improvements: V1 3D images/masks/features and validation predictions; V2 candidate-level XYZ/scores/match IDs and per-target residuals; V3 observable hazard time series and full robot trajectories; actual product geometry/dynamics; and applicant/HR/contributor/supervisor records. This explains why additional primary-3D threshold tuning, independent geometric rematching, joint 3D calibration, continuous swept-volume proof, product reachability, physical safety and promotion eligibility cannot be completed responsibly from current inputs.
+
+All currently accessible repository-level work has been implemented and tested. Remaining items are now tied to exact missing artifacts, external authorities or physical measurements; they are not being represented as completed.
