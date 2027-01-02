@@ -1,0 +1,25 @@
+{
+  "artifact_id": 18270791114,
+  "run_id": 52820934589,
+  "artifact_zip_sha256": "a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22",
+  "run_head_sha": "0c7dd505fb6a7ac3f5e90d6782855ea86c175853",
+  "integrated_source_commit": "567a4e1b8f269dfa977e555997c99b4413ae85e1",
+  "v1": {
+    "moments": {"known_n":172,"unknown_n":43,"coverage":0.8197674418604651,"accepted_known_accuracy":0.6382978723404256,"unknown_rejection":0.627906976744186,"unknown_false_acceptance":0.37209302325581395,"macro_f1":0.5754848295801386,"family_cluster_95":[0.49369869966943764,0.6580495025807526]},
+    "histogram": {"coverage":0.7848837209302325,"accepted_known_accuracy":0.5777777777777777,"unknown_rejection":0.6511627906976745,"unknown_false_acceptance":0.34883720930232553,"macro_f1":0.5072952685738074},
+    "combined": {"coverage":0.7848837209302325,"accepted_known_accuracy":0.6222222222222222,"unknown_rejection":0.6511627906976745,"unknown_false_acceptance":0.34883720930232553,"macro_f1":0.5453855959737266}
+  },
+  "v2": {
+    "nominal": {"TP":49,"FP":135,"FN":7,"precision":0.266304347826087,"recall":0.875,"F1":0.4083333333333333,"mean_error_m":0.15192603243168248,"p95_error_m":0.24139668743001366,"raw_axis_coverage":[0.8163265306122449,0.9795918367346939,0.02040816326530612],"calibrated_axis_coverage":[0.9183673469387755,0.9795918367346939,0.8979591836734694]},
+    "stress": {"TP":50,"FP":280,"FN":6,"precision":0.15151515151515152,"recall":0.8928571428571429,"F1":0.25906735751295334,"mean_error_m":0.15235708558631897,"p95_error_m":0.24051128778703176,"raw_axis_coverage":[0.74,0.88,0.0],"calibrated_axis_coverage":[0.98,0.94,1.0]},
+    "matching_reconciliation": "Source at integrated source commit implements exact maximum-cardinality one-to-one assignment; JSON descriptor retains stale greedy wording."
+  },
+  "v3": {
+    "static_astar":{"collisions":74,"scenarios":200,"rate":0.37},
+    "time_expanded_no_wait":{"collisions":0,"scenarios":200,"rate":0.0,"oracle_future_occupancy":true},
+    "time_expanded_wait":{"collisions":0,"scenarios":200,"rate":0.0,"oracle_future_occupancy":true},
+    "dynamic_retreat":{"scenarios":500,"verified_retreats":252,"STOP_HOLD":248,"reference_collision_scenarios":173,"false_safe":0,"conservative_stops":75},
+    "compound_fault":{"scenarios":500,"fail_closed":500,"fault_events":1400,"actuator_command_scenarios":0}
+  },
+  "scope_boundary": "Synthetic artifact aggregation only; not a fresh source rerun, field validation, product reachability, or physical safety certification."
+}
