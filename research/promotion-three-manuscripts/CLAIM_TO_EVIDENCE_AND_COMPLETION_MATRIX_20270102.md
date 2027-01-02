@@ -192,3 +192,12 @@ The stored family-cluster confidence intervals were independently reproduced fro
 - Zero false-safe events in 500 retreat scenarios yields exact one-sided 95% upper bound 0.005974 within the synthetic sampled campaign only.
 
 Full report, machine-readable output, and reproducible script are indexed in README. This closes reproducibility of the stored interval calculations, not the need for a confirmatory analysis plan, multiplicity policy, independent clean-checkout experiment reproduction, or physical validation.
+
+
+## 12. Official promotion disclosure update — OCSC ว 3/2569 and DOA 6 July 2026
+
+The OCSC circular `นร 1006/ว 3` dated 20 February 2026 is active and supplements the promotion process by requiring agencies to consider disclosure of the selected applicant's work title, outline/synopsis, conceptual proposal, actual contribution proportion and collaborator names. Disclosure is the default, subject to legal limits and disclosure only as necessary under PDPA and the Official Information Act. If necessary, use redaction, pseudonyms, initials or general terms for protected third-party identifiers while preserving academic substance and transparency.
+
+DOA HR announcements list a DOA announcement dated 6 July 2026 on titles, outlines and public announcement of works/proposals. A public-safe synopsis draft for the three works and conceptual proposal is now in `DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md`. It is not an official announcement and requires DOA HR/legal/authorized review before publication.
+
+The DOA HR rule page records the 23 July 2024 internal special-professional procedure; DOA's 2025 HR progress report describes a 60-day work-submission window for a particular dual-framework route. This is not assumed to apply universally. HR must identify the applicant's route and deadline in writing.
