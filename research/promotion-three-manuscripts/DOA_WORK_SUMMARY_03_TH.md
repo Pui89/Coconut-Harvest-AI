@@ -71,3 +71,7 @@
 - Author contribution, rights, permissions and supervisor forms
 
 **สถานะ:** TECHNICAL WORK SUMMARY DRAFT / รอผู้ยื่น หน่วยงาน และผู้มีอำนาจยืนยัน
+
+
+## ผลเสริมจาก observable dynamic-hazard prediction benchmark
+ทำ benchmark 20×20 grid จำนวน 200 scenarios/50 families ใช้ข้อมูลตำแหน่ง hazard 2 observations และ constant-velocity prediction พร้อม uncertainty inflation ที่เลือกจาก validation (2 cells). Test 160 scenarios: static A* collision 88/160 (0.550); predicted time-expanded A* 0/160 (exact one-sided 95% upper bound 0.01855); oracle 0/160. Mean path length predicted 22 steps เทียบ static 17 และ oracle 17.55. ผลนี้เป็น supplementary grid simulation ไม่ใช่ผลสวนจริง/หุ่นยนต์จริง; oracle ใช้ future occupancy และต้องเปิดเผยข้อจำกัด.
