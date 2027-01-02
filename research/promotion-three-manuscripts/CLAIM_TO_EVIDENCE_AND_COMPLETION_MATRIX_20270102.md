@@ -215,3 +215,10 @@ A separate RGB-only pixel segmentation baseline was implemented and executed on 
 An illustrative fixed-base 3-DOF reference manipulator was specified because actual product geometry is unavailable. The model documents link lengths, joint limits, base height/mass/CoG, stabilizer, tool/payload assumptions, obstacles, level-ground assumption, and explicit omissions. The run evaluates 392 workspace configurations (390 collision-free, 367 0.1 m voxels) and 100 synthetic targets: 59 reachable within the declared model, 41 UNKNOWN (40 IK/joint-limit search failures, 1 sampled-path collision), zero proven unreachable.
 
 This is a separate method-development benchmark, not a product model, not a result on the V2 localization target coordinates, and not evidence of physical reachability. Mass/CoG/stabilizer/payload are documented but not used in torque, tipping, soil-bearing or dynamics calculations. Path checking uses 21 interpolants and is not continuous swept-volume proof. Product reachability remains UNKNOWN.
+
+
+## 15. Supplementary observable dynamic-hazard prediction for Work 03
+
+A separate 20×20 grid benchmark used only two observed hazard positions at t−1 and t=0, a constant-velocity predictor, and a Chebyshev uncertainty radius selected on family-disjoint validation. It used 50 families × 4 motion patterns (200 scenarios), with 10 validation families and 40 held-out test families. Radius 2 was selected as the shortest setting with zero validation collisions.
+
+Held-out test: static A* collision 88/160 (0.550; Wilson 95% 0.473–0.625; mean path 17); predicted time-expanded A* collision 0/160 (Wilson 95% 0–0.023; exact one-sided 95% upper bound 0.01855; mean path 22); oracle time-expanded collision 0/160 (mean path 17.55). Prediction RMSE 6.59 grid cells, maximum error 19. This is a minimal controlled synthetic grid, not an orchard simulator. Oracle receives future occupancy. Test and validation share the same motion-pattern types/turn-time range. It is supplementary and must not be pooled with original CI V3 campaign results.
