@@ -129,11 +129,11 @@ Five hundred state-vector scenarios contained 1,400 fault events. All 500/500 en
 | Dynamic retreat verifier | 500 | 252 verified; 248 STOP_HOLD; false-safe 0; 75 conservative stops | Generic DH arm; sampled temporal reference |
 | Compound-fault supervisor | 500 | 1,400 fault events; STOP_HOLD 500/500; false-safe 0 | Synthetic state vector; no actuator output |
 
-![Figure 4. Dynamic-grid planner collision rates](../figures/v3_planner_collision_rate.svg)
+![Figure 4. Dynamic-grid planner collision rates](../three-volume/figures/v3_planner_collision_rate.svg)
 
-![Figure 5. Dynamic-retreat verifier outcomes](../figures/v3_dynamic_retreat_outcomes.svg)
+![Figure 5. Dynamic-retreat verifier outcomes](../three-volume/figures/v3_dynamic_retreat_outcomes.svg)
 
-![Figure 6. Compound-fault supervisor outcomes](../figures/v3_compound_fault_outcomes.svg)
+![Figure 6. Compound-fault supervisor outcomes](../three-volume/figures/v3_compound_fault_outcomes.svg)
 
 *Figures 4–6. Results depend on synthetic scenarios, oracle occupancy, and generic arm geometry.*
 
