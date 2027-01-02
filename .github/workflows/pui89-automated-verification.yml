@@ -73,6 +73,11 @@ jobs:
           print("Python compilation check completed.")
           PY
 
+      - name: Run promotion benchmark unit tests
+        id: promotion-benchmark-tests
+        run: |
+          python -m unittest discover -v -s research/promotion-three-manuscripts/tests -p "test_*.py"
+
       - name: Run dependency-free observability smoke test
         id: smoke-check
         run: |
@@ -95,9 +100,11 @@ jobs:
           from pathlib import Path
           p = Path("pui89-verification-report.json")
           report = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-          outcome = os.environ.get("SMOKE_CHECK_OUTCOME", "unknown")
-          report["smoke_check_step_outcome"] = outcome
-          report["status"] = "checks_passed" if outcome == "success" else "review_required"
+          smoke = os.environ.get("SMOKE_CHECK_OUTCOME", "unknown")
+          unit = os.environ.get("PROMOTION_BENCHMARK_TEST_OUTCOME", "unknown")
+          report["smoke_check_step_outcome"] = smoke
+          report["promotion_benchmark_test_step_outcome"] = unit
+          report["status"] = "checks_passed" if smoke == "success" and unit == "success" else "review_required"
           report["limitations"] = [
               "A successful run does not validate perception accuracy, physical safety, autonomy, or real-world robot performance.",
               "Unit tests are discovered explicitly from the tests directory; a green run only covers the tests present there.",
@@ -109,13 +116,15 @@ jobs:
               f"- Project: {report.get('project', 'unknown')}\n"
               f"- Commit: {report.get('commit', 'unknown')}\n"
               f"- Python: {report.get('python', 'unknown')}\n"
-              f"- Unit-test step: {outcome}\n"
+              f"- Promotion benchmark unit tests: {unit}\n"
+              f"- Observability smoke test: {smoke}\n"
               f"- Status: {report['status']}\n\n"
               "This report covers software checks only. It is not evidence of real-world robot or AI performance.\n",
               encoding="utf-8")
           PY
         env:
           SMOKE_CHECK_OUTCOME: ${{ steps.smoke-check.outcome }}
+          PROMOTION_BENCHMARK_TEST_OUTCOME: ${{ steps.promotion-benchmark-tests.outcome }}
 
       - name: Upload verification reports
         if: always()
