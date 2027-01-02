@@ -1,0 +1,4566 @@
+{
+  "benchmark": "observable constant-velocity hazard prediction versus oracle future occupancy",
+  "grid": [
+    20,
+    20
+  ],
+  "start": [
+    1,
+    10
+  ],
+  "goal": [
+    18,
+    10
+  ],
+  "horizon": 30,
+  "observations_available_to_predictor": {
+    "t_minus_1": [
+      10,
+      0
+    ],
+    "t0": [
+      10,
+      1
+    ]
+  },
+  "scenarios_total": 200,
+  "families_total": 50,
+  "variants_per_family": 4,
+  "split": {
+    "validation_families": 10,
+    "validation_scenarios": 40,
+    "test_families": 40,
+    "test_scenarios": 160
+  },
+  "validation_radius_sensitivity": {
+    "0": {
+      "static": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 22,
+        "collision_rate_found": 0.55,
+        "collision_free_paths": 18,
+        "mean_path_length": 17,
+        "wilson_95": [
+          0.39829091798932054,
+          0.6929469218909508
+        ]
+      },
+      "predicted": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 4,
+        "collision_rate_found": 0.1,
+        "collision_free_paths": 36,
+        "mean_path_length": 18,
+        "wilson_95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ]
+      },
+      "oracle": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 17.55,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "prediction": {
+        "mean_rmse_cells": 6.592628119460208,
+        "max_error_cells": 19,
+        "uncertainty_inflation_cells": 0
+      }
+    },
+    "1": {
+      "static": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 22,
+        "collision_rate_found": 0.55,
+        "collision_free_paths": 18,
+        "mean_path_length": 17,
+        "wilson_95": [
+          0.39829091798932054,
+          0.6929469218909508
+        ]
+      },
+      "predicted": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 2,
+        "collision_rate_found": 0.05,
+        "collision_free_paths": 38,
+        "mean_path_length": 20,
+        "wilson_95": [
+          0.013820667386148344,
+          0.16503877369140962
+        ]
+      },
+      "oracle": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 17.55,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "prediction": {
+        "mean_rmse_cells": 6.592628119460208,
+        "max_error_cells": 19,
+        "uncertainty_inflation_cells": 1
+      }
+    },
+    "2": {
+      "static": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 22,
+        "collision_rate_found": 0.55,
+        "collision_free_paths": 18,
+        "mean_path_length": 17,
+        "wilson_95": [
+          0.39829091798932054,
+          0.6929469218909508
+        ]
+      },
+      "predicted": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 22,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "oracle": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 17.55,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "prediction": {
+        "mean_rmse_cells": 6.592628119460208,
+        "max_error_cells": 19,
+        "uncertainty_inflation_cells": 2
+      }
+    },
+    "3": {
+      "static": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 22,
+        "collision_rate_found": 0.55,
+        "collision_free_paths": 18,
+        "mean_path_length": 17,
+        "wilson_95": [
+          0.39829091798932054,
+          0.6929469218909508
+        ]
+      },
+      "predicted": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 24,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "oracle": {
+        "scenarios": 40,
+        "paths_found": 40,
+        "no_path": 0,
+        "actual_collisions": 0,
+        "collision_rate_found": 0,
+        "collision_free_paths": 40,
+        "mean_path_length": 17.55,
+        "wilson_95": [
+          0,
+          0.08762160119728664
+        ]
+      },
+      "prediction": {
+        "mean_rmse_cells": 6.592628119460208,
+        "max_error_cells": 19,
+        "uncertainty_inflation_cells": 3
+      }
+    }
+  },
+  "selected_inflation_radius_cells": 2,
+  "held_out_test_summary": {
+    "static": {
+      "scenarios": 160,
+      "paths_found": 160,
+      "no_path": 0,
+      "actual_collisions": 88,
+      "collision_rate_found": 0.55,
+      "collision_free_paths": 72,
+      "mean_path_length": 17,
+      "wilson_95": [
+        0.47264168355307296,
+        0.6250136969297766
+      ]
+    },
+    "predicted": {
+      "scenarios": 160,
+      "paths_found": 160,
+      "no_path": 0,
+      "actual_collisions": 0,
+      "collision_rate_found": 0,
+      "collision_free_paths": 160,
+      "mean_path_length": 22,
+      "wilson_95": [
+        0,
+        0.02344619517150519
+      ]
+    },
+    "oracle": {
+      "scenarios": 160,
+      "paths_found": 160,
+      "no_path": 0,
+      "actual_collisions": 0,
+      "collision_rate_found": 0,
+      "collision_free_paths": 160,
+      "mean_path_length": 17.55,
+      "wilson_95": [
+        0,
+        0.02344619517150519
+      ]
+    },
+    "prediction": {
+      "mean_rmse_cells": 6.592628119460208,
+      "max_error_cells": 19,
+      "uncertainty_inflation_cells": 2
+    }
+  },
+  "held_out_family_bootstrap": {
+    "note": "degenerate zero-collision bootstrap interval; exact finite-sample upper bound reported instead",
+    "families": 40,
+    "replicates": 2000
+  },
+  "predicted_zero_collision_exact_one_sided_95_upper": 0.018549134077503804,
+  "variant_breakdown": {
+    "0": {
+      "scenarios": 40,
+      "static_collisions": 40,
+      "predicted_collisions": 0,
+      "oracle_collisions": 0
+    },
+    "1": {
+      "scenarios": 40,
+      "static_collisions": 16,
+      "predicted_collisions": 0,
+      "oracle_collisions": 0
+    },
+    "2": {
+      "scenarios": 40,
+      "static_collisions": 16,
+      "predicted_collisions": 0,
+      "oracle_collisions": 0
+    },
+    "3": {
+      "scenarios": 40,
+      "static_collisions": 16,
+      "predicted_collisions": 0,
+      "oracle_collisions": 0
+    }
+  },
+  "held_out_test_raw_scenarios": [
+    {
+      "scenario_id": "family-010-variant-0",
+      "family_id": "family-010",
+      "family_index": 10,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-010-variant-1",
+      "family_id": "family-010",
+      "family_index": 10,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-010-variant-2",
+      "family_id": "family-010",
+      "family_index": 10,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-010-variant-3",
+      "family_id": "family-010",
+      "family_index": 10,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-011-variant-0",
+      "family_id": "family-011",
+      "family_index": 11,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-011-variant-1",
+      "family_id": "family-011",
+      "family_index": 11,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-011-variant-2",
+      "family_id": "family-011",
+      "family_index": 11,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-011-variant-3",
+      "family_id": "family-011",
+      "family_index": 11,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-012-variant-0",
+      "family_id": "family-012",
+      "family_index": 12,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-012-variant-1",
+      "family_id": "family-012",
+      "family_index": 12,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-012-variant-2",
+      "family_id": "family-012",
+      "family_index": 12,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-012-variant-3",
+      "family_id": "family-012",
+      "family_index": 12,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-013-variant-0",
+      "family_id": "family-013",
+      "family_index": 13,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-013-variant-1",
+      "family_id": "family-013",
+      "family_index": 13,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-013-variant-2",
+      "family_id": "family-013",
+      "family_index": 13,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-013-variant-3",
+      "family_id": "family-013",
+      "family_index": 13,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-014-variant-0",
+      "family_id": "family-014",
+      "family_index": 14,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-014-variant-1",
+      "family_id": "family-014",
+      "family_index": 14,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-014-variant-2",
+      "family_id": "family-014",
+      "family_index": 14,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-014-variant-3",
+      "family_id": "family-014",
+      "family_index": 14,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-015-variant-0",
+      "family_id": "family-015",
+      "family_index": 15,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-015-variant-1",
+      "family_id": "family-015",
+      "family_index": 15,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-015-variant-2",
+      "family_id": "family-015",
+      "family_index": 15,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-015-variant-3",
+      "family_id": "family-015",
+      "family_index": 15,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-016-variant-0",
+      "family_id": "family-016",
+      "family_index": 16,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-016-variant-1",
+      "family_id": "family-016",
+      "family_index": 16,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-016-variant-2",
+      "family_id": "family-016",
+      "family_index": 16,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-016-variant-3",
+      "family_id": "family-016",
+      "family_index": 16,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-017-variant-0",
+      "family_id": "family-017",
+      "family_index": 17,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-017-variant-1",
+      "family_id": "family-017",
+      "family_index": 17,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-017-variant-2",
+      "family_id": "family-017",
+      "family_index": 17,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-017-variant-3",
+      "family_id": "family-017",
+      "family_index": 17,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-018-variant-0",
+      "family_id": "family-018",
+      "family_index": 18,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-018-variant-1",
+      "family_id": "family-018",
+      "family_index": 18,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-018-variant-2",
+      "family_id": "family-018",
+      "family_index": 18,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-018-variant-3",
+      "family_id": "family-018",
+      "family_index": 18,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-019-variant-0",
+      "family_id": "family-019",
+      "family_index": 19,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-019-variant-1",
+      "family_id": "family-019",
+      "family_index": 19,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-019-variant-2",
+      "family_id": "family-019",
+      "family_index": 19,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-019-variant-3",
+      "family_id": "family-019",
+      "family_index": 19,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-020-variant-0",
+      "family_id": "family-020",
+      "family_index": 20,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-020-variant-1",
+      "family_id": "family-020",
+      "family_index": 20,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-020-variant-2",
+      "family_id": "family-020",
+      "family_index": 20,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-020-variant-3",
+      "family_id": "family-020",
+      "family_index": 20,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-021-variant-0",
+      "family_id": "family-021",
+      "family_index": 21,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-021-variant-1",
+      "family_id": "family-021",
+      "family_index": 21,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-021-variant-2",
+      "family_id": "family-021",
+      "family_index": 21,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-021-variant-3",
+      "family_id": "family-021",
+      "family_index": 21,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-022-variant-0",
+      "family_id": "family-022",
+      "family_index": 22,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-022-variant-1",
+      "family_id": "family-022",
+      "family_index": 22,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-022-variant-2",
+      "family_id": "family-022",
+      "family_index": 22,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-022-variant-3",
+      "family_id": "family-022",
+      "family_index": 22,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-023-variant-0",
+      "family_id": "family-023",
+      "family_index": 23,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-023-variant-1",
+      "family_id": "family-023",
+      "family_index": 23,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-023-variant-2",
+      "family_id": "family-023",
+      "family_index": 23,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-023-variant-3",
+      "family_id": "family-023",
+      "family_index": 23,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-024-variant-0",
+      "family_id": "family-024",
+      "family_index": 24,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-024-variant-1",
+      "family_id": "family-024",
+      "family_index": 24,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-024-variant-2",
+      "family_id": "family-024",
+      "family_index": 24,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-024-variant-3",
+      "family_id": "family-024",
+      "family_index": 24,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-025-variant-0",
+      "family_id": "family-025",
+      "family_index": 25,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-025-variant-1",
+      "family_id": "family-025",
+      "family_index": 25,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-025-variant-2",
+      "family_id": "family-025",
+      "family_index": 25,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-025-variant-3",
+      "family_id": "family-025",
+      "family_index": 25,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-026-variant-0",
+      "family_id": "family-026",
+      "family_index": 26,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-026-variant-1",
+      "family_id": "family-026",
+      "family_index": 26,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-026-variant-2",
+      "family_id": "family-026",
+      "family_index": 26,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-026-variant-3",
+      "family_id": "family-026",
+      "family_index": 26,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-027-variant-0",
+      "family_id": "family-027",
+      "family_index": 27,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-027-variant-1",
+      "family_id": "family-027",
+      "family_index": 27,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-027-variant-2",
+      "family_id": "family-027",
+      "family_index": 27,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-027-variant-3",
+      "family_id": "family-027",
+      "family_index": 27,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-028-variant-0",
+      "family_id": "family-028",
+      "family_index": 28,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-028-variant-1",
+      "family_id": "family-028",
+      "family_index": 28,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-028-variant-2",
+      "family_id": "family-028",
+      "family_index": 28,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-028-variant-3",
+      "family_id": "family-028",
+      "family_index": 28,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-029-variant-0",
+      "family_id": "family-029",
+      "family_index": 29,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-029-variant-1",
+      "family_id": "family-029",
+      "family_index": 29,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-029-variant-2",
+      "family_id": "family-029",
+      "family_index": 29,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-029-variant-3",
+      "family_id": "family-029",
+      "family_index": 29,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-030-variant-0",
+      "family_id": "family-030",
+      "family_index": 30,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-030-variant-1",
+      "family_id": "family-030",
+      "family_index": 30,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-030-variant-2",
+      "family_id": "family-030",
+      "family_index": 30,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-030-variant-3",
+      "family_id": "family-030",
+      "family_index": 30,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-031-variant-0",
+      "family_id": "family-031",
+      "family_index": 31,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-031-variant-1",
+      "family_id": "family-031",
+      "family_index": 31,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-031-variant-2",
+      "family_id": "family-031",
+      "family_index": 31,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-031-variant-3",
+      "family_id": "family-031",
+      "family_index": 31,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-032-variant-0",
+      "family_id": "family-032",
+      "family_index": 32,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-032-variant-1",
+      "family_id": "family-032",
+      "family_index": 32,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-032-variant-2",
+      "family_id": "family-032",
+      "family_index": 32,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-032-variant-3",
+      "family_id": "family-032",
+      "family_index": 32,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-033-variant-0",
+      "family_id": "family-033",
+      "family_index": 33,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-033-variant-1",
+      "family_id": "family-033",
+      "family_index": 33,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-033-variant-2",
+      "family_id": "family-033",
+      "family_index": 33,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-033-variant-3",
+      "family_id": "family-033",
+      "family_index": 33,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-034-variant-0",
+      "family_id": "family-034",
+      "family_index": 34,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-034-variant-1",
+      "family_id": "family-034",
+      "family_index": 34,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-034-variant-2",
+      "family_id": "family-034",
+      "family_index": 34,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-034-variant-3",
+      "family_id": "family-034",
+      "family_index": 34,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-035-variant-0",
+      "family_id": "family-035",
+      "family_index": 35,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-035-variant-1",
+      "family_id": "family-035",
+      "family_index": 35,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-035-variant-2",
+      "family_id": "family-035",
+      "family_index": 35,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-035-variant-3",
+      "family_id": "family-035",
+      "family_index": 35,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-036-variant-0",
+      "family_id": "family-036",
+      "family_index": 36,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-036-variant-1",
+      "family_id": "family-036",
+      "family_index": 36,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-036-variant-2",
+      "family_id": "family-036",
+      "family_index": 36,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-036-variant-3",
+      "family_id": "family-036",
+      "family_index": 36,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-037-variant-0",
+      "family_id": "family-037",
+      "family_index": 37,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-037-variant-1",
+      "family_id": "family-037",
+      "family_index": 37,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-037-variant-2",
+      "family_id": "family-037",
+      "family_index": 37,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-037-variant-3",
+      "family_id": "family-037",
+      "family_index": 37,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-038-variant-0",
+      "family_id": "family-038",
+      "family_index": 38,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-038-variant-1",
+      "family_id": "family-038",
+      "family_index": 38,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-038-variant-2",
+      "family_id": "family-038",
+      "family_index": 38,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-038-variant-3",
+      "family_id": "family-038",
+      "family_index": 38,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-039-variant-0",
+      "family_id": "family-039",
+      "family_index": 39,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-039-variant-1",
+      "family_id": "family-039",
+      "family_index": 39,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-039-variant-2",
+      "family_id": "family-039",
+      "family_index": 39,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-039-variant-3",
+      "family_id": "family-039",
+      "family_index": 39,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-040-variant-0",
+      "family_id": "family-040",
+      "family_index": 40,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-040-variant-1",
+      "family_id": "family-040",
+      "family_index": 40,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-040-variant-2",
+      "family_id": "family-040",
+      "family_index": 40,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-040-variant-3",
+      "family_id": "family-040",
+      "family_index": 40,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-041-variant-0",
+      "family_id": "family-041",
+      "family_index": 41,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-041-variant-1",
+      "family_id": "family-041",
+      "family_index": 41,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-041-variant-2",
+      "family_id": "family-041",
+      "family_index": 41,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-041-variant-3",
+      "family_id": "family-041",
+      "family_index": 41,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-042-variant-0",
+      "family_id": "family-042",
+      "family_index": 42,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-042-variant-1",
+      "family_id": "family-042",
+      "family_index": 42,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-042-variant-2",
+      "family_id": "family-042",
+      "family_index": 42,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-042-variant-3",
+      "family_id": "family-042",
+      "family_index": 42,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-043-variant-0",
+      "family_id": "family-043",
+      "family_index": 43,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-043-variant-1",
+      "family_id": "family-043",
+      "family_index": 43,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-043-variant-2",
+      "family_id": "family-043",
+      "family_index": 43,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-043-variant-3",
+      "family_id": "family-043",
+      "family_index": 43,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-044-variant-0",
+      "family_id": "family-044",
+      "family_index": 44,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-044-variant-1",
+      "family_id": "family-044",
+      "family_index": 44,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-044-variant-2",
+      "family_id": "family-044",
+      "family_index": 44,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-044-variant-3",
+      "family_id": "family-044",
+      "family_index": 44,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-045-variant-0",
+      "family_id": "family-045",
+      "family_index": 45,
+      "variant": 0,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-045-variant-1",
+      "family_id": "family-045",
+      "family_index": 45,
+      "variant": 1,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 3.2527903654078787,
+      "prediction_max_error_cells": 6,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-045-variant-2",
+      "family_id": "family-045",
+      "family_index": 45,
+      "variant": 2,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.308806221480218,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-045-variant-3",
+      "family_id": "family-045",
+      "family_index": 45,
+      "variant": 3,
+      "turn_at": 6,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.730852621434064,
+      "prediction_max_error_cells": 15,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-046-variant-0",
+      "family_id": "family-046",
+      "family_index": 46,
+      "variant": 0,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-046-variant-1",
+      "family_id": "family-046",
+      "family_index": 46,
+      "variant": 1,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-046-variant-2",
+      "family_id": "family-046",
+      "family_index": 46,
+      "variant": 2,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 14.052895465623514,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-046-variant-3",
+      "family_id": "family-046",
+      "family_index": 46,
+      "variant": 3,
+      "turn_at": 7,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 11.020508740671902,
+      "prediction_max_error_cells": 14.212670403551897,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-047-variant-0",
+      "family_id": "family-047",
+      "family_index": 47,
+      "variant": 0,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-047-variant-1",
+      "family_id": "family-047",
+      "family_index": 47,
+      "variant": 1,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 2.508051550635505,
+      "prediction_max_error_cells": 5,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-047-variant-2",
+      "family_id": "family-047",
+      "family_index": 47,
+      "variant": 2,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.71718959271835,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-047-variant-3",
+      "family_id": "family-047",
+      "family_index": 47,
+      "variant": 3,
+      "turn_at": 8,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": null,
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 17,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 10.334720683835787,
+      "prediction_max_error_cells": 13.453624047073712,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-048-variant-0",
+      "family_id": "family-048",
+      "family_index": 48,
+      "variant": 0,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-048-variant-1",
+      "family_id": "family-048",
+      "family_index": 48,
+      "variant": 1,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-048-variant-2",
+      "family_id": "family-048",
+      "family_index": 48,
+      "variant": 2,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 13.285937265855882,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-048-variant-3",
+      "family_id": "family-048",
+      "family_index": 48,
+      "variant": 3,
+      "turn_at": 9,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.675376128389347,
+      "prediction_max_error_cells": 12.727922061357857,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-049-variant-0",
+      "family_id": "family-049",
+      "family_index": 49,
+      "variant": 0,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 0,
+      "prediction_max_error_cells": 0,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-049-variant-1",
+      "family_id": "family-049",
+      "family_index": 49,
+      "variant": 1,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 1.831621879558502,
+      "prediction_max_error_cells": 4,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-049-variant-2",
+      "family_id": "family-049",
+      "family_index": 49,
+      "variant": 2,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 12.74944654080224,
+      "prediction_max_error_cells": 19,
+      "inflation_radius_cells": 2
+    },
+    {
+      "scenario_id": "family-049-variant-3",
+      "family_id": "family-049",
+      "family_index": 49,
+      "variant": 3,
+      "turn_at": 10,
+      "static_path_found": true,
+      "static_path_length": 17,
+      "static_collision": {
+        "time_step": 9,
+        "robot_cell": [
+          10,
+          10
+        ],
+        "hazard_cells": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "predicted_path_found": true,
+      "predicted_path_length": 22,
+      "predicted_wait_steps": 5,
+      "predicted_collision": null,
+      "oracle_path_found": true,
+      "oracle_path_length": 18,
+      "oracle_collision": null,
+      "prediction_rmse_cells": 9.044691902596972,
+      "prediction_max_error_cells": 12.041594578792296,
+      "inflation_radius_cells": 2
+    }
+  ],
+  "limitations": [
+    "Minimal deterministic grid crossing benchmark, not a realistic orchard simulator.",
+    "Predictor receives only two observed positions and extrapolates constant velocity; a Chebyshev cell radius is selected on validation families.",
+    "Oracle planner receives true future occupancy and is a non-deployable upper-bound baseline.",
+    "No sensor noise, occlusion, human/animal models, robot dynamics, braking or continuous geometry.",
+    "Validation and test share the same four motion-pattern families and turn-time range; no real distribution shift or field validation.",
+    "Supplementary result; do not pool with or replace the original CI planner campaign."
+  ]
+}
