@@ -201,3 +201,10 @@ The OCSC circular `นร 1006/ว 3` dated 20 February 2026 is active and suppl
 DOA HR announcements list a DOA announcement dated 6 July 2026 on titles, outlines and public announcement of works/proposals. A public-safe synopsis draft for the three works and conceptual proposal is now in `DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md`. It is not an official announcement and requires DOA HR/legal/authorized review before publication.
 
 The DOA HR rule page records the 23 July 2024 internal special-professional procedure; DOA's 2025 HR progress report describes a 60-day work-submission window for a particular dual-framework route. This is not assumed to apply universally. HR must identify the applicant's route and deadline in writing.
+
+
+## 13. Supplementary non-oracle detector/segmenter audit for Work 01
+
+A separate RGB-only pixel segmentation baseline was implemented and executed on the 800-image 2D toy-render audit (not the 3D integrated V1 dataset). It used a diagonal Gaussian RGB pixel model and 8-connected components; masks were used for supervised training/evaluation only, never as inference input. Family-disjoint split: train 635 images/127 families, validation 85/17, test 80/16. Validation selected likelihood threshold 8 and minimum component area 4 pixels. Test object detection: 80 TP, 0 FP, 0 FN (precision/recall/F1 all 1.0); pixel IoU 0.825.
+
+**Interpretation:** perfect object-level performance reveals a highly separable and overly simple 2D renderer. This is a supplementary non-oracle baseline for that 2D render audit only; it is not a detector for the primary 3D V1 dataset, must not be pooled with V1 3D results, and does not resolve the primary 3D oracle-ROI limitation. Report and script are indexed in README. No field generalization is claimed.
