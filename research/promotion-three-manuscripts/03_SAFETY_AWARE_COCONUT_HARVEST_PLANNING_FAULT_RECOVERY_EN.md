@@ -220,3 +220,9 @@ Planner, supervisor, fault-injection and retreat-verification tools are retained
 
 ## 13. Appendices and supplementary materials
 A. Hazard taxonomy and state-machine specification; B. planner/supervisor configurations; C. per-scenario logs including unsuccessful recovery outcomes; D. retreat-verifier settings and sampled-reference limitations; E. compound-fault event logs; F. ISO standards mapping and claim-to-evidence matrix.
+
+
+## Supplementary observable dynamic-hazard prediction benchmark
+A separate 20×20 grid benchmark was added. The predictor received only two obstacle observations at t−1=(10,0) and t=0=(10,1), extrapolated constant velocity, and inflated predicted occupancy with a Chebyshev radius selected on validation. The benchmark comprised 50 scenario families × 4 motion patterns = 200 scenarios; 10 validation families/40 scenarios and 40 held-out test families/160 scenarios. The shortest radius with zero validation collisions was 2 cells.
+
+Held-out test: static A* collided in 88/160 scenarios (0.550; Wilson 95% interval 0.473–0.625; mean path 17 steps); predicted time-expanded A* collided in 0/160 (Wilson 95% 0–0.023; exact one-sided 95% upper bound 0.01855; mean path 22 steps); oracle time-expanded A* collided in 0/160 (mean path 17.55 steps). Prediction RMSE was 6.59 grid cells, maximum error 19 cells. This shows a conservative prediction/path-length trade-off in a small controlled grid only. The oracle baseline receives true future occupancy and is not deployable. Validation and test are family-disjoint but share the same four motion-pattern types and turn-time range. This is not orchard, robot, or physical safety validation. See `DYNAMIC_HAZARD_PREDICTION_BENCHMARK_20270102.md`.
