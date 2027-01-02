@@ -12,6 +12,10 @@
 2. **OPM/MHESI announcement**, 12 September 2025 — rules, procedures and conditions for transfer/appointment at professional, special professional and expert levels, with special-professional forms: https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/13285-12-2568-2
 3. **DOA Human Resources Division download page** — DOA's special-professional promotion assessment forms, full research report format, group 4–7 special-professional scoring form, conceptual proposal form and joint-work contribution form: https://www.doa.go.th/human/?page_id=28646
 4. **DOA academic promotion procedure manuals**: https://www.doa.go.th/human/?page_id=354
+5. **OCSC Circular ว 3/2569**, 20 February 2026 — official direction on work titles, synopses, public disclosure, and privacy/data-protection review: https://www.ocsc.go.th/?p=117067&post_type=laws
+6. **DOA announcement**, 6 July 2026 — DOA-specific guidance on work/proposal titles and public announcement of work outlines and conceptual proposals; listed on the DOA HR announcements page: https://www.doa.go.th/human/?page_id=12613
+7. **DOA selected-person title/synopsis/contribution disclosure page** (W 5/2567): https://www.doa.go.th/human/?page_id=13749
+8. **DOA 23 July 2024 internal promotion rules** for academic special professional and below, plus related committee orders: https://www.doa.go.th/human/?p=16478
 
 Use the current DOA announcement and the applicant's exact position/job family/group. Do not assume the OPM/MHESI or OCSC template replaces DOA's current internal announcement.
 
@@ -30,6 +34,12 @@ The OCSC/MHESI assessment guidance reviewed for professional and special profess
 - Special-professional quality standard is described as **very good**. Publication is not automatically mandatory under the general criteria; a committee may require dissemination or an oral presentation/demonstration.
 
 Official detailed assessment guidance: https://ops.mhesi.go.th/images/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%87%E0%B8%ตั้งประเภทวิชาการ_%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%8A%E0%B8%81.pdf
+
+## 2A. 2026 title/synopsis disclosure and privacy requirements
+
+OCSC Circular ว 3/2569 (20 February 2026) requires agencies to consider disclosure of the selected applicant's work title, work outline/synopsis, conceptual proposal, actual contribution proportion, and collaborator names as the default, while disclosing only what is necessary and checking compliance with the Official Information Act and PDPA. Where needed, protected personal or legal-entity identifiers may be redacted or replaced by pseudonyms/initials/general terms without undermining the academic substance, transparency, or plagiarism review.
+
+DOA's HR announcements page lists a DOA announcement dated 6 July 2026 covering work/proposal titles and public announcement of work outlines and conceptual proposals. A prepared public-safe synopsis draft is available at `DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md`. It is a draft only; the DOA HR division/authorized officer must verify the exact departmental procedure and approve any public disclosure. Actual contributor names and percentages must not be filled from inference.
 
 ## 3. Applicant eligibility and position mapping
 
