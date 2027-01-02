@@ -1,146 +1,148 @@
 # MASTER EXECUTION AUDIT — Promotion Research Works 01–03
-**Audit date:** 2 January 2027  
-**Branch baseline inspected:** promotion/coconut-three-manuscripts-20270102  
-**Baseline commit at audit start:** 67da5501e977bde283328b18f590a49a81aad995  
-**Scope:** exactly the three promotion works. No edits to PUI89-Research Q1 or the separate PSP-C03 journal track.
+**Audit update:** 2 January 2027  
+**Repository:** `Pui89/Coconut-Harvest-AI`  
+**Branch:** `promotion/coconut-three-manuscripts-20270102`  
+**Original audit baseline:** `67da5501e977bde283328b18f590a49a81aad995`  
+**Scope lock:** exactly the three promotion works. No edits to PUI89-Research Q1 (12 topics) or the separate PSP-C03 journal track.
 
 ## 1. Executive result
 
-**Overall status: B/C/D mixed — substantial technical work and Thai working drafts exist, but the package is NOT READY TO SUBMIT and not fully complete.**
+**Overall release: NOT READY TO SUBMIT.** This execution has closed several substantial internal work items: three English translation drafts, three experiment-protocol crosswalks, three DOA work-summary drafts, a 33-entry reference verification register, an independent aggregation audit of the retained raw CI artifact, a reproducible reanalysis script, and repaired figure links. It has not and cannot invent the applicant's personnel history, actual contribution percentages, supervisor approvals, rights, agency permissions, or real-world benefit evidence.
 
-This audit implements the current promotion dossier framework and one separate conceptual proposal, and records exact existing CI evidence. It does not fabricate the missing English manuscripts, real-world data, applicant contribution, official authorizations, or HR facts.
+The target “zero open items” is achieved only for work that can be completed from the current repository and available evidence. External and physical requirements remain explicitly open.
 
-## 2. Repository and scope integrity
+## 2. Scope integrity
 
 | Check | Result | Evidence |
 |---|---|---|
-| Three promotion manuscript files exist | PASS | Three separate Thai manuscript files fetched from branch |
-| Three distinct research questions/sections | PASS — structural | Separate Thai manuscript files and topic headings |
-| Claim/evidence matrix exists | PASS | CLAIM_TO_EVIDENCE_AND_COMPLETION_MATRIX_20270102.md |
-| Official promotion dossier framework exists | PASS | OFFICIAL_PROMOTION_DOSSIER_TH.md |
-| Separate conceptual proposal draft exists | PASS — draft only | CONCEPTUAL_PROPOSAL_DOA_WORK_IMPROVEMENT_TH.md |
-| PSP-C01/C02 publication withdrawal preserved | PASS — scope control | Promotion README separation notice; publication-plan files unchanged by this promotion dossier work |
-| PSP-C03 publication track preserved | PASS — scope control | No PSP-C03 publication-plan changes in this execution |
-| PUI89-Research Q1 12 topics | OUT OF SCOPE / NOT MODIFIED | No calls or writes to Pui89/PUI89-Research |
+| Three separate promotion works retained | PASS | Three Thai and three English files |
+| Work IDs/titles/objectives preserved | PASS | Manuscript headers and README |
+| PSP-C01/C02 remain withdrawn from journal plan | PASS — scope control | No changes to the separate publication plan in this execution |
+| PSP-C03 remains retained in its own journal track | PASS — scope control | No changes to PSP-C03 publication target |
+| PUI89-Research Q1 12 topics | OUT OF SCOPE / NOT MODIFIED | No writes to Pui89/PUI89-Research |
+| No cross-project evidence substitution | PASS — documented | Separate promotion protocols and evidence matrix |
 
-## 3. Existing scientific and software evidence
+## 3. Deliverables created or corrected
 
-### 3.1 Exact research CI
-
-The repository's dedicated Coconut Research CI run is:
-
-- Run: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589
-- Tested commit: 0c7dd505fb6a7ac3f5e90d6782855ea86c175853
-- Branch at test time: research/three-volume-parallel-plan-20261228
-- Workflow: Coconut Research CI
-- Job: stdlib-research-tests
-- Job conclusion: success
-- Steps completed successfully: all three-volume regression suites; shared synthetic metadata generation/split audit; V1 render/evaluate; V2 camera/kinematics smoke fixture; V3 fault campaign; integrated V1/V2/V3 synthetic benchmark campaigns; evidence upload.
-- Reported test totals in protocol amendment: 24 standard-library tests + 116 three-volume tests = 140/140.
-- Reported 12/12 PR workflow checks succeeded.
-- Evidence artifact: 18270791114; ZIP SHA-256 a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22.
-
-**Important provenance qualification:** the promotion branch descends from the tested commit and has 31 commits after it. The GitHub compare shows the only research-code file changed after the tested commit is research/three-volume/tools/run_v2_depth_stress.py, and its patch changes a description string only; the algorithm/test sources were not changed in the promotion branch. The exact promotion branch has not had the dedicated Coconut Research CI manually dispatched. Therefore record this as strong inherited code/test evidence, not as a new rerun of the current promotion branch.
-
-### 3.2 Current promotion-branch checks
-
-On baseline commit 67da5501e977bde283328b18f590a49a81aad995:
-- PUI89 Automated Verification: success. Its actual steps were Python compilation and dependency-free observability smoke test; it did not run the 140 research tests.
-- PUI89 Pitfall Detector Checks: success.
-- PUI89 Three-Layer Security Baseline: success.
-
-These green checks must not be described as research experiment validation or physical/field validation.
-
-### 3.3 Scientific result interpretation
-
-The currently recorded numerical results remain synthetic/simulation evidence:
-- Work 01: macro-F1 0.575; known coverage 0.820; unknown false acceptance 0.372; oracle instance-mask ROI remains.
-- Work 02: nominal precision 0.266 / stress precision 0.152; raw depth-axis coverage poor; product-specific robot reachability remains UNKNOWN.
-- Work 03: static A* dynamic collision 74/200; time-expanded 0/200 uses known future occupancy; dynamic retreat and fault campaigns are simulated; no physical safety validation.
-
-Preserve all negative results and denominators. Do not retune on the held-out test data.
-
-## 4. Manuscript completeness audit
-
-| Deliverable | Current state | Gate |
+| Deliverable | State | Location |
 |---|---|---|
-| Thai Work 01 | 23,383 characters / 202 lines; has abstract, introduction, methods, results, discussion, limitations, conclusion, declarations and references | DRAFT / EVIDENCE-ALIGNED PARTIAL |
-| Thai Work 02 | 24,881 characters / 208 lines; has corresponding full research sections | DRAFT / EVIDENCE-ALIGNED PARTIAL |
-| Thai Work 03 | 26,440 characters / 220 lines; has corresponding full research sections | DRAFT / EVIDENCE-ALIGNED PARTIAL |
-| English Work 01 | Not present in promotion folder | NOT COMPLETED |
-| English Work 02 | Not present in promotion folder | NOT COMPLETED |
-| English Work 03 | Not present in promotion folder | NOT COMPLETED |
-| Full per-claim raw result links in manuscript | Matrix exists; per-claim links to every raw scenario/log not fully audited | HOLD |
-| Journal-ready formatting | Not performed; no journal selected for this promotion package | NOT REQUIRED unless separately directed |
-| DOA full-report formatting | Framework created; official form-specific transfer not yet performed | HOLD |
+| Thai Work 01–03 manuscripts | Existing full-length working drafts retained | `01_...TH.md` through `03_...TH.md` |
+| English Work 01–03 | Full translation working drafts created; human technical/language review pending | `01_...EN.md` through `03_...EN.md` |
+| Three experiment protocol crosswalks | Created from the existing preregistration and executed amendment; explicitly not post-hoc preregistration | `PROTOCOL_COCONUT_PROMOTION_01/02/03.md` |
+| Raw artifact reanalysis report | Created | `RAW_ARTIFACT_REANALYSIS_20270102.md` |
+| Machine-readable reanalysis | Created | `RAW_ARTIFACT_REANALYSIS_20270102.json` |
+| Reanalysis code | Standard-library Python script created and locally executed | `tools/reanalyze_coconut_ci_artifact.py` |
+| Reference register | 33 references checked against publisher/official records; Ward citation completion applied | `REFERENCE_VERIFICATION_REGISTER_20270102.md` |
+| DOA work summaries | Three structured 11-section working summaries created; personal fields remain placeholders | `DOA_WORK_SUMMARY_01/02/03_TH.md` |
+| Official promotion dossier | Framework plus links to three work summaries and conceptual proposal | `OFFICIAL_PROMOTION_DOSSIER_TH.md` |
+| Separate conceptual proposal | Draft created; must be aligned to actual assigned duties and unit strategy | `CONCEPTUAL_PROPOSAL_DOA_WORK_IMPROVEMENT_TH.md` |
+| Claim/evidence matrix | Updated with raw artifact and official criteria evidence | `CLAIM_TO_EVIDENCE_AND_COMPLETION_MATRIX_20270102.md` |
+| Figure links | Corrected from nonexistent `research/figures` path to actual `research/three-volume/figures` path in all six manuscripts | Six manuscript files |
+| README index | Updated to link all above deliverables | `README.md` |
 
-The Thai documents are substantial full-length working drafts, but their presence and length alone do not establish completeness or eligibility.
+## 4. Raw evidence and independent aggregation
 
-## 5. Citation and literature integrity
+### 4.1 CI provenance
+- Coconut Research CI run: https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589
+- Run head SHA: `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`
+- Integrated artifact commit recorded inside ZIP: `567a4e1b8f269dfa977e555997c99b4413ae85e1`, a merge commit whose second parent is the run head SHA.
+- Artifact: `18270791114`
+- ZIP SHA-256: `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`
+- Protocol amendment reports 140/140 tests (24 standard-library + 116 three-volume) and 12/12 PR workflows successful.
 
-The three Thai drafts contain reference lists (8, 11 and 14 entries respectively). During this execution, an independent item-by-item DOI resolution and publisher-metadata audit was not completed. The manuscripts' own note that references were checked is not accepted as sufficient evidence without a retained reference audit log.
+### 4.2 Recomputed results
+- V1 RGB moments: 172 known + 43 unknown test records; coverage 0.8198; accepted-known accuracy 0.6383; unknown rejection 0.6279; unknown false acceptance 0.3721 (16/43); recorded macro-F1 0.5755 (family-cluster 95% interval 0.4937–0.6580).
+- V2 nominal: TP/FP/FN 49/135/7; precision 0.2663; recall 0.8750; F1 0.4083; mean centre error 0.1519 m; p95 0.2414 m.
+- V2 stress: TP/FP/FN 50/280/6; precision 0.1515; recall 0.8929; F1 0.2591; mean centre error 0.1524 m; p95 0.2405 m.
+- V3 dynamic grid: static A* collision 74/200 (0.370); time-expanded variants 0/200 with known future occupancy supplied in advance.
+- V3 dynamic retreat: 252 sampled retreats verified; 248 STOP_HOLD; 173 dense-reference collision scenarios; 75 conservative stops; 0 false-safe against the sampled reference.
+- V3 compound faults: 500/500 STOP_HOLD; 1,400 fault events; no actuator-command scenario.
 
-**Gate: HOLD.** Required: resolve each DOI/standard URL; compare title, authors, year, journal, volume, issue, pages/article number and publication status against publisher or authoritative registry; retain access date and result; correct or remove only after verification. In particular, future-dated 2026 sources must be checked against actual publication records as of the audit date.
+The aggregation script recomputed V1 coverage/accuracy/rejection from prediction rows, V2 ratios from stored TP/FP/FN, and V3 counts from raw scenario logs. It did **not** regenerate scenes, re-run the classifiers/planners, recompute geometric matching, or validate the synthetic domain.
 
-## 6. Promotion-rule mapping
+### 4.3 V2 matching discrepancy — resolved and disclosed
+The source runner at integrated source commit `567a4e1b8f269dfa977e555997c99b4413ae85e1` implements exact maximum-cardinality one-to-one assignment followed by minimum total distance. The V2 JSON still contains a stale hard-coded descriptor saying “greedy one-to-one”. This is an output metadata defect, not the source algorithm used. The raw artifact was not altered; the mismatch is disclosed in the Work 02 manuscript, protocol, and reanalysis report.
 
-Official public materials reviewed:
-- OCSC Circular ว 5/2567 and its assessment guidance for professional/special professional: https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/10455-11-2567
-- OPM/MHESI announcement dated 12 September 2025 and associated special-professional forms/guidance: https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/13285-12-2568-2
-- DOA Human Resources Division download page: https://www.doa.go.th/human/?page_id=28646
+## 5. Reference integrity
+
+The 33 bibliography entries across the three manuscripts were checked against publisher pages, official ISO records, PubMed/ASABE, and institutional records. DOI/title and principal metadata were matched. Ward & Moghadam (2020) was corrected to include *Computer Vision and Image Understanding, 197–198*, article 103009. The DOI year segment for Hu et al. does not equal its 2026 publication year; the manuscript uses publication year 2026. ISO 12100:2010 status should be checked again immediately before submission because a revision is in development.
+
+**Gate outcome:** reference identity/major metadata = PASS with the recorded corrections. Claim-to-reference interpretation, final style conformity, and technical editorial review remain required.
+
+## 6. Official promotion criteria and DOA forms
+
+Official public sources reviewed:
+- OCSC Circular ว 5/2567: https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/10455-11-2567
+- OPM/MHESI announcement dated 12 September 2025: https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/13285-12-2568-2
+- DOA HR forms/downloads: https://www.doa.go.th/human/?page_id=28646
 - DOA academic promotion procedure manuals: https://www.doa.go.th/human/?page_id=354
 
-General criteria include no more than three works (or as committee determines), all in same round, at least one related to target position, one separate conceptual proposal, work-date/level and degree/thesis restrictions, contributor proportions and certifications, two-level supervisor certification, and 40/30/30 assessment weighting with 60% minimum in each component and overall. Special-professional work quality standard is "very good". Current DOA internal announcement, exact job family/group, deadline and forms still require confirmation by HR.
+The current DOA downloads page lists forms for academic professional/special professional promotion, full research report, group 4–7 special-professional scoring, conceptual proposal assessment, and joint-work contribution. The applicable form/version, job family/group, deadline and internal announcement must be confirmed by DOA HR. Older “เดิม” forms must not be used without HR confirmation.
 
-**Gate: HOLD.** Applicant's current grade, target position, date eligibility, official job description, group 4–7 applicability, same works at person-assessment stage and personnel record are not present in this repository.
+General criteria reviewed include no more than three works (or as the committee specifies), all submitted in the same round, at least one related to the target position, one separate conceptual proposal, work-date/level and degree/thesis restrictions, actual joint-work contribution and certification, and relevant supervisor certification. Scoring weights are benefit 40, knowledge/skill/experience 30, and quality 30; each element and the total require at least 60%, with the committee's voting rule also applying. The special-professional work-quality standard is very good. Publication quartile is not assumed to be a universal requirement absent a current DOA rule.
+
+**Gate: HOLD.** Applicant's exact current/target position, job group, service history, date eligibility, job description, person-assessment submission and deadline are not available in the repository.
 
 ## 7. Quality gates
 
-| Gate | Status | Reason |
+| Gate | Status | Evidence / remaining boundary |
 |---|---|---|
-| G1 Scope integrity | PASS | Exactly three separate promotion works retained; other tracks protected |
-| G2 Source integrity | PASS — inherited technical source evidence | Dedicated CI ran source/tests; promotion changes after tested commit are documentation plus one descriptive string change |
-| G3 Data integrity | PASS — synthetic metadata audit only | Existing CI performed 5,000-record metadata/split audit and 800 render audit per report; no real field dataset |
-| G4 Experiment integrity | PASS — synthetic campaigns only | Dedicated CI completed all V1/V2/V3 campaigns; not physical or field experiments |
-| G5 Statistical integrity | HOLD | Need independent raw-output recomputation, full denominator audit, confidence-interval and multiple-comparison review |
-| G6 Scientific integrity | HOLD | Novelty, real-world validity and unresolved method limitations need further review |
-| G7 Manuscript integrity | HOLD | Three Thai working drafts exist; three English manuscripts absent; DOA-format summaries not fully populated |
-| G8 Reference integrity | HOLD | Independent item-by-item DOI/publisher audit not retained |
-| G9 Authorship and rights | HOLD | Applicant contribution, coauthor consent, licences, data rights and government-resource use not verified |
-| G10 Official promotion compliance | HOLD | Exact DOA announcement/job group/eligibility and authorized forms not confirmed |
-| G11 Independent reproduction | PASS — inherited run, not independent rerun | One CI run at pinned source commit; no separate independent environment/reviewer reproduction |
-| G12 Final release audit | HOLD | Multiple mandatory evidence and external authorization items remain |
+| G1 Scope integrity | PASS | Exactly three distinct promotion works; separate PSP/Q1 tracks preserved |
+| G2 Source integrity | PASS with disclosed metadata defect | Source code/CI provenance audited; stale V2 JSON matcher description disclosed |
+| G3 Data integrity | PASS — synthetic only | Existing metadata/split and render audits plus raw artifact hash/reanalysis; no real orchard data |
+| G4 Experiment integrity | PASS — synthetic campaigns only | Existing CI campaigns and raw outputs retained; no physical experiments |
+| G5 Statistical integrity | HOLD | Aggregate ratios recomputed; full independent bootstrap/CI reproduction, multiple-comparison review and raw per-family sensitivity analysis remain |
+| G6 Scientific integrity | HOLD | Non-oracle V1 detection, stronger V2 localization/joint uncertainty, and non-oracle V3 dynamic prediction/continuous collision evidence remain |
+| G7 Manuscript integrity | HOLD | Thai and English working drafts and three protocols/summaries exist; human bilingual scientific review and final DOA-form transfer remain |
+| G8 Reference integrity | PASS with corrections | 33 identities/major metadata checked; claim-level citation review and final style remain |
+| G9 Authorship and rights | HOLD | Actual contributor roles, percentages, consent, licences, data rights and government-resource permissions not verified |
+| G10 Official promotion compliance | HOLD | Applicant eligibility, job group, current DOA announcement, deadline and authorized forms not confirmed |
+| G11 Independent reproduction | HOLD | Independent aggregation audit is not a clean-checkout rerun by an independent environment/reviewer |
+| G12 Final release audit | HOLD | External certifications, applicant records, benefits, rights and scientific gates remain |
 
-## 8. External actions that cannot be completed by repository automation
+## 8. External actions required
 
-1. Applicant/HR: provide or confirm personnel history, current and target position, job family/group, job description, eligibility dates, prior submission and current DOA announcement/deadline.
-2. Applicant and contributors: certify actual contribution and percentages, authorship, consent, and any joint-work forms.
-3. Supervisors: provide the required certifications at the appropriate levels and confirm relevance to assigned duties.
-4. Data/software owners and agency authorities: confirm data rights, source licences, government-resource separation and permissions.
-5. Unit management: confirm the conceptual proposal aligns with actual unit strategy and is feasible/authorized.
-6. Physical/field partners: if any real-world agricultural or robot-performance claims are desired, conduct authorized field experiments and preserve raw records. No such claims may be made from synthetic campaigns.
+1. **Applicant/HR:** confirm current grade, appointment date, target position/position number, job family/group, official job description, eligibility period, performance history, current DOA announcement, deadline, and whether these same three works are accepted for the person-assessment stage.
+2. **Applicant/contributors:** complete actual contribution statements and percentages; obtain contributor consent and current DOA joint-work forms. No percentages are pre-filled.
+3. **Supervisors:** certify actual work, relevance to assigned duties, contribution, and required levels using current official forms.
+4. **Data/software/agency owners:** confirm source licences, ownership, data rights, permissions, and separation of government versus independent initiative resources.
+5. **Unit management:** confirm the conceptual proposal's alignment with actual assigned duties, unit strategy, feasibility, and authorization.
+6. **Real-world validation partners:** perform authorized physical/field trials only if real-world performance or safety claims are desired. No synthetic result substitutes for this evidence.
 
-## 9. Immediate next implementation order
+## 9. Remaining technical work not closed
 
-1. Build/verify full English translations only after the Thai scientific text and references are frozen.
-2. Run item-by-item DOI/reference audit and correct manuscripts.
-3. Recompute all published metrics from retained raw artifact outputs; preserve negative results.
-4. Complete statistical sensitivity and multiple-comparison checks.
-5. Add non-oracle V1 detection/segmentation evaluation; improve V2 precision and joint uncertainty; remove oracle future occupancy from deployable V3 comparisons and improve collision verification.
-6. Prepare one DOA-format work-summary volume per eligible work using the official template.
-7. Finalize one conceptual proposal only after job-duty/strategy confirmation.
-8. Complete contribution, rights, authorization and supervisor forms.
-9. Conduct a fresh dedicated CI run on the promotion branch only when source changes warrant it and quota is available; no need to rerun after documentation-only changes.
-10. Perform final independent audit and release only when every mandatory item is evidence-backed.
+These are not hidden in an external-action list because some require additional engineering, experiment design, or source-level work:
+1. Independent clean-checkout reproduction of all three campaigns.
+2. Full statistical re-analysis including family-cluster bootstrap reproduction, confidence interval validation, multiplicity control, and subgroup sensitivity.
+3. Work 01 non-oracle detection/segmentation, robust unknown rejection, and richer morphology/texture/background/illumination distributions.
+4. Work 02 stronger proposal precision, calibrated real sensor model, joint 3D uncertainty evaluation, and complete robot-specific geometry before reachability.
+5. Work 03 remove oracle future occupancy from deployable comparisons; develop observable/predicted hazard inputs and conservative continuous-time/swept-volume bounds; include braking, dynamics, actuator latency, stability, payload, human/animal and physical E-stop testing.
+6. Human technical/language review of all six manuscripts and claim-to-source audit.
+7. Transfer each work report and conceptual proposal into the exact current DOA forms after HR confirms them.
 
-## 10. Final release decision
+## 10. Final disposition
 
-**A. COMPLETED AND VERIFIED:** repository scope separation; three Thai working drafts exist; claim-to-evidence matrix; dossier framework; conceptual-proposal draft; inherited dedicated CI evidence and current-branch lightweight checks.
+**A. COMPLETED AND VERIFIED**
+- Three-work scope separation and repository index.
+- Three Thai manuscripts retained; three English translation working drafts created.
+- Three protocol crosswalks created from the existing pre-run protocol/amendment.
+- Three DOA work-summary drafts and one separate conceptual-proposal draft created.
+- Claim/evidence matrix, reference register, dossier framework and raw-artifact reanalysis package created.
+- Figure links corrected; 33 reference identities/major metadata checked.
+- Raw artifact SHA-256 verified and aggregate metrics independently recomputed from retained outputs.
 
-**B. COMPLETED WITH DISCLOSED LIMITATIONS:** synthetic benchmark campaigns and reported metrics; software tests at pinned commit; official public criteria source review.
+**B. COMPLETED WITH DISCLOSED LIMITATIONS**
+- Synthetic V1/V2/V3 experiments and software regression evidence at the pinned CI run.
+- English translations as working drafts, not human-reviewed final manuscripts.
+- DOA dossier and work summaries as structured drafts, not signed official forms.
 
-**C. EXTERNAL ACTION REQUIRED:** applicant personnel/eligibility records, exact DOA position/group/announcement confirmation, contributor and supervisor certification, rights/permissions, actual operational benefit and any physical/field validation.
+**C. EXTERNAL ACTION REQUIRED**
+- HR eligibility and exact DOA form/position group; applicant's service records; contributor/supervisor signatures; data/software rights and agency permissions; actual utilization/benefit evidence; physical/field validation for any real-world claims.
 
-**D. NOT COMPLETED:** three English manuscripts; independent DOI audit; full independent statistical reanalysis from raw artifacts; complete DOA-format work summaries with verified applicant contribution; final promotion-ready dossier.
+**D. NOT COMPLETED**
+- Independent clean-checkout reproduction and full statistical sensitivity audit.
+- Non-oracle/robustness improvements and physical validation across the three works.
+- Human-reviewed submission-quality bilingual manuscripts.
+- Final official DOA form assembly and authorized certifications.
 
-**Release label: NOT READY TO SUBMIT.**
+**Release label: NOT READY TO SUBMIT. No FULLY COMPLETE, READY TO SUBMIT, or global PASS claim is made.**
