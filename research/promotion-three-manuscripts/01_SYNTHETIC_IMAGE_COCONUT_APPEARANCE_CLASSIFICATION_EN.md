@@ -171,3 +171,28 @@ This English document is a translation working draft based on the separate Thai 
 **Actions still required before submission:** inspect raw logs, source commit, artifact hashes, and denominators; conduct an independent clean-checkout reproduction; verify every reference and DOI; complete claim-to-evidence mapping; distinguish this work's contribution from the other two works; confirm authorship, roles, rights, and resource permissions; and confirm the applicable official promotion criteria.
 
 **Status: ENGLISH TRANSLATION DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE.**
+
+
+## 7. Experimental design, preregistration, and protocol status
+The integrated experiment followed the existing experiment matrix and Amendment 1.1, which specified validation-only OOD threshold selection before the fresh-seed campaign. The run used master seed 20261231, 300 scene families, 1,500 scenes, and family-disjoint partitions of 1,095/190/215 scenes. Threshold selection used known and unknown validation examples and balanced accuracy; the held-out test set was not used to select the threshold. This is an exploratory synthetic campaign, not a field or biological validation study.
+
+## 8. Error and robustness analysis
+Principal errors include 16/43 unknown records falsely accepted (0.372), high-illumination macro-F1 of 0.492, and reliance on an oracle simulator instance-mask ROI. Illumination/occlusion slices are descriptive subsets of the same held-out test set, not independent cohorts. Unknown errors and abstentions must remain in the reported denominators.
+
+## 9. Scientific contributions and practical implications
+The evidence supports a pipeline for a synthetic appearance-code benchmark, family-disjoint evaluation, and explicit selective/unknown reporting. It does not establish a new field-validated classifier or biological maturity model. Practical implications are limited to methods for constructing and auditing synthetic datasets; there is no evidence of real-orchard grading or harvest use.
+
+## 10. Data availability statement
+Prediction bundles and experiment outputs are retained in GitHub Actions artifact 18270791114, with the ZIP SHA-256 documented in the raw-artifact reanalysis report. Further distribution is subject to data, software, and contributor-rights review. No real-orchard dataset was used in this experiment.
+
+## 11. Code availability statement
+Source code and protocol are retained in repository branch `promotion/coconut-three-manuscripts-20270102`; experiment runners are under `research/three-volume/tools/`. Public-release status, licensing, and contributor permissions must be confirmed before external distribution.
+
+## 12. Funding, conflict of interest, authorship, and AI-use disclosure
+- **Funding:** [Complete from actual records; do not infer that no funding existed.]
+- **Conflict of interest:** [All authors to confirm.]
+- **Author contributions:** [Enter only actual roles, agreed proportions, evidence, and required certifications.]
+- **AI-use disclosure:** Generative AI was used to assist drafting/editing and to support analysis/review within the workflow. Human authors must verify all methods, numbers, citations, and interpretations and remain responsible for the final manuscript. Adapt the statement to the applicable agency/journal policy.
+
+## 13. Appendices and supplementary materials
+A. Protocol matrix and Amendment 1.1; B. generator/renderer/label schema and family-split manifest; C. raw predictions, confusion matrices and family-cluster intervals; D. source/test/environment manifests and SHA-256 records; E. figures and nuisance-slice/error analysis; F. claim-to-evidence matrix. Each appendix is considered released only when its exact file, hash, and traceable source are included.
