@@ -135,3 +135,35 @@ The Office of the Civil Service Commission's general criteria in Circular ว 5/
 | Correct DOA form/group | Obtain the current DOA form for the exact job family and group (special professional scoring group 4–7 is listed on the DOA page) | HOLD — exact applicable group must be confirmed by personnel authority |
 
 **Release control:** The three manuscripts are a maximum-three-work candidate package, not evidence that three journal publications are required. Before formatting the final promotion volume, the DOA Human Resources Division must confirm in writing the applicable announcement, job family/group, accepted work type, date eligibility, contribution forms and whether each of the three works is eligible. Do not treat the general OCSC circular as a substitute for the Department's current internal announcement.
+
+
+## 9. Promotion package status audit — 2 January 2027
+
+### Confirmed repository artifacts
+- Three Thai promotion working drafts exist: COCONUT-PROMOTION-01 (23,383 characters), -02 (24,881 characters), and -03 (26,440 characters). Each has abstract, introduction, methods, results, discussion, limitations, conclusion, declarations and references.
+- No English translation manuscript for any of the three promotion works exists in this folder at this audit. The English deliverables in the original master scope are therefore **NOT COMPLETED**.
+- Official dossier framework: `OFFICIAL_PROMOTION_DOSSIER_TH.md`.
+- Separate conceptual proposal draft: `CONCEPTUAL_PROPOSAL_DOA_WORK_IMPROVEMENT_TH.md`.
+- Master execution audit: `MASTER_EXECUTION_AUDIT_20270102.md`.
+
+### Verified software evidence and its boundary
+Dedicated Coconut Research CI run 52820934589 completed successfully on tested commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`. The job executed all three-volume regression suites, metadata/split audit, V1 rendering/evaluation, V2 geometry smoke fixture, V3 fault campaigns and integrated V1/V2/V3 benchmark runners. The protocol amendment reports 140/140 tests and 12/12 PR checks passed; artifact 18270791114 has ZIP SHA-256 `a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22`.
+
+The promotion branch descends from that tested commit. Compare history shows the only research-code file modified since that tested commit is `research/three-volume/tools/run_v2_depth_stress.py`, with a descriptive string-only patch; experiment algorithm and test files were not changed. The exact promotion branch has not had the dedicated Coconut Research CI re-dispatched. The later lightweight workflows on this branch passed, but they ran compilation/observability, pitfall and security checks, not the full 140-test research suite.
+
+### Current official promotion criteria
+The current public guidance reviewed includes the OCSC Circular ว 5/2567 assessment guidance, the OPM/MHESI announcement dated 12 September 2025, and DOA Human Resources Division form listings:
+- https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/10455-11-2567
+- https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/13285-12-2568-2
+- https://www.doa.go.th/human/?page_id=28646
+- https://www.doa.go.th/human/?page_id=354
+
+The general guidance states no more than three works (or as the committee specifies), all submitted in the same round, at least one related to the target position, one separate conceptual proposal, work date/level and degree/thesis restrictions, actual joint-work contributions with certification, and certification by the relevant supervisor levels. Assessment weighting is benefit 40, knowledge/skill/experience 30, quality 30; each element and total require at least 60%, with more than half of committee members voting pass. Special-professional quality is described as very good. Publication or quartile status is not automatically a universal requirement under this general rule; the current DOA announcement and committee instructions govern.
+
+### Reference-integrity correction
+The three manuscripts contain 8, 11 and 14 reference entries. This audit did not complete a retained, item-by-item DOI resolver/publisher-metadata audit. Do not treat a note inside a manuscript saying references were checked as sufficient evidence by itself. Every DOI/standard URL, author list, title, year, journal, volume/issue and pages/article number still requires an independently retained verification record, especially all 2026 publications.
+
+### Release decision
+G1 scope = PASS. G2 source = PASS on inherited pinned source evidence, with the stated provenance boundary. G3 data and G4 experiments = PASS for synthetic pipelines only. G5 statistics, G6 scientific novelty, G7 manuscript completeness, G8 references, G9 authorship/rights, G10 DOA compliance, G11 independent reproduction, and G12 final release = HOLD.
+
+**Not ready to submit.** Remaining non-automatable evidence includes applicant personnel/eligibility and job-description records; exact DOA job family/group and current internal announcement; author/contributor confirmations; supervisor certifications; rights/permissions; actual benefit/use evidence; and any physical/field validation required for broader claims.
