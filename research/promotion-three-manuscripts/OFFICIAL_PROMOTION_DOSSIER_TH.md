@@ -59,6 +59,12 @@ These are three distinct research topics. Do not count a single shared experimen
 
 ## 5. Required promotion-work summary for EACH work
 
+**Prepared drafts:** [Work 01 summary](DOA_WORK_SUMMARY_01_TH.md) · [Work 02 summary](DOA_WORK_SUMMARY_02_TH.md) · [Work 03 summary](DOA_WORK_SUMMARY_03_TH.md). Each is a structured working summary mapped to the eleven elements below. Transfer these into the current DOA official form only after HR confirms the applicable version and the applicant verifies every personal/contribution/benefit statement.
+
+**Reference audit:** [33-entry publisher/official-record register](REFERENCE_VERIFICATION_REGISTER_20270102.md). Metadata corrections and claim-level interpretation review are recorded there.
+
+
+
 Prepare one DOA-format work report per eligible work. The OCSC guidance expects at least:
 
 1. เรื่องที่นำเสนอ
