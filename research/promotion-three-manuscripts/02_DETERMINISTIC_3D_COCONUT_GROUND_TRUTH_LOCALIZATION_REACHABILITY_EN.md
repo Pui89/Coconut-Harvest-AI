@@ -203,3 +203,9 @@ Source runners and geometry tools are retained under `research/three-volume/tool
 
 ## 13. Appendices and supplementary materials
 A. Coordinate-frame/units contract; B. camera and depth-noise configuration; C. raw candidate/ground-truth match logs; D. uncertainty calibration and bootstrap outputs; E. robot-geometry and UNKNOWN-reachability register; F. code, tests, source hashes and claim-to-evidence mapping.
+
+
+## Supplementary illustrative reference-arm reachability benchmark
+Because no product robot geometry is available, an explicitly illustrative reference model was created to test the method only: fixed-base 3-DOF (base yaw/shoulder pitch/elbow pitch), links 1.40 m + 1.00 m, fixed 0.25 m tool extension, yaw ±90°, shoulder −20° to 110°, elbow 5° to 145°, yaw-axis height 1.20 m, assumed base mass 90 kg, CoG [0,0,0.55] m, four outriggers/support radius 0.65 m, tool 3 kg, and payload 2 kg. Mass/CoG/stabilizer values are documented assumptions but are not used in torque, tipping, or soil-bearing calculations. Obstacles are sphere proxies and path collision is sampled at 21 joint-space interpolants.
+
+A 100-point target grid (radial 0.8–2.4 m, azimuth −60° to +60°, height 2.0–3.8 m) was evaluated. Workspace sampling tested 392 joint configurations, of which 390 passed the obstacle check, occupying 367 voxels at 0.1 m resolution. Target outcomes were 59 reachable within this model, 41 unknown (40 had no IK solution within the joint/search limits; one sampled path collided), and zero proven unreachable. “Reachable” means only feasible under the stated kinematic/obstacle assumptions; unknown is not unreachable. This is a reference benchmark, not product reachability, and the target grid is not linked directly to the V2 localization artifact. See `REFERENCE_ROBOT_BENCHMARK_REPORT_20270102.md`.
