@@ -123,7 +123,7 @@ baseline class-prior มี accuracy 0.25 แม้ RGB moments ให้ macro-
 
 สำหรับ feature ที่มี macro-F1 สูงสุด (RGB moments) ค่า macro-F1 ใน nuisance slices เท่ากับ 0.682 เมื่อแสงต่ำ, 0.530 เมื่อแสงกลาง และ 0.492 เมื่อแสงสูง ส่วน high-occlusion และ low-occlusion เท่ากับ 0.593 และ 0.541 ตามลำดับ เป็น descriptive slices จาก test set เดียวกัน ไม่ใช่ independent cohorts renderer ยังใช้แบบจำลองแสง texture และ foreground-bar occlusion ที่เรียบง่าย ไม่ใช่ natural orchard image formation ที่สอบเทียบแล้ว
 
-![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../figures/v1_macro_f1_ci.svg)
+![Figure 1. Macro-F1 และช่วง family-cluster ของ Paper 1](../three-volume/figures/v1_macro_f1_ci.svg)
 
 *ภาพที่ 1. Macro-F1 เมื่อคิด abstention พร้อมช่วง family-cluster 95% จาก test 43 families*
 
