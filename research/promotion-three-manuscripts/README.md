@@ -78,6 +78,7 @@
 - [Official promotion dossier framework](OFFICIAL_PROMOTION_DOSSIER_TH.md)
 - [Separate DOA work-improvement conceptual proposal draft](CONCEPTUAL_PROPOSAL_DOA_WORK_IMPROVEMENT_TH.md)
 - [Master execution audit — 2 January 2027](MASTER_EXECUTION_AUDIT_20270102.md)
+- [Evidence input-gap audit — exact missing data and external inputs](INPUT_GAP_AUDIT_20270102.md)
 - [Independent raw-artifact reanalysis report](RAW_ARTIFACT_REANALYSIS_20270102.md)
 - [Independent cluster-statistics reanalysis](STATISTICAL_REANALYSIS_20270102.md)
 - [Non-oracle 2D render segmentation audit](NON_ORACLE_2D_RENDER_AUDIT_20270102.md)
