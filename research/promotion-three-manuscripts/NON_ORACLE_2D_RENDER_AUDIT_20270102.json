@@ -1,10 +1,23 @@
 {
   "artifact_id": 18270791114,
   "artifact_zip_sha256": "a6563617092098646e0dbe01a428caed2c168e630690640c17061267d3a22b22",
-  "dataset": {"total":800,"train":635,"validation":85,"test":80,"train_families":127,"validation_families":17,"test_families":16},
+  "dataset": {
+    "test": 80,
+    "test_families": 16,
+    "total": 800,
+    "train": 635,
+    "train_families": 127,
+    "validation": 85,
+    "validation_families": 17
+  },
+  "environment": {"numpy":"2.3.5","pillow":"12.3.0","python":"3.13.5"},
+  "experiment": "non-oracle RGB pixel segmentation and connected-component object detection on the separate 2D toy renderer",
+  "gaussian_means_rgb": [[164.77022459188504,199.4097124153406,214.75494163904727],[105.99828415531826,127.76821798090837,61.212879130181136]],
+  "gaussian_variances_rgb": [[381.8693063147148,130.29530143240845,489.2943775091044],[3768.921806013732,1539.9691378662665,916.9291106706928]],
+  "held_out_test": {"FN":0,"FP":0,"TP":80,"images":80,"object_F1":1.0,"object_precision":1.0,"object_recall":1.0,"pixel_F1":0.9042470270810433,"pixel_FN":0,"pixel_FP":4791,"pixel_IoU":0.8252289059935067,"pixel_TP":22622,"pixel_precision":0.8252289059935067,"pixel_recall":1.0},
+  "inference_contract": "RGB image only; instance mask is not supplied to the predictor. Masks are used only for supervised training and evaluation.",
+  "input_hashes": {"appearance_scenes_sha256":"8644a7ea608c67abaa53d1c690d0a5eb90b5fe8b59aedcfd451a90176ac32224","render_audit_sha256":"d2a8405611521427aa5322a448afc5c31d1c4ff17f31b94739fda178d3a89550","render_manifest_sha256":"bd40f65964dc2ef2e776b182b3ff73aec7c3760a33ff9f6c85eddd8f394bd4ca"},
+  "limitations": ["Separate 2D toy-renderer audit; not the 3D integrated V1 benchmark and must not be pooled with its metrics.","The renderer uses class-dependent synthetic colours and simple shapes; perfect object detection indicates a highly separable toy domain, not field generalization.","The classifier is a diagonal Gaussian pixel model plus 8-connected components; no learned neural detector or real images.","Family-disjoint split is preserved; threshold and component-size settings are selected on validation only.","No biological maturity or real orchard claim is supported."],
   "training_pixel_counts": {"background":485770,"fruit":174841},
-  "validation_selected": {"threshold":8,"minimum_component_area_pixels":4,"TP":85,"FP":0,"FN":0,"object_precision":1.0,"object_recall":1.0,"object_F1":1.0,"pixel_IoU":0.8078833463421556},
-  "held_out_test": {"TP":80,"FP":0,"FN":0,"object_precision":1.0,"object_recall":1.0,"object_F1":1.0,"pixel_TP":22622,"pixel_FP":4791,"pixel_FN":0,"pixel_precision":0.8252289059935067,"pixel_recall":1.0,"pixel_F1":0.9042470270810433,"pixel_IoU":0.8252289059935067},
-  "input_hashes": {"render_manifest_sha256":"bd40f65964dc2ef2e776b182b3ff73aec7c3760a33ff9f6c85eddd8f394bd4ca","appearance_scenes_sha256":"8644a7ea608c67abaa53d1c690d0a5eb90b5fe8b59aedcfd451a90176ac32224","render_audit_sha256":"d2a8405611521427aa5322a448afc5c31d1c4ff17f31b94739fda178d3a89550"},
-  "scope_boundary": "Supplementary 2D toy-renderer audit only. Not the primary 3D V1 experiment; perfect object F1 demonstrates toy-domain separability, not field generalization."
+  "validation_selected": {"log_likelihood_ratio_threshold":8,"metrics":{"FN":0,"FP":0,"TP":85,"images":85,"object_F1":1.0,"object_precision":1.0,"object_recall":1.0,"pixel_F1":0.8937339325313499,"pixel_FN":0,"pixel_FP":5415,"pixel_IoU":0.8078833463421556,"pixel_TP":22771,"pixel_precision":0.8078833463421556,"pixel_recall":1.0},"minimum_component_area_pixels":4}
 }
