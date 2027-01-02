@@ -100,3 +100,38 @@ Do not merge results across tracks. A workstream may be drafted in parallel, but
 The three full-length Thai working drafts exist and have substantive sections. The reported software/simulator campaign is meaningful preliminary evidence, but the critical scientific, reproducibility, rights, authorship and official promotion-rule gates are not all closed. A paper cannot be made complete by adding prose where an experiment or authorization is missing.
 
 Release as **PROMOTION-REVIEW-READY** only after every mandatory row above is either supported by evidence or explicitly confirmed as not required by the responsible authority, with all limitations disclosed. Never invent field data, authorship, agency authorization, journal acceptance or official qualification.
+
+
+## 8. Official promotion-assessment framework — verified source review
+
+**Important distinction:** The promotion submission is not automatically equivalent to submitting three journal articles. The governing assessment evaluates the applicant's work outcomes, contribution, benefit, expertise and quality under the applicable agency rules. Journal publication or quartile status must not be assumed to be a mandatory condition unless the Department's current announcement or committee says so.
+
+The Office of the Civil Service Commission's general criteria in Circular ว 5/2567 (22 March 2024), as reproduced in the official OPM/MHESI assessment document, state:
+
+- Work submitted: **no more than 3 items**, or as determined by the assessment committee; submitted items are presented in the same assessment round and at least one must relate to the target position.
+- A separate **one conceptual proposal** for developing or improving work is specified.
+- Work should normally have been produced while holding the level one grade below the target level and be no more than five years old, unless the committee determines otherwise.
+- For joint work, the applicant must identify their actual part and proportion, with certification by collaborators and supervisors.
+- For special professional level, the assessment elements are benefit of the work (40 points), knowledge/skill/experience (30), and work quality (30). The cited general criteria require at least 60% in each element and at least 60% overall, with more than half of the committee voting pass.
+- The expected quality standard for special professional level is described as **very good**, with complete, systematic, clear content and correct, reliable references. The committee may also request presentation, interview or demonstration.
+
+**Official source references:**
+1. Department of Agriculture, Human Resources Division — [current downloads page](https://www.doa.go.th/human/?page_id=28646). The page lists the current promotion forms for academic positions at professional/special professional levels, the full research report template, special-professional scoring forms for groups 4–7, conceptual proposal assessment form, and joint-work contribution form. The Department's exact form and applicable announcement must be used for the applicant's job family/group.
+2. Office of the Permanent Secretary, MHESI — [announcement and assessment documents dated 12 September 2025](https://ops.mhesi.go.th/th/personnel-services/personnel-evaluation/item/13285-12-2568-2), including the special-professional work-submission form and linked assessment guidance.
+3. OCSC Circular ว 5/2567 — [assessment criteria for professional and special professional levels](https://ops.mhesi.go.th/images/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%การประเมินผลงานเพื่อแต่งตั้งประเภทวิชาการ_ระดับชก.pdf) — the general criteria source reviewed for the limits and scoring above.
+4. [Explanation for preparing academic work](https://ops.mhesi.go.th/images/%E0%B8%84%E0%B8%B3%E0%B8%อธิบายการเขียนผลงานทางวิชาการ.pdf) and [format guidance](https://ops.mhesi.go.th/images/%E0%B8%คำแนะนำรูปแบบการจัดทำผลงาน.pdf).
+
+### Mandatory promotion-track actions derived from these criteria
+
+| Requirement | Action for this three-work package | Status |
+|---|---|---|
+| Relevance to appointed position | Map each work to the official job description and actual assigned duties; at least one must clearly relate | HOLD — personnel/job-description mapping not supplied |
+| Applicant's own work and contribution | Create dated activity/evidence chronology, identify what the applicant personally designed, implemented, analyzed and wrote | HOLD — applicant-authenticated evidence required |
+| Period eligibility | Verify creation dates against the applicable one-level-below / five-year rule and any agency exception | HOLD — employment and work-history records required |
+| Joint-work declarations | Identify all contributors and actual contribution proportions; obtain their consent and required supervisor certification | HOLD — cannot infer authorship or percentages |
+| Work benefit and use | Document actual users, adoption, operational outcome, time/cost savings or other measured benefit; distinguish projected from realized benefit | HOLD — no verified operational adoption evidence in this audit |
+| Work quality | Use full-research-report template; verify methods, results, references, limitations, traceability and appendices | IN PROGRESS |
+| Separate conceptual proposal | Prepare one proposal for work improvement aligned with DOA strategy/assigned duties; do not count it as a fourth research work | NOT YET PREPARED |
+| Correct DOA form/group | Obtain the current DOA form for the exact job family and group (special professional scoring group 4–7 is listed on the DOA page) | HOLD — exact applicable group must be confirmed by personnel authority |
+
+**Release control:** The three manuscripts are a maximum-three-work candidate package, not evidence that three journal publications are required. Before formatting the final promotion volume, the DOA Human Resources Division must confirm in writing the applicable announcement, job family/group, accepted work type, date eligibility, contribution forms and whether each of the three works is eligible. Do not treat the general OCSC circular as a substitute for the Department's current internal announcement.
