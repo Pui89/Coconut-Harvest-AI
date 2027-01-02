@@ -202,3 +202,12 @@ A. Protocol matrix and Amendment 1.1; B. generator/renderer/label schema and fam
 To test object localization without supplying an instance mask to the predictor, an exploratory audit was conducted on a separate 800-image 2D render set using a diagonal Gaussian RGB pixel model and connected components. Masks were used only for supervised training/evaluation; inference received RGB only. The family-disjoint split was 635 train images/127 families, 85 validation/17 families, and 80 test/16 families. The likelihood-ratio threshold (8) and minimum component area (4 pixels) were selected on validation.
 
 Held-out test results were object TP/FP/FN = 80/0/0; object precision/recall/F1 = 1.000/1.000/1.000; pixel IoU = 0.825, pixel precision = 0.825, recall = 1.000, and F1 = 0.904. Perfect object-level detection indicates that the 2D renderer's colours and shapes are too separable; it is not evidence of real-orchard detection capability. This is a supplementary audit of the separate 2D toy renderer only, must not be pooled with the primary 3D V1 results, and does not remove the oracle-ROI limitation in the primary 3D experiment. See `NON_ORACLE_2D_RENDER_AUDIT_20270102.md` and its reproducible script.
+
+
+## Supplementary visual figure
+
+![Supplementary Figure S1. Synthetic coconut appearance classes, simulator-grounded annotation, and input–prediction–ground-truth review. The illustrated fruit and annotations are procedural examples, not field images or newly measured experimental samples.](../three-volume/figures/promotion_paper1_appearance_visuals.svg)
+
+*Supplementary Figure S1. Synthetic coconut appearance classes, simulator-grounded annotation, and input–prediction–ground-truth review. The illustrated fruit and annotations are procedural examples, not field images or newly measured experimental samples.*
+
+Interpret this figure strictly as synthetic/simulated/conceptual illustration, not field photography or empirical experimental evidence.

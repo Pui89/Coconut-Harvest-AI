@@ -248,3 +248,12 @@ A. Hazard taxonomy and state-machine specification; B. planner and supervisor co
 จัดทำ grid benchmark ใหม่ 20×20 โดย predictor ได้รับเพียงตำแหน่งสิ่งกีดขวาง 2 observations ที่ t−1=(10,0) และ t=0=(10,1) แล้ว extrapolate constant velocity พร้อม uncertainty inflation แบบ Chebyshev. มี 50 scenario families × 4 motion patterns = 200 scenarios; แบ่ง validation 10 families/40 scenarios และ test 40 families/160 scenarios. เลือก inflation radius ที่สั้นที่สุดซึ่งไม่มี collision ใน validation: 2 cells.
 
 ผล test: static A* ชน 88/160 (0.550; Wilson 95% 0.473–0.625; mean path 17 steps); predicted time-expanded A* ชน 0/160 (Wilson 95% 0–0.023; exact one-sided 95% upper bound 0.01855; mean path 22 steps); oracle time-expanded ชน 0/160 (mean path 17.55 steps). Prediction RMSE 6.59 grid cells, max error 19 cells. ผลนี้แสดง trade-off ของ conservative prediction ใน grid benchmark ขนาดเล็กเท่านั้น; oracle baseline ใช้ true future occupancy และไม่ใช่ deployable. ชุด validation/test แบ่ง family แต่ใช้ 4 motion-pattern types และ turn-time range เดียวกัน. ไม่ใช่ orchard/robot/physical safety validation. ดู `DYNAMIC_HAZARD_PREDICTION_BENCHMARK_20270102.md`.
+
+
+## ภาพประกอบเสริม (Supplementary Visual Figure)
+
+![ภาพเสริม S3 การเปรียบเทียบแนวคิดระหว่างการวางแผนเส้นทางแบบคงที่และแบบพลวัต ขอบเขตอันตรายที่คาดการณ์ และลำดับการหยุด/กู้คืนโดย supervisory controller แผนภาพนี้ไม่ใช่แบบระบบควบคุมความปลอดภัยที่ผ่านการรับรอง](../three-volume/figures/promotion_paper3_safety_planning_visuals.svg)
+
+*ภาพเสริม S3 การเปรียบเทียบแนวคิดระหว่างการวางแผนเส้นทางแบบคงที่และแบบพลวัต ขอบเขตอันตรายที่คาดการณ์ และลำดับการหยุด/กู้คืนโดย supervisory controller แผนภาพนี้ไม่ใช่แบบระบบควบคุมความปลอดภัยที่ผ่านการรับรอง*
+
+โปรดอ่านภาพนี้เป็นภาพสังเคราะห์/จำลอง/เชิงแนวคิดเท่านั้น ไม่ใช่ภาพถ่ายภาคสนามหรือหลักฐานผลการทดลองจริง

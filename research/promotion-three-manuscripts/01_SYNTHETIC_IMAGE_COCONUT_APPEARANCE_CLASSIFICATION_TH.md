@@ -230,3 +230,12 @@ A. Protocol matrix และ Amendment 1.1; B. generator/renderer/label schema �
 เพื่อทดสอบว่าการตรวจจับวัตถุทำได้โดยไม่ป้อน instance mask ให้ตัวทำนาย ได้ทำ exploratory audit แยกบนชุด render 2D จำนวน 800 ภาพ โดยใช้ Gaussian RGB pixel model และ connected components; ใช้ mask เฉพาะ supervised training/evaluation และ inference รับ RGB เท่านั้น. แบ่งตาม family เป็น train 635 ภาพ/127 families, validation 85/17, test 80/16. เลือก likelihood-ratio threshold 8 และ minimum component area 4 pixels จาก validation.
 
 ผล held-out test: object detection TP/FP/FN = 80/0/0; precision/recall/F1 = 1.000/1.000/1.000; pixel IoU 0.825, pixel precision 0.825, recall 1.000, F1 0.904. ผลสมบูรณ์ระดับ object แสดงว่า 2D renderer มีสีและรูปร่างที่แยกง่ายเกินไป ไม่ใช่หลักฐานว่าตัวตรวจจับทำงานได้ในสวนจริง. ผลนี้เป็น supplementary audit ของ 2D toy renderer เท่านั้น ห้ามรวมกับผลหลัก V1 3D และไม่แก้ข้อจำกัด oracle ROI ของการทดลองหลัก. ดู `NON_ORACLE_2D_RENDER_AUDIT_20270102.md` และ script ใน `tools/`.
+
+
+## ภาพประกอบเสริม (Supplementary Visual Figure)
+
+![ภาพเสริม S1 ตัวอย่างลักษณะปรากฏมะพร้าวสังเคราะห์ การกำกับป้ายกำกับจากสถานะของตัวจำลอง และการทบทวน Input–Prediction–Ground Truth ภาพผลมะพร้าวและ annotation เป็นตัวอย่างที่สร้างด้วยกระบวนการ ไม่ใช่ภาพภาคสนามหรือข้อมูลทดลองที่เก็บใหม่](../three-volume/figures/promotion_paper1_appearance_visuals.svg)
+
+*ภาพเสริม S1 ตัวอย่างลักษณะปรากฏมะพร้าวสังเคราะห์ การกำกับป้ายกำกับจากสถานะของตัวจำลอง และการทบทวน Input–Prediction–Ground Truth ภาพผลมะพร้าวและ annotation เป็นตัวอย่างที่สร้างด้วยกระบวนการ ไม่ใช่ภาพภาคสนามหรือข้อมูลทดลองที่เก็บใหม่*
+
+โปรดอ่านภาพนี้เป็นภาพสังเคราะห์/จำลอง/เชิงแนวคิดเท่านั้น ไม่ใช่ภาพถ่ายภาคสนามหรือหลักฐานผลการทดลองจริง

@@ -108,3 +108,16 @@
 - [DOA W3/2569 public-disclosure synopsis draft](DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
+
+
+## Academic visual illustration completion (2027-01-02)
+
+Three editable vector illustrations have been added for the three promotion manuscripts and embedded in both Thai and English versions. They are explicitly synthetic/simulated/conceptual and do not represent field photography or new experimental results.
+
+- Figure S1 — coconut appearance classes, simulator-grounded annotation, prediction/ground-truth review.
+- Figure S2 — conceptual 3D orchard, target coordinate frame, reference workspace and reachability classes.
+- Figure S3 — static/dynamic planning, hazard envelopes, protective stop and recovery sequence.
+
+See [Figure Manifest](FIGURE_MANIFEST_20270102.md) and [Visual QA Report](VISUAL_QA_REPORT_20270102.md). Automated checks are in `tests/test_figure_manifest.py`.
+
+**Status: PARTIAL / HOLD.** The SVG vectors are editable and scalable. Journal-ready PNG exports at 300 DPI and final human print-layout review are still outstanding; no overall 100% completion claim is made.
