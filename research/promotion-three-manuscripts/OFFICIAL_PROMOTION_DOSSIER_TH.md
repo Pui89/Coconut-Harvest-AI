@@ -41,6 +41,9 @@ OCSC Circular ว 3/2569 (20 February 2026) requires agencies to consider disclo
 
 DOA's HR announcements page lists a DOA announcement dated 6 July 2026 covering work/proposal titles and public announcement of work outlines and conceptual proposals. A prepared public-safe synopsis draft is available at `DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md`. It is a draft only; the DOA HR division/authorized officer must verify the exact departmental procedure and approve any public disclosure. Actual contributor names and percentages must not be filled from inference.
 
+**DOA-specific timing note:** the DOA HR record for the 23 July 2024 internal announcement describes a 60-day work-submission period for the special-professional dual-framework case, while other routes may differ. HR must confirm in writing which route applies to the applicant and current vacancy; do not assume a universal 60-day deadline. The relevant DOA HR rule/committee pages are linked in Section 1.
+
+
 ## 3. Applicant eligibility and position mapping
 
 | Required fact | Evidence to attach | Status |
