@@ -1,0 +1,28 @@
+{
+  "V1_bootstrap_verification": {
+    "histogram": {"recomputed_ci":[0.43561713632667465,0.5838316750181476],"stored_ci":[0.4356171363266746,0.5838316750181476],"matches":true},
+    "moments": {"recomputed_ci":[0.4936986996694377,0.6580495025807526],"stored_ci":[0.49369869966943764,0.6580495025807526],"matches":true},
+    "combined": {"recomputed_ci":[0.46133851701600176,0.6205679354974873],"stored_ci":[0.4613385170160017,0.6205679354974873],"matches":true}
+  },
+  "V1_paired_sensitivity": {
+    "moments_minus_histogram":{"point_difference":0.06818956100633122,"ci95":[-0.010951125804438022,0.14599180025796932],"fraction_difference_le_zero":0.045},
+    "moments_minus_combined":{"point_difference":0.03009923360641198,"ci95":[-0.04503058647000724,0.1013518649608629],"fraction_difference_le_zero":0.2129}
+  },
+  "V2_bootstrap_verification": {
+    "nominal":{"all_match":true,"precision":[0.23529411764705882,0.2994652406417112],"recall":[0.8,0.9444444444444444],"f1":[0.36981132075471695,0.44799999999999995],"mean_error_m":[0.1430351017913116,0.1613808446454507]},
+    "stress":{"all_match":true,"precision":[0.12844036697247707,0.17261904761904762],"recall":[0.8095238095238095,0.9649122807017544],"f1":[0.22337662337662337,0.29145728643216084],"mean_error_m":[0.13859290719134024,0.1667230972646815]}
+  },
+  "V2_paired_sensitivity":{
+    "precision":{"point_difference":0.11478919631093545,"ci95":[0.08206945648136685,0.1483222796260212],"fraction_difference_le_zero":0.0},
+    "recall":{"point_difference":-0.017857142857142905,"ci95":[-0.11764705882352933,0.09090909090909094],"fraction_difference_le_zero":0.7066},
+    "f1":{"point_difference":0.14926597582038004,"ci95":[0.1031746031746032,0.19345748591031606],"fraction_difference_le_zero":0.0}
+  },
+  "V3_bootstrap_verification":{
+    "static_astar":{"recomputed_ci":[0.335,0.405],"stored_ci":[0.335,0.405],"matches":true},
+    "time_expanded_astar_wait":{"recomputed_ci":[0.0,0.0],"stored_ci":[0.0,0.0],"matches":true},
+    "time_expanded_astar_no_wait":{"recomputed_ci":[0.0,0.0],"stored_ci":[0.0,0.0],"matches":true}
+  },
+  "V3_static_vs_time_wait_exact_mcnemar":{"discordant_static_only":74,"discordant_time_wait_only":0,"two_sided_exact_p":1.0587911840678754e-22},
+  "zero_false_safe_in_500_exact_one_sided_95_upper_bound":0.005973551516349295,
+  "limitations":"Synthetic family-level bootstrap and exploratory paired sensitivity only; no independent experiment or physical validation."
+}
