@@ -94,5 +94,6 @@
 - [DOA work summary — Work 01](DOA_WORK_SUMMARY_01_TH.md)
 - [DOA work summary — Work 02](DOA_WORK_SUMMARY_02_TH.md)
 - [DOA work summary — Work 03](DOA_WORK_SUMMARY_03_TH.md)
+- [DOA W3/2569 public-disclosure synopsis draft](DOA_PUBLIC_DISCLOSURE_SYNOPSIS_TH.md)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
