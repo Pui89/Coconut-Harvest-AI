@@ -25,7 +25,7 @@
 **ผลการทดลองจำลองรอบใหม่ (seed 20261231; ไม่ใช่หลักฐานความปลอดภัยทางกายภาพ).** ใน paired grid scenarios 200 ฉากจาก 50 hazard families static A* ชนกับ dynamic occupancy 74/200 (0.370; Wilson 95% interval 0.306–0.439; family-cluster interval 0.335–0.405) ส่วน time-expanded A* ทั้งแบบ wait และ no-wait ชน 0/200 เมื่อได้รับ future occupancy ที่ทราบแน่นอน ใน dynamic retreat campaign 500 ฉากของ generic DH arm พบ reference-collision 173 ฉาก, verified retreats 252, STOP_HOLD 248, conservative stops 75 และ false-safe 0 เมื่อเทียบ sampled reference (exact one-sided 95% upper bound 0.00597) ส่วน compound-fault campaign 500 ฉากมี fault events 1,400 รายการและ STOP_HOLD ครบ 500 ฉาก ไม่มี false-safe และไม่มี actuator commands ยังมีข้อจำกัดจาก oracle occupancy, generic geometry และ sampled verification
 
 ### สรุป
-ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การส่งวารสารต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
+ผลงานที่มุ่งพัฒนาคือ protocol simulation ที่ทำซ้ำได้สำหรับทดสอบ fault handling และ recovery decision แบบอนุรักษนิยม ไม่สามารถรับรองเครื่องจักรจริงหรือยืนยันความปลอดภัยภาคสนาม การพัฒนาผลงานฉบับสมบูรณ์ต้องมี planner/simulator ที่ทำงานร่วมกันได้ การทดสอบ adversarial ผลเชิงปริมาณ และการเปรียบเทียบกับหลักความปลอดภัยของเครื่องจักรเกษตรที่มีอยู่
 
 **คำสำคัญ:** หุ่นยนต์เกษตร; เครื่องจักรอัตโนมัติ; safety supervision; fail-closed control; fault injection; recovery planning; สวนจำลอง; risk assessment
 
@@ -174,7 +174,7 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 
 ## คำประกาศ
 
-ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องกรอกตามข้อเท็จจริงและกฎวารสาร ห้ามแต่งสังกัด ORCID ทุน หรือการอนุมัติ
+ทุนวิจัย ผลประโยชน์ทับซ้อน จริยธรรม บทบาทผู้เขียน การเปิดเผยการใช้ AI และ data/code availability ต้องกรอกตามข้อเท็จจริงและหลักเกณฑ์ที่เกี่ยวข้อง ห้ามแต่งสังกัด ORCID ทุน หรือการอนุมัติ
 
 ## ปรับปรุงการทบทวนงานที่เกี่ยวข้อง — 2026-12-29
 
@@ -200,32 +200,20 @@ campaign ปัจจุบันเป็น deterministic 2D event/grid smoke 
 13. Fu, H., Li, T., Feng, Q., & Chen, L. (2026). Push-or-Avoid: Deep reinforcement learning of obstacle-aware harvesting for orchard robots. *Agriculture, 16*(6), 670. https://doi.org/10.3390/agriculture16060670
 14. Zhao, J., Yu, Y., Wu, G., Chen, L., & Zhu, Q. (2026). Path planning for agricultural harvesting manipulators under environmental uncertainty: Optimization objectives, engineering trade-offs, and learning-based adaptation. *Smart Agricultural Technology, 14*, 102418. https://doi.org/10.1016/j.atech.2026.102418
 
-**หมายเหตุการตรวจอ้างอิง:** ตรวจสอบ edition/status ของมาตรฐานและ metadata บทความอีกครั้งก่อนส่งวารสาร
+**หมายเหตุการตรวจอ้างอิง:** ตรวจสอบ edition/status ของมาตรฐานและ metadata บทความอีกครั้งก่อนใช้เป็นผลงานฉบับสมบูรณ์
 
 
-## ภาคผนวกการปรับปรุง Draft B — 2026-12-29
+## บันทึกการปรับเข้าสู่ promotion track — 2 มกราคม 2027
 
-ต้นฉบับภาษาไทยฉบับนี้ปรับให้สอดคล้องกับ English Draft B และเอกสาร `EXPERIMENT_PREREGISTRATION_AND_EVALUATION_MATRIX.md` โดยเพิ่มข้อกำหนด/ข้อจำกัดของเครื่องมือที่พัฒนาแล้ว และเขียนอภิปรายผลจากหลักฐานที่มีจริง ไม่ได้เพิ่มผลการทดลองใหม่หรืออ้างว่าทำ confirmatory benchmark แล้ว การผ่าน unit tests/CI เป็นหลักฐานการตรวจสอบซอฟต์แวร์ ไม่ใช่ผลพิสูจน์สมมติฐานทางวิทยาศาสตร์
+เอกสารนี้เป็นร่างภาษาไทยแยกจาก publication track โดยใช้เนื้อหาและหลักฐานทางเทคนิคเดิมเป็นฐาน ไม่มีการอ้างว่ามีผลทดลองใหม่เกิดขึ้นจากการปรับเอกสารครั้งนี้
 
-**สถานะการส่งวารสาร: NO-GO** จนกว่าจะมีผล benchmark ที่ทำซ้ำได้ การตรวจสอบ novelty, provenance/licence/origin, independent reproduction, figures/tables ที่สร้างจาก raw outputs, references ที่ตรวจสอบครบ และ declarations/journal compliance ที่ผู้เขียนยืนยันตามจริง
+**งานที่ยังต้องดำเนินการก่อนใช้ยื่น**
+1. ตรวจสอบ raw logs, source commit, artifact hash และตัวหารของผลทุกตาราง/รูป
+2. ทำ clean-checkout reproduction โดยอิสระ และบันทึก environment/commands/outputs
+3. ตรวจสอบเอกสารอ้างอิงและ DOI ทีละรายการ รวมถึงความถูกต้องของชื่อผู้แต่ง ปี และ metadata
+4. ทำ claim-to-evidence matrix ให้ครบทุกข้อกล่าวอ้างในบทคัดย่อ ผล และอภิปราย
+5. ตรวจความซ้ำซ้อนกับอีกสองผลงานและระบุ contribution เฉพาะของเรื่องนี้
+6. ยืนยันผู้จัดทำ ผู้ร่วมงาน บทบาท สิทธิในข้อมูล/ซอฟต์แวร์ และการอนุญาตใช้ทรัพยากร
+7. ตรวจหลักเกณฑ์การประเมินตำแหน่งที่หน่วยงานใช้จริงก่อนจัดรูปแบบฉบับยื่น
 
-
-## บันทึกปิดงานเอกสาร — 29 ธันวาคม 2026
-
-**สถานะงานเอกสารโดย GPT:** ปิดงานเอกสารสำหรับหลักฐานที่มีอยู่ใน repository ณ รอบนี้แล้ว ต้นฉบับเป็นฉบับร่างเต็มรูปแบบที่จำกัดข้อกล่าวอ้างตามหลักฐาน ไม่ใช่ฉบับพร้อมส่งวารสารหรือบทความที่ได้รับการตอบรับ
-
-- หลักฐาน GitHub Actions ล่าสุด: [Coconut Research CI run 52820934589](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589) — สำเร็จบน source commit `0c7dd505fb6a7ac3f5e90d6782855ea86c175853`; [evidence artifact 18270791114](https://github.com/Pui89/Coconut-Harvest-AI/actions/runs/52820934589/artifacts/18270791114) การรันผ่าน standard-library tests 24 รายการ และ three-volume regression tests 116 รายการ (รวม 140/140) พร้อม fresh-seed synthetic benchmark campaigns.
-- CI บน source commit ที่ทดสอบรัน standard-library tool tests 24 รายการ และ three-volume regression tests 116 รายการ รวมผ่าน 140/140 พร้อม shared-data audit, render audit 800 ฉาก, integrated V1/V2/V3 campaigns, dynamic-retreat, compound-fault และ artifact โดย workflow checks ทั้ง 12 รายการสำเร็จ
-- ตัวเลขในต้นฉบับจำกัดอยู่เฉพาะการทดลองนำร่องใน simulator ตามนิยามและตัวหารที่บันทึกไว้ การผ่าน CI ยืนยันเส้นทางซอฟต์แวร์และการรันจำลองที่บันทึกได้ ไม่ได้ยืนยันความถูกต้องทางชีววิทยา สมรรถนะในสวนจริง ความปลอดภัยทางกายภาพ หรือการใช้งานภายนอก simulator
-- ทะเบียนวรรณกรรมและขอบเขต novelty อยู่ใน research README และ Literature & Novelty Gap Register การค้นวรรณกรรมยังไม่ใช่ systematic review แบบครบถ้วน และยังไม่ได้ตรวจ metadata ของเอกสารอ้างอิงทุกชิ้นขั้นสุดท้ายกับผู้จัดพิมพ์/Crossref
-
-**สถานะส่งวารสารยังเป็น NO-GO** งานต่อไปต้องอาศัยผลวิจัยใหม่หรือการยืนยันจากผู้เขียน/วารสาร ไม่ใช่เพียงการแก้ถ้อยคำ ได้แก่ การปิด experimental gates ของแต่ละเล่ม การทำซ้ำจาก clean checkout โดยอิสระ การตรวจ provenance/licence/origin แบบครบถ้วน การทบทวนวรรณกรรมอย่างเป็นระบบ การตรวจ references ขั้นสุดท้าย การตรวจ scope/ranking/fees/template ของวารสารเป้าหมาย และการยืนยัน declarations โดยผู้เขียน ห้ามแต่ง affiliation, funding, ethics approval, ORCID หรือ conflict of interest
-
-
-## บันทึกสำหรับการใช้ประกอบการประเมินตำแหน่ง (ยังต้องยืนยัน)
-
-- ความเชื่อมโยงกับภารกิจนักวิชาการเกษตร: ต้องจัดทำจากภารกิจที่ได้รับมอบหมายจริงและหลักฐานที่ตรวจสอบได้
-- บทบาทผู้จัดทำ/ผู้ร่วมงาน: ยังไม่ยืนยัน ห้ามระบุ contribution, authorship หรือสังกัดแทนบุคคล
-- แหล่งข้อมูล ซอฟต์แวร์ และทรัพยากร: ต้องตรวจสิทธิและการอนุญาตแยกจากทรัพยากรกรมวิชาการเกษตร
-- การอ้างอิงและผลการทดลอง: ต้องตรวจ DOI, raw logs, commit, artifact hash และการทำซ้ำก่อนยืนยันฉบับสุดท้าย
-- สถานะ: DRAFT / HOLD FOR FINAL PROMOTION USE
+**สถานะ:** DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE. การมีร่างฉบับนี้ไม่ใช่การรับรองว่าผลงานผ่านการประเมินหรือตีพิมพ์แล้ว.
