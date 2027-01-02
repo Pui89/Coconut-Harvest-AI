@@ -81,5 +81,11 @@
 - [Independent raw-artifact reanalysis report](RAW_ARTIFACT_REANALYSIS_20270102.md)
 - [Machine-readable raw-artifact reanalysis](RAW_ARTIFACT_REANALYSIS_20270102.json)
 - [Reproducible reanalysis script](tools/reanalyze_coconut_ci_artifact.py)
+- [COCONUT-PROMOTION-01 — English translation draft](01_SYNTHETIC_IMAGE_COCONUT_APPEARANCE_CLASSIFICATION_EN.md)
+- [COCONUT-PROMOTION-02 — English translation draft](02_DETERMINISTIC_3D_COCONUT_GROUND_TRUTH_LOCALIZATION_REACHABILITY_EN.md)
+- [COCONUT-PROMOTION-03 — English translation draft](03_SAFETY_AWARE_COCONUT_HARVEST_PLANNING_FAULT_RECOVERY_EN.md)
+- [Experiment protocol — Work 01](PROTOCOL_COCONUT_PROMOTION_01.md)
+- [Experiment protocol — Work 02](PROTOCOL_COCONUT_PROMOTION_02.md)
+- [Experiment protocol — Work 03](PROTOCOL_COCONUT_PROMOTION_03.md)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
