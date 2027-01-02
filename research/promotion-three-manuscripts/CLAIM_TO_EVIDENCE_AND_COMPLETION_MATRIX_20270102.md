@@ -179,3 +179,16 @@ The three manuscripts contain 8, 11 and 14 reference entries. This audit did not
 G1 scope = PASS. G2 source = PASS on inherited pinned source evidence, with the stated provenance boundary. G3 data and G4 experiments = PASS for synthetic pipelines only. G5 statistics, G6 scientific novelty, G7 manuscript completeness, G8 references, G9 authorship/rights, G10 DOA compliance, G11 independent reproduction, and G12 final release = HOLD.
 
 **Not ready to submit.** Remaining non-automatable evidence includes applicant personnel/eligibility and job-description records; exact DOA job family/group and current internal announcement; author/contributor confirmations; supervisor certifications; rights/permissions; actual benefit/use evidence; and any physical/field validation required for broader claims.
+
+
+## 11. Independent cluster-statistics reanalysis — 2 January 2027
+
+The stored family-cluster confidence intervals were independently reproduced from the raw artifact using a second Python standard-library implementation:
+- V1: all three feature-ablation macro-F1 intervals match stored 500-replicate scene-family bootstrap intervals to 1e-12.
+- V2: nominal and stress precision, recall, F1 and mean-centre-error intervals all match stored 500-replicate family-cluster bootstrap intervals to 1e-12.
+- V3: static A*, time-expanded with wait, and time-expanded without wait collision-rate intervals all match stored 2,000-replicate scenario-family bootstrap intervals to 1e-12.
+- Paired sensitivity: V1 moments-vs-histogram and moments-vs-combined intervals include zero; no clear superiority claim is warranted. V2 nominal-vs-stress precision and F1 differences are positive under paired family resampling; recall difference interval includes zero. These are exploratory, not confirmatory or multiplicity-adjusted.
+- V3 exact paired McNemar comparison: 74 discordant static-only collisions, zero reverse discordance, two-sided exact p = 1.0588e-22, conditioned on known future occupancy given to the time-expanded planner.
+- Zero false-safe events in 500 retreat scenarios yields exact one-sided 95% upper bound 0.005974 within the synthetic sampled campaign only.
+
+Full report, machine-readable output, and reproducible script are indexed in README. This closes reproducibility of the stored interval calculations, not the need for a confirmatory analysis plan, multiplicity policy, independent clean-checkout experiment reproduction, or physical validation.
