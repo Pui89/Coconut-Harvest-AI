@@ -78,5 +78,8 @@
 - [Official promotion dossier framework](OFFICIAL_PROMOTION_DOSSIER_TH.md)
 - [Separate DOA work-improvement conceptual proposal draft](CONCEPTUAL_PROPOSAL_DOA_WORK_IMPROVEMENT_TH.md)
 - [Master execution audit — 2 January 2027](MASTER_EXECUTION_AUDIT_20270102.md)
+- [Independent raw-artifact reanalysis report](RAW_ARTIFACT_REANALYSIS_20270102.md)
+- [Machine-readable raw-artifact reanalysis](RAW_ARTIFACT_REANALYSIS_20270102.json)
+- [Reproducible reanalysis script](tools/reanalyze_coconut_ci_artifact.py)
 
 **การเปลี่ยนแปลงในรอบนี้:** ตั้ง promotion track แยกใน branch ใหม่และสร้างสำเนาทำงานสำหรับสามเรื่อง โดยไม่แก้ไข publication plan ของ PSP-C03, ไม่คืน PSP-C01/C02 เข้าสู่ publication plan และไม่แตะ PUI89 12-topic Q1.
