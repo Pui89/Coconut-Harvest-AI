@@ -205,3 +205,28 @@ camera model ปัจจุบันเป็น mathematical pinhole fixture �
 7. ตรวจหลักเกณฑ์การประเมินตำแหน่งที่หน่วยงานใช้จริงก่อนจัดรูปแบบฉบับยื่น
 
 **สถานะ:** DRAFT 0.1 / HOLD FOR FINAL PROMOTION USE. การมีร่างฉบับนี้ไม่ใช่การรับรองว่าผลงานผ่านการประเมินหรือตีพิมพ์แล้ว.
+
+
+## การออกแบบการทดลองและสถานะ protocol
+ใช้ protocol matrix และ Amendment 1.1 ซึ่งกำหนด exact maximum-cardinality one-to-one assignment ภายใน tolerance 0.35 m, coordinate-frame integrity และ family-cluster bootstrap ก่อน fresh-seed campaign. ใช้ seed 20261231, 180 scene families, 29 held-out test families ต่อเงื่อนไข; nominal depth sigma 0.005 m/dropout 0.05 และ stress sigma 0.020 m/dropout 0.25. การวิเคราะห์นี้เป็น exploratory synthetic benchmark.
+
+## การวิเคราะห์ข้อผิดพลาดและ robustness
+ข้อผิดพลาดหลักคือ false proposals 135 nominal/280 stress และ raw depth-axis marginal coverage 0.020/0.000. Validation-only correction ปรับ marginal coverage แต่ไม่ยืนยัน joint 3D calibration. JSON matching descriptor ยังคงข้อความเก่า “greedy one-to-one” แม้ source runner ใช้ exact assignment; ความไม่สอดคล้องนี้ถูกเปิดเผยใน manuscript/protocol/reanalysis report และห้ามแก้ raw artifact ย้อนหลัง.
+
+## ผลงานทางวิทยาศาสตร์และนัยเชิงปฏิบัติ
+ผลสนับสนุน benchmark สำหรับ stress-audit depth-only localization และแยก localization จาก robot-specific reachability. ไม่มีหลักฐานว่าเป็นการระบุตำแหน่งด้วย sensor จริงหรือหุ่นยนต์จริง. Reachability ของผลิตภัณฑ์คง UNKNOWN เพราะไม่มี boom/joint/tool/actuator, stabilizer, mass/CoG/payload และ soil-bearing model ครบถ้วน.
+
+## คำแถลงความพร้อมใช้ข้อมูล
+raw nominal/stress JSON, scenario logs และ uncertainty logs อยู่ใน artifact 18270791114; hash และ reanalysis สรุปไว้ใน `RAW_ARTIFACT_REANALYSIS_20270102.md`. การเผยแพร่เพิ่มเติมต้องผ่านสิทธิข้อมูลและการอนุญาต.
+
+## คำแถลงความพร้อมใช้รหัส
+source runner และ geometry tools อยู่ใน `research/three-volume/tools/` ของ branch ที่ระบุใน README. Public-release status, licence, and contributor rights require confirmation before external distribution.
+
+## ทุนวิจัย ผลประโยชน์ทับซ้อน และผู้มีส่วนร่วม
+- ทุนวิจัย: [ยืนยันจากหลักฐานจริง]
+- ผลประโยชน์ทับซ้อน: [ผู้เขียนยืนยัน]
+- ผู้มีส่วนร่วม/สัดส่วน: [กรอกบทบาทจริงพร้อมหลักฐานและลายมือชื่อ]
+- การใช้ AI: ใช้ generative AI ช่วยร่าง/เรียบเรียงและสนับสนุนการตรวจวิเคราะห์ใน workflow; ผู้เขียนมนุษย์ต้องตรวจสอบวิธีการ ตัวเลข references และรับผิดชอบฉบับสุดท้ายตามนโยบายที่เกี่ยวข้อง.
+
+## ภาคผนวกและเอกสารเสริม
+A. Coordinate-frame/units contract; B. camera and depth-noise configuration; C. raw candidate/ground-truth match logs; D. uncertainty calibration and bootstrap outputs; E. robot geometry and reachability UNKNOWN register; F. code, tests, source hashes and claim-to-evidence mapping.
