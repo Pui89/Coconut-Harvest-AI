@@ -117,9 +117,9 @@ Bias and scale were adjusted using validation families only. Nominal validation 
 
 The preliminary base-envelope reference lacks boom sections/joints/tool/actuators, load-bearing stabilizer geometry, mass, centre of gravity, payload, and soil-bearing model. Reachability computation is therefore not permitted and product-specific reachability remains **UNKNOWN**.
 
-![Figure 2. Localization precision, recall and F1 under nominal and stress depth noise](../figures/v2_localization_precision_recall.svg)
+![Figure 2. Localization precision, recall and F1 under nominal and stress depth noise](../three-volume/figures/v2_localization_precision_recall.svg)
 
-![Figure 3. Marginal uncertainty coverage before and after validation-only correction](../figures/v2_uncertainty_coverage.svg)
+![Figure 3. Marginal uncertainty coverage before and after validation-only correction](../three-volume/figures/v2_uncertainty_coverage.svg)
 
 *Figures 2–3. Marginal coverage is not joint 3D coverage; calibration uses validation families only.*
 
